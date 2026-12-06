@@ -18,13 +18,13 @@ LAYOUT: sticky floor-plan rail of topics with progress dots, topics as notes bes
 */
 :root{
   color-scheme:light dark;
-  --bg:light-dark(#ffffff,#121212);
-  --bg2:light-dark(#f3f2ef,#1a1a1a);
-  --panel:light-dark(#ffffff,#1e1e1e);
-  --ink:light-dark(#111111,#f2f2f0);
-  --ink2:light-dark(#5b5b5b,#a9a9a6);
-  --rule:light-dark(#dcdcd9,#333333);
-  --tan:#edb674; --red:#cd5a4c; --red-d:#a8382c; --broth:#ce7249; --cup:#d8d8d8;
+  --bg:light-dark(#ffffff,#161514);
+  --bg2:light-dark(#f4f4f2,#201f1d);
+  --panel:light-dark(#ffffff,#2a2826);
+  --ink:light-dark(#1d1712,#f2f1ee);
+  --ink2:light-dark(#5f5b57,#a9a59f);
+  --rule:light-dark(#e4e2de,#3a3835);
+  --tan:#f4b266; --red:light-dark(#b23a26,#c2452f); --red-d:light-dark(#b23a26,#f08a74); --broth:#ce7249; --cup:#d8d8d8;
   --tan-soft:light-dark(#fbefdd,#2a2418);
   --sheet:light-dark(#d4d2cd,#3b3b3b); --sheet2:light-dark(#c6c4be,#474747);
   /* vector colours, fixed meaning in every diagram */
@@ -36,8 +36,8 @@ LAYOUT: sticky floor-plan rail of topics with progress dots, topics as notes bes
   --neg:light-dark(#1d5fd8,#72a3ff);
   --B:light-dark(#0f766e,#5ad1c4);
   --fld:light-dark(#4b5563,#aab3c0);
-  --ok:light-dark(#1f6b40,#7fd3a2); --ok-bg:light-dark(#e4f2e9,#16271d);
-  --bad:light-dark(#a8382c,#f29b92); --bad-bg:light-dark(#f9e5e2,#311a17);
+  --ok:light-dark(#2f6b4a,#6fc293); --ok-bg:light-dark(#f1f7f2,#17291f);
+  --bad:light-dark(#b23a26,#f08a74); --bad-bg:light-dark(#fbf0ee,#2e1a17);
   --loud:"Bungee","Arial Black",Impact,sans-serif;
   --sans:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,"Segoe UI",Arial,sans-serif;
   --math:"Cambria Math","STIX Two Math","Times New Roman",serif;
@@ -377,6 +377,31 @@ footer p{margin:0 0 6px;max-width:80ch}
 .ws-turn.lead{stroke-width:3}
 @media (max-width:520px){.ws-opts{grid-template-columns:1fr}}
 
+
+/* ---------- Cup & Ink (December 2026 redesign) ----------
+   Calm grounds, ink text; chili for the main action and wrong answers, scallion for correct,
+   noodle gold for highlights. The tan-and-red sleeve no longer sits behind reading;
+   diagram vector colours above are unchanged. */
+:root{--rule2:light-dark(#d3d0cb,#4a4743);--action:light-dark(#b23a26,#c2452f);--shadow:light-dark(#1d1712,#000000)}
+::selection{color:#1d1712}
+.skip{background:var(--ink);color:var(--bg)}
+.sleeve{background:var(--bg2);color:var(--ink);border-block:0;border-bottom:1px solid var(--rule)}
+.course{background:var(--ink);color:var(--bg);border-radius:6px}
+.btn{border-width:1.5px;border-radius:8px}
+.sleeve .btn{border-color:var(--ink);color:var(--ink);background:var(--panel)}
+.btn.pri,.sleeve .btn.pri{background:var(--action);color:#fff;border-color:var(--shadow);box-shadow:3px 3px 0 var(--shadow);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+.btn.pri:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow)}
+.btn.pri:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.hero-lab{border:1.5px solid var(--rule2);border-radius:12px}
+.hall-band{background:var(--bg2);color:var(--ink);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.chips>span{background:var(--panel);border:1px solid var(--rule);border-radius:6px}
+.rc[aria-pressed=true]{color:#1d1712;border-color:#1d1712}
+.qbox,.run,.cls,.work{border:1.5px solid var(--rule2);border-radius:12px}
+.demo,.face{border-radius:12px}
+.bite,.trap,.tip,.fix,.tw,.case,.sheet div{border-radius:10px}
+.opt,.orow,.seg,.chip{border-radius:8px}
+.succ-p{background:var(--ink);color:var(--bg)}
+footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
 </style>
 </head>
 <body>
