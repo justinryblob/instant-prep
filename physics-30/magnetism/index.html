@@ -353,7 +353,7 @@ footer p{margin:0 0 6px;max-width:80ch}
 @media (max-width:760px){.ws-grid{grid-template-columns:1fr}}
 .ws-fig{background:var(--panel);border-radius:12px;padding:6px}
 .ws-fig svg{display:block;width:100%;height:auto}
-.ws-opts{grid-template-columns:1fr 1fr}
+.ws-opts{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .ws-wire{fill:var(--tan);stroke:#111;stroke-width:2.5}
 .ws-dot{fill:#111}
 .ws-x{stroke:#111;stroke-width:3;stroke-linecap:round}
@@ -376,6 +376,11 @@ footer p{margin:0 0 6px;max-width:80ch}
 .ws-turn{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round}
 .ws-turn.lead{stroke-width:3}
 @media (max-width:520px){.ws-opts{grid-template-columns:1fr}}
+.ws-horse{fill:var(--cup);stroke:#111;stroke-width:2}
+.ws-cyl{fill:var(--tan);stroke:#111;stroke-width:2}
+.ws-cyl.top{fill:light-dark(#f3cf9f,#c99a5c)}
+.ws-rodpath{fill:none;stroke:#111;stroke-width:14;stroke-linecap:round}
+.ws-rodpath.in{stroke:var(--tan);stroke-width:9}
 
 
 /* ---------- Cup & Ink (December 2026 redesign) ----------
@@ -1568,6 +1573,7 @@ if (box) {
   const neg = k => K(V[k].map(x => -x));
   const pick = a => a[Math.floor(Math.random() * a.length)];
   let uid = 0;
+  const ROT = { e: x => ({ left: 'eT', right: 'eB' })[x], d: x => ({ down: 'left', up: 'right' })[x] };
   const OPT = { up: 'Up the page', down: 'Down the page', left: 'To the left', right: 'To the right', out: 'Out of the page (dot)', into: 'Into the page (✕)', cw: 'Clockwise', ccw: 'Counterclockwise' };
 
   /* drawing helpers (SVG, theme colours) */
@@ -1582,14 +1588,44 @@ if (box) {
     const L = n === null ? '?' : n === 'left' || n === 'up' ? 'N' : 'S', R = n === null ? '?' : L === 'N' ? 'S' : 'N';
     return axis === 'h' ? face(18, 50, 58, 120, L) + face(244, 50, 58, 120, R) : face(90, 8, 140, 40, L) + face(90, 172, 140, 40, R);
   };
-  const coil = (frontDown, nSide) => {
+  /* coil drawn horizontally, optionally rotated 90° clockwise (left end → top). The helix rises across the front from left to right,
+     so current entering the left lead runs up across the front. term: '+' or '−' on the left lead, or null. */
+  const coil = (frontDown, nSide, term = null, vert = false) => {
     const loops = [0, 1, 2, 3, 4].map(i => 92 + i * 34);
-    return `<rect x="70" y="80" width="180" height="60" rx="6" class="ws-core"/>` +
+    const body = `<rect x="70" y="80" width="180" height="60" rx="6" class="ws-core"/>` +
       loops.map(x => `<path d="M${x} 150 L${x + 20} 70" class="ws-turn"/>`).join('') +
       loops.map(x => frontDown === null ? '' : frontDown ? arr(x + 16, 82, x + 6, 132, 'v', 3) : arr(x + 6, 138, x + 16, 88, 'v', 3)).join('') +
-      `<path d="M92 150 L60 190 M228 70 L268 30" class="ws-turn lead"/>` +
-      `<text x="44" y="118" class="ws-pl">${nSide === null ? '?' : nSide === 'left' ? 'N' : 'S'}</text><text x="276" y="118" class="ws-pl">${nSide === null ? '?' : nSide === 'left' ? 'S' : 'N'}</text>`;
+      `<path d="M92 150 L70 182 M228 70 L250 38" class="ws-turn lead"/>`;
+    const endL = nSide === null ? '?' : nSide === 'left' ? 'N' : 'S', endR = nSide === null ? '?' : endL === 'N' ? 'S' : 'N';
+    const tL = term, tR = term === null ? null : term === '+' ? '−' : '+';
+    if (!vert) return body + `<text x="44" y="118" class="ws-pl">${endL}</text><text x="276" y="118" class="ws-pl">${endR}</text>` + (term ? `<text x="58" y="202" class="ws-pl">${tL}</text><text x="264" y="36" class="ws-pl">${tR}</text>` : '');
+    return `<g transform="rotate(90 160 110)">${body}</g><text x="214" y="30" class="ws-pl">${endL}</text><text x="106" y="208" class="ws-pl">${endR}</text>` + (term ? `<text x="76" y="28" class="ws-pl">${tL}</text><text x="250" y="210" class="ws-pl">${tR}</text>` : '');
   };
+  /* U-shaped (horseshoe) magnet. axis 'h': arms left and right; 'v': arms top and bottom. n = side of N, or null. base = which side the bend is on */
+  const horse = (axis, n, base) => {
+    const lab = side => n === null ? '?' : side === n ? 'N' : 'S', isN = side => n !== null && side === n;
+    const tip = (x, y, w, h, side) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" class="ws-pole${isN(side) ? ' n' : ''}"/><text x="${x + w / 2}" y="${y + h / 2 + 7}" class="ws-pl${isN(side) ? ' n' : ''}">${lab(side)}</text>`;
+    if (axis === 'h') {
+      const up = base === 'down';  /* bend at the bottom, opening up */
+      const path = up ? 'M44 28 V170 Q44 204 78 204 H242 Q276 204 276 170 V28 H236 V164 H84 V28 Z' : 'M44 192 V50 Q44 16 78 16 H242 Q276 16 276 50 V192 H236 V56 H84 V192 Z';
+      return `<path d="${path}" class="ws-horse"/>` + (up ? tip(44, 28, 40, 44, 'left') + tip(236, 28, 40, 44, 'right') : tip(44, 148, 40, 44, 'left') + tip(236, 148, 40, 44, 'right'));
+    }
+    const left = base === 'left';  /* bend on the left, opening right */
+    const path = left ? 'M300 22 H64 Q30 22 30 56 V164 Q30 198 64 198 H300 V158 H70 V62 H300 Z' : 'M20 22 H256 Q290 22 290 56 V164 Q290 198 256 198 H20 V158 H250 V62 H20 Z';
+    return `<path d="${path}" class="ws-horse"/>` + (left ? tip(246, 22, 54, 40, 'up') + tip(246, 158, 54, 40, 'down') : tip(20, 22, 54, 40, 'up') + tip(20, 158, 54, 40, 'down'));
+  };
+  const magnet = (axis, n) => Math.random() < .5 ? poles(axis, n) : horse(axis, n, axis === 'h' ? pick(['up', 'down']) : pick(['left', 'right']));
+  /* a 3D rod: vertical (axis up) or horizontal, with a field loop around it; front half of the loop drawn over the rod */
+  const rod = (vert, frontDir) => {
+    if (vert) return `<path d="M70 110 A90 26 0 0 1 250 110" class="ws-loop" style="stroke-dasharray:6 6"/><rect x="138" y="24" width="44" height="176" class="ws-cyl"/><ellipse cx="160" cy="24" rx="22" ry="8" class="ws-cyl top"/><path d="M70 110 A90 26 0 0 0 250 110" class="ws-loop"/>`
+      + (frontDir ? arr(frontDir === 'right' ? 132 : 188, 136, frontDir === 'right' ? 196 : 124, 136, 'B', 3.5) : '');
+    return `<path d="M160 22 A26 88 0 0 0 160 198" class="ws-loop" style="stroke-dasharray:6 6"/><rect x="30" y="88" width="256" height="44" class="ws-cyl"/><ellipse cx="286" cy="110" rx="8" ry="22" class="ws-cyl top"/><path d="M160 22 A26 88 0 0 1 160 198" class="ws-loop"/>`
+      + (frontDir ? arr(186, frontDir === 'up' ? 142 : 78, 186, frontDir === 'up' ? 78 : 142, 'B', 3.5) : '');
+  };
+  /* a C-shaped wire, gap on the right; '+' at the top or bottom end */
+  const cwire = plusTop => `<path d="M220 66 A76 76 0 1 0 220 154" class="ws-rodpath"/><path d="M220 66 A76 76 0 1 0 220 154" class="ws-rodpath in"/><text x="240" y="62" class="ws-pl">${plusTop ? '+' : '−'}</text><text x="240" y="174" class="ws-pl">${plusTop ? '−' : '+'}</text><circle cx="160" cy="110" r="12" class="ws-pt"/><text x="160" y="115" class="ws-s b">C</text>`;
+  /* flat current loop in the page with direction arrows */
+  const loopI = (cw) => `<circle cx="160" cy="110" r="70" class="ws-rodpath"/><circle cx="160" cy="110" r="70" class="ws-rodpath in"/>` + [-90, 90].map(deg => { const t = deg * Math.PI / 180, px = 160 + 70 * Math.cos(t), py = 110 + 70 * Math.sin(t), sg = cw ? 1 : -1, tx = -Math.sin(t) * sg, ty = Math.cos(t) * sg; return `<path d="M${px - tx * 10 - ty * 9} ${py - ty * 10 + tx * 9}L${px + tx * 10} ${py + ty * 10}L${px - tx * 10 + ty * 9} ${py - ty * 10 - tx * 9}z" style="fill:var(--v)"/>`; }).join('');
 
   /* generators: each returns {g (group), svg, q, opts, ans, why} */
   const G = {
@@ -1609,30 +1645,57 @@ if (box) {
       const pos = { up: [160, 42], right: [236, 110], down: [160, 178], left: [84, 110] };
       return { g: 'field', svg: svg(end(160, 110, I, 18) + Object.entries(pos).map(([k, [x, y]]) => `<circle cx="${x}" cy="${y}" r="17" class="ws-comp${k === at ? ' on' : ''}"/>${k === at ? `<text x="${x}" y="${y + 6}" class="ws-q">?</text>` : ''}`).join('')), q: `Conventional current is ${NM[I]}. Which way does the north end of the highlighted compass point?`, opts: ['up', 'down', 'left', 'right'], ans: B,
         why: `Right thumb ${I === 'out' ? 'toward you' : 'into the page'}: the field circles ${I === 'out' ? 'counterclockwise' : 'clockwise'}. At the compass ${at === 'up' ? 'above' : at === 'down' ? 'below' : at === 'left' ? 'left of' : 'right of'} the wire, that is ${NM[B]}, and a compass's N end points along the field.` }; },
-    coilPoles() { const down = Math.random() < .5, n = down ? 'right' : 'left';
-      return { g: 'coil', svg: svg(coil(down, null)), q: `The arrows show conventional current on the front of each loop (the part nearest you). Which end of the coil is the north pole?`, opts: ['left', 'right'], ans: n,
-        why: `Curl your right-hand fingers the way the current goes around (${down ? 'down' : 'up'} across the front): your thumb points ${NM[n]}, to the N end. Inside the coil the field runs from S to N.` }; },
-    coilCurrent() { const n = pick(['left', 'right']), down = n === 'right';
-      return { g: 'coil', svg: svg(coil(null, n)), q: `The coil's poles are labelled. Which way must conventional current flow across the front of each loop?`, opts: ['up', 'down'], ans: down ? 'down' : 'up',
-        why: `Point your right thumb toward N (${NM[n]}). Your fingers curl ${down ? 'down' : 'up'} across the front of the loops.` }; },
+    coilPoles() { const down = Math.random() < .5, n = down ? 'right' : 'left', vert = Math.random() < .4, E = vert ? ROT.e : x => ({ left: 'eL', right: 'eR' })[x], D = vert ? ROT.d : x => x, fr = D(down ? 'down' : 'up');
+      return { g: 'coil', svg: svg(coil(down, null, null, vert)), q: `The arrows show conventional current on the front of each loop (the part nearest you). Which end of the coil is the north pole?`, opts: vert ? ['eT', 'eB'] : ['eL', 'eR'], ans: E(n),
+        why: `Curl your right-hand fingers the way the current goes around (${NM[fr]} across the front): your thumb points to ${OPT[E(n)].toLowerCase()}, the N end. Inside the coil the field runs from S to N.` }; },
+    coilCurrent() { const n = pick(['left', 'right']), down = n === 'right', vert = Math.random() < .4, E = vert ? ROT.e : x => ({ left: 'eL', right: 'eR' })[x], D = vert ? ROT.d : x => x, fr = D(down ? 'down' : 'up');
+      return { g: 'coil', svg: svg(coil(null, n, null, vert)), q: `The coil's poles are labelled. Which way must conventional current flow across the front of each loop?`, opts: vert ? ['left', 'right'] : ['up', 'down'], ans: fr,
+        why: `Point your right thumb toward N (${OPT[E(n)].toLowerCase()}). Your fingers curl ${NM[fr]} across the front of the loops.` }; },
+    coilLeads() { const plusLeft = Math.random() < .5, n = plusLeft ? 'left' : 'right', vert = Math.random() < .4, E = vert ? ROT.e : x => ({ left: 'eL', right: 'eR' })[x], D = vert ? ROT.d : x => x, fr = D(plusLeft ? 'up' : 'down');
+      return { g: 'coil', svg: svg(coil(null, null, plusLeft ? '+' : '−', vert)), q: `The coil is connected to a battery at the + and − leads. Which end of the coil becomes the north pole?`, opts: vert ? ['eT', 'eB'] : ['eL', 'eR'], ans: E(n),
+        why: `Conventional current enters at + and follows the wire around the coil: across the front of each loop it runs ${NM[fr]}. Curl your right fingers that way: your thumb points to ${OPT[E(n)].toLowerCase()}, the N end.` }; },
+    rodField() { const vert = Math.random() < .5, fd = vert ? pick(['left', 'right']) : pick(['up', 'down']);
+      const I = vert ? (fd === 'right' ? 'up' : 'down') : (fd === 'up' ? 'left' : 'right');
+      return { g: 'field', svg: svg(rod(vert, fd)), q: `The magnetic field circles the rod as shown. The arrow is on the front of the loop, the part nearest you. Which way is the conventional current in the rod?`, opts: vert ? ['up', 'down'] : ['left', 'right'], ans: I,
+        why: `Curl your right-hand fingers so they come toward you and then go ${NM[fd]} across the front: your thumb points ${NM[I]}.` }; },
+    slant() { const sl = pick([1, -1]), plusA = Math.random() < .5, sideA = Math.random() < .5;
+      /* rod from A to B in screen coords; A is the lower-left (sl=1) or upper-left (sl=-1) end */
+      const A = sl > 0 ? [70, 182] : [70, 38], Bp = sl > 0 ? [250, 38] : [250, 182];
+      const dir = plusA ? [Bp[0] - A[0], -(Bp[1] - A[1])] : [A[0] - Bp[0], -(A[1] - Bp[1])];   /* math coords, y up */
+      const nrm = sideA ? [-dir[1], dir[0]] : [dir[1], -dir[0]], L = Math.hypot(...nrm), P = [160 + nrm[0] / L * 58, 110 - nrm[1] / L * 58];
+      const bz = dir[0] * nrm[1] - dir[1] * nrm[0], B = bz > 0 ? 'out' : 'into';
+      const ang = Math.atan2(Bp[1] - A[1], Bp[0] - A[0]) * 180 / Math.PI;
+      return { g: 'field', svg: svg(`<rect x="50" y="100" width="220" height="20" rx="10" class="ws-rod" transform="rotate(${ang.toFixed(2)} 160 110)"/><text x="${A[0] - 16}" y="${A[1] + (sl > 0 ? 18 : 0)}" class="ws-pl">${plusA ? '+' : '−'}</text><text x="${Bp[0] + 16}" y="${Bp[1] + (sl > 0 ? 0 : 18)}" class="ws-pl">${plusA ? '−' : '+'}</text><circle cx="${P[0].toFixed(1)}" cy="${P[1].toFixed(1)}" r="12" class="ws-pt"/><text x="${P[0].toFixed(1)}" y="${(P[1] + 5).toFixed(1)}" class="ws-s b">P</text>`),
+        q: `The slanted wire is connected as shown. Which way does the magnetic field point at P?`, opts: ['out', 'into'], ans: B,
+        why: `Conventional current flows from + to −. Point your right thumb along the wire that way: on P's side of the wire your fingers point ${NM[B]}.` }; },
+    cShape() { const plusTop = Math.random() < .5, ccw = plusTop, B = ccw ? 'out' : 'into';
+      return { g: 'field', svg: svg(cwire(plusTop)), q: `Current flows through the curved wire from + to −. Which way does the magnetic field point at the centre, C?`, opts: ['out', 'into'], ans: B,
+        why: `From the ${plusTop ? 'top' : 'bottom'} end, current runs around the curve ${ccw ? 'counterclockwise' : 'clockwise'}. Curl your right fingers that way: your thumb points ${ccw ? 'toward you' : 'into the page'} at the centre.` }; },
+    loopIn() { const cw = Math.random() < .5;
+      return { g: 'field', svg: svg(loopI(cw) + `<circle cx="160" cy="110" r="12" class="ws-pt"/><text x="160" y="115" class="ws-s b">C</text>`), q: `Conventional current flows ${cw ? 'clockwise' : 'counterclockwise'} around the loop. Which way does the magnetic field point at its centre?`, opts: ['out', 'into'], ans: cw ? 'into' : 'out',
+        why: `Curl your right-hand fingers ${cw ? 'clockwise' : 'counterclockwise'} with the current: your thumb points ${cw ? 'into the page' : 'toward you'} inside the loop. Outside the loop the field points the other way.` }; },
+    loopOut() { const inOut = Math.random() < .5;
+      const marks = [[160, 110], [130, 92], [190, 92], [130, 128], [190, 128]].map(([x, y]) => end(x, y, inOut ? 'out' : 'into', 9)).join('') + [[160, 14], [64, 110], [256, 110], [160, 206], [86, 40], [234, 40], [86, 180], [234, 180]].map(([x, y]) => end(x, y, inOut ? 'into' : 'out', 9)).join('');
+      return { g: 'field', svg: svg(`<circle cx="160" cy="110" r="66" class="ws-rodpath"/><circle cx="160" cy="110" r="66" class="ws-rodpath in"/>` + marks), q: `Inside the loop the field points ${inOut ? 'out of' : 'into'} the page, and outside it points ${inOut ? 'into' : 'out of'} the page. Which way does conventional current flow around the loop?`, opts: ['cw', 'ccw'], ans: inOut ? 'ccw' : 'cw',
+        why: `Point your right thumb ${inOut ? 'toward you' : 'into the page'}, the direction of the field inside the loop. Your fingers curl ${inOut ? 'counterclockwise' : 'clockwise'}: that's the current.` }; },
     motorForce() { const axis = pick(['h', 'v']), n = axis === 'h' ? pick(['left', 'right']) : pick(['up', 'down']), B = neg(n), I = pick(['out', 'into']), el = Math.random() < .2, conv = el ? neg(I) : I, F = K(X(V[conv], V[B]));
-      return { g: 'force', svg: svg(poles(axis, n) + end(160, 110, I, 18, el ? 'e⁻ flow' : '')), q: `${el ? 'Electron flow' : 'Conventional current'} in the wire is ${NM[I]}. Which way is the magnetic force on the wire?`, opts: ['up', 'down', 'left', 'right'], ans: F,
+      return { g: 'force', svg: svg(magnet(axis, n) + end(160, 110, I, 18, el ? 'e⁻ flow' : '')), q: `${el ? 'Electron flow' : 'Conventional current'} in the wire is ${NM[I]}. Which way is the magnetic force on the wire?`, opts: ['up', 'down', 'left', 'right'], ans: F,
         why: `The field runs from N to S: ${NM[B]}. ${el ? 'Left' : 'Right'} hand: fingers ${NM[B]} (field), thumb ${NM[I]} (${el ? 'electron flow' : 'current'}), and your palm pushes ${NM[F]}.` }; },
     motorCurrent() { const axis = pick(['h', 'v']), n = axis === 'h' ? pick(['left', 'right']) : pick(['up', 'down']), B = neg(n), F = axis === 'h' ? pick(['up', 'down']) : pick(['left', 'right']), I = K(X(V[B], V[F]));
-      return { g: 'force', svg: svg(poles(axis, n) + end(160, 110, null, 18) + vec(160, 110, F, 62, 'F', 'F')), q: `The wire is pushed in the direction shown. Should it be marked with a dot or an ✕ for conventional current?`, opts: ['out', 'into'], ans: I,
+      return { g: 'force', svg: svg(magnet(axis, n) + end(160, 110, null, 18) + vec(160, 110, F, 62, 'F', 'F')), q: `The wire is pushed in the direction shown. Should it be marked with a dot or an ✕ for conventional current?`, opts: ['out', 'into'], ans: I,
         why: `Field from N to S: ${NM[B]}. Right hand with fingers ${NM[B]} and palm pushing ${NM[F]}: your thumb points ${I === 'out' ? 'toward you (dot)' : 'into the page (✕)'}.` }; },
     motorPoles() { const I = pick(['out', 'into']), F = pick(['up', 'down', 'left', 'right']), B = K(X(V[F], V[I])), axis = (B === 'left' || B === 'right') ? 'h' : 'v', n = neg(B);
       const o = axis === 'h' ? ['left', 'right'] : ['up', 'down'];
-      return { g: 'force', svg: svg(poles(axis, null) + end(160, 110, I, 18) + vec(160, 110, F, 62, 'F', 'F')), q: `Conventional current is ${NM[I]} and the force is ${NM[F]}. Where is the magnet's north pole?`, opts: o.map(k => 'N' + k), ans: 'N' + n,
+      return { g: 'force', svg: svg(magnet(axis, null) + end(160, 110, I, 18) + vec(160, 110, F, 62, 'F', 'F')), q: `Conventional current is ${NM[I]} and the force is ${NM[F]}. Where is the magnet's north pole?`, opts: o.map(k => 'N' + k), ans: 'N' + n,
         why: `Right hand: thumb ${I === 'out' ? 'toward you' : 'into the page'}, palm pushing ${NM[F]}: your fingers point ${NM[B]}. Field lines leave N, so N is ${axis === 'h' ? 'on the ' + n : n === 'up' ? 'at the top' : 'at the bottom'}.` }; }
   };
-  Object.assign(OPT, { Nleft: 'N on the left', Nright: 'N on the right', Nup: 'N at the top', Ndown: 'N at the bottom' });
+  Object.assign(OPT, { Nleft: 'N on the left', Nright: 'N on the right', Nup: 'N at the top', Ndown: 'N at the bottom', eL: 'The left end', eR: 'The right end', eT: 'The top end', eB: 'The bottom end' });
   const MODES = [['all', 'Mixed'], ['field', 'Wires and compasses'], ['coil', 'Coils'], ['force', 'Wires in magnets']];
   let mode = 'all', p, n = 0, right = 0, streak = 0;
   box.innerHTML = `<div class="seg" role="group" aria-label="Question type">${MODES.map(([k, t]) => `<button type="button" data-m="${k}" aria-pressed="${k === mode}">${t}</button>`).join('')}</div><div class="ws"></div>`;
   const out = $('.ws', box);
   function next() {
-    const GRP = { wireEnd: 'field', fieldEnd: 'field', wireSide: 'field', compass: 'field', coilPoles: 'coil', coilCurrent: 'coil', motorForce: 'force', motorCurrent: 'force', motorPoles: 'force' };
+    const GRP = { wireEnd: 'field', fieldEnd: 'field', wireSide: 'field', compass: 'field', rodField: 'field', slant: 'field', cShape: 'field', loopIn: 'field', loopOut: 'field', coilPoles: 'coil', coilCurrent: 'coil', coilLeads: 'coil', motorForce: 'force', motorCurrent: 'force', motorPoles: 'force' };
     const gens = Object.keys(G).filter(k => mode === 'all' || GRP[k] === mode).map(k => G[k]);
     p = pick(gens)();
     out.innerHTML = `<div class="ws-grid"><div class="fig ws-fig">${p.svg}</div><div><p class="qq">${esc(p.q)}</p><div class="opts ws-opts">${p.opts.map((k, i) => `<button class="opt" type="button" data-k="${k}"><span class="k">${i + 1}</span><span>${OPT[k]}</span><span class="mk"></span></button>`).join('')}</div><div class="ws-out"></div></div></div>`;
