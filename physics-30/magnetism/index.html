@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Magnetism and Electromagnetism · Instant Prep</title>
+<meta name="description" content="Physics 30 Unit B study guide, part 2: magnetic fields, hand rules, charged particles in magnetic fields, velocity selectors, the motor effect and induction, with live labs and practice questions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..600&display=swap">
+<style>
+/*
+VOICE: a friendly older student who is good at physics: short sentences, exact numbers, warns you before the trap.
+IDEA: the Instant Prep cup on a lab bench: the tan-and-red sleeve frames the unit, each topic is a bite with a working experiment beside it.
+PICTURE: the live 1D collision lab in the hero, then one adjustable model per topic; vector colours stay fixed across every diagram.
+COLOUR and TYPE: logo palette (ink, sleeve tan, sleeve red, broth, cup grey) plus fixed vector colours; Bungee for loud lines, Atkinson Hyperlegible Next for reading.
+LAYOUT: sticky floor-plan rail of topics with progress dots, topics as notes beside a sticky demo, study hall at the end.
+*/
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#121212);
+  --bg2:light-dark(#f3f2ef,#1a1a1a);
+  --panel:light-dark(#ffffff,#1e1e1e);
+  --ink:light-dark(#111111,#f2f2f0);
+  --ink2:light-dark(#5b5b5b,#a9a9a6);
+  --rule:light-dark(#dcdcd9,#333333);
+  --tan:#edb674; --red:#cd5a4c; --red-d:#a8382c; --broth:#ce7249; --cup:#d8d8d8;
+  --tan-soft:light-dark(#fbefdd,#2a2418);
+  --sheet:light-dark(#d4d2cd,#3b3b3b); --sheet2:light-dark(#c6c4be,#474747);
+  /* vector colours, fixed meaning in every diagram */
+  --v:light-dark(#1f5fa8,#7db4f2);
+  --p:light-dark(#b9501a,#f29a62);
+  --F:light-dark(#7a3fb0,#c49af0);
+  --E:light-dark(#8a6a00,#e6c24e);
+  --pos:light-dark(#c62f3b,#ff6b74);
+  --neg:light-dark(#1d5fd8,#72a3ff);
+  --B:light-dark(#0f766e,#5ad1c4);
+  --fld:light-dark(#4b5563,#aab3c0);
+  --ok:light-dark(#1f6b40,#7fd3a2); --ok-bg:light-dark(#e4f2e9,#16271d);
+  --bad:light-dark(#a8382c,#f29b92); --bad-bg:light-dark(#f9e5e2,#311a17);
+  --loud:"Bungee","Arial Black",Impact,sans-serif;
+  --sans:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,"Segoe UI",Arial,sans-serif;
+  --math:"Cambria Math","STIX Two Math","Times New Roman",serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+::selection{background:var(--tan);color:#111}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--broth);outline-offset:2px}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+p{margin:0 0 12px}
+sub,sup{line-height:0}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:60;background:#111;color:#fff;padding:10px 14px}
+.skip:focus{top:12px}
+.eq{font-family:var(--math);font-style:italic;font-size:1.08em;white-space:nowrap}
+.eqb{display:block;font-family:var(--math);font-size:22px;text-align:center;padding:12px 10px;margin:12px 0;background:var(--bg2);border-radius:12px;overflow-x:auto;white-space:nowrap}
+.cv-v{color:var(--v);font-weight:700}.pos{color:var(--pos);font-weight:800}.neg{color:var(--neg);font-weight:800}.cv-p{color:var(--p);font-weight:700}.cv-F{color:var(--F);font-weight:700}.cv-E{color:var(--E);font-weight:700}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top-in{display:flex;align-items:center;gap:14px;height:62px;padding:0 18px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;flex:none}
+.brand img{width:36px;height:auto}
+.brand span{font:18px/1 var(--loud)}
+.crumb{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink2);white-space:nowrap;overflow:hidden}
+.crumb b{color:var(--ink)}
+.top .sp{flex:1}
+.menu-btn{display:none}
+.rc{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:6px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--panel);font-weight:700;font-size:15px;cursor:pointer}
+.rc .sw{width:34px;height:20px;border-radius:10px;border:2px solid currentColor;position:relative}
+.rc .sw::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:currentColor;transition:transform .25s var(--ease)}
+.rc[aria-pressed=true]{background:var(--tan);color:#111;border-color:#111}
+.rc[aria-pressed=true] .sw::after{transform:translateX(14px)}
+
+/* frame */
+.site{display:grid;grid-template-columns:280px minmax(0,1fr)}
+.rail{position:sticky;top:62px;height:calc(100vh - 62px);overflow:auto;border-right:1px solid var(--rule);background:var(--bg2);padding:18px 14px 30px;z-index:20}
+.rail h2{font:15px/1.2 var(--loud);margin:0 6px 10px}
+.search{position:relative;margin-bottom:16px}
+.search input{width:100%;height:44px;padding:0 12px 0 38px;border:2px solid var(--rule);border-radius:10px;background:var(--panel);font-size:16px}
+.search input:focus{border-color:var(--ink)}
+.search svg{position:absolute;left:11px;top:12px;color:var(--ink2)}
+.results{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
+.results a{display:block;padding:7px 10px;border-radius:8px;text-decoration:none;font-size:14.5px;line-height:1.3;background:var(--panel)}
+.results a:hover,.results a:focus-visible{background:var(--tan);color:#111}
+.results small{display:block;color:var(--ink2);font-size:12.5px}
+.results .none{font-size:14px;color:var(--ink2);padding:4px}
+.plan{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.plan a{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 8px;border-radius:10px;text-decoration:none;font-size:15px;line-height:1.25}
+.plan a:hover{background:var(--panel)}
+.plan a[aria-current=true]{background:var(--panel);box-shadow:inset 0 0 0 2px var(--ink)}
+.plan .n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font:13px/1 var(--loud)}
+.plan .hall .n{background:var(--tan);color:#111}
+.plan .st{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink2)}
+.dot.v{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 30%,transparent)}
+.dot.d{border-color:var(--ink);background:var(--ink)}
+.dot.p{border-color:var(--ok);background:var(--ok)}
+.plan-sep{margin:14px 8px 6px;font-size:13px;font-weight:700;color:var(--ink2)}
+.legend{margin:20px 6px 0;padding-top:14px;border-top:1px solid var(--rule);display:grid;gap:6px;font-size:13.5px}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend b{width:24px;height:4px;border-radius:2px;display:inline-block}
+.scrim{display:none}
+
+/* hero sleeve */
+.sleeve{background:var(--tan);color:#111;border-block:18px solid var(--red)}
+.sleeve-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,3vw,40px);align-items:center;padding:clamp(26px,3vw,40px) clamp(18px,3.4vw,48px)}
+.course{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:#111;color:#fff;font-weight:700;font-size:14px}
+.sleeve h1{font:clamp(34px,4.4vw,58px)/1.02 var(--loud);margin:14px 0 12px}
+.sleeve .lede{font-size:17.5px;max-width:52ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.chips>span{padding:6px 12px;border-radius:10px;background:rgb(255 255 255/.55);font-size:14.5px;font-weight:600}
+.chips .eq{font-size:16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:10px 18px;border:2px solid var(--ink);border-radius:12px;background:var(--panel);color:var(--ink);font-weight:750;font-size:15.5px;text-decoration:none;cursor:pointer;transition:transform .15s var(--ease),background .15s}
+.btn:hover{background:var(--bg2)}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:#111;color:#fff;border-color:#111}
+.btn.pri:hover{background:#2b2b2b}
+.sleeve .btn{border-color:#111;color:#111;background:rgb(255 255 255/.4)}
+.sleeve .btn.pri{background:#111;color:#fff}
+.btn.sm{min-height:40px;padding:7px 13px;font-size:14.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero-lab{background:var(--panel);color:var(--ink);border:2px solid #111;border-radius:18px;padding:12px}
+
+/* topics */
+.topic{padding:clamp(34px,4.5vw,64px) clamp(18px,3.4vw,48px);border-bottom:1px solid var(--rule)}
+.topic:nth-of-type(even){background:var(--bg2)}
+.topic:nth-of-type(even) .demo,.topic:nth-of-type(even) .work,.topic:nth-of-type(even) .qbox{background:var(--panel)}
+.thead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:12px}
+.thead .n{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;font:19px/1 var(--loud);flex:none}
+.thead h2{font:clamp(26px,3vw,38px)/1.05 var(--loud)}
+.meter{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--ink2);margin-left:auto}
+.meter i{width:10px;height:16px;border-radius:3px;background:var(--rule)}
+.meter i.on{background:var(--ink)}
+.meter.hot i.on{background:var(--red)}
+.out{font-size:14px;color:var(--ink2);margin:0 0 6px}
+.intro{font-size:18.5px;max-width:68ch;margin-bottom:22px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(22px,3vw,44px);align-items:start}
+@media(min-width:1000px){.cols>.stick{position:sticky;top:80px}}
+.notes h3{font-size:21px;font-weight:800;margin:24px 0 8px}
+.notes h3:first-child{margin-top:0}
+.notes ul,.notes ol{padding-left:1.25em;margin:0 0 14px}
+.notes li{margin-bottom:6px}
+.notes li::marker{color:var(--red)}
+
+/* bites: key fact cards, coverable */
+.bites{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin:8px 0 18px}
+.bite{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:13px 15px}
+.bite b{display:block;font-weight:800;font-size:16.5px;margin-bottom:3px}
+.bite p{margin:0;font-size:15.5px;line-height:1.5}
+.trap,.tip,.fix{border-radius:14px;padding:13px 16px;margin:14px 0;font-size:16px}
+.trap{background:var(--tan-soft);border:2px solid var(--tan)}
+.tip{background:var(--panel);border:2px solid var(--rule)}
+.fix{background:light-dark(#e8f0f8,#17222c);border:2px solid light-dark(#9db8d2,#34506a)}
+.trap>b:first-child,.tip>b:first-child,.fix>b:first-child{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:4px}
+.trap>b:first-child svg{color:var(--red-d)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;background:var(--panel);border-radius:12px;overflow:hidden}
+th,td{padding:9px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+thead th{background:var(--bg2);font-weight:800;font-size:14.5px}
+tbody tr:last-child>*{border-bottom:0}
+.tw{overflow-x:auto;margin:10px 0 16px;border:2px solid var(--rule);border-radius:14px}
+
+/* demos */
+.demo{background:var(--bg2);border:2px solid var(--rule);border-radius:18px;padding:12px}
+.demo h3{font-size:18px;font-weight:800;margin:2px 4px 10px}
+.fig{position:relative;border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--rule)}
+.fig canvas{display:block;width:100%;height:100%;touch-action:none}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:10px}
+.rg{display:grid;grid-template-columns:7.6em minmax(0,1fr) 6.6em;align-items:center;gap:8px;width:100%;font-size:14.5px}
+.rg output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--broth);height:28px;margin:0}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;border-right:1px solid var(--rule);background:transparent;min-height:40px;padding:6px 12px;font-size:14.5px;font-weight:650;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:#111;color:#fff}
+:root[data-theme=dark] .seg button[aria-pressed=true]{background:var(--tan);color:#111}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .seg button[aria-pressed=true]{background:var(--tan);color:#111}}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;margin-top:10px}
+.readout div{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:7px 10px;font-size:13px;color:var(--ink2);line-height:1.35}
+.readout b{display:block;font-size:16.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+.note{font-size:14.5px;color:var(--ink2);margin:10px 4px 2px}
+.warn{color:var(--bad);font-weight:700}
+
+/* worked examples */
+.work{background:var(--bg2);border:2px solid var(--ink);border-radius:16px;padding:16px 18px 18px;margin:18px 0}
+.work h4{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;margin-bottom:6px}
+.work h4 span{font:12.5px/1 var(--loud);background:var(--tan);color:#111;padding:6px 9px;border-radius:8px}
+.work .prob{font-size:16.5px;margin-bottom:10px}
+.work ol{margin:0 0 10px;padding-left:1.35em}
+.work li{margin-bottom:6px;font-size:16px}
+.work li[hidden]{display:none}
+.work li::marker{font-weight:800}
+.work .ans{display:none;background:var(--panel);border:2px solid var(--ok);border-radius:10px;padding:9px 12px;font-weight:750}
+.work.done .ans{display:block}
+.work .wb{display:flex;gap:8px;flex-wrap:wrap}
+
+/* recall */
+.recall .cv:not(.shown){color:transparent;background:var(--sheet);border-radius:6px;cursor:pointer;user-select:none;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.recall .cv:not(.shown) *{color:transparent!important;border-color:transparent!important}
+.recall .cv:not(.shown):hover{background:var(--sheet2)}
+.cv.shown{animation:unc .5s var(--ease)}
+@keyframes unc{from{background:color-mix(in srgb,var(--tan) 70%,transparent)}to{background:transparent}}
+
+/* quick check + test */
+.qbox{background:var(--bg2);border:2px solid var(--ink);border-radius:18px;padding:18px 20px 20px;margin-top:22px;max-width:860px}
+.qhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px}
+.qhead h3{font:20px/1.2 var(--loud)}
+.qhead span{font-size:14px;color:var(--ink2)}
+.q{padding-top:14px;margin-top:14px;border-top:1px solid var(--rule)}
+.qhead+.q{border-top:0;margin-top:4px}
+.qq{font-weight:750;font-size:17px;line-height:1.45;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:30px minmax(0,1fr) 22px;align-items:center;gap:10px;width:100%;min-height:48px;padding:9px 12px;border:2px solid var(--rule);border-radius:12px;background:var(--panel);text-align:left;font-size:16px;line-height:1.4;cursor:pointer;transition:border-color .15s,background .15s}
+.opt .k{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--bg2);font-weight:800;font-size:13.5px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.ok .k{background:var(--ok);color:var(--panel)}
+.opt.no{border-color:var(--bad);background:var(--bad-bg)}
+.opt.no .k{background:var(--bad);color:var(--panel)}
+.opt.dim{opacity:.55}
+.opt .mk svg{width:20px;height:20px}
+.opt.ok .mk{color:var(--ok)}.opt.no .mk{color:var(--bad)}
+.nr{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nr input{width:11em;height:48px;padding:0 12px;border:2px solid var(--rule);border-radius:12px;background:var(--panel);font-size:17px;font-variant-numeric:tabular-nums}
+.nr input:focus{border-color:var(--ink)}
+.nr .u{font-weight:700}
+.nr.ok input{border-color:var(--ok);background:var(--ok-bg)}
+.nr.no input{border-color:var(--bad);background:var(--bad-bg)}
+.why{margin:12px 0 0;padding:11px 14px;border-radius:10px;background:var(--panel);border:1px solid var(--rule);font-size:15.5px}
+.qfoot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);font-weight:700}
+
+/* study hall */
+.hall-band{background:var(--tan);color:#111;border-top:18px solid var(--red);padding:clamp(30px,4vw,52px) clamp(18px,3.4vw,48px)}
+.hall-band h2{font:clamp(30px,3.6vw,46px)/1.04 var(--loud)}
+.hall-band p{max-width:62ch;font-size:18px;margin:10px 0 0}
+.tool{padding:clamp(30px,4vw,52px) clamp(18px,3.4vw,48px);border-bottom:1px solid var(--rule)}
+.tool:nth-of-type(even){background:var(--bg2)}
+.tool>h2{font:clamp(24px,2.6vw,32px)/1.1 var(--loud);margin-bottom:8px}
+.tool>p{max-width:68ch;color:var(--ink2)}
+.setup{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0}
+.run{max-width:860px;background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:20px 22px 22px}
+.ebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-weight:650;font-size:14.5px;color:var(--ink2);margin-bottom:8px}
+.ebar .sp{flex:1}
+.prog{height:8px;border-radius:4px;background:var(--bg2);margin-bottom:18px;overflow:hidden}
+.prog span{display:block;height:100%;background:var(--red);transition:width .4s var(--ease)}
+.big{font:clamp(44px,6vw,72px)/1 var(--loud);font-variant-numeric:tabular-nums}
+.big small{font-size:.45em;color:var(--ink2)}
+.bars{display:grid;gap:8px;margin:12px 0 20px}
+.bars div{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 54px;gap:12px;align-items:center;font-size:14.5px}
+.bars .tr{height:14px;border-radius:7px;background:var(--bg2);overflow:hidden;border:1px solid var(--rule)}
+.bars .tr span{display:block;height:100%;background:var(--red)}
+.bars b{text-align:right;font-variant-numeric:tabular-nums}
+.miss{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.miss li{background:var(--bg2);border-radius:12px;padding:12px 14px}
+.miss p{margin:0 0 5px;font-size:15.5px}
+.miss .mq{font-weight:750}
+.miss .yo{color:var(--bad);font-weight:700}.miss .rt{color:var(--ok);font-weight:700}
+.chipset{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:6px 13px;border:2px solid var(--rule);border-radius:999px;background:var(--panel);font-weight:650;font-size:14.5px;cursor:pointer}
+.chip[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:var(--tan);color:#111;border-color:var(--tan)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true]{background:var(--tan);color:#111;border-color:var(--tan)}}
+/* flashcards */
+.card-wrap{perspective:1400px;max-width:760px;margin-top:14px}
+.card{position:relative;display:block;width:100%;height:280px;border:0;padding:0;background:none;cursor:pointer;color:var(--ink);transform-style:preserve-3d;transition:transform .55s var(--ease)}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:26px 30px;border-radius:18px;border:2px solid var(--ink);background:var(--panel);text-align:left}
+.face .fg{position:absolute;top:14px;left:30px;right:30px;display:flex;justify-content:space-between;font-size:13.5px;color:var(--ink2)}
+.face strong{font:clamp(26px,3.4vw,40px)/1.08 var(--loud)}
+.face.back{transform:rotateY(180deg);background:var(--tan-soft)}
+.face.back p{margin:0;font-size:clamp(18px,1.9vw,22px);line-height:1.5}
+.face .hint{position:absolute;bottom:14px;left:30px;font-size:13px;color:var(--ink2)}
+.fcbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;max-width:760px}
+.fcbar .sp{flex:1}
+/* classifier */
+.cls{max-width:860px;background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:18px 20px 20px}
+.cls table{margin:6px 0 12px}
+.cls td,.cls th{font-variant-numeric:tabular-nums}
+/* order steps */
+.olist{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:6px;max-width:860px}
+.orow{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:52px;padding:6px 8px 6px 10px;background:var(--panel);border:2px solid var(--rule);border-radius:12px;font-size:15.5px;line-height:1.35}
+.orow .pos{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--bg2);font-weight:800;font-size:13.5px}
+.orow.ok{border-color:var(--ok);background:var(--ok-bg)}
+.orow.no{border-color:var(--bad);background:var(--bad-bg)}
+.mv{display:flex;gap:4px}
+.ib{display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--rule);border-radius:10px;background:var(--bg2);cursor:pointer}
+.ib:hover{border-color:var(--ink)}
+.ib:disabled{opacity:.35;cursor:default}
+.msg{font-weight:700;min-height:26px;margin:6px 0}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;max-width:1000px}
+.sheet div{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:12px 14px}
+.sheet .eq{font-size:21px}
+.sheet small{display:block;color:var(--ink2);font-size:14px;margin-top:4px}
+.refs{max-width:860px;font-size:15px}
+.refs li{margin-bottom:4px}
+footer{background:#111;color:#d8d8d8;padding:30px clamp(18px,3.4vw,48px) 40px;font-size:14.5px}
+footer p{margin:0 0 6px;max-width:80ch}
+.flash{animation:fl 1.6s var(--ease)}
+@keyframes fl{0%,30%{box-shadow:0 0 0 4px var(--broth)}100%{box-shadow:0 0 0 12px transparent}}
+
+@media (max-width:1100px){
+  .sleeve-in{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:1000px){
+  .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:900px){
+  .site{grid-template-columns:minmax(0,1fr)}
+  .menu-btn{display:grid}
+  .crumb{display:none}
+  .rail{position:fixed;top:0;left:0;bottom:0;height:100vh;width:min(320px,86vw);transform:translateX(-102%);transition:transform .35s var(--ease);box-shadow:0 0 40px rgb(0 0 0/.3);z-index:50}
+  .rail.open{transform:none}
+  .scrim{display:block;position:fixed;inset:0;background:rgb(0 0 0/.4);z-index:45;opacity:0;pointer-events:none;transition:opacity .3s}
+  .scrim.on{opacity:1;pointer-events:auto}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .top-in{padding:0 10px;gap:8px}
+  .brand span{display:none}
+  .rc{padding:6px 9px}
+  .rc .lbl{display:none}
+  .rg{grid-template-columns:6.2em minmax(0,1fr) 5.6em;font-size:13.5px}
+  .meter{margin-left:0;width:100%}
+  .bars div{grid-template-columns:minmax(0,1fr) 54px}
+  .bars .tr{grid-column:1/-1;grid-row:2}
+  .card{height:320px}
+  .face{padding:24px 20px}
+  .face .fg,.face .hint{left:20px;right:20px}
+  .eqb{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .card.flip{transform:none}.card .back{transform:none;opacity:0}.card.flip .back{opacity:1}.card.flip .front{opacity:0}
+}
+
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:14.5px;font-weight:600}
+.chk input{width:20px;height:20px;accent-color:var(--broth)}
+.demo-in .fig{margin-bottom:0}
+.hero-lab .fig{border:0}
+.step-cap{font-weight:700;margin:10px 4px 0;min-height:48px}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 10 6 6 6-6"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5 2.8 19.5h18.4Z"/><path d="M12 10v4.2M12 17.2v.1"/></symbol>
+
+</svg>
+<header class="top">
+  <div class="top-in">
+    <button class="ib menu-btn" id="menuBtn" type="button" aria-controls="rail" aria-expanded="false" aria-label="Open the topic list"><svg class="i"><use href="#i-menu"/></svg></button>
+    <a class="brand" href="../../"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABTCAYAAAAIhYADAAAfeElEQVR42u2ceZQfV3XnP/e9qt/ae0vdaknWvlmShRdsy8iglklsNhtDkFgMmUACTFiHJZlkSCKZ5JwhyWGSEA8BEkJOZiCJPOAT8IJDghrkDZDBmyyptbWWVkvqVq+/pX6/qvfu/FHdUsuWDJkBq2GmzqnTp3+1vKpv3Xfv933vfU/4/xu6davp6cZ00w3dm5wIOv34yUe/0inV+Mp64jY0FXKvHStHX1xwy7s+qzt2BPL/KmBsWyM9Pbtl06Y7k+ceP73rq106UX5JkvgbwG/wTl/a3FhoLuSy1OOEM+PlGy67+Z2P6fbt9hceQAVh61bp6cYAXAiw/p3bF9i4fpVz8Y3e6wbQqzvamrOZbIZqJWJodHzMGPmewXw3Urdz8VjTw2zZ4gX0Fw5AVQS2Sk8PpntwjcqWLe6555zc+eUlkvirXeJv9Opf5r27srOtJcxkQyqViOGxiTEx8n0j9ruCPpTPZZ5sefkdIxdqT37+AVMBpKdn2wUBU1XT/+3/uTzAXxN7fyNe1yt+XWdbi81kJgEbnxgXkV0g3w0CeShfbH6i+fo3nnlet+/G8Jw25OcVMHq2Pe9lAHTXrvDkxLMr8f5a5/wGVV0PrOlsayYMAyrVGsPjpQlBfihWdgYS7PSJPtF1y6+evhhgbN7sRUQBUVWmPtjPBYCqKnfffbfZPHu33D24Rrc8B7DDO3bkQhm43CT167z6Dap6rUFWzW5tIgwDytWIkfHyhAg/MmIeQuQhaws/6ty05eT0+2zdutVsmwJs9+40Cq9ZIz2zd0s3wEXcgcxIC7v7bsPs3UI3XuROP/34wBMPFnX09GpJ3PWJ9xtQvdZas3RWcyNhYKlENc6MlcqCPCHWPmwD2WmNebxj4zsGntvO41/4QsA1cM3ECgXooYfuC7Q5fTv+va+1h6XSfIcu9Z6lMqMA68HLnec/vD52f9Pp2tBa53S9Or/Be39NGNiFbU0NBJOAjYyXK8CTgTEPe+HhrA12zdr0juPn3Wf7dktDQwD7ebwj57/xjRPuzjsvDJTqjmDo4YGOWi1ZFBi/JKnr5Yiu9OpXqbK4IZ8ttM1u5+jRgafk0lrYNjfpW85uo498s61aG1yH9+sT5zeg/qpMGMxrbSxiraEa1RkZL1VF5GmMPGKQhzDhrrmvfPuR6ffZtevzYdPpyPTnh92FqEvqL79eOFWdmKN1t8g5twJhlXq/EtXlCgtam4phMZ9DjCGJE0bGS0T1eEiM9OYymT212H/xRQNwx46tQfcFABt4+O87JOYlSeJuQHmZen9lLhN2NjcUsMZQqdUZHS9FIvI0wmPWmp3iM4933fz2Q5MO/cduIzvuaYl8dZ7TZAmaLAe53Dm/AnSpwLy25kaKuSwYIa7HjE6UqdbqZ0TkAMheI2Y3xuyRwB8IKB7v3LSldMl84OnvfLXLucrV6vzLFL/eeb+ukM3MaizmsUao1uqMjJfrIrLbGPmetcFDicqueTe9fb+I+Bey7FOP/UOHj+LLvJNl3scrRGUV6DKvujgM7KzWxiK5bAaAej1mtFQhqsXDxshBFdlnRXaD2SNZsz+T4fis9e8YvxjX7OnZaru78fIz764iHPvmX7eKMX9ojVztEr+ykM+2NuRzGGOo1WOGx0vOGLMH+J4RuzOARzt++T/0XvCej2zPn6y5TvW1Baq6XL2sUHUrQZeosjCXzTQ1FfNkMyEo1Ooxo6UytXoybIwcFJF9CntCY/YQBAeyWjzWuukNoxcl5XdvN8yeLQwOKpt3K2zT6b3oZ26Bun27lS1b3OEHv/zRWY3hpwXP8NiEGmOexZhHBd2Ry+R3tm9867Hp153asb3B2doCYr9IVZejfrn3ukJVFynMb8hn8w35PJnQokBUixkvVagnyRlBDiP0WmueRdlrstn9OWk61vLy141c5DFFt08C1T2o8HygLrb9zC1QRLR+/0fWhxl3W8k13BzZeX+euMZ/mSKuqir9//r3y0VktWqyFlihqkvVs0DxXU2Fgi3ks4TWoqrU4pixUpV6nAyL6BExZp+IedaI7LE2OJDNZo62vGzL8At9UGbPlinK8pMC9aIDmI4YhNq9H1qmVv+bzeT+ZDRuLvvGtfPj6shq581VVtxq9b7LGtPeUMiRy2YIjMGrUo9jxstV4iQZFWP6FPaLyh6xsscY2a8SHpm36Y6hFwuoFx/A7ZutbLnb1b75obc557sKr73r0ye/9Wc3dLYWHlFpQ6r7GU06CDKNlCoV4sSNInJUVQ9asXuMlT0CvULmyJxfetupnwyobR74mQB1sS34md159+r0JdQ8adBXA7RGe97ihnPH+v1V+7s4tTD0w+FQcvUncpYDWdvU19G9+dTFXj4Farf0wHlAnT+8uvNFHwj8TCxw+/bNdjPAlru9gFbu/cDWsCFTlGr9t+qxfVnhtr94tHL/RzYaV7k7d+vnO86/drvdPAnU4OAa3XxuID8jN/mpa3HbtsrUcEx3fT6MB/esN9b/nm3K3lwZrL2xeOtn7tHtm20537nW4B/J55oW8Ev/dQRgEqgZC9bPFEBVZCqXUH/gP71cjP9NVd9tRBq81weTGNWg8NHCsdFT8t4vxNF97/+iqq7Lv+6z16puNS80gJ/Jm/kpanTot/5zc+1fP/wNCdyD6l2DevPRKJNdkXn1XZvV6j+JVt8h7/1CXL3vg7+RzQbvcsa+R3/ORV356SVpoHbf4MMmG+Rdxb8h//q7Dk8/p3zv+//YmvAHKslorhB+q1J2byy+5jP3/Dxb3/+1Baqq6I6twbZt2yg/MPIqhJceG5m7Mf/6uw73f/3zBYDRnb/TWrnvA583IkbD3A9Da75VLvMbxdd85p7DO76Ug23nVOZfRAucfDnT09Mj3d3d9PT0MDg4+LzoWPvGb/6hU72xcNvnNk39VvrqHV2ZXMNdjuy9+dd+5kvV+97/VetrUebWv7njwtF7u509e7YAF2zj5wZAVZWenh7b3d3tf4wCkjl16OnWcnZOc8ezf/kJ66OXHln2gc8EvjwfsW2zj/zjTWOzNsyaaLi817pqx2V9f7Og1Ljy+yOdr9wVunKfSnA4CIKjzrkTS5cuHbpQW1u3bjXd3d1mcHDweXL+jANQVU3KJuTsg/b19XUBlzvnFnufLMD7eer9HIU5iLSjtDiTbWoo7TNdp+7jzLrfwmXbKI7tRod7OTXrl2kwFWpSoPXgl8nnQoaXvwsTT+C8Uq1Wcc6NG2NOAIdEZJ8x5hkR2W2t7V24cOHIcxNKL/RRX+wtmJ64mQKur6+vS1Vf75z7lTiOr8uEYVMhl0VMAW8DvFic97gkxiUOdY5y6xWUJ57U/N6/c8cWvgtfGkZc1jj1UopVfUYYmftKkz/weV8/9n1fbViKicuCiLVB0BSEYVMYhqusta9RVaIoolarDfX29j5jrf2uMeYBEXksfdxUpJgRFjj9Yfr6+q5W1fc6595ULBTakjimWq/jTOAxgZd6FcYGkcEjwsnDYiaGUPUiqqgiJi4zd1FEWToZP3iGtqUNDB2oolikcz7J7OW0Sy/FzATHFv46mm8EVXBOcXXFOZWUUaJgwzAj2WyWIAioVquIyEMTExMfWbdu3S5VNTPBEkVVZd++fYtyudynkiR5U6FQMOWJcWKMk0weqYwZObFfpO8ppL8XGT4BUQlRjyr4JH0HCQyokJ3XQcdL53L8/mfId7VSmFNk9JkTuHIE1qCZIl0vX0jVt3DmdB4zdwE6eyE66zIoNoOx4BJI6qhLVMArogqmra3NjI+Pn7LWrlyyZMn4tNHLJe/Cf9/S0nLjQH+/H0+SRLNFa0cGrDz6Ncy+78HwifSlghBsCLkiPvHYfEixqxljDdFQidpQCVeOiEZjbGMDpePjuBiar1zC+P5BknINrceM7j1D2xUBE3sfwz+dQCYLje1o5yJ0/ip07nK0bS6SbxKMsZLEiIsZOTMUNzW3dJbK5b8TkTds377dApc0sMiePXtuzeVyX69Vq7Fm8oEkNTG77sc8/gBMnIEwlwInBjS1Nk0chbnNtF11Ga4ao4knbMpROTHG8FPHUaeo85iMJchnkMAQT0Ro7JHAYLMBnd0rGXz0MPWxKmKBJEGrVdQ5yOSR9g7oWorOXYHOXYa2zYVCE1qLkvbWpmB4eOR3V61a9SlVtdOD3osO4L59+x7I57K3VLz10r/Xmn/5InKiF7KF1NrUp35qerR2SqatQKYxy0TfML6WkG0v0nL5HMZ6TxOPVSkubKN5ZSfGGhRwlTrDT/UTDZaQwJBpzOHqCer82dsXuprJtBaJx6tUjg2i1QgJBDJ5aJ6Nv2wN7rpbNWjtVF+PqnGSLFu7du3JSxlUAvX++siLyOP3G/utv019UKEZvAd/4Q8rVqiPVIhOTRA2ZCksnY0EhvEDg6lFAUEhQ6V/lIlDQ4gRmlZ2Mvv6RURDZWw2oDowRunYMOoVE1pmX7+IsCFHfbRCoauR5lVzGH7yeAq4AUZOYQYOYU7sl/qbf883t7UXJ8bHXwFs7+npsUByiXygHg2saY2bO5SmdmH0NNggBfIC1neOPSqFuU3MunYRrpbgopim5R3UBicY2nWU0WcHUK8gAqpUT45TnNcC3hMNliguaKMwv4Wh7/fhE0/56AjR4ATxRIQElpbVXWQaM0SnXPosYSbdJ4Yw9SqIwc6A4Z/s27fvk8VC4fcnYu+kNGzNzn/C7N4J9QjC7DT/NynVpTVKqFPChiyZ1gLlYyOo84QNWWavX5yC5lOdpXR0mIlDQ9hsgAks9bEqxfktFOa1ku9sZPD7fVROjCHWIEYQm7blE4+IIGGQtus9lIbxV92i3PZh0VqlEoTh5UuXLj16KSmN7N279/ZsNntPVKmohBkhzCIn9mN270QOPQGjJyGJUxCtTa3BWBBBNfWHJkxtwceOWVcvwOQCykeGsbmQphWd1IZKDP6gDxGh88alhI05KidGMWFArrOR8b2nGD84iFhJgVJNrd8nafRHIN+IrlyP2/hWn21sNrVqpXflylWrpsrOLpUQG1hrn4miKLJhmPMuUVws2rkYN28FlMeQU4eQEweQ030wegopj0GtAnEN8Q6jisZ6VtoZ2bUPX3eo8+CVysHjhA0ZTL0CwNgP9xNPRCTlOhiheFkrNhciUQmCIHUfYRZyDWhjG7TPR7uWoPMvR9vnovVIA2OIlOMiopeaUAe1Wu1oEATHMpnM8iiKUqcV19IuHIToonXokqvSgFKPICoj1XGoTCCVMSiPpoAmdcQleD/Z9Sa9U+KU2HtkeeoKKl6QIEDCEDWGkjdokMG8pAHNFiHXkFpbviFlAkE2Na6knraNaBAEGGMOAfT09Bjg0gG4du3a+t69e/eFYbi8Wq2qiKQ+bNL5U6ukf0XSblxoQhtawRhUDGeRukB193S5Qi9wKD2etuNVp3Vdl3blJIa4fu48Mehk7gA4BNDd3X3pxQTgqcCY113Qj4g5P9a5Kb+k087Wn1Be1BcWhWTa/8K5D/mck51zqOqUBc4AADOZJ102C8YIzk374hcA5OxvcqlIhKmlwkLflPB6yQG0jz22u9LSqDJvgaW5JQUpiSGO0670QoDy4s1fUO/VhqHUxFSt+H6A3VP1zJdSUB161XVNoyZ3JJw1u6W2YLGyYrXo4mVoRyfk8ymnS2JIkvMBPc8if/qAnSXxxkAYomHGZ9Wb5Jkn+pFw6YrXvKZ2qbVB0VTh1YNvelVPMUk2lisVB1gKRbSzC128DF26HJ2/EG1rh2zunC+cAlT1pzu3CEkpTZgBI1CtIqdPIkcOu6anf2gru5++b8m9O16n6dFLqgkGj19zTcDjj8dGeDDMZDaqmDTJ6z1yrA85dAB2PAgNjWjHHPSyRehlC9GueSmgheLkaGXKJ8rFgTlLefXCnWEqcDiHjJxBjvQhB/Yhhw8gpwagUtYwn0caG+4DYONGw3e+c2kBnGhoUACvZr9L1eFzJC6TPWdxcYz0HUIO9p471tiENjZBLg+BTUGw9sItuWnChPeT0tjkAEJM2k0htbyoigz0w/hY6j7C1Bq12CBJGGLQtAK/o+OSy/rB4ORD2IwcqkYJYsScZRvT/ZAIZLMguXMgTIwjYyPpS05dpD9J+kouTnF0sq0wTK172nOIqolcgs82pACuXn3pAdy8/W6PQCaTP1YejSYC1cYkEDV2cjih0/jedECnrIXgp09pdLKtswELMKJGkTjxlSCfOwmw7RKUs104iKSZLjP8Z+/YLQPRqtGjE96XEqMexJIqJObcqOEFLe2nlWidasvppMKtPpcLjGsIjyy87aUrZMud9alnv6QWmIK31YiIr33rg4cz19pVmdMVTQYjascr1E9F1Efq+KqblKgEsYKYKac/jcr8u6LxNKudsnJVNAH1inpFAiEoBgRtWTKdeW1d3kRSDAbk9jvr06vBLv1IpAcDeFfx+7Hm1SZjNLe4gfySBjRWfDmhPlQjOl2lNlSD8YSknODrHpye1f6YJiKci8rPGcVNgpymV875V7WCyRqk2ZJty5LvyJGdncO0hthiAEY0LGRw40lazX/3ZgN3u5kB4NS7BfRO0QytebwqYgSXM+SWNNC8phUCQ3Smio0VV06IRmokpYSkHJNUHBo5fOLxcdr1AKwRPClrM4HBhIagYLHFAMla8q1Zcq0ZgoYQmjMgUK/G1OsuvTbWVGDIhADplK7Zqy+5Gn0OwMFnFcCI2Y/zqbQ3KSoXGrL8xh8+gHPKr928il37TvPxN1/NsdEKYcYwe1UTgRGCXJjS2tif69I+Bc1X6pjAQCaY0rioT9KaTGg5MVRm//AEQ0erPPiDo/QNjPPY3pNct6KDr/3RrZTjGsacHUoeYQZtwfSCcAlyh2tRyRkj1nvUGBGtJ3zrh8d49bUL+edHD/NX9z7DG1++lPf+RQ+zmnJcsbidr3y7l3zG0tyQ5bYbFjNRqXN6tEpDISSqO379ltU8cXCQbz/Zz1i5xu03LOH6lZ286Y8e4E/fvYGh8Yj/+Bc93HHTCr6yo5codqy/fA5bXrmSehRjJiticB4ROTL9ozMj6gO33akAWfUnVHUwtAZFNRMYBkcqDI5FXL+qk6HxiMAa7nn4ECfOlFnQ0cjTfWcYr9a5dk0XgTWMV+p8b99p/vqBZ/n0/3qCr3y7l2ODJb74zT38w45e7v/+Eb68oxcbGPYeH+VjX3iYbMZSSxzved1aRr7+XmY357lxTRdvuX0dtbpL9T/FJLUEITwOcDczqMBSZFKnvOXTZcQcNYFBFbWhpbd/DFVlyZxm9veP4pznf/zbPo4NlVh1WQsnhyt0tBR4y00r+OSvXs+7X72GB+/awsfedCVtjTkG/vGd3PayxRw8OcYf3HEtf/ruDTx5aIhCNqC5mKG3f5Qv3L8bY4TB0Sq59gaWzm3mO0/140erWCOoooEViZ1WMsWUA27evN3PrArVno1TY7BDWIOqKoHhqUNDBNYwuyVH36kJbr1hMYdPjlOPHZd1NDK3vciRUxPc/PF7eMXHv8ZXdvRCNqBUjVEUawxRLSGqO46cnuDMeMSZ8YiontBSzLKkq4mHnhlAVTlxpoQa4colszh8cpyklmCtgKgG1iCGQdqvPDOTJttPi8LdwHdATC/GpGxDhJ6n+uloyVOPPaOlGu/85VXs7hvm4MAY89sb+PPffDmJ8/QPlbnpt++hsyU/KdFDxlqMCBPVmFxo+dsH90xmsgwjpRqNhZDrV82hEsX8Q89+BoYriMDaRW187r6II6cmWDavmWotUbEGYn9S1m6ZMRzwgjOVVKQXrwRWiCt1PvYrV/G+2xyBFW66cj43rOli/eVzOD5UIgwNa979FeLEU8wF1BNPUzELwHilzkS1jgkNlSjm5EiF37/jWt6wYQlXv++fePrwGWY15Xny4BDbf/9VfO3hQwyNRRDF3Li2i0+89aUUcgFJSoUUK6jI8ZnEAc8HcDKqBd4c8HUHYJPYs371HBAhiR3/9ie3U48df/beG/ntLVcxp6XAp9+zgYGRCmfGIsYrdZbPa8ZX6ly9bDbq02SRArdcs4Db1i/iqjVdfOj2dcxtL/KJt72UM+MRi+Y08eTn3kJzIUNtpMKahW285L1zSCp14sSnndUIgplRHPA8RzKl7JYe+C9dJhk5EBgKiVNVNC3OOxtphMAKYWCo1BIKxXSq/JQyVa/UcYknlw0QI0RRAgK5XEi9llBPHA3NeXyUpIMVK0yU6jTkQ5xXksliI+c91pipgXqSb8oFUcl/KP+6v/xL3bE1kIusg3Dpgsgk+S3mwkFgIAgMiKoRwZp0iGYm/ybOU4sdhcZcOjSrJySVmOpEhBEhDC31xFGdAkmEKIoRgVwmoFqqYUwKHsbQ2JyjWk+Ip4o1JfWT04aFglPEmhnFAc/rwgKqW7ca2XRnEt37/j4JzFLqz881qEIYWE6PVvjq/c8yp7VAR0ueWc05utqKjJTq5DMWYwQjQmANiXOopsCn2qrn2SMlhiciTpwpkzjlbZtWXDy9ompc3ZHMMA74/CDSjeFOvFcOYMwrJ/vsead4VYJMyg8/9Nnvnv19VnOeT73rBj7+1w9TjmKK2ZDVC9v40O3r+J0vPsLgWEQ5ilnS1cRH3nAlH5x2bTEX8is3LqGQC3Hu/CZTDmik7nxFMuE0DijMyCgMYKzZ+4LZNiMMjVUJrOGpz72FL/3LHr5w/24ygWG0VOMP7riWx/ae4nt7T+K90ndqgo+/6SoWz2kknwlpa0oj9Y4/vZ0DJ8b4wF3fpRwlNBUyOOfP53iiGlgrLtYz+UXzz8y0BZfOn+o15Vu87ifxTNVQPGcuCRjh1EiFxHn2HhvhxJkyHS0FMqFFRPjw7S/hlVfOJxNYWhuyk1ywzrxZDbzzrdcwr70BAZ45PMyhgXFqsWNwrHq2mvV5CwBaAWFAVny4NpM44PMtcPNkjsFkD9eiigrYiwXvwbE0YLzxkw+kCbIr5k0qYcqct/wtxgjtTTnCIF0D4cvf7sUrvP7my2kpZshmgrPduKutSDlK0tUM9TkGKJKGY9UZxwEv0IVTUaESBv25GsMZI+212Ksxk5Y4rapj95EztDfl+OFn38yhgTGamvP8YPcA+WzA629YzD/27Od333INbY05Aiv81Qc3suGKeTzxo+N0tRcRgQ/cdgWf+LX12NjRkA+pRUkqW03PhHqPIugM0wEvCOA5qvfHY9VvvO+oLQbtNo5VVES9oi7t1Rp72hqy3Li6i/lzm+lqLWBbC3zz0cNUawl3ve8V/PMjh6jWEtqasiROecef/OvZdn702TfT2ZJHFeZ0NlIZLCNTAuSUkm0krWsyFslbTE1nlA548SDSvdHCd5LBf+7/bmtzeFWlyfhMa8YErVls0WIzljhJ+O8fuwnvPVGtjlfFjld408ZlrF3cTlNjlnv/6FaGJyKaC1m++NGbyASWXMaSywYs6Gzkm596PYVcQK0UYXJ2Mi0saT4k9viqw5Vj4uG6qY6PEBM+MdM44AUB7Jn8Gw/Wn4mGaozX6iCCyRhMLpXhbWNA0BRiCwGmYLH5AJc1LCwWWHZ1E5VKzE3r5oMVatWYd7127TmFOlGicp2ljUVczREdLuMjh6smuFJCMh7jSgm+kuAirxJ746Gm2aaDqZ+eORTmggB2TybapRj21uMYI9ZM+SNXSV9SB85PuIsRJBDUgIoQhAY/WXtpRHBezwKoTjFIOkXMKfg0Czd1P0kvmuy+otl8IHXkVPKK7kHuuefSVoj9JABum8z2J2IPqatXDZJ3k8sQiU3jsiDPT2UqiAPB42J/thTGX2D0rSJnBYIXuh+qGhhDzWv/ig9/uDYT8sA/dsr/tjvTSLx82bqTRJUTYZKAGMWYyZea3P1kOlOfU6A6lTcOLrJPzyfzY+5nA7VxDHHcl2q+Gy0zfc2Es2PiO+9MdNPN+8MFC5HyhFIpn6vVm9rlBeqjL7b/RE81+Vhjw8iS5fi3v/vATKiH/vdM+Q9EJNnXP/DpZtGPjj2yM7G7Hg1k37NQKadAWJNOSbD2+WCe7Yb/jt42VcTuHVSrkM3iN3Qnxbf9mpQymXev6Oz80o4dO4JNmzYlM5vGTCvclrGRg9rWlvhr1zt/zXXWHD8m0ncQOXkCOTWAnBlMS9Cq1bTgUif9mrHngH0hS51e7lavpSXFhSJ67Q0kN92iunQ5YT5v/cmTRyYtUJnxPHDag5pM5nA+lwtqlUpQq9XwXfMSFiwSUCPOCdUKMj4Gw2eQwdPI0OkU1NERZGIcqpUUmLOVrBeoSjIG8oW0Anb1Ffirr8PNX+BCMbZobTA8NPRVk8nsmlwvwf/crNoBsH///kYReY+IvMF7f11jQ0Pg4phqFJEkiScIvFgraqwRa9PQ6nw6t6NaRSolKJWQ0gRUSlCpIFOAiqDZHLS1o3PmoR2daC6vxLFrymaCWr024pWPLVu27EvwC7ByUX9//6parXaL9/41qnpdPp9vCYKAuF6nFkXEcawCHhFURDBGsBYxVtJJOcIF59uoKkkCcZ3AiG1saqZcqXyzWq1+cO3atQe2b99uZ/L6MT8OQNmxY4ft7u4+b/nigYGBjkqlch2w0Xt/g/f+8iAI2jKZdIXcJElwzuGdQ70/S5DTYa4gxmCm7VNTKOI4HvXeb122bNln0qWTZ17Q+D+2wMk1ZQzwvMV4+vr6urz3V3jvr1LVdaq6XFW7VLUJKExOCqwDdSAWkXFgHBgSkQEROZrNZo+USqWdq1ev7t26davZtm0bM2l9mItt/xvI5VbwdkMzugAAAABJRU5ErkJggg==" alt=""><span>Instant Prep</span></a>
+    <span class="crumb">Physics 30 › <b>Unit B: Magnetism</b></span>
+    <span class="sp"></span>
+    <button class="rc" type="button" data-recall aria-pressed="false"><span class="lbl">Recall mode</span><span class="sr">Recall mode</span><span class="sw" aria-hidden="true"></span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="site">
+<aside class="rail" id="rail" aria-label="Topics">
+  <div class="search" role="search">
+    <label class="sr" for="q">Search this unit</label>
+    <svg class="i"><use href="#i-search"/></svg>
+    <input id="q" type="search" placeholder="Search: hand rule, Lenz…" autocomplete="off">
+    <ul class="results" id="results" aria-live="polite"></ul>
+  </div>
+  <h2>Topics</h2>
+  <ol class="plan">
+    <li><a href="#m1" data-t="M1"><span class="n">M1</span><span>Magnets &amp; fields</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#m2" data-t="M2"><span class="n">M2</span><span>Currents make fields</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#m3" data-t="M3"><span class="n">M3</span><span>Hand rules</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#m4" data-t="M4"><span class="n">M4</span><span>Particles in fields</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#m5" data-t="M5"><span class="n">M5</span><span>E and B together</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#m6" data-t="M6"><span class="n">M6</span><span>Motor effect</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#m7" data-t="M7"><span class="n">M7</span><span>Induction</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+  </ol>
+  <p class="plan-sep">Study hall</p>
+  <ol class="plan">
+    <li class="hall"><a href="#test" data-t="test"><span class="n">T</span><span>Practice test</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#gym" data-t="gym"><span class="n">G</span><span>Hand-rule gym</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#sort" data-t="sort"><span class="n">S</span><span>Which field?</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#cards" data-t="cards"><span class="n">F</span><span>Flashcards</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#sheet" data-t="sheet"><span class="n">D</span><span>Data sheet</span><span class="st"><i class="dot"></i></span></a></li>
+  </ol>
+  <div class="legend" aria-label="Colours used in every diagram"><span><b style="background:var(--B)"></b>Magnetic field</span><span><b style="background:var(--v)"></b>Velocity or current</span><span><b style="background:var(--F)"></b>Force</span><span><b style="background:var(--red)"></b>North pole</span></div>
+</aside>
+<main id="main">
+<div class="sleeve" id="top">
+  <div class="sleeve-in">
+    <div>
+      <span class="course">Physics 30 · Unit B, part 2</span>
+      <h1>Magnetism &amp; electromagnetism</h1>
+      <p class="lede">How a compass finds north, why the northern lights glow, and how every motor and generator works. Seven bite-sized topics, a hand-rule trainer that never runs out, live labs and a practice test that explains every answer.</p>
+      <div class="chips"><span>Hand rules: the big trouble spot</span><span><span class="eq">F</span> = <span class="eq">qvB</span><sub>⊥</sub></span><span><span class="eq">F</span> = <span class="eq">IlB</span><sub>⊥</sub></span></div>
+      <div class="btns"><a class="btn pri" href="#m1">Start with topic 1</a><a class="btn" href="#test">Take the practice test</a></div>
+    </div>
+    <div class="hero-lab">
+      <div class="demo-in" data-magmap="hero"></div>
+    </div>
+  </div>
+</div>
+
+<!-- M1 -->
+<section class="topic" id="m1" data-t="M1">
+  <div class="thead"><span class="n">M1</span><h2>Magnets &amp; magnetic fields</h2><span class="meter" aria-label="Difficulty 1 of 5"><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
+  <p class="out">Outcomes B3.1k and B3.2k: describe magnetic interactions using forces and fields; compare gravitational, electric and magnetic fields.</p>
+  <p class="intro">Magnets have north and south poles, and the field around them can be mapped with a compass. Use the map at the top of the page: drag the compass and watch it line up with the field.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="bites">
+        <div class="bite"><b>Poles</b><p class="cv">Every magnet has a north and a south pole. Like poles repel; unlike poles attract. Cut a magnet in half and you get two smaller magnets, each with both poles.</p></div>
+        <div class="bite"><b>Field direction</b><p class="cv">The way the N end of a compass points. Outside a magnet, field lines run from N to S.</p></div>
+        <div class="bite"><b>Field lines</b><p class="cv">Closed loops that never cross; closer together means a stronger field (strongest at the poles).</p></div>
+        <div class="bite"><b>Earth's field</b><p class="cv">A compass's N end points north, so Earth's geographic north is actually a magnetic <b>south</b> pole. Earth's magnetic poles are near the geographic poles, not exactly at them.</p></div>
+        <div class="bite"><b>Ferromagnetic materials</b><p class="cv">Iron, nickel and cobalt have tiny regions (domains) that line up in a field, making them magnetic.</p></div>
+        <div class="bite"><b>Unit</b><p class="cv">Magnetic field strength <span class="eq">B</span> is measured in teslas (T).</p></div>
+      </div>
+      <h3>Three fields compared</h3>
+      <div class="tw"><table><thead><tr><th></th><th>Gravitational</th><th>Electric</th><th>Magnetic</th></tr></thead><tbody>
+        <tr><th scope="row">Caused by</th><td class="cv">Mass</td><td class="cv">Charge (moving or not)</td><td class="cv"><b>Moving</b> charge (and magnets)</td></tr>
+        <tr><th scope="row">Acts on</th><td class="cv">Mass</td><td class="cv">Charge (moving or not)</td><td class="cv"><b>Moving</b> charge (and magnetic materials)</td></tr>
+        <tr><th scope="row">Force direction</th><td class="cv">Along the field (attract only)</td><td class="cv">Along the field (or opposite for −)</td><td class="cv"><b>Perpendicular</b> to the field (on a moving charge)</td></tr>
+        <tr><th scope="row">Field symbol, units</th><td class="cv"><span class="eq">g</span>, N/kg</td><td class="cv"><span class="eq">E</span>, N/C</td><td class="cv"><span class="eq">B</span>, T</td></tr>
+      </tbody></table></div>
+      <div class="trap"><b>Watch out: magnets don't attract still charges</b>A magnetic field exerts no force on a charge sitting at rest. The diploma bulletin notes that students often apply electric-field thinking to magnetic situations; this table is the antidote.</div>
+    </div>
+    <div class="stick">
+      <div class="tip"><b>Try it on the map at the top</b>Choose "Like poles" and drag the compass into the gap: there's a spot where the field cancels. Choose "Earth" to see why a compass's N end points at a magnetic south pole.</div>
+      <div class="trap"><b>Watch out: N and S are not + and −</b>Magnetic poles and electric charges are different things. A bar magnet's N pole does not attract a stationary electron.</div>
+    </div>
+  </div>
+  <div class="qc" data-t="M1"></div>
+</section>
+
+<!-- M2 -->
+<section class="topic" id="m2" data-t="M2">
+  <div class="thead"><span class="n">M2</span><h2>Moving charges make magnetic fields</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <p class="out">Outcomes B3.3k and B3.4k: Oersted's and Faraday's discoveries; a moving charge as the source of a magnetic field, and predicting the field's direction.</p>
+  <p class="intro">In 1820 Hans Christian Oersted noticed a compass needle swing when he switched on a nearby current. That accident linked electricity and magnetism: every moving charge is surrounded by a magnetic field.</p>
+  <div class="cols">
+    <div class="notes">
+      <h3>The field around a straight wire</h3>
+      <ul>
+        <li>The field forms <b>circles</b> around the wire, in planes perpendicular to it.</li>
+        <li>It is stronger with more current and weaker farther from the wire.</li>
+        <li>⊙ means current (or field) coming <b>out of</b> the page, like the tip of an arrow; ⊗ means going <b>into</b> the page, like its tail feathers.</li>
+      </ul>
+      <div class="tip"><b>Hand rule for a straight wire</b>Grip the wire with your thumb along the current. Your fingers curl the way the field circles.<br><b>Right hand</b> for conventional current (positive charge). <b>Left hand</b> for electron flow (negative charge). Your class may teach only one version; both give the same answer if used consistently.</div>
+      <h3>Coils and electromagnets</h3>
+      <ul>
+        <li>Bending the wire into a coil (solenoid) makes the fields add up inside it: a strong, nearly uniform field, with a north and south end like a bar magnet.</li>
+        <li><b>Coil rule:</b> curl your fingers around the coil with the current; your thumb points to the coil's <b>north</b> end (right hand, conventional current).</li>
+        <li>More turns, more current, or an iron core make a stronger electromagnet. Unlike a permanent magnet, it can be switched off and its poles reversed.</li>
+      </ul>
+      <div class="work">
+        <h4><span>Worked</span>Which way does the compass point?</h4>
+        <p class="prob">Conventional current flows straight up a vertical wire. A compass sits on a table to the east of the wire. Which way does its N end point (ignoring Earth's field)?</p>
+        <ol>
+          <li>Right hand: thumb up along the current. Seen from above, your fingers curl counterclockwise.</li>
+          <li>On the east side of the wire, counterclockwise circling moves toward the north.</li>
+          <li>The compass's N end points along the field.</li>
+        </ol>
+        <div class="ans">North</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Field around a current</h3>
+        <div class="demo-in" data-wire></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="M2"></div>
+</section>
+
+<!-- M3 -->
+<section class="topic" id="m3" data-t="M3">
+  <div class="thead"><span class="n">M3</span><h2>Hand rules for magnetic force</h2><span class="meter hot" aria-label="Difficulty 5 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+  <p class="out">Skills outcome B3.2s: use hand rules to predict the directions of the field, the motion of charges and the forces on them.</p>
+  <p class="intro">Alberta's diploma bulletin reports limited success with hand rules, so this is the topic to practise until it's automatic. A magnetic force is always perpendicular to both the field and the motion, and one open-hand rule tells you which of the two possible perpendicular directions it is.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="tw"><table><thead><tr><th>Open-hand rule</th><th>Points along</th></tr></thead><tbody>
+        <tr><th scope="row">Fingers</th><td class="cv">The magnetic field <span class="eq">B</span> (N to S)</td></tr>
+        <tr><th scope="row">Thumb</th><td class="cv">The velocity <span class="eq">v</span> of the charge, or the current <span class="eq">I</span></td></tr>
+        <tr><th scope="row">Palm</th><td class="cv">The force <span class="eq">F</span> on it (push with your palm)</td></tr>
+      </tbody></table></div>
+      <div class="bites">
+        <div class="bite"><b>Positive charge or conventional current</b><p class="cv">Use your right hand.</p></div>
+        <div class="bite"><b>Negative charge or electron flow</b><p class="cv">Use your left hand, or use your right hand and reverse the answer.</p></div>
+        <div class="bite"><b>Moving along the field</b><p class="cv">If <span class="eq">v</span> is parallel to <span class="eq">B</span>, there is no magnetic force at all.</p></div>
+        <div class="bite"><b>On the exam</b><p class="cv">Questions just say "current" when the type of moving charge doesn't matter. When the direction depends on the sign, they say "electron flow" or name the particle.</p></div>
+      </div>
+      <h3>The three hand rules at a glance</h3>
+      <ol>
+        <li><b>Straight wire</b> (closed hand): thumb along the current, fingers curl with the field.</li>
+        <li><b>Coil</b> (closed hand): fingers curl with the current, thumb points to the north end.</li>
+        <li><b>Force on a moving charge or wire</b> (open hand): fingers along <span class="eq">B</span>, thumb along <span class="eq">v</span> or <span class="eq">I</span>, palm pushes with <span class="eq">F</span>.</li>
+      </ol>
+      <div class="trap"><b>Watch out: mixing conventions mid-problem</b>Pick one method (right hand plus reversing for negatives, or left hand for negatives) and stick to it for the whole question.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Hand-rule trainer</h3>
+        <div class="demo-in" data-trainer="m3"></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="M3"></div>
+</section>
+
+<!-- M4 -->
+<section class="topic" id="m4" data-t="M4">
+  <div class="thead"><span class="n">M4</span><h2>Charged particles in magnetic fields</h2><span class="meter hot" aria-label="Difficulty 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+  <p class="out">Outcome B3.5k: explain, qualitatively and quantitatively, how a uniform magnetic field affects a moving charge, when the motion and field are perpendicular.</p>
+  <p class="intro">A magnetic force always pushes sideways to the motion. It can change a particle's direction but never its speed, so a charge fired across a uniform field moves in a circle.</p>
+  <div class="cols">
+    <div class="notes">
+      <span class="eqb">F<sub>m</sub> = qvB<sub>⊥</sub></span>
+      <div class="bites">
+        <div class="bite"><b><span class="eq">B</span><sub>⊥</sub></b><p class="cv">Only the part of the field perpendicular to the velocity counts. Moving parallel to the field gives zero force.</p></div>
+        <div class="bite"><b>No work done</b><p class="cv">The force is always perpendicular to the motion, so the speed and kinetic energy stay constant.</p></div>
+        <div class="bite"><b>Circular path</b><p class="cv">The magnetic force is the centripetal force: <span class="eq">qvB = mv²/r</span>, so <span class="eq">r = mv/qB</span>.</p></div>
+        <div class="bite"><b>Bigger circles</b><p class="cv">Heavier or faster particles curve less; more charge or a stronger field curves them more.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>A proton in a field</h4>
+        <p class="prob">A proton moves at 2.0 × 10⁶ m/s perpendicular to a 0.50 T magnetic field. Find the magnetic force on it and the radius of its path.</p>
+        <ol>
+          <li><span class="eq">F = qvB</span> = (1.60 × 10⁻¹⁹)(2.0 × 10⁶)(0.50) = 1.6 × 10⁻¹³ N.</li>
+          <li>That force keeps it in a circle: <span class="eq">qvB = mv²/r</span>, so <span class="eq">r = mv/qB</span>.</li>
+          <li><span class="eq">r</span> = (1.67 × 10⁻²⁷)(2.0 × 10⁶) ÷ [(1.60 × 10⁻¹⁹)(0.50)] = 4.2 × 10⁻² m.</li>
+        </ol>
+        <div class="ans">F = 1.6 × 10⁻¹³ N; r = 4.2 cm</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <h3>The northern lights</h3>
+      <p>Charged particles from the Sun are deflected by Earth's magnetic field, which shields most of the planet. Near the poles the field lines dip steeply into the atmosphere; particles spiralling along them collide with oxygen and nitrogen, which glow as auroras.</p>
+      <div class="trap"><b>Watch out: the force is never "along the field"</b>Electric forces point along the field; magnetic forces point across it. If your answer has a magnetic force parallel to <span class="eq">B</span>, something has gone wrong.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Particle in a magnetic field</h3>
+        <div class="demo-in" data-orbit></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="M4"></div>
+</section>
+
+<!-- M5 -->
+<section class="topic" id="m5" data-t="M5">
+  <div class="thead"><span class="n">M5</span><h2>Electric &amp; magnetic fields together</h2><span class="meter hot" aria-label="Difficulty 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+  <p class="out">Outcome B3.6k: explain, quantitatively, how perpendicular uniform electric and magnetic fields affect a moving charge.</p>
+  <p class="intro">Set up an electric field and a magnetic field at right angles, and you can make their forces on a moving charge cancel, but only for one particular speed. That trick sorts particles by speed, and then by mass.</p>
+  <div class="cols">
+    <div class="notes">
+      <h3>The velocity selector</h3>
+      <span class="eqb">qE = qvB &nbsp;⟹&nbsp; v = E / B</span>
+      <p>The electric force pushes one way and the magnetic force the other. They balance only for particles moving at <span class="eq">v = E/B</span>, which pass straight through; faster ones bend toward the magnetic force, slower ones toward the electric force. The charge and mass cancel out, so <b>every</b> particle at that speed gets through.</p>
+      <h3>The mass spectrometer</h3>
+      <p>Particles leaving a velocity selector all have the same speed. In a second magnetic field they follow semicircles with <span class="eq">r = mv/qB</span>; heavier ions make bigger circles. Measuring where they land gives their mass, which is how isotopes are separated and identified.</p>
+      <div class="work">
+        <h4><span>Worked</span>Selector, then spectrometer</h4>
+        <p class="prob">A velocity selector has <span class="eq">E</span> = 3.0 × 10⁴ V/m and <span class="eq">B</span> = 0.15 T. Singly charged carbon-12 ions (1.99 × 10⁻²⁶ kg) that pass through then enter a 0.15 T field. Find their speed and the radius of their path.</p>
+        <ol>
+          <li><span class="eq">v = E/B</span> = 3.0 × 10⁴ ÷ 0.15 = 2.0 × 10⁵ m/s.</li>
+          <li><span class="eq">r = mv/qB</span> = (1.99 × 10⁻²⁶)(2.0 × 10⁵) ÷ [(1.60 × 10⁻¹⁹)(0.15)].</li>
+          <li><span class="eq">r</span> = 0.17 m. (Carbon-13 ions would land on a slightly wider circle.)</li>
+        </ol>
+        <div class="ans">v = 2.0 × 10⁵ m/s; r = 0.17 m</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Velocity selector + mass spectrometer</h3>
+        <div class="demo-in" data-spec></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="M5"></div>
+</section>
+
+<!-- M6 -->
+<section class="topic" id="m6" data-t="M6">
+  <div class="thead"><span class="n">M6</span><h2>The motor effect</h2><span class="meter hot" aria-label="Difficulty 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+  <p class="out">Outcomes B3.7k and B3.8k: describe and explain, qualitatively and quantitatively, the force on a current-carrying conductor in a magnetic field.</p>
+  <p class="intro">A current is just a stream of moving charges, so a wire carrying current through a magnetic field feels a force. That push is what turns every electric motor.</p>
+  <div class="cols">
+    <div class="notes">
+      <span class="eqb">F<sub>m</sub> = IlB<sub>⊥</sub></span>
+      <div class="bites">
+        <div class="bite"><b><span class="eq">l</span></b><p class="cv">The length of wire inside the field, in metres.</p></div>
+        <div class="bite"><b>Direction</b><p class="cv">Open-hand rule with your thumb along the current (right hand for conventional current).</p></div>
+        <div class="bite"><b>Current balance</b><p class="cv">Measures a magnetic field by balancing the force on a known current and length against a known weight.</p></div>
+        <div class="bite"><b>Motors and speakers</b><p class="cv">A motor's coil feels opposite forces on its two sides, which turn it; a commutator reverses the current every half-turn so it keeps spinning. A speaker cone is pushed back and forth by a changing current in a magnetic field.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>A wire that floats</h4>
+        <p class="prob">A horizontal 0.50 m wire with a mass of 0.020 kg sits in a horizontal 0.30 T field, perpendicular to it. What current makes the magnetic force exactly balance its weight?</p>
+        <ol>
+          <li>Balanced: magnetic force up = weight down, so <span class="eq">IlB = mg</span>.</li>
+          <li><span class="eq">I = mg/lB</span> = (0.020)(9.81) ÷ [(0.50)(0.30)].</li>
+          <li><span class="eq">I</span> = 1.3 A, in the direction that makes the hand rule point the force upward.</li>
+        </ol>
+        <div class="ans">1.3 A</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="fix"><b>Diploma weak spot</b>Alberta's bulletin reports that students struggle when a magnetic force balances gravity. Draw a free-body diagram every time, with both forces on the same line.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Wire in a magnetic field</h3>
+        <div class="demo-in" data-motor></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="M6"></div>
+</section>
+
+<!-- M7 -->
+<section class="topic" id="m7" data-t="M7">
+  <div class="thead"><span class="n">M7</span><h2>Induction &amp; generators</h2><span class="meter hot" aria-label="Difficulty 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+  <p class="out">Outcomes B3.3k (Faraday's discoveries) and B3.9k (the generator effect: a conductor moving in a magnetic field), plus B3.1sts and B3.2sts on Lenz's law and electromagnetic technologies.</p>
+  <p class="intro">Oersted showed currents make magnetic fields. In 1831 Michael Faraday showed the reverse: a magnetic field that changes, or a conductor that moves through a field, makes a current. That's how almost all of our electricity is generated.</p>
+  <div class="cols">
+    <div class="notes">
+      <h3>Why a moving wire gets a current</h3>
+      <p>Move a wire across a magnetic field and every charge in it is moving through the field too. Each feels a force <span class="eq">qvB</span> along the wire, which pushes charge along it and creates an <b>induced potential difference</b>. If the wire is part of a complete circuit, an <b>induced current</b> flows. No motion (or no change in the field), no current.</p>
+      <h3>Lenz's law</h3>
+      <p>The induced current always flows in the direction that <b>opposes the change</b> that caused it. Push a magnet's N pole into a coil, and the coil's near end becomes an N pole that pushes back. Pull it out, and the near end becomes S, pulling back.</p>
+      <div class="tip"><b>Why it must be so</b>If the induced current helped the motion instead, the magnet would speed up by itself and energy would appear from nothing. Lenz's law is conservation of energy: you have to do work to generate electricity.</div>
+      <div class="bites">
+        <div class="bite"><b>Generator</b><p class="cv">A coil rotated in a magnetic field: mechanical energy becomes electrical energy (the motor effect run backwards).</p></div>
+        <div class="bite"><b>More current</b><p class="cv">Move faster, use a stronger magnet, or use more turns in the coil.</p></div>
+        <div class="bite"><b>Motor vs generator</b><p class="cv">Motor: current in, motion out. Generator: motion in, current out.</p></div>
+        <div class="bite"><b>Electromagnetism at work</b><p class="cv">Power stations, speakers and microphones, MRI scanners, induction cooktops and electric guitar pickups all use these effects.</p></div>
+      </div>
+      <div class="trap"><b>Watch out: "opposes the change", not "opposes the field"</b>When the magnet is pulled away, the induced field points the <b>same</b> way as the magnet's, trying to keep the field from shrinking.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Induction lab: magnet and coil</h3>
+        <div class="demo-in" data-induct></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="M7"></div>
+</section>
+
+<!-- STUDY HALL -->
+<div class="hall-band" id="hall">
+  <h2>Study hall</h2>
+  <p>Practise until the hand rules are automatic: a practice test, an endless hand-rule gym, a field-sorting drill and flashcards.</p>
+</div>
+
+<section class="tool" id="test" data-t="test">
+  <h2>Practice test</h2>
+  <p>Questions drawn at random from a bank of <span id="bankn">0</span>, multiple choice and numerical response, all explained. Give numerical answers to two or three significant digits. Use 1.60 × 10⁻¹⁹ C for <span class="eq">e</span>, 9.11 × 10⁻³¹ kg for an electron and 1.67 × 10⁻²⁷ kg for a proton.</p>
+  <div class="setup" id="testSetup">
+    <span class="chipset" role="group" aria-label="Length"><button class="chip" type="button" data-len="10" aria-pressed="false">10 questions</button><button class="chip" type="button" data-len="20" aria-pressed="true">20 questions</button><button class="chip" type="button" data-len="40" aria-pressed="false">40 questions</button></span>
+    <button class="btn pri" type="button" id="testGo">Start the test</button>
+    <span class="note" id="testBest"></span>
+  </div>
+  <div class="run" id="testRun" hidden></div>
+</section>
+
+<section class="tool" id="gym" data-t="gym">
+  <h2>Hand-rule gym</h2>
+  <p>A new setup every time: find the direction of the force, the field or the velocity. Keep a streak going.</p>
+  <div class="cls"><div class="demo-in" data-trainer="gym"></div></div>
+</section>
+
+<section class="tool" id="sort" data-t="sort">
+  <h2>Which field is it?</h2>
+  <p>Sort each statement: is it true of gravitational, electric or magnetic fields? This drill targets the mix-up the diploma bulletin warns about.</p>
+  <div class="cls" id="sortBox"></div>
+</section>
+
+<section class="tool" id="cards" data-t="cards">
+  <h2>Flashcards</h2>
+  <p>Say the answer before you flip. "Again" sends the card to the back; "Got it" removes it.</p>
+  <div id="fc"></div>
+</section>
+
+<section class="tool" id="sheet" data-t="sheet">
+  <h2>Your data sheet, decoded</h2>
+  <p>The magnetism equations from the Physics 30 data sheet, plus the circular-motion idea that goes with them.</p>
+  <div class="sheet">
+    <div><span class="eq">F<sub>m</sub> = qvB<sub>⊥</sub></span><small>Force on a charge moving across a magnetic field.</small></div>
+    <div><span class="eq">F<sub>m</sub> = IlB<sub>⊥</sub></span><small>Force on a current-carrying wire in a field.</small></div>
+    <div><span class="eq">F<sub>net</sub> = mv²/r</span><small>Uniform circular motion: set equal to qvB to find r.</small></div>
+    <div><span class="eq">F<sub>e</sub> = qE</span><small>Electric force; set equal to qvB in a velocity selector.</small></div>
+  </div>
+  <h3 style="margin:26px 0 8px;font-size:19px">Sources</h3>
+  <ul class="refs">
+    <li><a href="https://open.alberta.ca/publications/3949185">Alberta Education: Physics 20–30 Program of Studies</a> (Unit B outcomes)</li>
+    <li><a href="https://www.alberta.ca/system/files/ecc-physics-30-info-bulletin.pdf">Alberta Education and Childcare: Physics 30 Information Bulletin 2026–2027</a> (hand rules, magnetic force balancing gravity, common errors)</li>
+    <li><a href="https://www.alberta.ca/writing-diploma-exams">Alberta: Writing diploma exams</a> (where the Physics 30 data booklet is published)</li>
+  </ul>
+</section>
+
+<footer>
+  <p><b>Instant Prep</b> · Physics 30, Unit B (outcome B3). Built from the public Alberta Physics 20–30 program of studies and the Physics 30 information bulletin. Not affiliated with or endorsed by Alberta Education.</p>
+  <p>Your progress is saved only in this browser.</p>
+</footer>
+</main>
+</div>
+<script>
+/* [topic, question, [CORRECT, wrong, wrong, wrong], explanation] or [topic, question, {n, u}, explanation].
+   Directions: "into the page" ⊗, "out of the page" ⊙; up/down/left/right are on the page. */
+const Q = [
+/* M1 */
+["M1","The N end of a compass needle points toward Earth's geographic north. So Earth's geographic north is…",["a magnetic south pole","a magnetic north pole","not magnetic at all","a positive electric charge"],"Unlike poles attract, so whatever attracts the compass's N end must be a magnetic S pole."],
+["M1","Outside a bar magnet, magnetic field lines run…",["from the N pole to the S pole","from the S pole to the N pole","in straight lines away from both poles","in circles around the middle"],"Field direction is the way a compass's N end points, which is away from N and toward S."],
+["M1","A bar magnet is cut in half. You now have…",["two smaller magnets, each with a north and a south pole","an isolated north pole and an isolated south pole","two unmagnetised pieces","one magnet and one piece of iron"],"No one has ever found an isolated magnetic pole."],
+["M1","Where is a bar magnet's field strongest?",["At the poles, where the field lines are closest together","At the middle of the magnet","Far from the magnet","It is the same everywhere"],"Line density shows field strength."],
+["M1","A magnetic field is caused by, and exerts forces on…",["moving charges (and magnetic materials)","stationary charges only","masses","neutral objects only"],"Gravity involves mass, electric fields involve any charge, magnetic fields involve moving charge."],
+["M1","A positive charge sits at rest between the poles of a strong magnet. The magnetic force on it is…",["zero","toward the N pole","toward the S pole","perpendicular to the field"],"A magnetic field only exerts a force on a moving charge."],
+["M1","What is the unit of magnetic field strength?",["The tesla (T)","The newton per coulomb (N/C)","The volt (V)","The weber per coulomb"],"B is measured in teslas."],
+/* M2 */
+["M2","What did Oersted discover in 1820?",["An electric current produces a magnetic field around it","A moving magnet produces a current","Charge is quantized","Like poles repel"],"A compass needle swung near a current-carrying wire. Faraday discovered induction (a changing field producing a current) later."],
+["M2","The magnetic field around a long straight current-carrying wire forms…",["circles around the wire","straight lines parallel to the wire","straight lines pointing away from the wire","a single loop at the end of the wire"],"Compasses placed around the wire point in a circle."],
+["M2","Conventional current flows out of the page (⊙). Seen on the page, the magnetic field around it circles…",["counterclockwise","clockwise","outward","inward"],"Right-hand rule: thumb toward you, fingers curl counterclockwise."],
+["M2","Conventional current flows into the page (⊗). At a point directly to the right of the wire, the field points…",["down the page","up the page","to the right","into the page"],"Thumb into the page gives clockwise circles. On the right side of the wire, clockwise circling points down."],
+["M2","Which change would NOT make an electromagnet stronger?",["Reversing the direction of the current","Adding more turns of wire","Increasing the current","Adding an iron core"],"Reversing the current swaps the poles but doesn't change the strength."],
+["M2","For electron flow, the hand rules can be applied by…",["using the left hand, or using the right hand and reversing the answer","using the right hand exactly as for conventional current","using either hand interchangeably within one question","ignoring the direction of flow"],"Electrons move opposite to conventional current, so the left hand (a mirror image) gives the same physical answer."],
+["M2","The symbol ⊙ in a diagram means…",["out of the page, toward you","into the page, away from you","a positive charge","a compass"],"You're looking at the tip of an arrow coming at you. ⊗ is the tail of an arrow going away."],
+/* M3 */
+["M3","A proton moves to the right across a magnetic field that points into the page. The magnetic force on it is…",["up the page","down the page","to the left","into the page"],"Right hand: fingers into the page (B), thumb right (v); the palm faces up the page."],
+["M3","An electron moves to the right across a magnetic field that points into the page. The magnetic force on it is…",["down the page","up the page","to the right","out of the page"],"For a proton it would be up; an electron's negative charge reverses it."],
+["M3","A positive charge moves up the page through a field pointing out of the page. The force on it is…",["to the right","to the left","down the page","into the page"],"Right hand: fingers out of the page, thumb up; the palm pushes to the right."],
+["M3","Conventional current flows to the right in a wire in a magnetic field pointing into the page. The force on the wire is…",["up the page","down the page","to the left","out of the page"],"Thumb along the current (right), fingers into the page: palm up."],
+["M3","A charged particle moves exactly parallel to a magnetic field. The magnetic force on it is…",["zero","maximum","along the field","opposite the motion"],"Only the perpendicular component of B counts; parallel motion gives no magnetic force."],
+["M3","In the open-hand rule for magnetic force, the palm shows the direction of…",["the force","the magnetic field","the velocity","the current"],"Fingers: field. Thumb: velocity or current. Palm: force."],
+["M3","A magnetic force on a moving charge is always…",["perpendicular to both the velocity and the field","parallel to the field","parallel to the velocity","toward the N pole"],"That's why it changes direction but not speed."],
+/* M4 */
+["M4","Why does a uniform magnetic field make a charged particle move in a circle?",["The force is always perpendicular to the velocity, so it changes direction but not speed","The force always points along the velocity","The field pulls the particle toward the N pole","The particle loses energy"],"A constant-size force perpendicular to the motion is a centripetal force."],
+["M4","How much work does a magnetic field do on a moving charged particle?",["None: its speed and kinetic energy stay constant","It always speeds the particle up","It always slows the particle down","It depends on the charge's sign"],"Work needs a force component along the motion, and the magnetic force has none."],
+["M4","Two particles with the same charge and speed enter the same magnetic field. The heavier one follows…",["a larger circle","a smaller circle","the same circle","a straight line"],"r = mv/qB: more mass, bigger radius."],
+["M4","Which expression gives the radius of a charged particle's circular path in a magnetic field?",["r = mv/qB","r = qB/mv","r = qvB","r = mv²/qB"],"Set qvB = mv²/r and solve for r."],
+["M4","Northern lights (auroras) are seen mostly near the poles because…",["Earth's field lines dip steeply into the atmosphere there, guiding charged particles from the Sun","the Sun shines most near the poles","the atmosphere is thinnest at the equator","ice reflects magnetic fields"],"Charged particles spiral along the field lines and collide with gas near the poles."],
+["M4","A proton moves at 3.0 × 10⁵ m/s perpendicular to a 0.25 T magnetic field. What is the magnetic force on it?",{n:1.2e-14,u:"N"},"F = qvB = (1.60 × 10⁻¹⁹)(3.0 × 10⁵)(0.25) = 1.2 × 10⁻¹⁴ N."],
+["M4","An electron moves at 2.0 × 10⁶ m/s perpendicular to a 1.0 × 10⁻³ T field. What is the radius of its path?",{n:1.1388e-2,u:"m"},"r = mv/qB = (9.11 × 10⁻³¹)(2.0 × 10⁶) ÷ [(1.60 × 10⁻¹⁹)(1.0 × 10⁻³)] = 1.14 × 10⁻² m."],
+/* M5 */
+["M5","In a velocity selector, particles pass straight through when…",["the electric force and magnetic force on them balance, so v = E/B","their mass equals their charge","the magnetic field is zero","they move parallel to both fields"],"qE = qvB, so only v = E/B goes undeflected."],
+["M5","Does the speed selected by a velocity selector depend on the particle's charge or mass?",["No: v = E/B for any charge or mass","Yes, it depends on the mass","Yes, it depends on the charge","Only for negative charges"],"q cancels from qE = qvB, and mass never appears."],
+["M5","A particle moving faster than E/B enters a velocity selector. It is deflected…",["toward the side the magnetic force pushes","toward the side the electric force pushes","not at all","backward"],"Faster means qvB > qE, so the magnetic force wins."],
+["M5","In a mass spectrometer, ions with the same charge and speed are separated because…",["heavier ions follow circles of larger radius","heavier ions move faster","lighter ions aren't affected by the field","the electric field stops heavy ions"],"r = mv/qB with the same q, v and B means r is proportional to m."],
+["M5","A velocity selector has E = 4.5 × 10³ V/m and B = 0.030 T. What speed passes through undeflected?",{n:1.5e5,u:"m/s"},"v = E/B = 4.5 × 10³ ÷ 0.030 = 1.5 × 10⁵ m/s."],
+["M5","A singly charged ion moving at 1.0 × 10⁵ m/s follows a circle of radius 0.10 m in a 0.20 T field. What is its mass?",{n:3.2e-26,u:"kg"},"m = qBr/v = (1.60 × 10⁻¹⁹)(0.20)(0.10) ÷ 1.0 × 10⁵ = 3.2 × 10⁻²⁶ kg."],
+/* M6 */
+["M6","The force on a current-carrying wire in a magnetic field is greatest when the wire is…",["perpendicular to the field","parallel to the field","at 45° to the field","coiled up"],"F = IlB⊥ uses only the perpendicular component of B."],
+["M6","A wire carries current parallel to a magnetic field. The magnetic force on it is…",["zero","maximum","along the wire","toward the N pole"],"No perpendicular component, no force."],
+["M6","What does the commutator in a DC motor do?",["Reverses the current in the coil every half turn so it keeps turning the same way","Increases the magnetic field","Stores charge","Converts AC to light"],"Without it, the forces would reverse after half a turn and the coil would rock back and forth."],
+["M6","A current balance measures a magnetic field by…",["balancing the magnetic force on a known current and length against a known weight","timing a falling magnet","counting field lines","measuring the wire's temperature"],"At balance IlB = mg, so B = mg/Il."],
+["M6","Doubling both the current and the length of wire in the field makes the force…",["four times as large","twice as large","the same","half as large"],"F = IlB: 2 × 2 = 4."],
+["M6","What is the force on a 0.40 m wire carrying 2.5 A perpendicular to a 0.15 T field?",{n:0.15,u:"N"},"F = IlB = (2.5)(0.40)(0.15) = 0.15 N."],
+["M6","A 0.050 kg wire, 0.80 m long, lies across a horizontal 0.20 T field. What current makes the magnetic force exactly cancel its weight?",{n:3.0656,u:"A"},"IlB = mg, so I = (0.050)(9.81) ÷ [(0.80)(0.20)] = 3.07 A."],
+["M6","A 0.20 m wire carries 5.0 A at 30° to a 0.50 T field. What is the magnetic force on it?",{n:0.25,u:"N"},"Only B⊥ = B sin 30° = 0.25 T counts: F = (5.0)(0.20)(0.25) = 0.25 N."],
+/* M7 */
+["M7","What did Faraday discover?",["A changing magnetic field, or a conductor moving through a field, induces a current","Currents produce magnetic fields","Charge is conserved","Magnetic poles always come in pairs"],"Electromagnetic induction (1831). Oersted had shown the reverse effect."],
+["M7","A magnet rests motionless inside a coil connected to a meter. The meter reads…",["zero: nothing is changing","a steady current","a current that slowly increases","a current that reverses every second"],"Induction needs motion or a changing field."],
+["M7","The N pole of a magnet is pushed toward a coil. The end of the coil facing the magnet becomes…",["a north pole, repelling the magnet","a south pole, attracting the magnet","unmagnetised","an electric charge"],"Lenz's law: the induced current opposes the change, so the coil pushes back on the approaching N pole."],
+["M7","The N pole of a magnet is pulled away from a coil. The near end of the coil becomes…",["a south pole, attracting the magnet back","a north pole, repelling it further","unmagnetised","positive"],"The coil opposes the change, which now means resisting the magnet leaving."],
+["M7","Lenz's law is a consequence of…",["conservation of energy","conservation of charge","Coulomb's law","Newton's first law"],"If the induced current helped the motion, energy would appear from nothing."],
+["M7","Which change would NOT increase the current from a simple generator?",["Spinning the coil more slowly","Using a stronger magnet","Adding more turns to the coil","Spinning the coil faster"],"Slower motion means a slower change and a smaller induced current."],
+["M7","A generator converts…",["mechanical energy into electrical energy","electrical energy into mechanical energy","heat into light","chemical energy into magnetic energy"],"A motor does the reverse."],
+["M7","A wire that is part of a closed circuit moves across a magnetic field. Why does an induced current flow?",["The charges in the wire move with it through the field, so each feels a qvB force along the wire","The wire becomes a magnet","Friction with the air charges the wire","The field adds electrons to the wire"],"This links the generator effect to the force on moving charges from topic M4."]
+];
+
+const FC = [
+["Magnetic poles","North and south; like poles repel, unlike poles attract; they always come in pairs."],
+["Magnetic field direction","The direction a compass's N end points: from N to S outside a magnet."],
+["Earth's geographic north","A magnetic south pole: it attracts the N end of a compass."],
+["Domains","Regions in iron, nickel or cobalt that line up in a field and make the material magnetic."],
+["Tesla (T)","The unit of magnetic field strength, B."],
+["Oersted (1820)","Discovered that an electric current produces a magnetic field."],
+["Field around a straight wire","Circles around the wire; stronger with more current, weaker farther away."],
+["First hand rule","Grip the wire with the thumb along the current; fingers curl with the field."],
+["Second hand rule","Fingers curl with the current around a coil; thumb points to the north end."],
+["Third hand rule","Open hand: fingers along B, thumb along v or I, palm pushes with F."],
+["Right hand vs left hand","Right for positive charge or conventional current; left for negative charge or electron flow."],
+["⊙ and ⊗","Out of the page (arrow tip) and into the page (arrow tail)."],
+["Force on a moving charge","F = qvB⊥, perpendicular to both v and B."],
+["Moving parallel to B","No magnetic force."],
+["Radius in a magnetic field","r = mv/qB, from qvB = mv²/r."],
+["Work done by a magnetic force","Zero: it changes direction, not speed."],
+["Velocity selector","Crossed E and B fields; only v = E/B passes straight through."],
+["Mass spectrometer","Ions of the same speed curve with r = mv/qB, so heavier ions make bigger circles."],
+["Motor effect","A current-carrying wire in a magnetic field feels F = IlB⊥."],
+["Commutator","Reverses the current every half turn so a DC motor keeps spinning."],
+["Faraday (1831)","Discovered electromagnetic induction: changing fields or moving conductors induce current."],
+["Lenz's law","An induced current opposes the change that caused it; a result of energy conservation."],
+["Generator","Turns mechanical energy into electrical energy by moving a coil through a magnetic field."],
+["Auroras","Charged particles from the Sun guided by Earth's field into the atmosphere near the poles."]
+];
+
+/* field-sorting drill: [statement, answer] (g = gravitational, e = electric, m = magnetic) */
+const SORT = [
+["Exists around any mass","g"],["Exists around a stationary charge","e"],["Only acts on charges that are moving","m"],
+["Can only attract, never repel","g"],["Its force on a charge is always perpendicular to the field","m"],["Measured in N/C","e"],
+["Measured in teslas","m"],["Measured in N/kg","g"],["Its force on a positive charge points along the field lines","e"],
+["Field lines form closed loops with no start or end","m"],["Field lines start on positive charges and end on negative ones","e"],["Produced by a current in a wire","m"],
+["Holds the Moon in orbit around Earth","g"],["Used in a velocity selector together with an electric field","m"],["Uniform between two oppositely charged parallel plates","e"]
+];
+
+const GUIDE = "p30bm", DECK = "Magnetism", TOPICS = {"M1": "Magnets & fields", "M2": "Currents make fields", "M3": "Hand rules", "M4": "Particles in fields", "M5": "E and B together", "M6": "Motor effect", "M7": "Induction"};
+</script>
+<script>
+/* ---------- shared helpers for every simulation ---------- */
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe = document.createElement('span'); probe.style.display = 'none'; document.body.appendChild(probe);
+const COLS = {};
+function readCols() {
+  for (const k of ['ink', 'ink2', 'rule', 'bg', 'bg2', 'panel', 'v', 'p', 'F', 'E', 'ok', 'bad', 'tan', 'red', 'cup', 'broth', 'pos', 'neg', 'B', 'fld']) {
+    probe.style.color = `var(--${k})`; COLS[k] = getComputedStyle(probe).color;
+  }
+}
+readCols();
+const REDRAW = new Set();
+const recolor = () => { readCols(); REDRAW.forEach(f => f()); };
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolor);
+new MutationObserver(recolor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+function fmt(x, sig = 3) {
+  if (!isFinite(x)) return '—';
+  if (x === 0) return '0';
+  const a = Math.abs(x);
+  if (a >= 1e4 || a < 1e-2) {
+    const e = Math.floor(Math.log10(a)); const m = x / 10 ** e;
+    return `${m.toFixed(sig - 1).replace('-', '−')} × 10${String(e).replace(/-/g, '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d])}`;
+  }
+  const d = Math.max(0, sig - 1 - Math.floor(Math.log10(a)));
+  return Number(Number(x.toPrecision(sig)).toFixed(Math.min(d, 6))).toLocaleString('en-CA', { minimumFractionDigits: Math.min(d, 6), maximumFractionDigits: Math.min(d, 6) }).replace('-', '−');
+}
+function setupCanvas(cv, draw) {
+  const ctx = cv.getContext('2d');
+  const size = () => {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw(r.width, r.height);
+  };
+  const ro = new ResizeObserver(size); ro.observe(cv);
+  REDRAW.add(() => { const r = cv.getBoundingClientRect(); draw(r.width, r.height); });
+  return { ctx, redraw: () => { const r = cv.getBoundingClientRect(); draw(r.width, r.height); } };
+}
+function arrow(ctx, x1, y1, x2, y2, col, w = 3, dash) {
+  const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
+  if (L < 1) return;
+  const h = Math.min(12, L * 0.45), ux = dx / L, uy = dy / L;
+  ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round';
+  if (dash) ctx.setLineDash(dash);
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - ux * h * .8, y2 - uy * h * .8); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - ux * h - uy * h * .55, y2 - uy * h + ux * h * .55); ctx.lineTo(x2 - ux * h + uy * h * .55, y2 - uy * h - ux * h * .55); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function label(ctx, txt, x, y, col, size = 13, align = 'left', weight = 700) {
+  ctx.save(); ctx.font = `${weight} ${size}px "Atkinson Hyperlegible Next", system-ui, sans-serif`; ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = 'middle';
+  ctx.fillText(txt, x, y); ctx.restore();
+}
+function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
+const $d = id => document.getElementById(id);
+
+
+/* shared: alpha version of a computed rgb colour */
+const alpha = (col, a) => col.replace('rgb(', 'rgba(').replace(')', `, ${a})`);
+/* shared: drag helper. pick(x,y) returns a handle or null; move(h,x,y) updates it */
+function draggable(cv, pick, move, done) {
+  let h = null;
+  cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); h = pick(e.clientX - r.left, e.clientY - r.top); if (h) { cv.setPointerCapture(e.pointerId); e.preventDefault(); cv.style.cursor = 'grabbing'; } });
+  cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; if (h) move(h, x, y); else cv.style.cursor = pick(x, y) ? 'grab' : 'default'; });
+  const end = () => { if (h) { h = null; cv.style.cursor = 'default'; done && done(); } };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+}
+/* shared: format a direction from x (east) and y (north) components */
+function compass(x, y) { if (Math.abs(y) < 1e-12 && Math.abs(x) < 1e-12) return '—'; if (Math.abs(y) < 1e-9 * Math.abs(x)) return x > 0 ? 'east' : 'west'; if (Math.abs(x) < 1e-9 * Math.abs(y)) return y > 0 ? 'north' : 'south'; return `${fmt(Math.atan(Math.abs(y) / Math.abs(x)) * 180 / Math.PI, 3)}° ${y > 0 ? 'N' : 'S'} of ${x > 0 ? 'E' : 'W'}`; }
+
+const QE = 1.60e-19, MEL = 9.11e-31, MPR = 1.67e-27, GRAV = 9.81;
+const ctrlHTML = (id, label, min, max, step, val) => `<label class="rg"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><output id="${id}-o"></output></label>`;
+const segHTML = (name, opts, cur) => `<div class="seg" role="group" aria-label="${name}">${opts.map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`;
+function segOn(el, cb) { el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); cb(b.dataset.k); }); }
+function dotX(c, x, y, out, col, r = 7) { c.save(); c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 1.6; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.stroke(); if (out) { c.beginPath(); c.arc(x, y, 2.2, 0, Math.PI * 2); c.fill(); } else { c.beginPath(); c.moveTo(x - r * .6, y - r * .6); c.lineTo(x + r * .6, y + r * .6); c.moveTo(x + r * .6, y - r * .6); c.lineTo(x - r * .6, y + r * .6); c.stroke(); } c.restore(); }
+function needle(c, x, y, ang, L = 15) { const dx = Math.cos(ang) * L, dy = Math.sin(ang) * L, px = -dy * .28, py = dx * .28; c.beginPath(); c.moveTo(x + dx, y + dy); c.lineTo(x + px, y + py); c.lineTo(x - px, y - py); c.closePath(); c.fillStyle = COLS.red; c.fill(); c.beginPath(); c.moveTo(x - dx, y - dy); c.lineTo(x + px, y + py); c.lineTo(x - px, y - py); c.closePath(); c.fillStyle = COLS.cup; c.fill(); c.strokeStyle = '#111'; c.lineWidth = 1; c.beginPath(); c.moveTo(x + dx, y + dy); c.lineTo(x + px, y + py); c.lineTo(x - dx, y - dy); c.lineTo(x - px, y - py); c.closePath(); c.stroke(); }
+const logMap = (s, lo, hi) => lo * (hi / lo) ** s, logInv = (v, lo, hi) => Math.log(v / lo) / Math.log(hi / lo);
+
+/* ---------- magnet field map with compass (hero) ---------- */
+{
+  const root = document.querySelector('[data-magmap]'); if (root) {
+    root.innerHTML = `<div class="fig" style="height:330px"><canvas aria-label="Magnetic field lines of magnets, with a compass you can drag"></canvas></div>
+      <div class="ctrl">${segHTML('Setup', [['bar', 'Bar magnet'], ['unlike', 'Unlike poles'], ['like', 'Like poles'], ['earth', 'Earth']], 'bar')}<label class="chk"><input type="checkbox" id="mm-fil"> Show as iron filings</label></div>
+      <p class="note" id="mm-n">Drag the compass. Its red end is its N pole and it always lines up with the field: away from N, toward S.</p>`;
+    const cv = root.querySelector('canvas'), fil = root.querySelector('#mm-fil'); let mode = 'bar', comp = { x: 0.5, y: 0.13 }, poles = [], bodies = [], S = 1;
+    const setup = () => {
+      const H = 0.33, mk = (x0, x1, y, nLeft) => { bodies.push({ x0, x1, y, nLeft }); poles.push({ x: x0 + 0.02, y, s: nLeft ? 1 : -1 }, { x: x1 - 0.02, y, s: nLeft ? -1 : 1 }); };
+      poles = []; bodies = [];
+      if (mode === 'bar') { mk(0.35, 0.65, H, false); comp = { x: 0.5, y: 0.14 }; }
+      else if (mode === 'unlike') { mk(0.06, 0.36, H, false); mk(0.62, 0.92, H, false); comp = { x: 0.49, y: 0.25 }; }
+      else if (mode === 'like') { mk(0.06, 0.36, H, false); mk(0.62, 0.92, H, true); comp = { x: 0.49, y: 0.25 }; }
+      else { poles = [{ x: 0.5, y: H + 0.05, s: 1 }, { x: 0.5, y: H - 0.05, s: -1 }]; comp = { x: 0.5, y: 0.06 }; }
+      root.querySelector('#mm-n').textContent = mode === 'earth' ? 'Earth: the compass\'s N end points to geographic north, which is a magnetic SOUTH pole. Field lines come out near the geographic south and go in near the geographic north.' : mode === 'like' ? 'Like poles facing: the lines push apart, and the gap has a neutral point where the field cancels. Find it with the compass.' : mode === 'unlike' ? 'Unlike poles facing: the lines join across the gap, making a nearly uniform field between them.' : 'Drag the compass. Its red end is its N pole and it always lines up with the field: away from N, toward S.';
+    };
+    const field = (x, y) => { let bx = 0, by = 0; for (const p of poles) { const dx = x - p.x, dy = y - p.y, r2 = dx * dx + dy * dy + 1e-5, r = Math.sqrt(r2); bx += p.s * dx / (r2 * r); by += p.s * dy / (r2 * r); } return [bx, by]; };
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'); c.clearRect(0, 0, W, H); S = W;
+      const inside = (x, y) => x > -0.05 && x < W / S + 0.05 && y > -0.05 && y < H / S + 0.05;
+      const near = (x, y, s) => poles.find(p => p.s === s && Math.hypot(x - p.x, y - p.y) < 0.014);
+      if (fil.checked) {
+        c.strokeStyle = COLS.ink2; c.lineWidth = 1.3;
+        for (let i = 0; i < 900; i++) { const x = ((i * 0.6180339) % 1) * W / S, y = ((i * 0.7548776) % 1) * H / S; const [bx, by] = field(x, y), m = Math.hypot(bx, by); if (!m) continue; const L = 0.008; c.beginPath(); c.moveTo((x - bx / m * L) * S, (y - by / m * L) * S); c.lineTo((x + bx / m * L) * S, (y + by / m * L) * S); c.stroke(); }
+      } else {
+        c.strokeStyle = COLS.B; c.lineWidth = 1.7;
+        for (const p of poles) {
+          const n = mode === 'earth' ? 14 : 12;
+          for (let i = 0; i < n; i++) {
+            const a = (i + 0.5) / n * Math.PI * 2; let x = p.x + Math.cos(a) * 0.016, y = p.y + Math.sin(a) * 0.016; const pts = [[x, y]]; let end = null;
+            for (let k = 0; k < 900; k++) { let [bx, by] = field(x, y); let m = Math.hypot(bx, by); if (!m) break; const h = 0.004 * p.s; const mx = x + bx / m * h / 2, my = y + by / m * h / 2; [bx, by] = field(mx, my); m = Math.hypot(bx, by); x += bx / m * h; y += by / m * h; pts.push([x, y]); if (!inside(x, y)) break; end = near(x, y, -p.s); if (end) break; }
+            if (p.s < 0 && end) continue;
+            c.beginPath(); pts.forEach((q, j) => j ? c.lineTo(q[0] * S, q[1] * S) : c.moveTo(q[0] * S, q[1] * S)); c.stroke();
+            if (pts.length > 10) { const m = Math.floor(pts.length / 2), A = pts[m], B = pts[m + 1]; let dx = (B[0] - A[0]) * p.s, dy = (B[1] - A[1]) * p.s; const L = Math.hypot(dx, dy) || 1; dx /= L; dy /= L; const X = A[0] * S, Y = A[1] * S; c.fillStyle = COLS.B; c.beginPath(); c.moveTo(X + dx * 7, Y + dy * 7); c.lineTo(X - dx * 5 - dy * 4.5, Y - dy * 5 + dx * 4.5); c.lineTo(X - dx * 5 + dy * 4.5, Y - dy * 5 - dx * 4.5); c.closePath(); c.fill(); }
+          }
+        }
+      }
+      if (mode === 'earth') {
+        const cx = 0.5 * S, cy = 0.33 * S, R = 0.13 * S; c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2); c.fillStyle = alpha(COLS.v, 0.25); c.fill(); c.strokeStyle = COLS.ink; c.lineWidth = 2; c.stroke();
+        label(c, 'Geographic N', cx, cy - R - 10, COLS.ink, 12, 'center'); label(c, 'Geographic S', cx, cy + R + 12, COLS.ink, 12, 'center');
+        rrect(c, cx - 8, cy - 34, 16, 68, 4); c.fillStyle = COLS.red; c.fill(); rrect(c, cx - 8, cy - 34, 16, 34, 4); c.fillStyle = COLS.cup; c.fill();
+        label(c, 'S', cx, cy - 18, '#111', 12, 'center', 800); label(c, 'N', cx, cy + 18, '#fff', 12, 'center', 800);
+      }
+      for (const b of bodies) {
+        const x0 = b.x0 * S, x1 = b.x1 * S, y = b.y * S, h = 26, mid = (x0 + x1) / 2;
+        c.fillStyle = b.nLeft ? COLS.red : COLS.cup; c.fillRect(x0, y - h / 2, mid - x0, h); c.fillStyle = b.nLeft ? COLS.cup : COLS.red; c.fillRect(mid, y - h / 2, x1 - mid, h);
+        c.strokeStyle = '#111'; c.lineWidth = 1.5; c.strokeRect(x0, y - h / 2, x1 - x0, h);
+        label(c, b.nLeft ? 'N' : 'S', (x0 + mid) / 2, y + 1, b.nLeft ? '#fff' : '#111', 14, 'center', 800); label(c, b.nLeft ? 'S' : 'N', (mid + x1) / 2, y + 1, b.nLeft ? '#111' : '#fff', 14, 'center', 800);
+      }
+      const [bx, by] = field(comp.x, comp.y), X = comp.x * S, Y = comp.y * S;
+      c.beginPath(); c.arc(X, Y, 19, 0, Math.PI * 2); c.fillStyle = COLS.panel; c.fill(); c.strokeStyle = '#111'; c.lineWidth = 2; c.stroke();
+      needle(c, X, Y, Math.atan2(by, bx));
+    });
+    draggable(cv, (x, y) => Math.hypot(x - comp.x * S, y - comp.y * S) < 24 ? 1 : null, (h, x, y) => { comp = { x: Math.max(0.02, Math.min(cv.clientWidth / S - 0.02, x / S)), y: Math.max(0.02, Math.min(cv.clientHeight / S - 0.02, y / S)) }; redraw(); });
+    segOn(root.querySelector('.seg'), k => { mode = k; setup(); redraw(); }); fil.addEventListener('change', redraw);
+    setup(); redraw();
+  }
+}
+
+/* ---------- field around a wire / coil (M2) ---------- */
+{
+  const root = document.querySelector('[data-wire]'); if (root) {
+    root.innerHTML = `<div class="fig" style="height:320px"><canvas aria-label="Magnetic field around a current"></canvas></div>
+      <div class="ctrl">${segHTML('View', [['wire', 'Wire end-on'], ['coil', 'Coil']], 'wire')}${segHTML('Flow', [['conv', 'Conventional current'], ['elec', 'Electron flow']], 'conv')}<button class="btn sm" type="button" data-rev>Reverse the flow</button></div>
+      <p class="note" id="wr-n" aria-live="polite"></p>`;
+    const cv = root.querySelector('canvas'), note = root.querySelector('#wr-n'); let view = 'wire', flow = 'conv', dir = 1;
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'); c.clearRect(0, 0, W, H);
+      const conv = flow === 'conv' ? dir : -dir; // +1: conventional current out of page (wire) / clockwise-from-left? (coil)
+      if (view === 'wire') {
+        const cx = W / 2, cy = H / 2;
+        for (const R of [45, 85, 125]) { c.strokeStyle = alpha(COLS.B, R === 45 ? 1 : R === 85 ? 0.7 : 0.45); c.lineWidth = 2; c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2); c.stroke();
+          for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2 + Math.PI / 4, x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R, tx = -Math.sin(a) * -conv, ty = Math.cos(a) * -conv; c.fillStyle = COLS.B; c.beginPath(); c.moveTo(x + tx * 8, y + ty * 8); c.lineTo(x - tx * 5 - ty * 5, y - ty * 5 + tx * 5); c.lineTo(x - tx * 5 + ty * 5, y - ty * 5 - tx * 5); c.closePath(); c.fill(); } }
+        for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4, x = cx + Math.cos(a) * 105, y = cy + Math.sin(a) * 105; const ang = a + (conv > 0 ? -Math.PI / 2 : Math.PI / 2); c.beginPath(); c.arc(x, y, 14, 0, Math.PI * 2); c.fillStyle = COLS.panel; c.fill(); c.strokeStyle = '#111'; c.lineWidth = 1.2; c.stroke(); needle(c, x, y, ang, 11); }
+        c.beginPath(); c.arc(cx, cy, 16, 0, Math.PI * 2); c.fillStyle = COLS.tan; c.fill(); dotX(c, cx, cy, dir > 0, '#111', 10);
+        label(c, `⊙ = out of the page, ⊗ = into the page (${flow === 'conv' ? 'conventional current' : 'electron flow'})`, cx, H - 12, COLS.ink2, 11.5, 'center', 600);
+      } else {
+        const x0 = W * 0.22, x1 = W * 0.78, cy = H / 2, r = 70, n = 7;
+        c.strokeStyle = alpha(COLS.B, 0.9); c.lineWidth = 2;
+        const pointsRight = conv > 0;
+        for (const off of [-30, 0, 30]) { c.beginPath(); c.moveTo(x0 - 40, cy + off); c.lineTo(x1 + 40, cy + off); c.stroke(); arrow(c, pointsRight ? x1 - 30 : x0 + 30, cy + off, pointsRight ? x1 + 40 : x0 - 40, cy + off, COLS.B, 2); }
+        for (const s of [-1, 1]) { c.beginPath(); c.ellipse(W / 2, cy, (x1 - x0) / 2 + 70, r + 50, 0, s > 0 ? 0 : Math.PI, s > 0 ? Math.PI : 0); c.stroke(); }
+        for (let i = 0; i < n; i++) { const x = x0 + (x1 - x0) * i / (n - 1); c.strokeStyle = COLS.ink; c.lineWidth = 3; c.beginPath(); c.ellipse(x, cy, 10, r, 0, 0, Math.PI * 2); c.stroke(); arrow(c, x + 9, dir > 0 ? cy - 18 : cy + 18, x + 9, dir > 0 ? cy + 18 : cy - 18, COLS.v, 2.5); }
+        label(c, pointsRight ? 'S' : 'N', x0 - 58, cy - r - 14, COLS.ink, 16, 'center', 800); label(c, pointsRight ? 'N' : 'S', x1 + 58, cy - r - 14, COLS.ink, 16, 'center', 800);
+        label(c, `${flow === 'conv' ? 'Conventional current' : 'Electron flow'} goes ${dir > 0 ? 'down' : 'up'} the front of each loop`, W / 2, H - 14, COLS.v, 12, 'center');
+      }
+    });
+    function update() {
+      const conv = flow === 'conv' ? dir : -dir;
+      note.textContent = view === 'wire'
+        ? `${flow === 'conv' ? 'Conventional current' : 'Electron flow'} is ${dir > 0 ? 'out of' : 'into'} the page. ${flow === 'conv' ? 'Right hand' : 'Left hand'}: thumb ${dir > 0 ? 'toward you' : 'into the page'}, fingers curl ${conv > 0 ? 'counterclockwise' : 'clockwise'}. Every compass lines up along the circles.`
+        : `Curl your ${flow === 'conv' ? 'right' : 'left'} hand's fingers the way the ${flow === 'conv' ? 'current goes' : 'electrons go'} around the loops: your thumb points to the coil's north end, the ${conv > 0 ? 'right' : 'left'} end. Field lines run inside from S to N.`;
+      redraw();
+    }
+    const segs = root.querySelectorAll('.seg'); segOn(segs[0], k => { view = k; update(); }); segOn(segs[1], k => { flow = k; update(); });
+    root.querySelector('[data-rev]').addEventListener('click', () => { dir = -dir; update(); });
+    update();
+  }
+}
+
+/* ---------- hand-rule trainer (M3 + gym) ---------- */
+const DIRS = { up: [0, 1, 0], down: [0, -1, 0], right: [1, 0, 0], left: [-1, 0, 0], out: [0, 0, 1], into: [0, 0, -1] };
+const DNAME = { up: 'up the page', down: 'down the page', right: 'to the right', left: 'to the left', out: 'out of the page', into: 'into the page' };
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const keyOf = v => Object.keys(DIRS).find(k => DIRS[k].every((x, i) => Math.abs(x - v[i]) < 1e-9)) || null;
+class Trainer {
+  constructor(root, tag) {
+    this.tag = tag; this.streak = 0; this.tot = 0; this.right = 0;
+    root.innerHTML = `<div class="fig" style="height:250px"><canvas aria-label="Hand-rule problem diagram"></canvas></div><p class="qq" style="margin:12px 2px 8px" aria-live="polite"></p>
+      <div class="opts" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))"></div><div class="tr-out"></div>`;
+    this.root = root; this.cv = root.querySelector('canvas');
+    const { redraw } = setupCanvas(this.cv, (W, H) => this.draw(W, H)); this.redraw = redraw;
+    root.addEventListener('click', e => this.click(e));
+    this.make();
+  }
+  make() {
+    const ks = Object.keys(DIRS), pick = a => a[Math.floor(Math.random() * a.length)];
+    const who = pick([['proton', 1, 'A proton moves'], ['electron', -1, 'An electron moves'], ['current', 1, 'Conventional current flows'], ['eflow', -1, 'Electron flow goes'], ['alpha', 1, 'An alpha particle moves']]);
+    let v, B; do { v = pick(ks); B = pick(ks); } while (v === B || DIRS[v].every((x, i) => x === -DIRS[B][i]));
+    const par = Math.random() < 0.08 && who[0] !== 'current'; if (par) B = v;
+    const ask = par ? 'F' : pick(['F', 'F', 'F', 'B', 'v']);
+    const Fv = par ? null : cross(DIRS[v], DIRS[B]).map(x => x * who[1]);
+    const F = Fv ? keyOf(Fv) : null;
+    this.p = { who, v, B, F, ask, par };
+    const subj = who[2], vT = DNAME[v], BT = DNAME[B], FT = F ? DNAME[F] : '';
+    this.root.querySelector('.qq').textContent = ask === 'F' ? `${subj} ${vT} through a magnetic field pointing ${BT}. Which way is the magnetic force on it?`
+      : ask === 'B' ? `${subj} ${vT} and feels a magnetic force ${FT}. Which way does the magnetic field point? (The field is perpendicular to the motion.)`
+      : `${who[0] === 'current' || who[0] === 'eflow' ? 'A wire in a magnetic field pointing ' + BT + ' is pushed ' + FT + '. Which way is the ' + (who[0] === 'current' ? 'conventional current' : 'electron flow') + '?' : `A ${who[0] === 'alpha' ? 'alpha particle' : who[0]} in a magnetic field pointing ${BT} feels a force ${FT}. Which way is it moving? (Its motion is perpendicular to the field.)`}`;
+    const opts = Object.keys(DIRS).concat(ask === 'F' ? ['none'] : []);
+    this.root.querySelector('.opts').innerHTML = opts.map((k, i) => `<button class="opt" type="button" data-d="${k}"><span class="k">${i + 1}</span><span>${k === 'none' ? 'No force' : DNAME[k][0].toUpperCase() + DNAME[k].slice(1)}</span><span class="mk"></span></button>`).join('');
+    this.root.querySelector('.tr-out').innerHTML = ''; this.redraw();
+  }
+  answer() { const p = this.p; return p.ask === 'F' ? (p.par ? 'none' : p.F) : p.ask === 'B' ? p.B : p.v; }
+  click(e) {
+    if (e.target.closest('[data-more]')) { this.make(); this.root.querySelector('.opt').focus(); return; }
+    const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+    const p = this.p, ans = this.answer(), ok = b.dataset.d === ans; this.tot++; if (ok) { this.right++; this.streak++; } else this.streak = 0;
+    this.root.querySelectorAll('.opt').forEach(x => { x.disabled = true; if (x.dataset.d === ans) { x.classList.add('ok'); x.querySelector('.mk').innerHTML = '<svg class="i" aria-hidden="true"><use href="#i-check"/></svg>'; } else if (x === b) { x.classList.add('no'); x.querySelector('.mk').innerHTML = '<svg class="i" aria-hidden="true"><use href="#i-x"/></svg>'; } else x.classList.add('dim'); });
+    const neg = p.who[1] < 0, hand = neg ? 'left hand (or right hand, then reverse)' : 'right hand';
+    const why = p.par ? 'The motion is parallel to the field, so there is no magnetic force at all.' : `Use your ${hand}: fingers ${DNAME[p.B]} (field), thumb ${DNAME[p.v]} (${p.who[0] === 'current' || p.who[0] === 'eflow' ? 'current' : 'velocity'}), palm pushes ${DNAME[p.F]} (force).`;
+    try { if (window.IP) { if (this.tag === 'gym') { IP.S.tools.gym = 1; IP.save(); IP.paint(); } } } catch (err) {}
+    this.p.done = true; this.redraw();
+    this.root.querySelector('.tr-out').innerHTML = `<p class="why"><b>${ok ? 'Correct.' : 'Not quite.'}</b> ${why}</p><div class="qfoot"><span>${this.right} of ${this.tot} right${this.streak > 2 ? ` · ${this.streak} in a row` : ''}</span><button class="btn pri sm" type="button" data-more>Next setup</button></div>`;
+    this.root.querySelector('[data-more]').focus({ preventScroll: true });
+  }
+  draw(W, H) {
+    const c = this.cv.getContext('2d'); c.clearRect(0, 0, W, H); const p = this.p; if (!p) return;
+    const showB = p.ask !== 'B' || p.done, showV = p.ask !== 'v' || p.done, showF = (p.ask !== 'F' || p.done) && p.F;
+    if (showB) { const d = DIRS[p.B];
+      if (d[2]) { for (let x = 30; x < W; x += 46) for (let y = 24; y < H; y += 46) dotX(c, x, y, d[2] > 0, alpha(COLS.B, 0.75), 7); }
+      else for (let k = -2; k <= 2; k++) { const off = k * 44; if (d[0]) { const y = H / 2 + off, a = W * 0.12, b2 = W * 0.88; d[0] > 0 ? arrow(c, a, y, b2, y, alpha(COLS.B, 0.6), 2) : arrow(c, b2, y, a, y, alpha(COLS.B, 0.6), 2); } else { const x = W / 2 + off * 1.6, a = H * 0.88, b2 = H * 0.12; d[1] > 0 ? arrow(c, x, a, x, b2, alpha(COLS.B, 0.6), 2) : arrow(c, x, b2, x, a, alpha(COLS.B, 0.6), 2); } }
+      label(c, 'B', W - 16, 16, COLS.B, 14, 'right', 800); }
+    else label(c, 'B = ?', W - 16, 16, COLS.B, 14, 'right', 800);
+    const cx = W / 2, cy = H / 2, isWire = p.who[0] === 'current' || p.who[0] === 'eflow';
+    const vec = (k, col, txt, Lp = 64) => { const d = DIRS[k]; if (d[2]) { dotX(c, cx + (txt === 'F' ? 46 : -46), cy - 34, d[2] > 0, col, 11); label(c, txt, cx + (txt === 'F' ? 46 : -46), cy - 56, col, 13, 'center', 800); } else { arrow(c, cx, cy, cx + d[0] * Lp, cy - d[1] * Lp, col, 4.5); label(c, txt, cx + d[0] * (Lp + 14), cy - d[1] * (Lp + 14), col, 14, 'center', 800); } };
+    c.beginPath(); c.arc(cx, cy, 15, 0, Math.PI * 2); c.fillStyle = isWire ? COLS.tan : p.who[1] > 0 ? COLS.red : COLS.v; c.fill(); c.strokeStyle = '#111'; c.lineWidth = 1.5; c.stroke();
+    label(c, isWire ? 'wire' : p.who[1] > 0 ? '+' : '−', cx, cy + 1, '#111', isWire ? 10 : 16, 'center', 800);
+    if (showV) vec(p.v, COLS.v, isWire ? 'I' : 'v'); else label(c, (isWire ? 'I' : 'v') + ' = ?', 16, 16, COLS.v, 14, 'left', 800);
+    if (showF) vec(p.F, COLS.F, 'F', 54); else if (p.ask === 'F' && !p.done) label(c, 'F = ?', 16, H - 16, COLS.F, 14, 'left', 800);
+  }
+}
+document.querySelectorAll('[data-trainer]').forEach(r => new Trainer(r, r.dataset.trainer));
+
+/* ---------- particle orbit (M4) ---------- */
+{
+  const root = document.querySelector('[data-orbit]'); if (root) {
+    root.innerHTML = `<div class="fig" style="height:320px"><canvas aria-label="A charged particle curving in a magnetic field pointing into the page"></canvas></div>
+      <div class="ctrl">${segHTML('Particle', [['p', 'Proton'], ['e', 'Electron'], ['a', 'Alpha']], 'p')}${ctrlHTML('ob', 'Field B', 0, 100, 1, 0)}${ctrlHTML('ov', 'Speed', 0, 100, 1, 0)}</div>
+      <div class="readout" id="ob-r"></div><p class="note">The field points into the page (⊗) everywhere in the shaded region, which is 30 cm wide. Particles enter from the left, moving right.</p>`;
+    const cv = root.querySelector('canvas'), ib = root.querySelector('#ob'), iv = root.querySelector('#ov'); let part = 'p', t0 = performance.now(), raf;
+    const P = { p: [QE, MPR, 'proton'], e: [-QE, MEL, 'electron'], a: [2 * QE, 6.64e-27, 'alpha particle'] };
+    const vals = () => { const [q, m] = P[part], B = logMap(+ib.value / 100, 1e-4, 1), v = logMap(+iv.value / 100, 1e4, 1e7); return { q, m, B, v, r: m * v / (Math.abs(q) * B), F: Math.abs(q) * v * B, T: 2 * Math.PI * m / (Math.abs(q) * B) }; };
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'); c.clearRect(0, 0, W, H);
+      const s = vals(), x0 = 40, sc = (W - 60) / 0.30, y0 = H / 2;
+      c.fillStyle = alpha(COLS.B, 0.07); c.fillRect(x0, 0, W - x0, H);
+      for (let x = x0 + 20; x < W; x += 40) for (let y = 20; y < H; y += 40) dotX(c, x, y, false, alpha(COLS.B, 0.55), 6);
+      const rp = s.r * sc, up = s.q > 0 ? -1 : 1, cyc = y0 + up * rp; // centre of circle (canvas y)
+      c.strokeStyle = COLS.ink; c.lineWidth = 2.5; c.beginPath(); c.moveTo(4, y0); c.lineTo(x0, y0);
+      if (rp < 1) { c.stroke(); label(c, `radius ${fmt(s.r)} m: too small to see at this scale`, x0 + 10, y0 - 18, COLS.bad, 12); return; }
+      const cut = [];
+      for (let i = 0; i <= 240; i++) { const a = Math.PI * 2 * i / 240, x = x0 + rp * Math.sin(a), y = cyc - up * rp * Math.cos(a); if (x < x0 - 0.5 && i > 2) break; if (y < 0 || y > H || x > W) { cut.push(i); break; } c.lineTo(x, y); }
+      c.stroke();
+      const tt = REDUCE ? 0.25 : ((performance.now() - t0) / 1000) % 3 / 3, a = Math.PI * tt, px = x0 + rp * Math.sin(a), py = cyc - up * rp * Math.cos(a);
+      if (py > 0 && py < H && px < W) { const dx = x0 - px, dy = cyc - py, L = Math.hypot(dx, dy) || 1; arrow(c, px, py, px + dx / L * 40, py + dy / L * 40, COLS.F, 3.5); label(c, 'F', px + dx / L * 54, py + dy / L * 54, COLS.F, 13, 'center', 800); chargeMark(c, px, py, s.q); }
+    });
+    function chargeMark(c, x, y, q) { c.beginPath(); c.arc(x, y, 8, 0, Math.PI * 2); c.fillStyle = q > 0 ? COLS.red : COLS.v; c.fill(); c.strokeStyle = '#111'; c.lineWidth = 1.2; c.stroke(); }
+    function update() {
+      const s = vals();
+      root.querySelector('#ob-o').textContent = `${fmt(s.B)} T`; root.querySelector('#ov-o').textContent = `${fmt(s.v)} m/s`;
+      root.querySelector('#ob-r').innerHTML = `<div>Force qvB<b>${fmt(s.F)} N</b></div><div>Radius r = mv/qB<b>${fmt(s.r)} m</b></div><div>Curves<b>${s.q > 0 ? 'up (counterclockwise)' : 'down (clockwise)'}</b></div><div>Time for one loop<b>${fmt(s.T)} s</b></div>`;
+      redraw();
+    }
+    segOn(root.querySelector('.seg'), k => { part = k; if (k === 'e') { ib.value = Math.round(logInv(1e-3, 1e-4, 1) * 100); iv.value = Math.round(logInv(2e6, 1e4, 1e7) * 100); } else { ib.value = Math.round(logInv(0.5, 1e-4, 1) * 100); iv.value = Math.round(logInv(2e6, 1e4, 1e7) * 100); } update(); });
+    [ib, iv].forEach(i => i.addEventListener('input', update));
+    ib.value = Math.round(logInv(0.5, 1e-4, 1) * 100); iv.value = Math.round(logInv(2e6, 1e4, 1e7) * 100); update();
+    const loop = () => { redraw(); raf = requestAnimationFrame(loop); };
+    new IntersectionObserver(es => { cancelAnimationFrame(raf); if (es[0].isIntersecting && !REDUCE) loop(); }).observe(cv);
+  }
+}
+
+/* ---------- velocity selector + mass spectrometer (M5) ---------- */
+{
+  const root = document.querySelector('[data-spec]'); if (root) {
+    root.innerHTML = `<div class="fig" style="height:330px"><canvas aria-label="Velocity selector followed by a mass spectrometer separating carbon isotopes"></canvas></div>
+      <div class="ctrl">${ctrlHTML('se', 'Selector E', 5, 60, 1, 30)}${ctrlHTML('sb', 'Selector B', 0.05, 0.50, 0.01, 0.15)}${ctrlHTML('s2', 'Spectrometer B', 0.10, 0.60, 0.01, 0.15)}</div>
+      <div class="readout" id="sp-r"></div><p class="note">Singly charged carbon-12, -13 and -14 ions. In the selector, faster ions (dashed) bend up, slower ones (dotted) bend down; only v = E/B gets through the slit.</p>`;
+    const cv = root.querySelector('canvas'), ie = root.querySelector('#se'), ib = root.querySelector('#sb'), i2 = root.querySelector('#s2');
+    const ISO = [[12, 1.99e-26], [13, 2.16e-26], [14, 2.33e-26]];
+    const vals = () => { const E = +ie.value * 1e3, B = +ib.value, B2 = +i2.value, v = E / B; return { E, B, B2, v, r: ISO.map(([, m]) => m * v / (QE * B2)) }; };
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'); c.clearRect(0, 0, W, H);
+      const s = vals(), selL = 20, selR = W * 0.36, yb = H - 62, slitX = selR + 8;
+      c.fillStyle = COLS.pos; c.fillRect(selL, yb - 52, selR - selL, 6); c.fillStyle = COLS.neg; c.fillRect(selL, yb + 22, selR - selL, 6);
+      for (let x = selL + 16; x < selR; x += 30) dotX(c, x, yb - 14, false, alpha(COLS.B, 0.5), 5);
+      label(c, 'selector: E ↓, B ⊗', (selL + selR) / 2, yb + 42, COLS.ink2, 11.5, 'center', 600);
+      c.fillStyle = COLS.ink; c.fillRect(slitX, yb - 60, 4, 54); c.fillRect(slitX, yb + 6, 4, 32);
+      [[1.25, [7, 5]], [0.8, [2, 4]]].forEach(([f, dash]) => { c.save(); c.setLineDash(dash); c.strokeStyle = COLS.ink2; c.lineWidth = 2; c.beginPath(); c.moveTo(selL, yb); for (let x = 0; x <= selR - selL; x += 4) { const u = x / (selR - selL); c.lineTo(selL + x, yb - (f > 1 ? 1 : -1) * 22 * u * u); } c.stroke(); c.restore(); });
+      c.strokeStyle = COLS.ink; c.lineWidth = 2.5; c.beginPath(); c.moveTo(selL, yb); c.lineTo(slitX + 8, yb); c.stroke();
+      c.fillStyle = alpha(COLS.B, 0.06); c.fillRect(slitX + 4, 0, W - slitX - 4, H); for (let x = slitX + 30; x < W; x += 40) for (let y = 20; y < H - 40; y += 40) dotX(c, x, y, false, alpha(COLS.B, 0.4), 5);
+      const rmax = Math.max(...s.r), sc = Math.min((yb - 14) / (2 * rmax), (W - slitX - 30) / rmax), cols = [COLS.p, COLS.F, COLS.v];
+      s.r.forEach((r, i) => { const R = r * sc, cx = slitX + 6, cy = yb - R; c.strokeStyle = cols[i]; c.lineWidth = 2.5; c.beginPath(); c.arc(cx, cy, R, Math.PI / 2, -Math.PI / 2, true); c.stroke(); label(c, `C-${ISO[i][0]}`, cx - 12, yb - 2 * R, cols[i], 12, 'right', 700); c.fillStyle = cols[i]; c.fillRect(cx - 8, yb - 2 * R - 2, 10, 4); });
+      c.fillStyle = COLS.ink; c.fillRect(slitX, 6, 4, yb - 66); label(c, 'detector', slitX - 6, (yb - 60) * 0.62, COLS.ink2, 11, 'right', 600);
+    });
+    function update() {
+      const s = vals();
+      root.querySelector('#se-o').textContent = `${fmt(s.E)} V/m`; root.querySelector('#sb-o').textContent = `${s.B.toFixed(2)} T`; root.querySelector('#s2-o').textContent = `${s.B2.toFixed(2)} T`;
+      root.querySelector('#sp-r').innerHTML = `<div>Selected speed E/B<b>${fmt(s.v)} m/s</b></div>${s.r.map((r, i) => `<div>C-${ISO[i][0]} radius<b>${fmt(r * 100)} cm</b></div>`).join('')}`;
+      redraw();
+    }
+    [ie, ib, i2].forEach(i => i.addEventListener('input', update)); update();
+  }
+}
+
+/* ---------- wire in a field (M6) ---------- */
+{
+  const root = document.querySelector('[data-motor]'); if (root) {
+    root.innerHTML = `<div class="fig" style="height:290px"><canvas aria-label="A current-carrying wire, seen end-on, between magnet poles"></canvas></div>
+      <div class="ctrl">${ctrlHTML('wi', 'Current', -5, 5, 0.1, 2)}${ctrlHTML('wb', 'Field B', 0, 0.5, 0.01, 0.3)}${ctrlHTML('wl', 'Length in field', 0.1, 1, 0.05, 0.5)}<label class="chk"><input type="checkbox" id="wg"> Include the wire's weight (20 g)</label></div>
+      <div class="readout" id="wm-r"></div><p class="note" id="wm-n"></p>`;
+    const cv = root.querySelector('canvas'), ii = root.querySelector('#wi'), ib = root.querySelector('#wb'), il = root.querySelector('#wl'), ig = root.querySelector('#wg');
+    const vals = () => { const I = +ii.value, B = +ib.value, l = +il.value, F = I * l * B, mg = ig.checked ? 0.020 * GRAV : 0; return { I, B, l, F, mg, net: F - mg }; };
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'); c.clearRect(0, 0, W, H); const s = vals(), cx = W / 2, cy = H / 2;
+      rrect(c, 10, cy - 70, 70, 140, 8); c.fillStyle = COLS.red; c.fill(); label(c, 'N', 45, cy, '#fff', 22, 'center', 800);
+      rrect(c, W - 80, cy - 70, 70, 140, 8); c.fillStyle = COLS.cup; c.fill(); label(c, 'S', W - 45, cy, '#111', 22, 'center', 800);
+      if (s.B > 0) for (const off of [-50, -25, 25, 50]) arrow(c, 90, cy + off, W - 90, cy + off, alpha(COLS.B, 0.25 + s.B), 2);
+      c.beginPath(); c.arc(cx, cy, 18, 0, Math.PI * 2); c.fillStyle = COLS.tan; c.fill(); c.strokeStyle = '#111'; c.lineWidth = 2; c.stroke();
+      if (s.I) dotX(c, cx, cy, s.I > 0, '#111', 11);
+      const sc = 200;
+      if (Math.abs(s.F) > 1e-6) { arrow(c, cx + 26, cy, cx + 26, cy - Math.max(-115, Math.min(115, s.F * sc)), COLS.F, 4.5); label(c, 'IlB', cx + 44, cy - Math.max(-115, Math.min(115, s.F * sc)) / 2, COLS.F, 13); }
+      if (s.mg) { arrow(c, cx - 26, cy, cx - 26, cy + s.mg * sc, COLS.ink2, 4.5); label(c, 'mg', cx - 46, cy + s.mg * sc / 2, COLS.ink2, 13, 'right'); }
+    });
+    function update() {
+      const s = vals();
+      root.querySelector('#wi-o').textContent = `${s.I.toFixed(1)} A`; root.querySelector('#wb-o').textContent = `${s.B.toFixed(2)} T`; root.querySelector('#wl-o').textContent = `${s.l.toFixed(2)} m`;
+      root.querySelector('#wm-r').innerHTML = `<div>Magnetic force IlB<b>${fmt(Math.abs(s.F))} N ${s.F > 0 ? 'up' : s.F < 0 ? 'down' : ''}</b></div>${s.mg ? `<div>Weight<b>${fmt(s.mg)} N down</b></div><div>Net force<b>${Math.abs(s.net) < 0.02 * s.mg ? 'about 0 (balanced)' : fmt(Math.abs(s.net)) + ' N ' + (s.net > 0 ? 'up' : 'down')}</b></div>` : ''}`;
+      root.querySelector('#wm-n').textContent = `Field points right (N to S). Conventional current ${s.I > 0 ? 'out of the page (⊙)' : s.I < 0 ? 'into the page (⊗)' : 'is off'}${s.I ? `: right hand, fingers right, thumb ${s.I > 0 ? 'toward you' : 'into the page'}, palm pushes ${s.I > 0 ? 'up' : 'down'}.` : '.'}${s.mg && Math.abs(s.net) < 0.02 * s.mg ? ' The wire floats: IlB = mg.' : s.mg ? ' Adjust the current until the wire floats.' : ''}`;
+      redraw();
+    }
+    [ii, ib, il, ig].forEach(i => i.addEventListener('input', update)); update();
+  }
+}
+
+/* ---------- induction lab (M7) ---------- */
+{
+  const root = document.querySelector('[data-induct]'); if (root) {
+    root.innerHTML = `<div class="fig" style="height:290px"><canvas aria-label="A magnet moving near a coil connected to a meter"></canvas></div>
+      <div class="ctrl">${segHTML('Pole facing the coil', [['N', 'N pole faces coil'], ['S', 'S pole faces coil']], 'N')}<button class="btn sm" type="button" data-go="1">Push in</button><button class="btn sm" type="button" data-go="-1">Pull out</button>${ctrlHTML('is', 'Speed', 0.5, 3, 0.1, 1.5)}</div>
+      <p class="note" id="in-n" aria-live="polite">Drag the magnet, or use Push in and Pull out. The meter only moves while something is changing.</p>`;
+    const cv = root.querySelector('canvas'), note = root.querySelector('#in-n'), isp = root.querySelector('#is');
+    let pole = 'N', x = 0.15, vx = 0, last = performance.now(), anim = null, raf, cur = 0, lastX = x, geo;
+    const flux = d => 1 / (1 + (d / 0.12) ** 2) ** 1.5; // relative flux vs gap
+    const coilL = 0.62;
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'); c.clearRect(0, 0, W, H); const cy = H * 0.42, L = W * 0.26, mx = x * W; geo = { W, cy, L };
+      const near = pole === 'N', mxr = mx + L / 2;
+      rrect(c, mxr - L, cy - 20, L / 2, 40, 6); c.fillStyle = near ? COLS.cup : COLS.red; c.fill(); rrect(c, mxr - L / 2, cy - 20, L / 2, 40, 6); c.fillStyle = near ? COLS.red : COLS.cup; c.fill();
+      c.strokeStyle = '#111'; c.lineWidth = 1.5; c.strokeRect(mxr - L, cy - 20, L, 40);
+      label(c, near ? 'S' : 'N', mxr - 3 * L / 4, cy, near ? '#111' : '#fff', 16, 'center', 800); label(c, near ? 'N' : 'S', mxr - L / 4, cy, near ? '#fff' : '#111', 16, 'center', 800);
+      const c0 = coilL * W, c1 = W - 30;
+      for (let i = 0; i < 8; i++) { const xx = c0 + (c1 - c0) * i / 7; c.strokeStyle = COLS.ink; c.lineWidth = 3; c.beginPath(); c.ellipse(xx, cy, 8, 44, 0, 0, Math.PI * 2); c.stroke(); }
+      if (Math.abs(cur) > 0.03) {
+        const coilNear = cur > 0 ? pole : (pole === 'N' ? 'S' : 'N');
+        label(c, coilNear, c0 - 16, cy - 56, COLS.F, 18, 'center', 800); label(c, coilNear === 'N' ? 'S' : 'N', c1 + 2, cy - 56, COLS.F, 18, 'center', 800);
+        for (let i = 0; i < 8; i += 2) { const xx = c0 + (c1 - c0) * i / 7; const up = (coilNear === 'N') ? 1 : -1; arrow(c, xx + 7, cy + up * 14, xx + 7, cy - up * 14, COLS.v, 2.5); }
+      }
+      const gx = (c0 + c1) / 2, gy = H - 34;
+      c.strokeStyle = COLS.ink2; c.lineWidth = 2; c.beginPath(); c.moveTo(c0, cy + 44); c.lineTo(c0, gy); c.lineTo(gx - 30, gy); c.moveTo(c1, cy + 44); c.lineTo(c1, gy); c.lineTo(gx + 30, gy); c.stroke();
+      c.beginPath(); c.arc(gx, gy, 30, Math.PI, 0); c.fillStyle = COLS.panel; c.fill(); c.strokeStyle = '#111'; c.stroke(); c.beginPath(); c.moveTo(gx - 30, gy); c.lineTo(gx + 30, gy); c.stroke();
+      const ang = -Math.PI / 2 + Math.max(-1.2, Math.min(1.2, cur * 1.2)); c.strokeStyle = COLS.red; c.lineWidth = 2.5; c.beginPath(); c.moveTo(gx, gy); c.lineTo(gx + Math.cos(ang) * 26, gy + Math.sin(ang) * 26); c.stroke();
+      label(c, 'meter', gx, gy + 14, COLS.ink2, 11, 'center', 600);
+    });
+    const coilGap = () => Math.max(0, coilL - (x + 0.13)); // gap between magnet's near face and coil (fraction of width)
+    function step(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      if (anim) { x += anim * +isp.value * 0.12 * dt; if (x > coilL - 0.16 || x < 0.08) { x = Math.max(0.08, Math.min(coilL - 0.16, x)); anim = null; } }
+      const dphi = (flux(coilGap()) - flux(Math.max(0, coilL - (lastX + 0.13)))) / (dt || 1); lastX = x;
+      const target = dphi * 0.6; cur += (target - cur) * Math.min(1, dt * 12);
+      if (!anim && Math.abs(cur) < 0.002) cur = 0;
+      describe(); redraw();
+      raf = requestAnimationFrame(step);
+    }
+    function describe() {
+      if (Math.abs(cur) < 0.03) { note.textContent = 'Nothing is changing, so there is no induced current: the meter reads zero.'; return; }
+      const approaching = cur > 0, near = approaching ? pole : (pole === 'N' ? 'S' : 'N');
+      note.textContent = `The magnet's ${pole} pole is ${approaching ? 'approaching' : 'moving away'}. The induced current makes the coil's near end a ${near} pole, which ${approaching ? 'repels the magnet: the coil pushes back' : 'attracts the magnet: the coil pulls back'}. That's Lenz's law: the induced current opposes the change.`;
+    }
+    draggable(cv, (px, py) => geo && px > x * geo.W - 10 && px < x * geo.W + geo.L + 10 && Math.abs(py - geo.cy) < 30 ? { dx: px - x * geo.W } : null, (h, px) => { anim = null; x = Math.max(0.03, Math.min(coilL - 0.16, (px - h.dx) / geo.W)); });
+    segOn(root.querySelector('.seg'), k => { pole = k; });
+    root.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { anim = +b.dataset.go; }));
+    isp.addEventListener('input', () => root.querySelector('#is-o').textContent = `${(+isp.value).toFixed(1)}×`); root.querySelector('#is-o').textContent = `${(+isp.value).toFixed(1)}×`;
+    new IntersectionObserver(es => { cancelAnimationFrame(raf); if (es[0].isIntersecting) { last = performance.now(); raf = requestAnimationFrame(step); } }).observe(cv);
+    redraw();
+  }
+}
+
+</script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const icon = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const TNAME = TOPICS;
+
+/* storage (optional) */
+const KEY = 'instantprep-' + GUIDE + '-v1';
+let S = { v: {}, qc: {}, test: null, tools: {} };
+try { const r = localStorage.getItem(KEY); if (r) S = Object.assign(S, JSON.parse(r)); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+function paint() {
+  for (const a of $$('.plan a[data-t]')) {
+    const t = a.dataset.t, d = $('.dot', a), sc = $('.sc', a);
+    const done = S.qc[t] || S.tools[t];
+    d.className = 'dot' + (done ? ' d' : S.v[t] ? ' v' : '') + (S.qc[t] && S.qc[t][0] === S.qc[t][1] ? ' p' : '');
+    if (sc) sc.textContent = S.qc[t] ? `${S.qc[t][0]}/${S.qc[t][1]}` : t === 'test' && S.test != null ? `${S.test}%` : '';
+  }
+  const tb = $('#testBest'); if (tb) tb.textContent = S.test != null ? `Best so far: ${S.test}%` : '';
+}
+
+/* notes get icons */
+$$('.trap>b:first-child').forEach(b => b.insertAdjacentHTML('afterbegin', icon('warn')));
+
+/* recall mode */
+const covers = $$('.cv'); let recall = false;
+function setRecall(on) {
+  recall = on; document.body.classList.toggle('recall', on);
+  $$('[data-recall]').forEach(b => b.setAttribute('aria-pressed', on));
+  covers.forEach(c => { c.classList.remove('shown'); if (on) { c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-label', 'Covered answer. Press to uncover.'); } else { c.removeAttribute('tabindex'); c.removeAttribute('role'); c.removeAttribute('aria-label'); } });
+}
+const uncover = c => { c.classList.add('shown'); c.removeAttribute('tabindex'); c.removeAttribute('role'); c.removeAttribute('aria-label'); };
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-recall]')) return setRecall(!recall);
+  if (recall) { const c = e.target.closest('.cv:not(.shown)'); if (c) { e.preventDefault(); uncover(c); } }
+});
+document.addEventListener('keydown', e => { if (!recall) return; const c = e.target.closest && e.target.closest('.cv:not(.shown)'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); uncover(c); } });
+
+/* drawer */
+const rail = $('#rail'), scrim = $('#scrim'), mb = $('#menuBtn');
+const drawer = on => { rail.classList.toggle('open', on); scrim.classList.toggle('on', on); mb.setAttribute('aria-expanded', on); };
+mb.addEventListener('click', () => drawer(!rail.classList.contains('open')));
+scrim.addEventListener('click', () => drawer(false));
+rail.addEventListener('click', e => { if (e.target.closest('a') && matchMedia('(max-width:900px)').matches) drawer(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && rail.classList.contains('open')) { drawer(false); mb.focus(); } });
+
+/* where am I */
+const secs = $$('[data-t]').filter(x => x.matches('section'));
+const io = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting) {
+    const t = e.target.dataset.t;
+    if (!S.v[t]) { S.v[t] = 1; save(); paint(); }
+    $$('.plan a').forEach(a => a.setAttribute('aria-current', a.dataset.t === t));
+  }
+}, { rootMargin: '-40% 0px -55% 0px' });
+secs.forEach(s => io.observe(s));
+
+/* worked examples, one step at a time */
+for (const w of $$('.work')) {
+  const steps = $$('ol li', w); let n = 0;
+  steps.forEach(li => li.hidden = true);
+  const sb = $('[data-step]', w), ab = $('[data-all]', w);
+  const show = k => { n = k; steps.forEach((li, i) => li.hidden = i >= n); w.classList.toggle('done', n >= steps.length); sb.textContent = n >= steps.length ? 'Hide steps' : n ? 'Next step' : 'Show first step'; ab.hidden = n >= steps.length; };
+  sb.addEventListener('click', () => { show(n >= steps.length ? 0 : n + 1); if (n) steps[n - 1].setAttribute('tabindex', '-1'), steps[n - 1].focus({ preventScroll: true }); });
+  ab.addEventListener('click', () => show(steps.length));
+  show(0);
+}
+
+/* search */
+const idx = [];
+let k = 0;
+for (const s of secs) {
+  const h = $('h2', s); if (!h) continue;
+  const tag = TOPICS[s.dataset.t] ? `Topic ${s.dataset.t}` : 'Study hall';
+  idx.push({ t: h.textContent, s: tag, id: s.id, b: s.textContent });
+  for (const el of $$('.bite, .work, .trap, .tip, .fix, tbody tr', s)) {
+    const title = $('b, h4, th', el); if (!title) continue;
+    if (!el.id) el.id = 'x' + (++k);
+    idx.push({ t: title.textContent.replace(/^Worked/, '').trim(), s: `${tag} · ${h.textContent}`, id: el.id, b: el.textContent });
+  }
+}
+const qi = $('#q'), res = $('#results');
+qi.addEventListener('input', () => {
+  const q = qi.value.trim().toLowerCase();
+  if (q.length < 2) { res.innerHTML = ''; return; }
+  const hits = idx.map(x => ({ x, s: x.t.toLowerCase().includes(q) ? 2 : x.b.toLowerCase().includes(q) ? 1 : 0 })).filter(o => o.s).sort((a, b) => b.s - a.s).slice(0, 8);
+  res.innerHTML = hits.length ? hits.map(({ x }) => `<li><a href="#${x.id}" data-j="${x.id}">${esc(x.t)}<small>${esc(x.s)}</small></a></li>`).join('') : `<li class="none">Nothing found for "${esc(qi.value.trim())}".</li>`;
+});
+res.addEventListener('click', e => { const a = e.target.closest('[data-j]'); if (!a) return; const t = document.getElementById(a.dataset.j); if (t) setTimeout(() => { t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); }, 350); });
+
+/* question rendering shared by quick checks and the test */
+const isNR = q => !Array.isArray(q[2]);
+function qHTML(q, i) {
+  if (isNR(q)) return `<div class="q" data-i="${i}"><p class="qq" id="qq${i}-${uid}">${esc(q[1])}</p><form class="nr" data-nr><label class="sr" for="nr${i}-${uid}">Your answer</label><input id="nr${i}-${uid}" inputmode="decimal" autocomplete="off" placeholder="e.g. 4.32 or 4.32e3"><span class="u">${esc(q[2].u)}</span><button class="btn sm" type="submit">Check</button></form></div>`;
+  return `<div class="q" data-i="${i}"><p class="qq" id="qq${i}-${uid}">${esc(q[1])}</p><div class="opts" role="group" aria-labelledby="qq${i}-${uid}">${shuffle([0, 1, 2, 3]).map((o, n) => `<button class="opt" type="button" data-o="${o}"><span class="k">${'ABCD'[n]}</span><span>${esc(q[2][o])}</span><span class="mk"></span></button>`).join('')}</div></div>`;
+}
+let uid = 0;
+const parseNum = s => { s = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/[×x*]10\^?/i, 'e').replace(/−/g, '-'); return s === '' ? NaN : Number(s); };
+/* significant digits the student typed: 13 -> 2, 0.0114 -> 3, 1.1e-2 -> 2 */
+const sigFigs = s => { const m = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/−/g, '-').split(/[eE]|[×x*]10/)[0].replace(/^[-+]/, ''); const d = m.replace('.', '').replace(/^0+/, ''); return m.includes('.') ? d.length : d.replace(/0+$/, '').length || 1; };
+function grade(box, q, ans) {
+  let ok;
+  if (isNR(q)) {
+    const x = parseNum(ans), sf = sigFigs(ans), n = q[2].n;
+    ok = isFinite(x) && (Math.abs(x - n) <= Math.max(Math.abs(n) * 0.01, 1e-9) || (sf >= 2 && Math.abs(Number(n.toPrecision(sf)) - x) <= Math.abs(x) * 1e-9));
+    const f = $('form', box); f.classList.add(ok ? 'ok' : 'no'); $$('input,button', f).forEach(el => el.disabled = true);
+    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : `Not quite. The answer is ${fmt(q[2].n, 3)} ${esc(q[2].u)}.`}</b> ${esc(q[3])}</p>`);
+  } else {
+    ok = ans === 0;
+    $$('.opt', box).forEach(b => { b.disabled = true; const o = +b.dataset.o; if (o === 0) { b.classList.add('ok'); $('.mk', b).innerHTML = icon('check'); } else if (o === ans) { b.classList.add('no'); $('.mk', b).innerHTML = icon('x'); } else b.classList.add('dim'); });
+    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(q[3])}</p>`);
+  }
+  return ok;
+}
+function answerFrom(e, box) {
+  const b = e.target.closest('.opt'); if (b && !b.disabled) return +b.dataset.o;
+  return null;
+}
+
+/* quick checks */
+for (const host of $$('.qc')) {
+  const t = host.dataset.t, pool = Q.filter(q => q[0] === t);
+  const draw = () => {
+    uid++;
+    const mc = shuffle(pool.filter(q => !isNR(q))).slice(0, 3), nr = shuffle(pool.filter(isNR)).slice(0, 1);
+    const set = shuffle(mc.concat(nr)); let n = 0, right = 0;
+    host.innerHTML = `<div class="qbox"><div class="qhead"><h3>Quick check</h3><span>${set.length} questions from a pool of ${pool.length}</span></div>${set.map(qHTML).join('')}<div class="qfoot" aria-live="polite">Answer all ${set.length} to see your score.</div></div>`;
+    const done = () => {
+      if (++n < set.length) return;
+      const prev = S.qc[t]; if (!prev || right / set.length >= prev[0] / prev[1]) S.qc[t] = [right, set.length]; save(); paint();
+      $('.qfoot', host).innerHTML = `<span>You got ${right} of ${set.length}.</span><span>${right === set.length ? 'All right. On to the next topic.' : 'Reread the cards above with Recall mode on, then try a new set.'}</span><button class="btn sm" type="button" data-again>Try a new set</button>`;
+    };
+    host.onclick = e => {
+      if (e.target.closest('[data-again]')) { draw(); $('.opt, input', host).focus(); return; }
+      const o = answerFrom(e); if (o == null) return;
+      const box = e.target.closest('.q'); if (grade(box, set[+box.dataset.i], o)) right++; done();
+    };
+    host.onsubmit = e => { e.preventDefault(); const box = e.target.closest('.q'); const inp = $('input', box); if (inp.disabled || !inp.value.trim()) return; if (grade(box, set[+box.dataset.i], inp.value)) right++; done(); };
+  };
+  draw();
+}
+
+/* practice test */
+{
+  const setup = $('#testSetup'), run = $('#testRun'); let len = 20, T = null;
+  $('#bankn').textContent = Q.length;
+  setup.addEventListener('click', e => { const c = e.target.closest('[data-len]'); if (c) { len = +c.dataset.len; $$('[data-len]', setup).forEach(x => x.setAttribute('aria-pressed', x === c)); } });
+  const start = list => { T = { list, i: 0, ans: [] }; run.hidden = false; show(); run.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  $('#testGo').addEventListener('click', () => {
+    const nr = shuffle(Q.filter(isNR)), mc = shuffle(Q.filter(q => !isNR(q)));
+    const nNR = Math.round(len * 0.28); start(shuffle(nr.slice(0, nNR).concat(mc.slice(0, len - nNR))));
+  });
+  function show() {
+    uid++;
+    const q = T.list[T.i];
+    run.innerHTML = `<div class="ebar"><span>Question ${T.i + 1} of ${T.list.length}</span><span>Topic ${q[0]} · ${TNAME[q[0]]}</span><span class="sp"></span><span>${isNR(q) ? 'Numerical response' : 'Multiple choice'}</span></div><div class="prog"><span style="width:${T.i / T.list.length * 100}%"></span></div>${qHTML(q, 0).replace('class="q"', 'class="q tq"')}<div class="qfoot" id="tnav"></div>`;
+    const f = $('.opt, input', run); if (f) f.focus({ preventScroll: true });
+  }
+  const after = ok => {
+    T.ans[T.i] = ok;
+    $('#tnav', run).innerHTML = `<button class="btn pri" type="button" data-next>${T.i === T.list.length - 1 ? 'See my results' : 'Next question'} ${icon('arrow')}</button>`;
+    $('[data-next]', run).focus({ preventScroll: true });
+  };
+  run.addEventListener('click', e => {
+    if (e.target.closest('[data-next]')) { if (++T.i < T.list.length) show(); else results(); return; }
+    if (e.target.closest('[data-retry]')) return start(shuffle(T.missed));
+    if (e.target.closest('[data-new]')) return $('#testGo').click();
+    const o = answerFrom(e); if (o == null || T.ans[T.i] != null) return;
+    T.pick = o; after(grade($('.q', run), T.list[T.i], o));
+  });
+  run.addEventListener('submit', e => { e.preventDefault(); const inp = $('input', run); if (inp.disabled || !inp.value.trim()) return; T.pick = inp.value; after(grade($('.q', run), T.list[T.i], inp.value)); });
+  function results() {
+    const n = T.list.length, r = T.ans.filter(Boolean).length, pct = Math.round(r / n * 100);
+    S.test = Math.max(S.test || 0, pct); S.tools.test = 1; save(); paint();
+    const by = {}; T.list.forEach((q, i) => { by[q[0]] = by[q[0]] || [0, 0]; by[q[0]][1]++; if (T.ans[i]) by[q[0]][0]++; });
+    const miss = T.list.filter((q, i) => !T.ans[i]); T.missed = miss;
+    run.innerHTML = `<div class="big">${r}<small> / ${n}</small></div><p style="font-weight:700;margin:10px 0 4px">${pct}%. ${pct >= 80 ? 'Strong. Review any misses and you are ready.' : pct >= 60 ? 'Getting there. Revisit the weakest topic below, then retry your misses.' : 'Go back to the topics with the shortest bars, use Recall mode, then try again.'}</p>
+      <div class="bars">${Object.keys(by).sort().map(t => `<div><span>${t} · ${TNAME[t]}</span><span class="tr"><span style="width:${by[t][0] / by[t][1] * 100}%"></span></span><b>${by[t][0]}/${by[t][1]}</b></div>`).join('')}</div>
+      <div class="btns">${miss.length ? '<button class="btn pri" type="button" data-retry>Retry the ones I missed</button>' : ''}<button class="btn" type="button" data-new>New test</button></div>
+      ${miss.length ? `<h3 style="margin:22px 0 10px;font-size:19px">Review (${miss.length})</h3><ol class="miss">${miss.map(q => `<li><p class="mq">${esc(q[1])}</p><p class="rt">${icon('check')} ${isNR(q) ? `${fmt(q[2].n, 3)} ${esc(q[2].u)}` : esc(q[2][0])}</p><p>${esc(q[3])}</p></li>`).join('')}</ol>` : ''}`;
+    run.scrollIntoView({ block: 'start' });
+  }
+}
+
+/* flashcards */
+{
+  const host = $('#fc'); let q = shuffle(FC), got = 0, flip = false;
+  function draw() {
+    if (!q.length) { S.tools.cards = 1; save(); paint(); host.innerHTML = `<div class="tip" style="max-width:760px"><b>Deck finished</b>Every card sorted into "Got it".<div class="btns" style="margin-top:10px"><button class="btn pri" type="button" data-re>Shuffle and go again</button></div></div>`; return; }
+    const c = q[0];
+    host.innerHTML = `<div class="card-wrap"><button class="card${flip ? ' flip' : ''}" type="button" aria-label="${flip ? 'Answer: ' + esc(c[1]) : 'Term: ' + esc(c[0]) + '. Press to flip.'}"><span class="face front"><span class="fg"><span>${esc(DECK)}</span><span>${q.length} left</span></span><strong>${esc(c[0])}</strong><span class="hint">Click or press Space to flip</span></span><span class="face back"><span class="fg"><span>${esc(c[0])}</span><span>${q.length} left</span></span><p>${esc(c[1])}</p></span></button></div>
+      <div class="fcbar"><button class="btn" type="button" data-ag>Again</button><button class="btn pri" type="button" data-got>Got it</button><span class="sp"></span><span class="note" style="margin:0">${got} got it · ${q.length} to go</span></div>`;
+  }
+  host.addEventListener('click', e => {
+    if (e.target.closest('[data-re]')) { q = shuffle(FC); got = 0; flip = false; draw(); return; }
+    if (e.target.closest('.card')) { flip = !flip; const c = $('.card', host); c.classList.toggle('flip', flip); c.setAttribute('aria-label', flip ? 'Answer: ' + q[0][1] : 'Term: ' + q[0][0] + '. Press to flip.'); return; }
+    if (e.target.closest('[data-got]')) { q.shift(); got++; flip = false; draw(); const c = $('.card', host); if (c) c.focus(); return; }
+    if (e.target.closest('[data-ag]')) { q.push(q.shift()); flip = false; draw(); $('.card', host).focus(); }
+  });
+  draw();
+}
+
+/* step sorter */
+if (typeof STEPS !== 'undefined' && document.getElementById('ord')) {
+  const host = $('#ord'); let order;
+  const fresh = () => { do order = shuffle(STEPS.map((_, i) => i)); while (order.every((v, i) => v === i)); draw(); };
+  const okAt = (i) => { const v = order[i]; if (v === i) return true; return SWAPS.some(([a, b]) => (i === a && v === b && order[b] === a) || (i === b && v === a && order[a] === b)); };
+  function draw(msg = '', marks = false) {
+    host.innerHTML = `<p class="msg" aria-live="polite">${msg}</p><ol class="olist">${order.map((v, i) => `<li class="orow${marks ? okAt(i) ? ' ok' : ' no' : ''}"><span class="pos">${i + 1}</span><span>${esc(STEPS[v])}</span><span class="mv"><button class="ib" type="button" data-up aria-label="Move earlier: ${esc(STEPS[v])}" ${i ? '' : 'disabled'}>${icon('up')}</button><button class="ib" type="button" data-dn aria-label="Move later: ${esc(STEPS[v])}" ${i < order.length - 1 ? '' : 'disabled'}>${icon('down')}</button></span></li>`).join('')}</ol>
+      <div class="btns"><button class="btn pri" type="button" data-chk>Check my order</button><button class="btn" type="button" data-sol>Show a correct order</button><button class="btn" type="button" data-new>Shuffle</button></div>`;
+  }
+  host.addEventListener('click', e => {
+    const row = e.target.closest('.orow'), i = row ? $$('.orow', host).indexOf(row) : -1;
+    if (e.target.closest('[data-up]') && i > 0) { [order[i - 1], order[i]] = [order[i], order[i - 1]]; draw(); $$('.orow', host)[i - 1].querySelector(i - 1 ? '[data-up]' : '[data-dn]').focus(); return; }
+    if (e.target.closest('[data-dn]') && i < order.length - 1) { [order[i + 1], order[i]] = [order[i], order[i + 1]]; draw(); $$('.orow', host)[i + 1].querySelector(i + 1 < order.length - 1 ? '[data-dn]' : '[data-up]').focus(); return; }
+    if (e.target.closest('[data-chk]')) { const n = order.filter((_, i) => okAt(i)).length; S.tools.order = 1; save(); paint(); draw(n === order.length ? 'That order works.' : `${n} of ${order.length} steps are in a working position. Red ones need to move.`, true); return; }
+    if (e.target.closest('[data-sol]')) { order = STEPS.map((_, i) => i); draw('One correct order. Choosing the direction and listing the values can swap, and so can the last two steps.', true); return; }
+    if (e.target.closest('[data-new]')) fresh();
+  });
+  fresh();
+}
+
+window.IP = { $, $$, esc, icon, shuffle, save, paint, get S() { return S; } };
+paint();
+}
+
+</script>
+<script>
+/* field-sorting drill: gravitational, electric or magnetic? */
+{
+const { $, $$, esc, icon, shuffle, save, paint } = IP; const S = IP.S;
+const box = $('#sortBox'); const NAME = { g: 'Gravitational', e: 'Electric', m: 'Magnetic' };
+const WHY = { g: 'Gravitational fields come from mass and only ever attract.', e: 'Electric fields come from charges, moving or not, and push positive charges along the field lines.', m: 'Magnetic fields come from moving charges and act on moving charges (sideways to the field) and on magnets and magnetic materials.' };
+let deck, i, right;
+function start() { deck = shuffle(SORT.slice()); i = 0; right = 0; show(); }
+function show() {
+  if (i >= deck.length) {
+    S.tools.sort = 1; save(); paint();
+    box.innerHTML = `<div class="tip" style="max-width:760px"><b>${right} of ${deck.length} sorted correctly</b>${right === deck.length ? 'A clean sweep: you can tell the three fields apart.' : 'Go round again and watch the ones that tripped you up.'}<div class="btns" style="margin-top:10px"><button class="btn pri" type="button" data-re>Shuffle and go again</button></div></div>`;
+    return;
+  }
+  const [txt] = deck[i];
+  box.innerHTML = `<p class="note" style="margin:0 2px 6px">Statement ${i + 1} of ${deck.length}</p><p class="qq">${esc(txt)}</p>
+    <div class="opts" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))">${['g', 'e', 'm'].map((k, n) => `<button class="opt" type="button" data-k="${k}"><span class="k">${n + 1}</span><span>${NAME[k]}</span><span class="mk"></span></button>`).join('')}</div><div class="so-out"></div>`;
+}
+box.addEventListener('click', e => {
+  if (e.target.closest('[data-re]')) { start(); $('.opt', box).focus(); return; }
+  if (e.target.closest('[data-more]')) { i++; show(); const f = $('.opt', box) || $('[data-re]', box); f && f.focus(); return; }
+  const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+  const ans = deck[i][1], ok = b.dataset.k === ans; if (ok) right++;
+  $$('.opt', box).forEach(x => { x.disabled = true; if (x.dataset.k === ans) { x.classList.add('ok'); $('.mk', x).innerHTML = icon('check'); } else if (x === b) { x.classList.add('no'); $('.mk', x).innerHTML = icon('x'); } else x.classList.add('dim'); });
+  $('.so-out', box).innerHTML = `<p class="why"><b>${ok ? 'Correct.' : `It's ${NAME[ans].toLowerCase()}.`}</b> ${WHY[ans]}</p><div class="qfoot"><span>${right} of ${i + 1} right</span><button class="btn pri sm" type="button" data-more>${i + 1 < deck.length ? 'Next statement' : 'See your score'}</button></div>`;
+  $('[data-more]', box).focus({ preventScroll: true });
+});
+start();
+}
+
+</script>
+</body>
+</html>
