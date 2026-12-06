@@ -22,6 +22,6 @@ Every page is a single self-contained HTML file. There is no build step and no s
 
 ## Content standard
 
-Guides are built only from the public Alberta programs of studies, information bulletins and public sources, listed at the bottom of each guide. No teacher notes, textbook pages or exam questions are used, and every practice question is original.
+Guides are built from the public Alberta programs of studies, information bulletins and public sources, listed at the bottom of each guide. No textbook pages or exam questions are used, and every practice question is original. Classroom material is used only with the teacher's permission, as a foundation for new questions: the Physics 30 magnetism hand-rule workshop adapts question types from a classroom worksheet, with permission.
 
 Progress (topic checks, test scores) is saved in each visitor's own browser and never leaves it.

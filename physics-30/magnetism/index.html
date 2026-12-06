@@ -347,6 +347,35 @@ footer p{margin:0 0 6px;max-width:80ch}
 .demo-in .fig{margin-bottom:0}
 .hero-lab .fig{border:0}
 .step-cap{font-weight:700;margin:10px 4px 0;min-height:48px}
+/* hand-rule workshop */
+.ws{margin-top:14px}
+.ws-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:760px){.ws-grid{grid-template-columns:1fr}}
+.ws-fig{background:var(--panel);border-radius:12px;padding:6px}
+.ws-fig svg{display:block;width:100%;height:auto}
+.ws-opts{grid-template-columns:1fr 1fr}
+.ws-wire{fill:var(--tan);stroke:#111;stroke-width:2.5}
+.ws-dot{fill:#111}
+.ws-x{stroke:#111;stroke-width:3;stroke-linecap:round}
+.ws-q{font:800 20px var(--sans);fill:#111;text-anchor:middle}
+.ws-s{font:700 13px var(--sans);fill:var(--ink2);text-anchor:middle}
+.ws-s.b{fill:var(--ink);font-size:14px}
+.ws-l{font:800 16px var(--sans);text-anchor:middle}
+.ws-pl{font:800 22px var(--sans);fill:var(--ink);text-anchor:middle}
+.ws-pl.n{fill:#fff}
+.ws-pole{fill:var(--cup);stroke:#111;stroke-width:2}
+.ws-pole.n{fill:var(--red)}
+.ws-loop{fill:none;stroke:var(--B);stroke-width:2.5}
+.ws-loop.dash{stroke:var(--rule);stroke-dasharray:6 6}
+.ws-a{stroke-linecap:round}
+.ws-rod{fill:var(--tan);stroke:var(--ink);stroke-width:2}
+.ws-pt{fill:var(--panel);stroke:var(--ink);stroke-width:2}
+.ws-comp{fill:var(--panel);stroke:var(--ink2);stroke-width:2}
+.ws-comp.on{fill:var(--tan);stroke:var(--ink);stroke-width:3}
+.ws-core{fill:var(--cup);stroke:var(--ink2);stroke-width:2}
+.ws-turn{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round}
+.ws-turn.lead{stroke-width:3}
+@media (max-width:520px){.ws-opts{grid-template-columns:1fr}}
 
 </style>
 </head>
@@ -395,6 +424,7 @@ footer p{margin:0 0 6px;max-width:80ch}
   <ol class="plan">
     <li class="hall"><a href="#test" data-t="test"><span class="n">T</span><span>Practice test</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
     <li class="hall"><a href="#gym" data-t="gym"><span class="n">G</span><span>Hand-rule gym</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#workshop" data-t="workshop"><span class="n">W</span><span>Hand-rule workshop</span><span class="st"><i class="dot"></i></span></a></li>
     <li class="hall"><a href="#sort" data-t="sort"><span class="n">S</span><span>Which field?</span><span class="st"><i class="dot"></i></span></a></li>
     <li class="hall"><a href="#cards" data-t="cards"><span class="n">F</span><span>Flashcards</span><span class="st"><i class="dot"></i></span></a></li>
     <li class="hall"><a href="#sheet" data-t="sheet"><span class="n">D</span><span>Data sheet</span><span class="st"><i class="dot"></i></span></a></li>
@@ -670,7 +700,7 @@ footer p{margin:0 0 6px;max-width:80ch}
 <!-- STUDY HALL -->
 <div class="hall-band" id="hall">
   <h2>Study hall</h2>
-  <p>Practise until the hand rules are automatic: a practice test, an endless hand-rule gym, a field-sorting drill and flashcards.</p>
+  <p>Practise until the hand rules are automatic: a practice test, an endless hand-rule gym, a diagram workshop, a field-sorting drill and flashcards.</p>
 </div>
 
 <section class="tool" id="test" data-t="test">
@@ -688,6 +718,12 @@ footer p{margin:0 0 6px;max-width:80ch}
   <h2>Hand-rule gym</h2>
   <p>A new setup every time: find the direction of the force, the field or the velocity. Keep a streak going.</p>
   <div class="cls"><div class="demo-in" data-trainer="gym"></div></div>
+</section>
+
+<section class="tool" id="workshop" data-t="workshop">
+  <h2>Hand-rule workshop</h2>
+  <p>Diagram practice in the style of classroom worksheets: fields around wires, compasses, coils and their poles, and wires pushed between magnet poles. Every diagram is generated fresh, so you can't run out. Unless a question says electron flow, the current is conventional: it flows from + to −.</p>
+  <div class="cls" id="wsBox"></div>
 </section>
 
 <section class="tool" id="sort" data-t="sort">
@@ -716,11 +752,12 @@ footer p{margin:0 0 6px;max-width:80ch}
     <li><a href="https://open.alberta.ca/publications/3949185">Alberta Education: Physics 20–30 Program of Studies</a> (Unit B outcomes)</li>
     <li><a href="https://www.alberta.ca/system/files/ecc-physics-30-info-bulletin.pdf">Alberta Education and Childcare: Physics 30 Information Bulletin 2026–2027</a> (hand rules, magnetic force balancing gravity, common errors)</li>
     <li><a href="https://www.alberta.ca/writing-diploma-exams">Alberta: Writing diploma exams</a> (where the Physics 30 data booklet is published)</li>
+    <li>Hand-rule workshop question types adapted, with the teacher's permission, from a Physics 30 classroom worksheet. The diagrams and questions here are newly generated, not copied.</li>
   </ul>
 </section>
 
 <footer>
-  <p><b>Instant Prep</b> · Physics 30, Unit B (outcome B3). Built from the public Alberta Physics 20–30 program of studies and the Physics 30 information bulletin. Not affiliated with or endorsed by Alberta Education.</p>
+  <p><b>Instant Prep</b> · Physics 30, Unit B (outcome B3). Built from the public Alberta Physics 20–30 program of studies and the Physics 30 information bulletin. Hand-rule workshop question types adapted with permission from a classroom worksheet. Not affiliated with or endorsed by Alberta Education.</p>
   <p>Your progress is saved only in this browser.</p>
 </footer>
 </main>
@@ -785,7 +822,19 @@ const Q = [
 ["M7","Lenz's law is a consequence of…",["conservation of energy","conservation of charge","Coulomb's law","Newton's first law"],"If the induced current helped the motion, energy would appear from nothing."],
 ["M7","Which change would NOT increase the current from a simple generator?",["Spinning the coil more slowly","Using a stronger magnet","Adding more turns to the coil","Spinning the coil faster"],"Slower motion means a slower change and a smaller induced current."],
 ["M7","A generator converts…",["mechanical energy into electrical energy","electrical energy into mechanical energy","heat into light","chemical energy into magnetic energy"],"A motor does the reverse."],
-["M7","A wire that is part of a closed circuit moves across a magnetic field. Why does an induced current flow?",["The charges in the wire move with it through the field, so each feels a qvB force along the wire","The wire becomes a magnet","Friction with the air charges the wire","The field adds electrons to the wire"],"This links the generator effect to the force on moving charges from topic M4."]
+["M7","A wire that is part of a closed circuit moves across a magnetic field. Why does an induced current flow?",["The charges in the wire move with it through the field, so each feels a qvB force along the wire","The wire becomes a magnet","Friction with the air charges the wire","The field adds electrons to the wire"],"This links the generator effect to the force on moving charges from topic M4."],
+/* worksheet-style hand-rule questions (types adapted with permission from a classroom worksheet; wording and setups are new) */
+["M2","A vertical wire carries conventional current up the page. At a point just to the right of the wire, the magnetic field points…",["into the page","out of the page","up the page","to the right"],"Right thumb up the page: your fingers go into the page on the right side of the wire and come out on the left."],
+["M2","Conventional current in a wire is out of the page. A compass placed directly below the wire points its north end…",["to the right","to the left","up the page","down the page"],"Thumb toward you: the field circles counterclockwise. Below the wire, counterclockwise motion is to the right, and the compass lines up with the field."],
+["M2","The magnetic field around a wire, drawn end-on, circles clockwise. How should the wire be marked?",["With an ✕: conventional current into the page","With a dot: conventional current out of the page","With a dot: electrons into the page","It cannot be told from the field"],"Curl your right fingers clockwise and your thumb points into the page."],
+["M2","A horizontal wire is connected with + on the left and − on the right. At a point just above the wire, the magnetic field points…",["out of the page","into the page","to the right","to the left"],"Conventional current flows from + to −, so to the right. Right thumb to the right: fingers come out of the page above the wire."],
+["M2","Electron flow in a wire is out of the page. Which way does the magnetic field circle, as seen from the front?",["Clockwise","Counterclockwise","It points straight out of the page","There is no field"],"Left hand for electron flow: thumb toward you, fingers curl clockwise. Conventional current would be into the page, which gives the same answer with the right hand."],
+["M2","You look at one end of a coil and see conventional current circulating counterclockwise. That end of the coil is…",["a north pole","a south pole","the centre of the field","neither pole: the field is zero there"],"Curl your right fingers counterclockwise: your thumb points toward you, out of the end you're looking at. The field leaves the coil there, so it is the N pole."],
+["M6","A wire sits between magnet poles with N on the left and S on the right. Conventional current in the wire is into the page. The magnetic force on the wire is…",["down the page","up the page","to the left","to the right"],"Field from N to S: to the right. Right hand: fingers right, thumb into the page, palm pushes down."],
+["M6","A magnet has its N pole above a wire and its S pole below. Conventional current in the wire is out of the page. The force on the wire is…",["to the right","to the left","up the page","down the page"],"The field points down (N to S). Fingers down, thumb toward you, palm pushes to the right."],
+["M6","A wire between poles (N on the right, S on the left) is pushed up the page. Which way is conventional current in the wire?",["Into the page","Out of the page","To the right","To the left"],"The field points left (N to S). Fingers left and palm pushing up: your thumb points into the page."],
+["M6","Conventional current in a wire is out of the page and the magnetic force on it is to the left. Where must the magnet's N pole be?",["Below the wire","Above the wire","To the left of the wire","To the right of the wire"],"Thumb toward you and palm pushing left: your fingers point up the page. The field runs from N to S, so N is below the wire."],
+["M6","Between poles with N on the left and S on the right, electron flow in a wire is out of the page. The force on the wire is…",["down the page","up the page","to the left","to the right"],"Left hand for electron flow: fingers right (field), thumb toward you, palm pushes down. Check: conventional current would be into the page, and the right hand gives the same answer."]
 ];
 
 const FC = [
@@ -1124,7 +1173,8 @@ document.querySelectorAll('[data-trainer]').forEach(r => new Trainer(r, r.datase
       [[1.25, [7, 5]], [0.8, [2, 4]]].forEach(([f, dash]) => { c.save(); c.setLineDash(dash); c.strokeStyle = COLS.ink2; c.lineWidth = 2; c.beginPath(); c.moveTo(selL, yb); for (let x = 0; x <= selR - selL; x += 4) { const u = x / (selR - selL); c.lineTo(selL + x, yb - (f > 1 ? 1 : -1) * 22 * u * u); } c.stroke(); c.restore(); });
       c.strokeStyle = COLS.ink; c.lineWidth = 2.5; c.beginPath(); c.moveTo(selL, yb); c.lineTo(slitX + 8, yb); c.stroke();
       c.fillStyle = alpha(COLS.B, 0.06); c.fillRect(slitX + 4, 0, W - slitX - 4, H); for (let x = slitX + 30; x < W; x += 40) for (let y = 20; y < H - 40; y += 40) dotX(c, x, y, false, alpha(COLS.B, 0.4), 5);
-      const rmax = Math.max(...s.r), sc = Math.min((yb - 14) / (2 * rmax), (W - slitX - 30) / rmax), cols = [COLS.p, COLS.F, COLS.v];
+      const rmax = Math.max(...s.r), sc = Math.max(0, Math.min((yb - 14) / (2 * rmax), (W - slitX - 30) / rmax)), cols = [COLS.p, COLS.F, COLS.v];
+      if (!sc) return;
       s.r.forEach((r, i) => { const R = r * sc, cx = slitX + 6, cy = yb - R; c.strokeStyle = cols[i]; c.lineWidth = 2.5; c.beginPath(); c.arc(cx, cy, R, Math.PI / 2, -Math.PI / 2, true); c.stroke(); label(c, `C-${ISO[i][0]}`, cx - 12, yb - 2 * R, cols[i], 12, 'right', 700); c.fillStyle = cols[i]; c.fillRect(cx - 8, yb - 2 * R - 2, 10, 4); });
       c.fillStyle = COLS.ink; c.fillRect(slitX, 6, 4, yb - 66); label(c, 'detector', slitX - 6, (yb - 60) * 0.62, COLS.ink2, 11, 'right', 600);
     });
@@ -1479,6 +1529,101 @@ box.addEventListener('click', e => {
   $('[data-more]', box).focus({ preventScroll: true });
 });
 start();
+}
+
+/* ---------- hand-rule workshop: generated diagram questions (types adapted, with permission, from a classroom worksheet) ---------- */
+{
+const { $, $$, esc, icon, shuffle, save, paint } = IP; const S = IP.S;
+const box = document.getElementById('wsBox');
+if (box) {
+  const V = { up: [0, 1, 0], down: [0, -1, 0], right: [1, 0, 0], left: [-1, 0, 0], out: [0, 0, 1], into: [0, 0, -1] };
+  const NM = { up: 'up the page', down: 'down the page', right: 'to the right', left: 'to the left', out: 'out of the page', into: 'into the page' };
+  const X = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const K = v => Object.keys(V).find(k => V[k].every((x, i) => x === v[i]));
+  const neg = k => K(V[k].map(x => -x));
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  let uid = 0;
+  const OPT = { up: 'Up the page', down: 'Down the page', left: 'To the left', right: 'To the right', out: 'Out of the page (dot)', into: 'Into the page (✕)', cw: 'Clockwise', ccw: 'Counterclockwise' };
+
+  /* drawing helpers (SVG, theme colours) */
+  const svg = (inner, h = 220) => { const id = 'wsm' + (++uid); return `<svg viewBox="0 0 320 ${h}" role="img" aria-label="Problem diagram"><defs>${['F', 'B', 'v', 'ink'].map(c => `<marker id="${id}${c}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--${c === 'ink' ? 'ink' : c})"/></marker>`).join('')}</defs>${inner.replace(/MK\(([a-zA-Z]+)\)/g, `url(#${id}$1)`)}</svg>`; };
+  const end = (x, y, k, r = 16, lab) => `<circle cx="${x}" cy="${y}" r="${r}" class="ws-wire"/>${k === 'out' ? `<circle cx="${x}" cy="${y}" r="${r * .3}" class="ws-dot"/>` : k === 'into' ? `<path d="M${x - r * .55} ${y - r * .55}L${x + r * .55} ${y + r * .55}M${x + r * .55} ${y - r * .55}L${x - r * .55} ${y + r * .55}" class="ws-x"/>` : `<text x="${x}" y="${y + 6}" class="ws-q">?</text>`}${lab ? `<text x="${x}" y="${y + r + 18}" class="ws-s">${lab}</text>` : ''}`;
+  const arr = (x1, y1, x2, y2, c = 'F', w = 4) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="ws-a" style="stroke:var(--${c});stroke-width:${w}" marker-end="MK(${c})"/>`;
+  const vec = (x, y, k, L, c, lab) => { const d = V[k]; return arr(x + d[0] * 24, y - d[1] * 24, x + d[0] * L, y - d[1] * L, c) + (lab ? `<text x="${x + d[0] * (L + 14)}" y="${y - d[1] * (L + 14) + 5}" class="ws-l" style="fill:var(--${c})">${lab}</text>` : ''); };
+  const circ = (x, y, r, cw) => { const a = [[-40, 1], [140, 1]]; return `<circle cx="${x}" cy="${y}" r="${r}" class="ws-loop"/>` + a.map(([deg]) => { const t = deg * Math.PI / 180, px = x + r * Math.cos(t), py = y + r * Math.sin(t), s = cw ? 1 : -1, tx = -Math.sin(t) * s, ty = Math.cos(t) * s; return `<path d="M${px - tx * 9 - ty * 7} ${py - ty * 9 + tx * 7}L${px + tx * 7} ${py + ty * 7}L${px - tx * 9 + ty * 7} ${py - ty * 9 - tx * 7}z" style="fill:var(--B)"/>`; }).join(''); };
+  /* magnet pole faces along an axis ('h': left/right faces, 'v': top/bottom faces); n = which side is N, or null for unknown */
+  const poles = (axis, n) => {
+    const face = (x, y, w, h, lab, side) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" class="ws-pole${lab === 'N' ? ' n' : ''}"/><text x="${x + w / 2}" y="${y + h / 2 + 7}" class="ws-pl${lab === 'N' ? ' n' : ''}">${lab}</text>`;
+    const L = n === null ? '?' : n === 'left' || n === 'up' ? 'N' : 'S', R = n === null ? '?' : L === 'N' ? 'S' : 'N';
+    return axis === 'h' ? face(18, 50, 58, 120, L) + face(244, 50, 58, 120, R) : face(90, 8, 140, 40, L) + face(90, 172, 140, 40, R);
+  };
+  const coil = (frontDown, nSide) => {
+    const loops = [0, 1, 2, 3, 4].map(i => 92 + i * 34);
+    return `<rect x="70" y="80" width="180" height="60" rx="6" class="ws-core"/>` +
+      loops.map(x => `<path d="M${x} 150 L${x + 20} 70" class="ws-turn"/>`).join('') +
+      loops.map(x => frontDown === null ? '' : frontDown ? arr(x + 16, 82, x + 6, 132, 'v', 3) : arr(x + 6, 138, x + 16, 88, 'v', 3)).join('') +
+      `<path d="M92 150 L60 190 M228 70 L268 30" class="ws-turn lead"/>` +
+      `<text x="44" y="118" class="ws-pl">${nSide === null ? '?' : nSide === 'left' ? 'N' : 'S'}</text><text x="276" y="118" class="ws-pl">${nSide === null ? '?' : nSide === 'left' ? 'S' : 'N'}</text>`;
+  };
+
+  /* generators: each returns {g (group), svg, q, opts, ans, why} */
+  const G = {
+    wireEnd() { const I = pick(['out', 'into']), el = Math.random() < .25, conv = el ? neg(I) : I, ccw = conv === 'out';
+      return { g: 'field', svg: svg(end(160, 110, I, 20, el ? 'electron flow' : 'current') + `<circle cx="160" cy="110" r="62" class="ws-loop dash"/>`), q: `${el ? 'Electron flow' : 'Conventional current'} in the wire is ${NM[I]}. Which way does the magnetic field circle around the wire, as seen here?`, opts: ['cw', 'ccw'], ans: ccw ? 'ccw' : 'cw',
+        why: `${el ? 'Left hand for electron flow' : 'Right hand for conventional current'}: thumb ${I === 'out' ? 'toward you' : 'into the page'}, and your fingers curl ${ccw ? 'counterclockwise' : 'clockwise'}.` }; },
+    fieldEnd() { const cw = Math.random() < .5;
+      return { g: 'field', svg: svg(end(160, 110, null, 20) + circ(160, 110, 62, cw)), q: `The magnetic field circles the wire ${cw ? 'clockwise' : 'counterclockwise'}. Should the wire be marked with a dot or an ✕ for conventional current?`, opts: ['out', 'into'], ans: cw ? 'into' : 'out',
+        why: `Curl your right-hand fingers ${cw ? 'clockwise' : 'counterclockwise'}: your thumb points ${cw ? 'into the page, so mark it ✕' : 'toward you, so mark it with a dot'}.` }; },
+    wireSide() { const vert = Math.random() < .5, plusFirst = Math.random() < .5, side = vert ? pick(['left', 'right']) : pick(['up', 'down']);
+      const I = vert ? (plusFirst ? 'down' : 'up') : (plusFirst ? 'right' : 'left'), B = K(X(V[I], V[side]));
+      const P = { left: [92, 110], right: [228, 110], up: [160, 52], down: [160, 168] }[side];
+      const wire = vert ? `<rect x="150" y="22" width="20" height="176" rx="10" class="ws-rod"/><text x="160" y="16" class="ws-pl">${plusFirst ? '+' : '−'}</text><text x="160" y="217" class="ws-pl">${plusFirst ? '−' : '+'}</text>` : `<rect x="40" y="100" width="240" height="20" rx="10" class="ws-rod"/><text x="26" y="117" class="ws-pl">${plusFirst ? '+' : '−'}</text><text x="294" y="117" class="ws-pl">${plusFirst ? '−' : '+'}</text>`;
+      return { g: 'field', svg: svg(wire + `<circle cx="${P[0]}" cy="${P[1]}" r="12" class="ws-pt"/><text x="${P[0]}" y="${P[1] + 5}" class="ws-s b">P</text>`), q: `The wire is connected as shown. Which way does the magnetic field point at P?`, opts: ['out', 'into'], ans: B,
+        why: `Conventional current flows from + to −, so it runs ${NM[I]}. Right thumb ${NM[I]}: at P (${({ left: 'left of the wire', right: 'right of the wire', up: 'above the wire', down: 'below the wire' })[side]}) your fingers point ${NM[B]}.` }; },
+    compass() { const I = pick(['out', 'into']), at = pick(['up', 'right', 'down', 'left']), B = K(X(V[I], V[at]));
+      const pos = { up: [160, 42], right: [236, 110], down: [160, 178], left: [84, 110] };
+      return { g: 'field', svg: svg(end(160, 110, I, 18) + Object.entries(pos).map(([k, [x, y]]) => `<circle cx="${x}" cy="${y}" r="17" class="ws-comp${k === at ? ' on' : ''}"/>${k === at ? `<text x="${x}" y="${y + 6}" class="ws-q">?</text>` : ''}`).join('')), q: `Conventional current is ${NM[I]}. Which way does the north end of the highlighted compass point?`, opts: ['up', 'down', 'left', 'right'], ans: B,
+        why: `Right thumb ${I === 'out' ? 'toward you' : 'into the page'}: the field circles ${I === 'out' ? 'counterclockwise' : 'clockwise'}. At the compass ${at === 'up' ? 'above' : at === 'down' ? 'below' : at === 'left' ? 'left of' : 'right of'} the wire, that is ${NM[B]}, and a compass's N end points along the field.` }; },
+    coilPoles() { const down = Math.random() < .5, n = down ? 'right' : 'left';
+      return { g: 'coil', svg: svg(coil(down, null)), q: `The arrows show conventional current on the front of each loop (the part nearest you). Which end of the coil is the north pole?`, opts: ['left', 'right'], ans: n,
+        why: `Curl your right-hand fingers the way the current goes around (${down ? 'down' : 'up'} across the front): your thumb points ${NM[n]}, to the N end. Inside the coil the field runs from S to N.` }; },
+    coilCurrent() { const n = pick(['left', 'right']), down = n === 'right';
+      return { g: 'coil', svg: svg(coil(null, n)), q: `The coil's poles are labelled. Which way must conventional current flow across the front of each loop?`, opts: ['up', 'down'], ans: down ? 'down' : 'up',
+        why: `Point your right thumb toward N (${NM[n]}). Your fingers curl ${down ? 'down' : 'up'} across the front of the loops.` }; },
+    motorForce() { const axis = pick(['h', 'v']), n = axis === 'h' ? pick(['left', 'right']) : pick(['up', 'down']), B = neg(n), I = pick(['out', 'into']), el = Math.random() < .2, conv = el ? neg(I) : I, F = K(X(V[conv], V[B]));
+      return { g: 'force', svg: svg(poles(axis, n) + end(160, 110, I, 18, el ? 'e⁻ flow' : '')), q: `${el ? 'Electron flow' : 'Conventional current'} in the wire is ${NM[I]}. Which way is the magnetic force on the wire?`, opts: ['up', 'down', 'left', 'right'], ans: F,
+        why: `The field runs from N to S: ${NM[B]}. ${el ? 'Left' : 'Right'} hand: fingers ${NM[B]} (field), thumb ${NM[I]} (${el ? 'electron flow' : 'current'}), and your palm pushes ${NM[F]}.` }; },
+    motorCurrent() { const axis = pick(['h', 'v']), n = axis === 'h' ? pick(['left', 'right']) : pick(['up', 'down']), B = neg(n), F = axis === 'h' ? pick(['up', 'down']) : pick(['left', 'right']), I = K(X(V[B], V[F]));
+      return { g: 'force', svg: svg(poles(axis, n) + end(160, 110, null, 18) + vec(160, 110, F, 62, 'F', 'F')), q: `The wire is pushed in the direction shown. Should it be marked with a dot or an ✕ for conventional current?`, opts: ['out', 'into'], ans: I,
+        why: `Field from N to S: ${NM[B]}. Right hand with fingers ${NM[B]} and palm pushing ${NM[F]}: your thumb points ${I === 'out' ? 'toward you (dot)' : 'into the page (✕)'}.` }; },
+    motorPoles() { const I = pick(['out', 'into']), F = pick(['up', 'down', 'left', 'right']), B = K(X(V[F], V[I])), axis = (B === 'left' || B === 'right') ? 'h' : 'v', n = neg(B);
+      const o = axis === 'h' ? ['left', 'right'] : ['up', 'down'];
+      return { g: 'force', svg: svg(poles(axis, null) + end(160, 110, I, 18) + vec(160, 110, F, 62, 'F', 'F')), q: `Conventional current is ${NM[I]} and the force is ${NM[F]}. Where is the magnet's north pole?`, opts: o.map(k => 'N' + k), ans: 'N' + n,
+        why: `Right hand: thumb ${I === 'out' ? 'toward you' : 'into the page'}, palm pushing ${NM[F]}: your fingers point ${NM[B]}. Field lines leave N, so N is ${axis === 'h' ? 'on the ' + n : n === 'up' ? 'at the top' : 'at the bottom'}.` }; }
+  };
+  Object.assign(OPT, { Nleft: 'N on the left', Nright: 'N on the right', Nup: 'N at the top', Ndown: 'N at the bottom' });
+  const MODES = [['all', 'Mixed'], ['field', 'Wires and compasses'], ['coil', 'Coils'], ['force', 'Wires in magnets']];
+  let mode = 'all', p, n = 0, right = 0, streak = 0;
+  box.innerHTML = `<div class="seg" role="group" aria-label="Question type">${MODES.map(([k, t]) => `<button type="button" data-m="${k}" aria-pressed="${k === mode}">${t}</button>`).join('')}</div><div class="ws"></div>`;
+  const out = $('.ws', box);
+  function next() {
+    const GRP = { wireEnd: 'field', fieldEnd: 'field', wireSide: 'field', compass: 'field', coilPoles: 'coil', coilCurrent: 'coil', motorForce: 'force', motorCurrent: 'force', motorPoles: 'force' };
+    const gens = Object.keys(G).filter(k => mode === 'all' || GRP[k] === mode).map(k => G[k]);
+    p = pick(gens)();
+    out.innerHTML = `<div class="ws-grid"><div class="fig ws-fig">${p.svg}</div><div><p class="qq">${esc(p.q)}</p><div class="opts ws-opts">${p.opts.map((k, i) => `<button class="opt" type="button" data-k="${k}"><span class="k">${i + 1}</span><span>${OPT[k]}</span><span class="mk"></span></button>`).join('')}</div><div class="ws-out"></div></div></div>`;
+  }
+  box.addEventListener('click', e => {
+    const m = e.target.closest('[data-m]'); if (m) { mode = m.dataset.m; $$('[data-m]', box).forEach(b => b.setAttribute('aria-pressed', b === m)); next(); return; }
+    if (e.target.closest('[data-more]')) { next(); $('.opt', out).focus(); return; }
+    const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+    const ok = b.dataset.k === p.ans; n++; if (ok) { right++; streak++; } else streak = 0;
+    $$('.opt', out).forEach(x => { x.disabled = true; if (x.dataset.k === p.ans) { x.classList.add('ok'); $('.mk', x).innerHTML = icon('check'); } else if (x === b) { x.classList.add('no'); $('.mk', x).innerHTML = icon('x'); } else x.classList.add('dim'); });
+    $('.ws-out', out).innerHTML = `<p class="why"><b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(p.why)}</p><div class="qfoot"><span>${right} of ${n} right${streak > 2 ? ` · ${streak} in a row` : ''}</span><button class="btn pri sm" type="button" data-more>Next diagram</button></div>`;
+    if (n >= 5) { S.tools.workshop = 1; save(); paint(); }
+    $('[data-more]', out).focus({ preventScroll: true });
+  });
+  next();
+}
 }
 
 </script>
