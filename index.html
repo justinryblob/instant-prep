@@ -382,6 +382,8 @@ const SOC = 'social-20-1/national-interest/';
 const MAG = 'physics-30/magnetism/';
 const ELE = 'physics-30/electrostatics/';
 const P30A = 'physics-30/momentum/';
+const M30U = 'math-30-1/unit-circle/';
+const M30E = 'math-30-1/equations-identities/';
 const M = [
  {s:'Social Studies', ic:'globe', c:[
   {n:'Social 10-1', t:'Perspectives on Globalization', u:['Globalization and identity','Legacies of historical globalization','Should globalization be pursued?','Citizenship in a globalizing world']},
@@ -399,7 +401,7 @@ const M = [
   {n:'Physics 30', t:'Fields, light and atoms', u:[['Momentum and impulse',P30A],['Forces and fields: electrostatics',ELE],['Forces and fields: magnetism',MAG],'Electromagnetic radiation','Atomic physics']}]},
  {s:'Mathematics', ic:'sigma', c:[
   {n:'Math 20-1', t:'Functions and algebra', u:['Sequences and series','Trigonometry','Quadratic functions and equations','Radical and rational expressions','Absolute value and reciprocal functions','Systems of equations and inequalities']},
-  {n:'Math 30-1', t:'Advanced functions', u:['Transformations of functions','Trigonometry','Exponents and logarithms','Polynomial, radical and rational functions','Permutations and combinations']}]}
+  {n:'Math 30-1', t:'Advanced functions', u:['Transformations of functions',['Trigonometry: unit circle and graphs',M30U],['Trigonometry: equations and identities',M30E],'Exponents and logarithms','Polynomial, radical and rational functions','Permutations and combinations']}]}
 ];
 const ready = M.reduce((n, s) => n + s.c.reduce((m, c) => m + c.u.filter(Array.isArray).length, 0), 0);
 let cur = 0;

@@ -9,6 +9,8 @@ Free, interactive study guides for the Alberta curriculum. Studying made quick a
 | Physics 30 | Momentum and impulse | `physics-30/momentum/` |
 | Physics 30 | Electric forces and fields | `physics-30/electrostatics/` |
 | Physics 30 | Magnetism and electromagnetism | `physics-30/magnetism/` |
+| Math 30-1 | Trigonometry: unit circle and graphs | `math-30-1/unit-circle/` |
+| Math 30-1 | Trigonometry: equations and identities | `math-30-1/equations-identities/` |
 | Social Studies 20-1 | National interest (Related Issue 2) | `social-20-1/national-interest/` |
 
 Every page is a single self-contained HTML file. There is no build step and no server code.
@@ -16,7 +18,7 @@ Every page is a single self-contained HTML file. There is no build step and no s
 ## Publishing on GitHub Pages
 
 1. Create a new **public** repository on GitHub (for example `instant-prep`).
-2. Choose **Add file → Upload files** and drag in the *contents* of this folder (`index.html`, `README.md`, `404.html`, `.nojekyll` and the `physics-30` and `social-20-1` folders). Commit.
+2. Choose **Add file → Upload files** and drag in the *contents* of this folder (`index.html`, `README.md`, `404.html`, `.nojekyll` and the `physics-30`, `math-30-1` and `social-20-1` folders). Commit.
 3. Go to **Settings → Pages**. Under *Build and deployment*, choose **Deploy from a branch**, pick `main` and `/ (root)`, then **Save**.
 4. After a minute or two the site will be live at `https://<your-username>.github.io/instant-prep/`.
 
