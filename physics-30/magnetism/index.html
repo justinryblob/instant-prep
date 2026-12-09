@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Magnetism and Electromagnetism · Instant Prep</title>
 <meta name="description" content="Physics 30 Unit B study guide, part 2: magnetic fields, hand rules, charged particles in magnetic fields, velocity selectors, the motor effect and induction, with live labs and practice questions.">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Instant Prep">
+<meta property="og:title" content="Magnetism and Electromagnetism · Instant Prep">
+<meta property="og:description" content="Physics 30 Unit B study guide, part 2: magnetic fields, hand rules, charged particles in magnetic fields, velocity selectors, the motor effect and induction, with live labs and practice questions.">
+<meta property="og:url" content="https://justinryblob.github.io/instant-prep/physics-30/magnetism/">
+<meta property="og:image" content="https://justinryblob.github.io/instant-prep/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..600&display=swap">
@@ -154,7 +162,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 /* bites: key fact cards, coverable */
 .bites{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin:8px 0 18px}
 .bite{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:13px 15px}
-.bite b{display:block;font-weight:800;font-size:16.5px;margin-bottom:3px}
+.bite>b{display:block;font-weight:800;font-size:16.5px;margin-bottom:3px}
 .bite p{margin:0;font-size:15.5px;line-height:1.5}
 .trap,.tip,.fix{border-radius:14px;padding:13px 16px;margin:14px 0;font-size:16px}
 .trap{background:var(--tan-soft);border:2px solid var(--tan)}
@@ -407,6 +415,7 @@ footer p{margin:0 0 6px;max-width:80ch}
 .opt,.orow,.seg,.chip{border-radius:8px}
 .succ-p{background:var(--ink);color:var(--bg)}
 footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
+.cols>.stick.tall{position:static}
 </style>
 </head>
 <body>
@@ -448,7 +457,8 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
     <li><a href="#m4" data-t="M4"><span class="n">M4</span><span>Particles in fields</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
     <li><a href="#m5" data-t="M5"><span class="n">M5</span><span>E and B together</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
     <li><a href="#m6" data-t="M6"><span class="n">M6</span><span>Motor effect</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
-    <li><a href="#m7" data-t="M7"><span class="n">M7</span><span>Induction</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#m7" data-t="M7"><span class="n">M7</span><span>Electric motors</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#m8" data-t="M8"><span class="n">M8</span><span>Induction</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
   </ol>
   <p class="plan-sep">Study hall</p>
   <ol class="plan">
@@ -467,7 +477,7 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
     <div>
       <span class="course">Physics 30 · Unit B, part 2</span>
       <h1>Magnetism &amp; electromagnetism</h1>
-      <p class="lede">How a compass finds north, why the northern lights glow, and how every motor and generator works. Seven bite-sized topics, a hand-rule trainer that never runs out, live labs and a practice test that explains every answer.</p>
+      <p class="lede">How a compass finds north, why the northern lights glow, and how every motor and generator works. Eight bite-sized topics, a hand-rule trainer that never runs out, a motor you can take apart, live labs and a practice test that explains every answer.</p>
       <div class="chips"><span>Hand rules: the big trouble spot</span><span><span class="eq">F</span> = <span class="eq">qvB</span><sub>⊥</sub></span><span><span class="eq">F</span> = <span class="eq">IlB</span><sub>⊥</sub></span></div>
       <div class="btns"><a class="btn pri" href="#m1">Start with topic 1</a><a class="btn" href="#test">Take the practice test</a></div>
     </div>
@@ -612,6 +622,28 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
         <div class="ans">F = 1.6 × 10⁻¹³ N; r = 4.2 cm</div>
         <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
       </div>
+      <h3>Which way does it curve?</h3>
+      <p>Use the open-hand rule at the moment the particle enters: the palm shows which way the path bends. Positive and negative charges in the same field curve in <b>opposite</b> directions, so a curved track tells you the sign of a charge. An electron is about 1800 times lighter than a proton, so at the same speed it makes a circle about 1800 times smaller.</p>
+      <div class="bites">
+        <div class="bite"><b>Faster means wider, not quicker</b><p class="cv">Doubling the speed doubles the radius (<span class="eq">r = mv/qB</span>), so the particle has twice as far to go and the time for one lap stays the same.</p></div>
+        <div class="bite"><b>Tracks that spiral inward</b><p class="cv">A particle losing energy as it passes through matter slows down, so its radius shrinks and the track curls into a spiral.</p></div>
+        <div class="bite"><b>Not quite perpendicular</b><p class="cv">Only <span class="eq">B</span><sub>⊥</sub> pushes sideways. The part of the velocity along the field is untouched, so the particle circles <em>and</em> drifts along the field: a helix.</p></div>
+        <div class="bite"><b>Neutral particles</b><p class="cv">No charge, no magnetic force: neutrons and photons go straight through the field and leave no curve.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>From electron gun to circle</h4>
+        <p class="prob">An electron starts from rest and is accelerated through a potential difference of 2000 V. It then enters a 5.0 × 10⁻³ T magnetic field, moving perpendicular to it. Find the radius of its path.</p>
+        <ol>
+          <li>The electric field does work on it: <span class="eq">qΔV = ½mv²</span>, so <span class="eq">v</span> = √(2qΔV/m).</li>
+          <li><span class="eq">v</span> = √[2(1.60 × 10⁻¹⁹)(2000) ÷ (9.11 × 10⁻³¹)] = 2.65 × 10⁷ m/s.</li>
+          <li>In the magnetic field, <span class="eq">qvB = mv²/r</span>, so <span class="eq">r = mv/qB</span>.</li>
+          <li><span class="eq">r</span> = (9.11 × 10⁻³¹)(2.65 × 10⁷) ÷ [(1.60 × 10⁻¹⁹)(5.0 × 10⁻³)] = 3.0 × 10⁻² m.</li>
+        </ol>
+        <div class="ans">v = 2.65 × 10⁷ m/s; r = 3.0 cm</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="fix"><b>Diploma pattern: two fields, two steps</b>Questions often join Unit B's two halves: an electric field speeds the particle up (energy: <span class="eq">qΔV = ½mv²</span>), then a magnetic field bends it (force: <span class="eq">qvB = mv²/r</span>). Find the speed first, then use it.</div>
+      <div class="tip"><b>Going further: time for one lap</b>The data sheet's <span class="eq">v = 2πr/T</span> with <span class="eq">r = mv/qB</span> gives <span class="eq">T = 2πm/qB</span>: the speed cancels. Cyclotrons, the particle accelerators used to make medical isotopes, depend on this. You won't need this formula on the diploma, but the idea behind it is fair game.</div>
       <h3>The northern lights</h3>
       <p>Charged particles from the Sun are deflected by Earth's magnetic field, which shields most of the planet. Near the poles the field lines dip steeply into the atmosphere; particles spiralling along them collide with oxygen and nitrogen, which glow as auroras.</p>
       <div class="trap"><b>Watch out: the force is never "along the field"</b>Electric forces point along the field; magnetic forces point across it. If your answer has a magnetic force parallel to <span class="eq">B</span>, something has gone wrong.</div>
@@ -638,6 +670,7 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
       <p>The electric force pushes one way and the magnetic force the other. They balance only for particles moving at <span class="eq">v = E/B</span>, which pass straight through; faster ones bend toward the magnetic force, slower ones toward the electric force. The charge and mass cancel out, so <b>every</b> particle at that speed gets through.</p>
       <h3>The mass spectrometer</h3>
       <p>Particles leaving a velocity selector all have the same speed. In a second magnetic field they follow semicircles with <span class="eq">r = mv/qB</span>; heavier ions make bigger circles. Measuring where they land gives their mass, which is how isotopes are separated and identified.</p>
+      <div class="bite" style="margin:14px 0"><b>Thomson and the electron (1897)</b><p class="cv">J. J. Thomson sent cathode rays through crossed fields. Balancing them gave the rays' speed (<span class="eq">v = E/B</span>); switching off the electric field and measuring the curve in <span class="eq">B</span> alone then gave their charge-to-mass ratio, <span class="eq">q/m = v/Br</span>. It was far larger than for any ion: the rays were tiny charged particles, later called electrons. You'll meet this again in Unit D.</p></div>
       <div class="work">
         <h4><span>Worked</span>Selector, then spectrometer</h4>
         <p class="prob">A velocity selector has <span class="eq">E</span> = 3.0 × 10⁴ V/m and <span class="eq">B</span> = 0.15 T. Singly charged carbon-12 ions (1.99 × 10⁻²⁶ kg) that pass through then enter a 0.15 T field. Find their speed and the radius of their path.</p>
@@ -672,7 +705,7 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
         <div class="bite"><b><span class="eq">l</span></b><p class="cv">The length of wire inside the field, in metres.</p></div>
         <div class="bite"><b>Direction</b><p class="cv">Open-hand rule with your thumb along the current (right hand for conventional current).</p></div>
         <div class="bite"><b>Current balance</b><p class="cv">Measures a magnetic field by balancing the force on a known current and length against a known weight.</p></div>
-        <div class="bite"><b>Motors and speakers</b><p class="cv">A motor's coil feels opposite forces on its two sides, which turn it; a commutator reverses the current every half-turn so it keeps spinning. A speaker cone is pushed back and forth by a changing current in a magnetic field.</p></div>
+        <div class="bite"><b>Motors</b><p class="cv">A coil in a field feels opposite forces on its two sides, which turn it. Topic M7 takes a motor apart.</p></div>
       </div>
       <div class="work">
         <h4><span>Worked</span>A wire that floats</h4>
@@ -686,6 +719,25 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
         <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
       </div>
       <div class="fix"><b>Diploma weak spot</b>Alberta's bulletin reports that students struggle when a magnetic force balances gravity. Draw a free-body diagram every time, with both forces on the same line.</div>
+      <h3>Two wires push on each other</h3>
+      <p>Each current sits in the magnetic field made by the other, so parallel wires exert forces on each other: <b>currents in the same direction attract; currents in opposite directions repel.</b> Check it with the hand rules: use the first rule to find the field one wire makes at the other, then the open-hand rule for the force on the second wire.</p>
+      <div class="work">
+        <h4><span>Worked</span>Two wires, same direction</h4>
+        <p class="prob">Two long vertical wires sit side by side, both carrying conventional current up the page. What is the direction of the force on the right-hand wire?</p>
+        <ol>
+          <li>Field of the left wire at the right wire: right hand, thumb up; on the right side of the wire your fingers go <b>into</b> the page.</li>
+          <li>Force on the right wire: fingers into the page (<span class="eq">B</span>), thumb up (<span class="eq">I</span>): the palm pushes to the <b>left</b>.</li>
+          <li>The same steps for the left wire give a force to the right. They pull together.</li>
+        </ol>
+        <div class="ans">To the left: the wires attract</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="bites">
+        <div class="bite"><b>Loudspeakers</b><p class="cv">A coil attached to the cone sits in a permanent magnet's field. The music signal is a current that changes direction many times a second, so the force on the coil does too, and the cone vibrates.</p></div>
+        <div class="bite"><b>Galvanometers</b><p class="cv">A small coil on a spring sits between magnet poles. The force on it, and so the needle's turn, grows with the current: a meter built from the motor effect.</p></div>
+        <div class="bite"><b>Wire at an angle</b><p class="cv">Only the part of <span class="eq">B</span> perpendicular to the wire counts. At 30° to the field, <span class="eq">B</span><sub>⊥</sub> = <span class="eq">B</span> sin 30°, half the full force.</p></div>
+        <div class="bite"><b>Coils of many turns</b><p class="cv">Each turn of wire in the field feels <span class="eq">IlB</span>, so <span class="eq">N</span> turns feel <span class="eq">N</span> times as much. That's how motors get their strength (topic M7).</p></div>
+      </div>
     </div>
     <div class="stick">
       <div class="demo">
@@ -699,7 +751,79 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
 
 <!-- M7 -->
 <section class="topic" id="m7" data-t="M7">
-  <div class="thead"><span class="n">M7</span><h2>Induction &amp; generators</h2><span class="meter hot" aria-label="Difficulty 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+  <div class="thead"><span class="n">M7</span><h2>Electric motors</h2><span class="meter hot" aria-label="Difficulty 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+  <p class="out">Outcomes B3.7k and B3.8k applied to a technology: the motor effect on a coil of wire, and how a DC motor turns it into steady rotation.</p>
+  <p class="intro">A motor is the motor effect, wrapped into a loop. Put a coil in a magnetic field and the forces on its two sides point opposite ways, so the coil turns. The clever part is keeping it turning, and that's the commutator's job. Run the motor on the right while you read.</p>
+  <div class="cols">
+    <div class="notes">
+      <h3>The parts of a DC motor</h3>
+      <div class="tw"><table><thead><tr><th>Part</th><th>What it does</th></tr></thead><tbody>
+        <tr><th scope="row">Field magnets</th><td class="cv">Make a steady magnetic field across the coil (permanent magnets or electromagnets).</td></tr>
+        <tr><th scope="row">Armature (coil)</th><td class="cv">Many turns of wire, usually wound on an iron core, free to turn on an axle.</td></tr>
+        <tr><th scope="row">Commutator</th><td class="cv">A split ring that turns with the coil and reverses the coil's current every half turn.</td></tr>
+        <tr><th scope="row">Brushes</th><td class="cv">Fixed contacts that press on the spinning commutator and carry current in and out.</td></tr>
+      </tbody></table></div>
+      <h3>Why the coil turns</h3>
+      <ol>
+        <li>Current flows one way along one side of the coil and back the other way along the opposite side.</li>
+        <li>Both sides are in the field, so each feels <span class="eq">F = NIlB</span>. The open-hand rule gives opposite directions: one side is pushed up, the other down.</li>
+        <li>Two equal, opposite forces that don't line up make a <b>turning effect</b>. It is greatest when the plane of the coil is <b>parallel</b> to the field.</li>
+        <li>As the coil turns toward vertical, the forces line up with it and the turning effect shrinks to zero. The coil's momentum carries it past.</li>
+        <li>Right at that moment the commutator swaps which brush each end of the coil touches. The current in the coil reverses, the forces flip, and the coil keeps turning the same way.</li>
+      </ol>
+      <div class="trap"><b>Watch out: the force doesn't shrink, the turning effect does</b>The sides of the coil always run perpendicular to the field, so the force on each side is <span class="eq">NIlB</span> at every angle. What changes is the direction of the push compared with the coil, and so how well it turns the coil.</div>
+      <div class="bites">
+        <div class="bite"><b>A stronger motor</b><p class="cv">More current, more turns, a stronger field, an iron core, or longer sides in the field.</p></div>
+        <div class="bite"><b>Reversing a motor</b><p class="cv">Reverse the current <em>or</em> swap the magnet's poles. Do both and it turns the original way.</p></div>
+        <div class="bite"><b>No commutator?</b><p class="cv">The forces would reverse after half a turn and push the coil back, so it would rock to a stop with its plane perpendicular to the field.</p></div>
+        <div class="bite"><b>The dead spot</b><p class="cv">Stopped exactly at vertical, a one-coil motor has no turning effect and won't start. Real motors use several coils at different angles.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Force on a motor coil</h4>
+        <p class="prob">A motor coil has 120 turns. Each side is 5.0 cm long and lies perpendicular to a 0.40 T field. The current is 1.5 A. Find the force on one side of the coil.</p>
+        <ol>
+          <li>Each turn's side feels <span class="eq">IlB</span>, and there are <span class="eq">N</span> of them: <span class="eq">F = NIlB</span>.</li>
+          <li><span class="eq">F</span> = (120)(1.5)(0.050)(0.40).</li>
+          <li><span class="eq">F</span> = 3.6 N. The other side feels 3.6 N in the opposite direction.</li>
+        </ol>
+        <div class="ans">3.6 N on each side, in opposite directions</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Which way does it turn?</h4>
+        <p class="prob">A coil is seen end-on between magnet poles, with N on the left and S on the right. Its plane is horizontal. Conventional current is out of the page (⊙) in the left side and into the page (⊗) in the right side. Which way does the coil turn?</p>
+        <ol>
+          <li>The field runs from N to S: to the right.</li>
+          <li>Left side: right hand, fingers right, thumb toward you. The palm pushes <b>up</b>.</li>
+          <li>Right side: fingers right, thumb into the page. The palm pushes <b>down</b>.</li>
+          <li>Left side up, right side down: the coil turns clockwise.</li>
+        </ol>
+        <div class="ans">Clockwise, as seen from the front</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <h3>Every motor is also a generator</h3>
+      <p>A spinning coil in a magnetic field is exactly what a generator is (topic M8). So a running motor induces a voltage in its own coil, called the <b>back EMF</b>. By Lenz's law it opposes the supply that is driving the motor.</p>
+      <div class="bites">
+        <div class="bite"><b>Starting surge</b><p class="cv">At rest there is no back EMF, so the current is large. As the motor speeds up, the back EMF grows and the current falls.</p></div>
+        <div class="bite"><b>Loaded or jammed</b><p class="cv">Slow a motor down and its back EMF drops, so it draws more current. A jammed motor draws the most of all, which is why it can overheat and burn out.</p></div>
+        <div class="bite"><b>AC and brushless motors</b><p class="cv">An AC supply already reverses, so many AC motors need no commutator. Brushless motors (drones, electric cars) switch their coils' currents electronically instead of with brushes.</p></div>
+        <div class="bite"><b>Energy chain</b><p class="cv">Motor: electrical energy to kinetic energy, plus some heat in the coil. Generator: kinetic energy to electrical energy.</p></div>
+      </div>
+      <div class="fix"><b>Practise the directions</b>The hand-rule workshop in the study hall has a <b>Motor coils</b> set: new coils and magnets every time, and you call which way they turn.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>DC motor lab</h3>
+        <div class="demo-in" data-dcmotor></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="M7"></div>
+</section>
+
+<!-- M8 -->
+<section class="topic" id="m8" data-t="M8">
+  <div class="thead"><span class="n">M8</span><h2>Induction &amp; generators</h2><span class="meter hot" aria-label="Difficulty 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
   <p class="out">Outcomes B3.3k (Faraday's discoveries) and B3.9k (the generator effect: a conductor moving in a magnetic field), plus B3.1sts and B3.2sts on Lenz's law and electromagnetic technologies.</p>
   <p class="intro">Oersted showed currents make magnetic fields. In 1831 Michael Faraday showed the reverse: a magnetic field that changes, or a conductor that moves through a field, makes a current. That's how almost all of our electricity is generated.</p>
   <div class="cols">
@@ -715,22 +839,47 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
         <div class="bite"><b>Motor vs generator</b><p class="cv">Motor: current in, motion out. Generator: motion in, current out.</p></div>
         <div class="bite"><b>Electromagnetism at work</b><p class="cv">Power stations, speakers and microphones, MRI scanners, induction cooktops and electric guitar pickups all use these effects.</p></div>
       </div>
+      <h3>Which way does the induced current flow?</h3>
+      <p>For a wire moving through a field, use the same open-hand rule as for a moving charge, because that's what the wire's charges are: <b>thumb along the wire's velocity, fingers along <span class="eq">B</span>, and the palm shows the push on positive charge</b>, which is the direction of the conventional current. (Left hand for electron flow.)</p>
+      <div class="work">
+        <h4><span>Worked</span>A rod on rails</h4>
+        <p class="prob">A metal rod lies across two horizontal rails joined by a light bulb, and is pushed to the right through a magnetic field pointing into the page. Which way does conventional current flow in the rod, and what force does the field then exert on the rod?</p>
+        <ol>
+          <li>Right hand: thumb to the right (the rod's velocity), fingers into the page. The palm pushes up the page, so the current flows <b>up</b> the rod.</li>
+          <li>Now the rod carries a current in a field, so it feels the motor effect: thumb up (<span class="eq">I</span>), fingers into the page. The palm pushes to the <b>left</b>.</li>
+          <li>The force opposes the motion. That's Lenz's law: to keep the bulb lit you must keep pushing, and your work becomes the bulb's energy.</li>
+        </ol>
+        <div class="ans">Current up the rod; magnetic force to the left, against the motion</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="tip"><b>Going further: how much voltage?</b>Charges pile up at the rod's ends until the electric force on the rest balances the magnetic push: <span class="eq">qE = qvB</span>. With the data sheet's <span class="eq">E = ΔV/d</span> (here <span class="eq">d</span> is the rod's length <span class="eq">l</span>), the rod's potential difference is <span class="eq">ΔV = vBl</span>. A 0.40 m rod moving at 3.0 m/s through 0.50 T gives 0.60 V. It isn't on the data sheet, but it shows exactly where a generator's voltage comes from.</div>
+      <h3>Generators: AC and DC</h3>
+      <div class="bites">
+        <div class="bite"><b>AC generator</b><p class="cv">A coil turned in a field, connected through <b>slip rings</b>. Each side moves up, then down, so the output reverses every half turn: alternating current.</p></div>
+        <div class="bite"><b>DC generator</b><p class="cv">The same coil with a <b>split-ring commutator</b>, which flips the connections every half turn so the output always flows one way.</p></div>
+        <div class="bite"><b>Lenz at work</b><p class="cv">A magnet dropped down a copper pipe falls slowly: currents induced in the pipe oppose its motion. Eddy-current brakes on trains and roller coasters use the same effect.</p></div>
+        <div class="bite"><b>Motor and generator</b><p class="cv">The same machine both ways. Spin a motor's shaft by hand and it lights a bulb; electric cars use this to recharge while braking.</p></div>
+      </div>
       <div class="trap"><b>Watch out: "opposes the change", not "opposes the field"</b>When the magnet is pulled away, the induced field points the <b>same</b> way as the magnet's, trying to keep the field from shrinking.</div>
     </div>
-    <div class="stick">
+    <div class="stick tall">
       <div class="demo">
         <h3>Induction lab: magnet and coil</h3>
         <div class="demo-in" data-induct></div>
       </div>
+      <div class="demo" style="margin-top:18px">
+        <h3>A generator you push: rod on rails</h3>
+        <div class="demo-in" data-rails></div>
+      </div>
     </div>
   </div>
-  <div class="qc" data-t="M7"></div>
+  <div class="qc" data-t="M8"></div>
 </section>
 
 <!-- STUDY HALL -->
 <div class="hall-band" id="hall">
   <h2>Study hall</h2>
-  <p>Practise until the hand rules are automatic: a practice test, an endless hand-rule gym, a diagram workshop, a field-sorting drill and flashcards.</p>
+  <p>Practise until the hand rules are automatic: a practice test, an endless hand-rule gym, a diagram workshop (now with motor coils and particle tracks), a field-sorting drill and flashcards.</p>
 </div>
 
 <section class="tool" id="test" data-t="test">
@@ -752,7 +901,7 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
 
 <section class="tool" id="workshop" data-t="workshop">
   <h2>Hand-rule workshop</h2>
-  <p>Diagram practice in the style of classroom worksheets: fields around wires, compasses, coils and their poles, and wires pushed between magnet poles. Every diagram is generated fresh, so you can't run out. Unless a question says electron flow, the current is conventional: it flows from + to −.</p>
+  <p>Diagram practice in the style of classroom worksheets: fields around wires, compasses, coils and their poles, wires pushed between magnet poles, motor coils, and particle tracks. Every diagram is generated fresh, so you can't run out. Unless a question says electron flow, the current is conventional: it flows from + to −.</p>
   <div class="cls" id="wsBox"></div>
 </section>
 
@@ -770,12 +919,15 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
 
 <section class="tool" id="sheet" data-t="sheet">
   <h2>Your data sheet, decoded</h2>
-  <p>The magnetism equations from the Physics 30 data sheet, plus the circular-motion idea that goes with them.</p>
+  <p>The magnetism equations from the Physics 30 data sheet, plus the equations from elsewhere on the sheet that magnetism questions lean on. For a coil of <span class="eq">N</span> turns, multiply <span class="eq">IlB</span> by <span class="eq">N</span>.</p>
   <div class="sheet">
     <div><span class="eq">F<sub>m</sub> = qvB<sub>⊥</sub></span><small>Force on a charge moving across a magnetic field.</small></div>
     <div><span class="eq">F<sub>m</sub> = IlB<sub>⊥</sub></span><small>Force on a current-carrying wire in a field.</small></div>
     <div><span class="eq">F<sub>net</sub> = mv²/r</span><small>Uniform circular motion: set equal to qvB to find r.</small></div>
     <div><span class="eq">F<sub>e</sub> = qE</span><small>Electric force; set equal to qvB in a velocity selector.</small></div>
+    <div><span class="eq">E = ΔV/d</span><small>Field between plates. Gives E for a velocity selector, and the voltage across a moving rod.</small></div>
+    <div><span class="eq">ΔV = ΔE/q</span><small>With ΔE = ½mv², finds the speed of a particle from an electron gun.</small></div>
+    <div><span class="eq">v = 2πr/T</span><small>From circular motion. With r = mv/qB, shows the time per lap doesn't depend on speed.</small></div>
   </div>
   <h3 style="margin:26px 0 8px;font-size:19px">Sources</h3>
   <ul class="refs">
@@ -793,6 +945,8 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
 </main>
 </div>
 <script>
+/* saved progress from before the motors topic: induction moved from M7 to M8 */
+try { const k = 'instantprep-p30bm-v1', r = localStorage.getItem(k); if (r) { const o = JSON.parse(r); if (!o.mig8) { for (const f of ['v', 'qc']) if (o[f] && o[f].M7 != null) { o[f].M8 = o[f].M7; delete o[f].M7; } o.mig8 = 1; localStorage.setItem(k, JSON.stringify(o)); } } } catch (e) {}
 /* [topic, question, [CORRECT, wrong, wrong, wrong], explanation] or [topic, question, {n, u}, explanation].
    Directions: "into the page" ⊗, "out of the page" ⊙; up/down/left/right are on the page. */
 const Q = [
@@ -800,16 +954,16 @@ const Q = [
 ["M1","The N end of a compass needle points toward Earth's geographic north. So Earth's geographic north is…",["a magnetic south pole","a magnetic north pole","not magnetic at all","a positive electric charge"],"Unlike poles attract, so whatever attracts the compass's N end must be a magnetic S pole."],
 ["M1","Outside a bar magnet, magnetic field lines run…",["from the N pole to the S pole","from the S pole to the N pole","in straight lines away from both poles","in circles around the middle"],"Field direction is the way a compass's N end points, which is away from N and toward S."],
 ["M1","A bar magnet is cut in half. You now have…",["two smaller magnets, each with a north and a south pole","an isolated north pole and an isolated south pole","two unmagnetised pieces","one magnet and one piece of iron"],"No one has ever found an isolated magnetic pole."],
-["M1","Where is a bar magnet's field strongest?",["At the poles, where the field lines are closest together","At the middle of the magnet","Far from the magnet","It is the same everywhere"],"Line density shows field strength."],
-["M1","A magnetic field is caused by, and exerts forces on…",["moving charges (and magnetic materials)","stationary charges only","masses","neutral objects only"],"Gravity involves mass, electric fields involve any charge, magnetic fields involve moving charge."],
+["M1","Where is a bar magnet's field strongest?",["At the poles, where the field lines are closest together","At the middle of the magnet, where the metal is thickest","Far from the magnet, where the field lines spread out","It is the same strength everywhere around the magnet"],"Line density shows field strength."],
+["M1","A magnetic field is caused by, and exerts forces on…",["moving charges (and magnetic materials)","stationary charges (and any metal at all)","masses, in the same way gravity does","neutral objects only, never charged ones"],"Gravity involves mass, electric fields involve any charge, magnetic fields involve moving charge."],
 ["M1","A positive charge sits at rest between the poles of a strong magnet. The magnetic force on it is…",["zero","toward the N pole","toward the S pole","perpendicular to the field"],"A magnetic field only exerts a force on a moving charge."],
 ["M1","What is the unit of magnetic field strength?",["The tesla (T)","The newton per coulomb (N/C)","The volt (V)","The weber per coulomb"],"B is measured in teslas."],
 /* M2 */
-["M2","What did Oersted discover in 1820?",["An electric current produces a magnetic field around it","A moving magnet produces a current","Charge is quantized","Like poles repel"],"A compass needle swung near a current-carrying wire. Faraday discovered induction (a changing field producing a current) later."],
+["M2","What did Oersted discover in 1820?",["An electric current produces a magnetic field around it","A moving magnet produces a current in a nearby coil","Charge comes only in whole-number multiples of e","Like magnetic poles repel and unlike poles attract"],"A compass needle swung near a current-carrying wire. Faraday discovered induction (a changing field producing a current) later."],
 ["M2","The magnetic field around a long straight current-carrying wire forms…",["circles around the wire","straight lines parallel to the wire","straight lines pointing away from the wire","a single loop at the end of the wire"],"Compasses placed around the wire point in a circle."],
-["M2","Conventional current flows out of the page (⊙). Seen on the page, the magnetic field around it circles…",["counterclockwise","clockwise","outward","inward"],"Right-hand rule: thumb toward you, fingers curl counterclockwise."],
+["M2","Conventional current flows out of the page (⊙). Seen on the page, the magnetic field around it circles…",["counterclockwise","clockwise","outward, away from the wire","inward, toward the wire"],"Right-hand rule: thumb toward you, fingers curl counterclockwise."],
 ["M2","Conventional current flows into the page (⊗). At a point directly to the right of the wire, the field points…",["down the page","up the page","to the right","into the page"],"Thumb into the page gives clockwise circles. On the right side of the wire, clockwise circling points down."],
-["M2","Which change would NOT make an electromagnet stronger?",["Reversing the direction of the current","Adding more turns of wire","Increasing the current","Adding an iron core"],"Reversing the current swaps the poles but doesn't change the strength."],
+["M2","Which change would NOT make an electromagnet stronger?",["Reversing the direction of the current","Adding more turns of wire to the coil","Increasing the current in the coil","Putting an iron core inside the coil"],"Reversing the current swaps the poles but doesn't change the strength."],
 ["M2","For electron flow, the hand rules can be applied by…",["using the left hand, or using the right hand and reversing the answer","using the right hand exactly as for conventional current","using either hand interchangeably within one question","ignoring the direction of flow"],"Electrons move opposite to conventional current, so the left hand (a mirror image) gives the same physical answer."],
 ["M2","The symbol ⊙ in a diagram means…",["out of the page, toward you","into the page, away from you","a positive charge","a compass"],"You're looking at the tip of an arrow coming at you. ⊗ is the tail of an arrow going away."],
 /* M3 */
@@ -819,17 +973,17 @@ const Q = [
 ["M3","Conventional current flows to the right in a wire in a magnetic field pointing into the page. The force on the wire is…",["up the page","down the page","to the left","out of the page"],"Thumb along the current (right), fingers into the page: palm up."],
 ["M3","A charged particle moves exactly parallel to a magnetic field. The magnetic force on it is…",["zero","maximum","along the field","opposite the motion"],"Only the perpendicular component of B counts; parallel motion gives no magnetic force."],
 ["M3","In the open-hand rule for magnetic force, the palm shows the direction of…",["the force","the magnetic field","the velocity","the current"],"Fingers: field. Thumb: velocity or current. Palm: force."],
-["M3","A magnetic force on a moving charge is always…",["perpendicular to both the velocity and the field","parallel to the field","parallel to the velocity","toward the N pole"],"That's why it changes direction but not speed."],
+["M3","A magnetic force on a moving charge is always…",["perpendicular to both the velocity and the field","parallel to the field, like an electric force","parallel to the velocity, so it speeds the charge up","toward the N pole of the magnet that makes the field"],"That's why it changes direction but not speed."],
 /* M4 */
-["M4","Why does a uniform magnetic field make a charged particle move in a circle?",["The force is always perpendicular to the velocity, so it changes direction but not speed","The force always points along the velocity","The field pulls the particle toward the N pole","The particle loses energy"],"A constant-size force perpendicular to the motion is a centripetal force."],
-["M4","How much work does a magnetic field do on a moving charged particle?",["None: its speed and kinetic energy stay constant","It always speeds the particle up","It always slows the particle down","It depends on the charge's sign"],"Work needs a force component along the motion, and the magnetic force has none."],
+["M4","Why does a uniform magnetic field make a charged particle move in a circle?",["The force is always perpendicular to the velocity, so it changes direction but not speed","The force always points along the velocity, so the particle speeds up as it turns","The field pulls the particle toward the N pole, and it overshoots and circles back","The particle loses energy to the field, so it spirals around a fixed centre"],"A constant-size force perpendicular to the motion is a centripetal force."],
+["M4","How much work does a magnetic field do on a moving charged particle?",["None: its speed and kinetic energy stay constant","Positive work: it always speeds the particle up","Negative work: it always slows the particle down","It depends on the sign of the particle's charge"],"Work needs a force component along the motion, and the magnetic force has none."],
 ["M4","Two particles with the same charge and speed enter the same magnetic field. The heavier one follows…",["a larger circle","a smaller circle","the same circle","a straight line"],"r = mv/qB: more mass, bigger radius."],
 ["M4","Which expression gives the radius of a charged particle's circular path in a magnetic field?",["r = mv/qB","r = qB/mv","r = qvB","r = mv²/qB"],"Set qvB = mv²/r and solve for r."],
-["M4","Northern lights (auroras) are seen mostly near the poles because…",["Earth's field lines dip steeply into the atmosphere there, guiding charged particles from the Sun","the Sun shines most near the poles","the atmosphere is thinnest at the equator","ice reflects magnetic fields"],"Charged particles spiral along the field lines and collide with gas near the poles."],
+["M4","Northern lights (auroras) are seen mostly near the poles because…",["Earth's field lines dip steeply into the atmosphere there, guiding charged particles from the Sun","the Sun shines most directly on the poles during the long summer days there","the atmosphere is thinnest at the equator, so particles pass straight through it","polar ice reflects magnetic fields back into the sky, concentrating particles there"],"Charged particles spiral along the field lines and collide with gas near the poles."],
 ["M4","A proton moves at 3.0 × 10⁵ m/s perpendicular to a 0.25 T magnetic field. What is the magnetic force on it?",{n:1.2e-14,u:"N"},"F = qvB = (1.60 × 10⁻¹⁹)(3.0 × 10⁵)(0.25) = 1.2 × 10⁻¹⁴ N."],
 ["M4","An electron moves at 2.0 × 10⁶ m/s perpendicular to a 1.0 × 10⁻³ T field. What is the radius of its path?",{n:1.1388e-2,u:"m"},"r = mv/qB = (9.11 × 10⁻³¹)(2.0 × 10⁶) ÷ [(1.60 × 10⁻¹⁹)(1.0 × 10⁻³)] = 1.14 × 10⁻² m."],
 /* M5 */
-["M5","In a velocity selector, particles pass straight through when…",["the electric force and magnetic force on them balance, so v = E/B","their mass equals their charge","the magnetic field is zero","they move parallel to both fields"],"qE = qvB, so only v = E/B goes undeflected."],
+["M5","In a velocity selector, particles pass straight through when…",["the electric force and magnetic force on them balance, so v = E/B","their mass equals their charge, so the two forces cancel out","the magnetic field is zero and only the electric field acts","they move parallel to both fields, so neither force acts on them"],"qE = qvB, so only v = E/B goes undeflected."],
 ["M5","Does the speed selected by a velocity selector depend on the particle's charge or mass?",["No: v = E/B for any charge or mass","Yes, it depends on the mass","Yes, it depends on the charge","Only for negative charges"],"q cancels from qE = qvB, and mass never appears."],
 ["M5","A particle moving faster than E/B enters a velocity selector. It is deflected…",["toward the side the magnetic force pushes","toward the side the electric force pushes","not at all","backward"],"Faster means qvB > qE, so the magnetic force wins."],
 ["M5","In a mass spectrometer, ions with the same charge and speed are separated because…",["heavier ions follow circles of larger radius","heavier ions move faster","lighter ions aren't affected by the field","the electric field stops heavy ions"],"r = mv/qB with the same q, v and B means r is proportional to m."],
@@ -838,21 +992,21 @@ const Q = [
 /* M6 */
 ["M6","The force on a current-carrying wire in a magnetic field is greatest when the wire is…",["perpendicular to the field","parallel to the field","at 45° to the field","coiled up"],"F = IlB⊥ uses only the perpendicular component of B."],
 ["M6","A wire carries current parallel to a magnetic field. The magnetic force on it is…",["zero","maximum","along the wire","toward the N pole"],"No perpendicular component, no force."],
-["M6","What does the commutator in a DC motor do?",["Reverses the current in the coil every half turn so it keeps turning the same way","Increases the magnetic field","Stores charge","Converts AC to light"],"Without it, the forces would reverse after half a turn and the coil would rock back and forth."],
-["M6","A current balance measures a magnetic field by…",["balancing the magnetic force on a known current and length against a known weight","timing a falling magnet","counting field lines","measuring the wire's temperature"],"At balance IlB = mg, so B = mg/Il."],
-["M6","Doubling both the current and the length of wire in the field makes the force…",["four times as large","twice as large","the same","half as large"],"F = IlB: 2 × 2 = 4."],
+["M7","What does the commutator in a DC motor do?",["Reverses the current in the coil every half turn so it keeps turning the same way","It increases the magnetic field each time the coil passes the magnet's poles","It stores charge between turns so the coil keeps its current when it stops","It acts as a brake so the coil can't spin faster than the supply allows"],"Without it, the forces would reverse after half a turn and the coil would rock back and forth."],
+["M6","A current balance measures a magnetic field by…",["balancing the magnetic force on a known current and length against a weight","timing how long a strong magnet takes to fall through a long coil of wire","counting the field lines that pass through a loop of known area","measuring how much the wire's temperature rises as current flows"],"At balance IlB = mg, so B = mg/Il."],
+["M6","Doubling both the current and the length of wire in the field makes the force…",["four times as large","twice as large as before","the same as before","half as large as before"],"F = IlB: 2 × 2 = 4."],
 ["M6","What is the force on a 0.40 m wire carrying 2.5 A perpendicular to a 0.15 T field?",{n:0.15,u:"N"},"F = IlB = (2.5)(0.40)(0.15) = 0.15 N."],
 ["M6","A 0.050 kg wire, 0.80 m long, lies across a horizontal 0.20 T field. What current makes the magnetic force exactly cancel its weight?",{n:3.0656,u:"A"},"IlB = mg, so I = (0.050)(9.81) ÷ [(0.80)(0.20)] = 3.07 A."],
 ["M6","A 0.20 m wire carries 5.0 A at 30° to a 0.50 T field. What is the magnetic force on it?",{n:0.25,u:"N"},"Only B⊥ = B sin 30° = 0.25 T counts: F = (5.0)(0.20)(0.25) = 0.25 N."],
 /* M7 */
-["M7","What did Faraday discover?",["A changing magnetic field, or a conductor moving through a field, induces a current","Currents produce magnetic fields","Charge is conserved","Magnetic poles always come in pairs"],"Electromagnetic induction (1831). Oersted had shown the reverse effect."],
-["M7","A magnet rests motionless inside a coil connected to a meter. The meter reads…",["zero: nothing is changing","a steady current","a current that slowly increases","a current that reverses every second"],"Induction needs motion or a changing field."],
-["M7","The N pole of a magnet is pushed toward a coil. The end of the coil facing the magnet becomes…",["a north pole, repelling the magnet","a south pole, attracting the magnet","unmagnetised","an electric charge"],"Lenz's law: the induced current opposes the change, so the coil pushes back on the approaching N pole."],
-["M7","The N pole of a magnet is pulled away from a coil. The near end of the coil becomes…",["a south pole, attracting the magnet back","a north pole, repelling it further","unmagnetised","positive"],"The coil opposes the change, which now means resisting the magnet leaving."],
-["M7","Lenz's law is a consequence of…",["conservation of energy","conservation of charge","Coulomb's law","Newton's first law"],"If the induced current helped the motion, energy would appear from nothing."],
-["M7","Which change would NOT increase the current from a simple generator?",["Spinning the coil more slowly","Using a stronger magnet","Adding more turns to the coil","Spinning the coil faster"],"Slower motion means a slower change and a smaller induced current."],
-["M7","A generator converts…",["mechanical energy into electrical energy","electrical energy into mechanical energy","heat into light","chemical energy into magnetic energy"],"A motor does the reverse."],
-["M7","A wire that is part of a closed circuit moves across a magnetic field. Why does an induced current flow?",["The charges in the wire move with it through the field, so each feels a qvB force along the wire","The wire becomes a magnet","Friction with the air charges the wire","The field adds electrons to the wire"],"This links the generator effect to the force on moving charges from topic M4."],
+["M8","What did Faraday discover?",["A changing magnetic field, or a conductor moving through a field, induces a current","A current in a wire produces a magnetic field around the wire","Electric charge is conserved in every interaction between objects","Magnetic poles always come in north–south pairs, even in tiny pieces"],"Electromagnetic induction (1831). Oersted had shown the reverse effect."],
+["M8","A magnet rests motionless inside a coil connected to a meter. The meter reads…",["zero: nothing is changing","a steady current","a current that slowly increases","a current that reverses every second"],"Induction needs motion or a changing field."],
+["M8","The N pole of a magnet is pushed toward a coil. The end of the coil facing the magnet becomes…",["a north pole, repelling the magnet","a south pole, attracting the magnet","unmagnetised","an electric charge"],"Lenz's law: the induced current opposes the change, so the coil pushes back on the approaching N pole."],
+["M8","The N pole of a magnet is pulled away from a coil. The near end of the coil becomes…",["a south pole, attracting the magnet back","a north pole, repelling it further","unmagnetised","positive"],"The coil opposes the change, which now means resisting the magnet leaving."],
+["M8","Lenz's law is a consequence of…",["conservation of energy","conservation of charge","Coulomb's law","Newton's first law"],"If the induced current helped the motion, energy would appear from nothing."],
+["M8","Which change would NOT increase the current from a simple generator?",["Spinning the coil more slowly","Using a stronger magnet","Adding more turns to the coil","Spinning the coil faster"],"Slower motion means a slower change and a smaller induced current."],
+["M8","A generator converts…",["mechanical energy into electrical energy","electrical energy into mechanical energy","heat into light","chemical energy into magnetic energy"],"A motor does the reverse."],
+["M8","A wire that is part of a closed circuit moves across a magnetic field. Why does an induced current flow?",["The charges in the wire move with it through the field, so each feels a qvB force along the wire","The wire becomes a magnet as it moves, and the magnet pushes charge around the circuit","Friction with the air charges the wire, and the extra charge flows off through the circuit","The field adds electrons to the wire as it enters, and they spread out through the circuit"],"This links the generator effect to the force on moving charges from topic M4."],
 /* worksheet-style hand-rule questions (types adapted with permission from a classroom worksheet; wording and setups are new) */
 ["M2","A vertical wire carries conventional current up the page. At a point just to the right of the wire, the magnetic field points…",["into the page","out of the page","up the page","to the right"],"Right thumb up the page: your fingers go into the page on the right side of the wire and come out on the left."],
 ["M2","Conventional current in a wire is out of the page. A compass placed directly below the wire points its north end…",["to the right","to the left","up the page","down the page"],"Thumb toward you: the field circles counterclockwise. Below the wire, counterclockwise motion is to the right, and the compass lines up with the field."],
@@ -864,7 +1018,43 @@ const Q = [
 ["M6","A magnet has its N pole above a wire and its S pole below. Conventional current in the wire is out of the page. The force on the wire is…",["to the right","to the left","up the page","down the page"],"The field points down (N to S). Fingers down, thumb toward you, palm pushes to the right."],
 ["M6","A wire between poles (N on the right, S on the left) is pushed up the page. Which way is conventional current in the wire?",["Into the page","Out of the page","To the right","To the left"],"The field points left (N to S). Fingers left and palm pushing up: your thumb points into the page."],
 ["M6","Conventional current in a wire is out of the page and the magnetic force on it is to the left. Where must the magnet's N pole be?",["Below the wire","Above the wire","To the left of the wire","To the right of the wire"],"Thumb toward you and palm pushing left: your fingers point up the page. The field runs from N to S, so N is below the wire."],
-["M6","Between poles with N on the left and S on the right, electron flow in a wire is out of the page. The force on the wire is…",["down the page","up the page","to the left","to the right"],"Left hand for electron flow: fingers right (field), thumb toward you, palm pushes down. Check: conventional current would be into the page, and the right hand gives the same answer."]
+["M6","Between poles with N on the left and S on the right, electron flow in a wire is out of the page. The force on the wire is…",["down the page","up the page","to the left","to the right"],"Left hand for electron flow: fingers right (field), thumb toward you, palm pushes down. Check: conventional current would be into the page, and the right hand gives the same answer."],
+/* added: moving charges, motors, generators */
+["M4","An electron and a proton enter the same magnetic field at the same speed, both moving right. Compared with the proton, the electron…",["curves the opposite way, on a much smaller circle","curves the same way, on a much smaller circle","curves the opposite way, on a much larger circle","curves the same way, on a circle of the same size"],"Opposite charges get opposite forces, so they curve opposite ways. r = mv/qB with the same q, v and B, and the electron's mass is about 1/1800 of the proton's."],
+["M4","A proton moves perpendicular to a uniform magnetic field. If its speed doubles, the radius of its circle…",["doubles","halves","quadruples","stays the same"],"r = mv/qB is proportional to v. (It's kinetic energy that would quadruple.)"],
+["M4","The time a charged particle takes to go once around its circle in a uniform magnetic field…",["doesn't depend on its speed: a faster particle just makes a bigger circle","doubles when its speed doubles, because the circle gets twice as big","halves when its speed doubles, because the particle moves twice as fast","depends only on the field, not on the particle's mass or charge"],"Twice the speed means twice the radius, so twice the distance at twice the speed: the same time. (T = 2πm/qB.)"],
+["M4","A charged particle's velocity makes a 30° angle with a uniform magnetic field. Its path is…",["a helix: it circles while drifting along the field","a circle, exactly as if it moved perpendicular to B","a straight line, since it isn't perpendicular to B","a parabola that bends toward the direction of B"],"The perpendicular part of the motion is bent into a circle; the part along the field feels no force and carries on. Together they make a spiral, like particles in an aurora."],
+["M4","In a bubble chamber the magnetic field points out of the page. A particle enters moving to the right and its track curves down the page. The particle is…",["positively charged","negatively charged","neutral","impossible to identify without its mass"],"Right hand: fingers out of the page, thumb to the right; the palm pushes down. Down is the way a positive charge curves."],
+["M4","A particle's track in a bubble chamber curls into a tightening spiral. The best explanation is that the particle…",["is slowing down as it loses energy, so r = mv/qB shrinks","is speeding up, because the magnetic field does work on it","is gaining mass as it moves deeper into the chamber","has its charge reversed partway along its track"],"Moving through the liquid, the particle loses kinetic energy. Smaller v means a smaller radius. A magnetic field never does work, so it can't be speeding up."],
+["M4","An electron starts from rest, is accelerated through 500 V, and then moves perpendicular to a 2.0 × 10⁻³ T magnetic field. What is the radius of its path?",{"n":0.037728,"u":"m"},"qΔV = ½mv² gives v = √(2qΔV/m) = 1.33 × 10⁷ m/s. Then r = mv/qB = (9.11 × 10⁻³¹)(1.33 × 10⁷) ÷ [(1.60 × 10⁻¹⁹)(2.0 × 10⁻³)] = 3.77 × 10⁻² m."],
+["M4","An alpha particle (charge 3.20 × 10⁻¹⁹ C, mass 6.65 × 10⁻²⁷ kg) moves at 1.5 × 10⁶ m/s perpendicular to a 0.40 T field. What is the radius of its path?",{"n":0.07793,"u":"m"},"r = mv/qB = (6.65 × 10⁻²⁷)(1.5 × 10⁶) ÷ [(3.20 × 10⁻¹⁹)(0.40)] = 7.79 × 10⁻² m."],
+["M4","A proton travels in a circle of radius 0.25 m in a 0.50 T magnetic field. What is its speed?",{"n":11976000.0,"u":"m/s"},"qvB = mv²/r gives v = qBr/m = (1.60 × 10⁻¹⁹)(0.50)(0.25) ÷ (1.67 × 10⁻²⁷) = 1.20 × 10⁷ m/s."],
+["M5","J. J. Thomson sent cathode rays through crossed electric and magnetic fields and adjusted them until the rays went straight. What did that let him find?",["The rays' speed, from v = E/B","The rays' mass, from m = qB/v","The rays' charge, from q = F/E","The rays' energy, from E = qV"],"Balanced forces give v = E/B. Measuring the curve in the magnetic field alone then gave q/m = v/Br."],
+["M5","Electrons pass undeflected between plates 1.5 cm apart with a potential difference of 300 V, in a perpendicular 4.0 × 10⁻³ T magnetic field. What is their speed?",{"n":5000000.0,"u":"m/s"},"E = ΔV/d = 300 ÷ 0.015 = 2.0 × 10⁴ V/m, so v = E/B = 2.0 × 10⁴ ÷ 4.0 × 10⁻³ = 5.0 × 10⁶ m/s."],
+["M6","Two long, parallel wires carry currents in the same direction. The wires…",["attract each other","repel each other","feel no force, since neither one is a magnet","push each other along their length"],"Each wire sits in the other's magnetic field. The hand rules give forces toward each other. Opposite currents repel."],
+["M6","Two parallel wires carry currents in opposite directions and push apart. Why?",["Each wire sits in the other's magnetic field, and the hand rule gives forces pointing apart","Both wires carry the same kind of electric charge, so they repel like charged balloons","The moving electrons in each wire are repelled by the stationary protons in the other","Each wire becomes a bar magnet, and their north poles always face each other"],"A current-carrying wire is neutral overall: the force is magnetic. Find the field one wire makes at the other, then the open-hand rule gives the push."],
+["M6","A loudspeaker makes sound because…",["a changing current in a coil in a magnet's field makes the coil and cone vibrate","the magnet heats the air in front of the cone, and the warm air expands in pulses","the current charges the cone, which repels the air molecules in front of it","the cone stores electrical energy and releases it as sound whenever the current stops"],"The motor effect again: F = IlB on the coil, reversing as the signal current reverses."],
+["M6","Near the equator, Earth's magnetic field points north. A horizontal wire carries conventional current east. The magnetic force on the wire is…",["upward","downward","toward the west","toward the south"],"Right hand: fingers north (field), thumb east (current). The palm faces up."],
+["M6","A 0.25 m wire carrying 4.0 A perpendicular to a uniform magnetic field feels a force of 0.30 N. What is the field strength?",{"n":0.3,"u":"T"},"B = F/Il = 0.30 ÷ [(4.0)(0.25)] = 0.30 T."],
+["M7","In a DC motor, the forces on the two sides of the coil…",["point in opposite directions, so together they turn the coil","point in the same direction, so the coil slides toward one pole","point along the field, pulling the coil toward the N pole","cancel completely, so only the commutator turns the coil"],"The current runs one way along one side and back along the other, so the hand rule gives opposite forces: a turning pair."],
+["M7","When is the turning effect on a DC motor's coil greatest?",["When the plane of the coil is parallel to the magnetic field","When the plane of the coil is perpendicular to the magnetic field","When the coil is spinning at its top speed with no load","When the brushes sit right on the gaps in the commutator"],"Parallel to the field, the forces push straight up and down at the two ends of the coil: the biggest turning effect."],
+["M7","A motor's coil reaches the position where its plane is perpendicular to the magnetic field. At that instant…",["the forces line up with the coil, so there is no turning effect, and momentum carries it past","the forces on its sides are zero, because the sides are now parallel to the field","the turning effect is greatest, because the coil faces the magnet's poles directly","the coil locks in place permanently, even when the motor has a commutator"],"The sides still cut across the field, so each still feels NIlB. But both forces now act along the line of the coil and can't turn it: the dead spot."],
+["M7","Without a commutator, a DC motor's coil would…",["rock back and forth and stop with its plane perpendicular to the field","spin faster and faster, since its forces never change direction","spin normally, but reverse its direction every second","not move at all, since a steady current makes no force"],"After half a turn the forces push the coil back the way it came. It swings about the vertical position and settles there."],
+["M7","What are the brushes in a DC motor for?",["They press on the spinning commutator and carry current into the coil","They clean dust off the coil so it can't block the magnetic field","They act as brakes so the coil can't spin faster than the magnets","They store charge to keep the coil turning between half turns"],"The coil spins but the supply doesn't, so sliding contacts (brushes) connect them."],
+["M7","Which change makes a DC motor turn the opposite way?",["Reversing the current, or swapping the magnet's poles, but not both","Reversing the current and swapping the poles at the same time","Doubling the number of turns on the coil","Using a stronger magnet with the poles in the same places"],"Reversing either I or B reverses every force. Reversing both reverses them twice, so nothing changes."],
+["M7","Which would NOT increase the turning force on a motor's coil?",["Taking the iron core out of the armature","Increasing the current in the coil","Adding more turns to the coil","Using stronger field magnets"],"F = NIlB: more N, I or B all help, and an iron core strengthens the field through the coil."],
+["M7","A motor draws a large current when it starts and much less once it's up to speed. The best explanation is…",["the spinning coil acts as a generator, and its induced voltage opposes the supply","the coil's resistance rises sharply as the starting current heats it up","the commutator spends longer disconnected when the coil spins quickly","the magnets weaken as the motor runs, so less current can flow"],"This back EMF grows with speed (Lenz's law: it opposes the cause, the supply). At rest there is none, so the starting current is large."],
+["M7","Why can a jammed (stalled) motor burn out?",["With the coil not turning there is no back EMF, so a large current heats the coil","Friction from the jammed shaft heats the coil until its insulation melts away","The magnets lose their strength when the coil stops, and the coil overheats","The commutator welds itself to the brushes and connects the battery directly"],"Current = (supply − back EMF)/R. Stalled, the back EMF is zero, so the current is as large as it can be."],
+["M7","The shaft of a small DC motor with no battery attached is spun by hand. A meter across its terminals…",["shows a current: the motor is working as a generator","shows nothing, since a motor can only use electrical energy","shows a current only if the magnets are electromagnets","shows the charge left in the coil from its last battery"],"A coil turning in a magnetic field has a current induced in it. Motors and generators are the same machine run in opposite directions."],
+["M7","A motor coil, seen end-on, sits between poles with N on the left and S on the right. Its plane is horizontal. Conventional current is out of the page in the left side and into the page in the right side. The coil turns…",["clockwise","counterclockwise","not at all: the forces cancel","toward the N pole without turning"],"Field to the right. Left side: thumb toward you, palm pushes up. Right side: thumb into the page, palm pushes down. Up on the left, down on the right: clockwise."],
+["M7","A motor coil has 150 turns. Each side is 4.0 cm long and lies perpendicular to a 0.30 T field. The current is 1.2 A. What is the force on one side of the coil?",{"n":2.16,"u":"N"},"F = NIlB = (150)(1.2)(0.040)(0.30) = 2.16 N."],
+["M7","Each side of a 60-turn motor coil is 5.0 cm long, in a 0.25 T field. What current gives a force of 1.5 N on each side?",{"n":2.0,"u":"A"},"I = F/NlB = 1.5 ÷ [(60)(0.050)(0.25)] = 2.0 A."],
+["M8","A metal rod slides to the right along two rails through a magnetic field pointing into the page. Which way is conventional current pushed along the rod?",["Up the page","Down the page","To the right","No current flows"],"Right hand: thumb right (the rod's velocity), fingers into the page. The palm pushes positive charge up the rod."],
+["M8","In that rod-on-rails generator, the induced current produces a magnetic force on the rod that…",["points against its motion, so you must keep pushing","points along its motion, so it speeds up by itself","points up the rod, along the induced current","is zero, since induced currents make no force"],"Current up the rod in a field into the page: the palm pushes left, against the motion. That's Lenz's law and energy conservation."],
+["M8","A strong magnet dropped down a vertical copper pipe falls very slowly because…",["currents induced in the pipe make fields that oppose its motion","copper is strongly magnetic, so the walls attract the magnet","the copper pipe shields the magnet from Earth's gravity","the magnet charges the pipe, and the charges hold it back"],"Copper isn't attracted to magnets, but the moving magnet changes the field through the pipe, inducing currents that oppose the change."],
+["M8","How does a simple AC generator differ from a DC generator?",["It uses slip rings, so its output reverses every half turn","It uses a split-ring commutator, so its output never reverses","It needs no magnets, because the coil makes its own field","It must be connected to a battery before it can make current"],"Slip rings keep each end of the coil on the same contact, so the output alternates. A split ring (commutator) flips the connections to give DC."],
+["M8","Electric guitar pickups work because…",["the vibrating steel string changes the field through a coil, inducing a current","the string's sound waves push electrons along the wire in the coil","the string carries a small current that the pickup's magnet amplifies","the pickup's magnet makes the string vibrate at the right frequency"],"The string is magnetized by the pickup's magnet; as it vibrates, the changing field induces a current in the coil."],
+["M8","A 0.50 m rod moves at 4.0 m/s perpendicular to a 0.20 T field. What potential difference is induced between its ends? (Use qE = qvB and E = ΔV/d.)",{"n":0.4,"u":"V"},"Balanced forces: E = vB. Then ΔV = Ed = vBl = (4.0)(0.20)(0.50) = 0.40 V."]
 ];
 
 const FC = [
@@ -891,7 +1081,21 @@ const FC = [
 ["Faraday (1831)","Discovered electromagnetic induction: changing fields or moving conductors induce current."],
 ["Lenz's law","An induced current opposes the change that caused it; a result of energy conservation."],
 ["Generator","Turns mechanical energy into electrical energy by moving a coil through a magnetic field."],
-["Auroras","Charged particles from the Sun guided by Earth's field into the atmosphere near the poles."]
+["Auroras","Charged particles from the Sun guided by Earth's field into the atmosphere near the poles."],
+["Turning effect on a motor coil","Greatest when the coil's plane is parallel to B; zero when it's perpendicular (the dead spot)."],
+["Brushes","Fixed contacts that press on the spinning commutator and carry current into the coil."],
+["Armature","The rotating coil in a motor or generator, usually wound on an iron core."],
+["Back EMF","The voltage induced in a spinning motor coil. It opposes the supply, so current drops as the motor speeds up."],
+["Stalled motor","No back EMF, so the current is as large as it can be and the coil can overheat."],
+["Force on a coil of N turns","F = NIlB on each side, in opposite directions."],
+["Parallel currents","Same direction: attract. Opposite directions: repel."],
+["Loudspeaker","A changing current in a coil in a magnet's field pushes the coil and cone back and forth."],
+["Helix path","A charge moving at an angle to B circles around the field while drifting along it."],
+["Track curvature","Positive and negative charges curve opposite ways; a slowing particle spirals inward."],
+["Electron gun, then field","Speed from qΔV = ½mv², then radius from r = mv/qB."],
+["Induced current in a moving rod","Thumb along the rod's velocity, fingers along B: the palm shows the conventional current."],
+["Slip rings vs split ring","Slip rings: AC output. Split ring (commutator): DC output."],
+["Eddy-current braking","Currents induced in moving metal oppose its motion: trains, roller coasters, a magnet in a copper pipe."]
 ];
 
 /* field-sorting drill: [statement, answer] (g = gravitational, e = electric, m = magnetic) */
@@ -903,7 +1107,7 @@ const SORT = [
 ["Holds the Moon in orbit around Earth","g"],["Used in a velocity selector together with an electric field","m"],["Uniform between two oppositely charged parallel plates","e"]
 ];
 
-const GUIDE = "p30bm", DECK = "Magnetism", TOPICS = {"M1": "Magnets & fields", "M2": "Currents make fields", "M3": "Hand rules", "M4": "Particles in fields", "M5": "E and B together", "M6": "Motor effect", "M7": "Induction"};
+const GUIDE = "p30bm", DECK = "Magnetism", TOPICS = {"M1": "Magnets & fields", "M2": "Currents make fields", "M3": "Hand rules", "M4": "Particles in fields", "M5": "E and B together", "M6": "Motor effect", "M7": "Electric motors", "M8": "Induction"};
 </script>
 <script>
 /* ---------- shared helpers for every simulation ---------- */
@@ -1301,6 +1505,158 @@ document.querySelectorAll('[data-trainer]').forEach(r => new Trainer(r, r.datase
   }
 }
 
+
+/* ---------- DC motor lab (M7) ----------
+   Coil seen end-on; theta is the angle of the coil's plane above the field direction (counterclockwise positive).
+   Side A sits at -r(cos, sin), side B opposite. Coil current i > 0 means out of the page in side A.
+   Torque = -k i cos(theta) with k = N B l w; back EMF in the coil = -k omega cos(theta). Shown 30 times slower than real. */
+{
+  const root = document.querySelector('[data-dcmotor]'); if (root) {
+    root.innerHTML = `<div class="fig" style="height:300px"><canvas aria-label="A DC motor coil seen end-on between magnet poles, with its commutator. Drag the coil to turn it by hand."></canvas></div>
+      <div class="ctrl">${segHTML('Connection to the coil', [['split', 'Split-ring commutator'], ['slip', 'No commutator']], 'split')}${ctrlHTML('dv', 'Supply', 0, 12, 0.5, 6)}${ctrlHTML('dn', 'Turns N', 50, 200, 10, 100)}${ctrlHTML('db', 'Field B', 0.10, 0.50, 0.01, 0.30)}${ctrlHTML('dl', 'Load', 0, 100, 1, 0)}
+        <button class="btn sm" type="button" data-rev>Reverse the current</button><button class="btn sm" type="button" data-hold aria-pressed="false">Hold the shaft</button><button class="btn sm" type="button" data-park>Park at the dead spot</button></div>
+      <div class="readout" id="dm-r"></div><p class="note" id="dm-n" aria-live="polite"></p>
+      <p class="note">Model motor: each side 5.0 cm long, coil 4.0 cm across, 2.0 Ω resistance. The animation runs 30 times slower than the real motor; the speed readout is the real one.</p>`;
+    const cv = root.querySelector('canvas'), note = root.querySelector('#dm-n');
+    const iv = root.querySelector('#dv'), inn = root.querySelector('#dn'), ib = root.querySelector('#db'), il = root.querySelector('#dl');
+    const L = 0.050, WD = 0.040, RES = 2.0, J = 1.0e-5, B0 = 2e-4, TC = 1e-3, SLOW = 30;
+    if (REDUCE) iv.value = 0; /* reduced motion: nothing spins until the supply is turned up */
+    let mode = 'split', pol = 1, hold = false, th = 0.35, w = 0, iCoil = 0, iAvg = 0, eAvg = 0, iMax = 0, drag = null, raf, last = performance.now(), cat = '';
+    iAvg = +iv.value / RES; /* starting from rest: full current */
+    const P = () => { const N = +inn.value, B = +ib.value, V = pol * +iv.value; return { N, B, V, k: N * B * L * WD, b: B0 + (+il.value / 100) * 1.5e-3 }; };
+    function physics(dtReal) {
+      const p = P();
+      if (hold || drag) { w = 0; }
+      const n = Math.min(80, Math.max(1, Math.ceil(dtReal / 2e-4), Math.ceil(Math.abs(w) * dtReal / 0.05))), h = dtReal / n;
+      for (let s = 0; s < n; s++) {
+        const c = Math.cos(th), sw = mode === 'split' ? (c >= 0 ? 1 : -1) : 1;
+        iCoil = (sw * p.V + p.k * w * c) / RES;
+        /* readouts show a short running average: the real current spikes each time the coil passes the commutator gap */
+        const a = hold || drag ? 1 : Math.min(1, h / 0.05); iAvg += (sw * iCoil - iAvg) * a; eAvg += (Math.abs(p.k * w * c) - eAvg) * a;
+        if (hold || drag) continue;
+        const drive = -p.k * iCoil * c;
+        if (Math.abs(w) < 1 && Math.abs(drive) <= TC) { w = 0; continue; }
+        w += (drive - p.b * w - TC * Math.sign(w || drive)) / J * h;
+        th += w * h;
+      }
+      th = Math.atan2(Math.sin(th), Math.cos(th));
+    }
+    const geo = { cx: 0, cy: 0, r: 0 };
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'); c.clearRect(0, 0, W, H); const p = P();
+      const cx = W / 2, cy = H / 2 - 6, r = Math.min(82, W * 0.2, H * 0.24); Object.assign(geo, { cx, cy, r });
+      rrect(c, 8, cy - 80, 58, 160, 8); c.fillStyle = COLS.red; c.fill(); label(c, 'N', 37, cy, '#fff', 22, 'center', 800);
+      rrect(c, W - 66, cy - 80, 58, 160, 8); c.fillStyle = COLS.cup; c.fill(); label(c, 'S', W - 37, cy, '#111', 22, 'center', 800);
+      for (const off of [-60, -20, 20, 60]) arrow(c, 76, cy + off, W - 76, cy + off, alpha(COLS.B, 0.22 + p.B * 0.6), 1.8);
+      label(c, 'B', W - 80, cy - 74, COLS.B, 13, 'right', 800);
+      const ax = cx - r * Math.cos(th), ay = cy + r * Math.sin(th), bx = cx + r * Math.cos(th), by = cy - r * Math.sin(th);
+      c.strokeStyle = COLS.ink; c.lineWidth = 6; c.lineCap = 'round'; c.beginPath(); c.moveTo(ax, ay); c.lineTo(bx, by); c.stroke();
+      c.beginPath(); c.arc(cx, cy, 6, 0, Math.PI * 2); c.fillStyle = COLS.ink2; c.fill();
+      const F = p.N * Math.abs(iCoil) * L * p.B, len = Math.min(58, r * 0.75, F * 13), up = iCoil > 0 ? -1 : 1;
+      if (len > 3) { arrow(c, ax, ay + up * 18, ax, ay + up * (18 + len), COLS.F, 4); arrow(c, bx, by - up * 18, bx, by - up * (18 + len), COLS.F, 4); }
+      for (const [x, y, outA] of [[ax, ay, true], [bx, by, false]]) {
+        c.beginPath(); c.arc(x, y, 15, 0, Math.PI * 2); c.fillStyle = COLS.tan; c.fill(); c.strokeStyle = '#111'; c.lineWidth = 1.8; c.stroke();
+        if (Math.abs(iCoil) > 0.01) dotX(c, x, y, (iCoil > 0) === outA, '#111', 9);
+      }
+      label(c, 'A', ax + (ax < cx ? -26 : 26), ay, COLS.ink2, 12, 'center', 800);
+      if (Math.abs(w) > 0.5) { const dir = w > 0 ? -1 : 1, R2 = r + 34, a0 = -Math.PI * 0.62, a1 = -Math.PI * 0.38; c.strokeStyle = COLS.v; c.lineWidth = 3; c.beginPath(); c.arc(cx, cy, R2, a0, a1); c.stroke(); const ae = dir > 0 ? a1 : a0, ex = cx + R2 * Math.cos(ae), ey = cy + R2 * Math.sin(ae), tx = -Math.sin(ae) * dir, ty = Math.cos(ae) * dir; arrow(c, ex - tx * 10, ey - ty * 10, ex + tx * 4, ey + ty * 4, COLS.v, 3); }
+      /* commutator inset */
+      const kx = W - 52, ky = H - 26, kr = 15;
+      label(c, mode === 'split' ? 'commutator' : 'slip rings', kx, ky - 27, COLS.ink2, 11, 'center', 700);
+      if (mode === 'split') {
+        const g = 0.22, a = -th; // gaps sit at the coil's plane +-90 degrees (screen angle)
+        c.lineWidth = 6; c.lineCap = 'butt';
+        c.strokeStyle = COLS.v; c.beginPath(); c.arc(kx, ky, kr, a - Math.PI / 2 + g, a + Math.PI / 2 - g); c.stroke();
+        c.strokeStyle = COLS.p; c.beginPath(); c.arc(kx, ky, kr, a + Math.PI / 2 + g, a + 3 * Math.PI / 2 - g); c.stroke();
+        c.fillStyle = COLS.ink2; c.fillRect(kx - kr - 14, ky - 4, 9, 8); c.fillRect(kx + kr + 5, ky - 4, 9, 8);
+        label(c, pol > 0 ? '+' : '−', kx - kr - 22, ky, COLS.ink, 13, 'center', 800); label(c, pol > 0 ? '−' : '+', kx + kr + 22, ky, COLS.ink, 13, 'center', 800);
+      } else {
+        c.lineWidth = 5; c.strokeStyle = COLS.v; c.beginPath(); c.arc(kx - 13, ky, 10, 0, Math.PI * 2); c.stroke(); c.strokeStyle = COLS.p; c.beginPath(); c.arc(kx + 13, ky, 10, 0, Math.PI * 2); c.stroke();
+        c.fillStyle = COLS.ink2; c.fillRect(kx - 17, ky + 12, 8, 8); c.fillRect(kx + 9, ky + 12, 8, 8);
+      }
+      c.lineCap = 'round';
+      label(c, hold ? 'shaft held' : '30× slower', 10, 12, COLS.ink2, 11, 'left', 600);
+    });
+    function readout() {
+      const p = P(), c = Math.cos(th), iS = mode === 'split' ? iAvg : iCoil, emf = mode === 'split' ? eAvg : Math.abs(p.k * w * c);
+      iMax = Math.abs(p.V) / RES;
+      root.querySelector('#dm-r').innerHTML = `<div>Supply current<b>${fmt(Math.abs(iS), 2)} A</b></div><div>Force on each side NIlB<b>${fmt(p.N * Math.abs(iS) * L * p.B, 2)} N</b></div><div>Turning effect<b>${Math.round(Math.abs(c) * 100)}% of max</b></div><div>Back EMF<b>${fmt(emf < 0.005 ? 0 : emf, 2)} V</b></div><div>Speed<b>${fmt(Math.abs(w) * 60 / (2 * Math.PI), 3)} rpm</b></div>`;
+      let k, t;
+      if (!p.V) { k = 'off'; t = 'The supply is off, so there is no current and no force. Turn up the supply.'; }
+      else if (hold) { k = 'hold'; t = `Shaft held: the coil isn't moving, so there is no back EMF and the current is the full V/R = ${fmt(iMax, 2)} A. A jammed motor overheats.`; }
+      else if (drag) { k = 'drag'; t = 'Turning the coil by hand. Let go to see what the forces do from here.'; }
+      else if (Math.abs(w) < 0.05 && mode === 'split' && Math.abs(c) < 0.02) { k = 'dead'; t = 'Stuck at the dead spot: the forces line up with the coil, so there is no turning effect. Drag the coil a little to start it.'; }
+      else if (Math.abs(w) < 0.05 && mode === 'slip') { k = 'rock'; t = 'No commutator: after half a turn the forces push the coil back, so it rocks and stops with its plane perpendicular to the field.'; }
+      else if (mode === 'slip') { k = 'rocking'; t = 'No commutator: watch the force arrows. Past vertical they push the coil back the way it came.'; }
+      else if (Math.abs(iS) > 0.6 * iMax) { k = 'start'; t = 'Starting up: little back EMF yet, so a large current flows and the forces are big.'; }
+      else { k = 'run'; t = 'Up to speed: the spinning coil is also a generator. Its back EMF opposes the supply, so the current (and force) has dropped. Add load and watch the current rise.'; }
+      if (k !== cat) { cat = k; note.textContent = t; }
+    }
+    function frame(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      physics(dt / SLOW); readout(); redraw();
+      raf = requestAnimationFrame(frame);
+    }
+    const ang = (x, y) => Math.atan2(-(y - geo.cy), x - geo.cx);
+    draggable(cv, (x, y) => Math.hypot(x - geo.cx, y - geo.cy) < geo.r + 22 ? { off: ang(x, y) - th } : null, (h, x, y) => { drag = h; const t = ang(x, y) - h.off; th = Math.atan2(Math.sin(t), Math.cos(t)); w = 0; }, () => { drag = null; cat = ''; });
+    segOn(root.querySelector('.seg'), k => { mode = k; cat = ''; });
+    for (const [el, f] of [[iv, v => `${(+v).toFixed(1)} V`], [inn, v => `${v}`], [ib, v => `${(+v).toFixed(2)} T`], [il, v => `${v}%`]]) { const o = root.querySelector('#' + el.id + '-o'), up = () => { o.textContent = f(el.value); if (REDUCE) { readout(); redraw(); } }; el.addEventListener('input', up); up(); }
+    root.querySelector('[data-rev]').addEventListener('click', () => { pol = -pol; cat = ''; });
+    const hb = root.querySelector('[data-hold]'); hb.addEventListener('click', () => { hold = !hold; hb.setAttribute('aria-pressed', hold); cat = ''; });
+    root.querySelector('[data-park]').addEventListener('click', () => { th = -Math.PI / 2; w = 0; hold = false; hb.setAttribute('aria-pressed', 'false'); mode === 'slip' && root.querySelector('.seg [data-k="split"]').click(); cat = ''; });
+    new IntersectionObserver(es => { cancelAnimationFrame(raf); if (es[0].isIntersecting) { last = performance.now(); raf = requestAnimationFrame(frame); } }).observe(cv);
+    readout(); redraw();
+  }
+}
+
+/* ---------- rod on rails: a generator you push (M8) ---------- */
+{
+  const root = document.querySelector('[data-rails]'); if (root) {
+    root.innerHTML = `<div class="fig" style="height:250px"><canvas aria-label="A metal rod sliding along rails through a magnetic field, lighting a bulb"></canvas></div>
+      <div class="ctrl">${segHTML('Field', [['into', 'Field into the page'], ['out', 'Field out of the page']], 'into')}${ctrlHTML('rv', 'Rod velocity', -5, 5, 0.1, 3)}${ctrlHTML('rb', 'Field B', 0.1, 1.0, 0.05, 0.5)}</div>
+      <div class="readout" id="rl-r"></div><p class="note" id="rl-n" aria-live="polite"></p>
+      <p class="note">Rod 0.40 m long; the bulb is 0.30 Ω. Shown 5 times slower than real.</p>`;
+    const cv = root.querySelector('canvas'), ivv = root.querySelector('#rv'), ibb = root.querySelector('#rb'), note = root.querySelector('#rl-n');
+    const LR = 0.40, RB = 0.30; let bdir = 'into', x = 0.5, raf, last = performance.now();
+    const vals = () => { const v = +ivv.value, B = +ibb.value, emf = Math.abs(v) * B * LR, I = emf / RB; return { v, B, emf, I, F: I * LR * B, P: I * emf }; };
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'); c.clearRect(0, 0, W, H); const s = vals();
+      const top = 52, bot = H - 52, x0 = 70, x1 = W - 16, sx = (x1 - x0 - 30) / 1.0, rx = x0 + 15 + x * sx;
+      c.fillStyle = alpha(COLS.B, 0.06); c.fillRect(x0 + 6, top - 30, x1 - x0, bot - top + 60);
+      for (let gx = x0 + 30; gx < x1; gx += 38) for (let gy = top - 14; gy < bot + 30; gy += 38) dotX(c, gx, gy, bdir === 'out', alpha(COLS.B, 0.5), 5);
+      c.strokeStyle = COLS.ink2; c.lineWidth = 5; c.beginPath(); c.moveTo(x0, top); c.lineTo(x1, top); c.moveTo(x0, bot); c.lineTo(x1, bot); c.moveTo(x0, top); c.lineTo(x0, bot); c.stroke();
+      const glow = Math.min(1, s.P / 6); c.beginPath(); c.arc(x0, H / 2, 17, 0, Math.PI * 2); c.fillStyle = s.v ? `rgba(255, 210, 80, ${0.15 + 0.85 * glow})` : COLS.panel; c.fill(); c.strokeStyle = '#111'; c.lineWidth = 2; c.stroke();
+      if (glow > 0.05) { c.beginPath(); c.arc(x0, H / 2, 17 + 14 * glow, 0, Math.PI * 2); c.strokeStyle = `rgba(255, 190, 40, ${0.5 * glow})`; c.lineWidth = 4; c.stroke(); }
+      label(c, 'bulb', x0 - 24, H / 2, COLS.ink2, 11, 'right', 600);
+      rrect(c, rx - 7, top - 14, 14, bot - top + 28, 4); c.fillStyle = COLS.tan; c.fill(); c.strokeStyle = '#111'; c.lineWidth = 1.5; c.stroke();
+      if (s.v) {
+        const upI = (s.v > 0) === (bdir === 'into'); // conventional current up the rod?
+        const yA = upI ? H / 2 + 26 : H / 2 - 26, yB = upI ? H / 2 - 26 : H / 2 + 26;
+        arrow(c, rx, yA, rx, yB, COLS.v, 4); label(c, 'I', rx + 16, H / 2, COLS.v, 14, 'left', 800);
+        const mid = (x0 + rx) / 2; if (rx - x0 > 70) { arrow(c, upI ? mid + 18 : mid - 18, top, upI ? mid - 18 : mid + 18, top, COLS.v, 3); arrow(c, upI ? mid - 18 : mid + 18, bot, upI ? mid + 18 : mid - 18, bot, COLS.v, 3); }
+        const fl = Math.min(70, 30 + s.F * 60), d = s.v > 0 ? -1 : 1;
+        /* horizontal arrow from the rod, kept inside the canvas, labelled above or below its middle */
+        const harrow = (y, dir, col, txt, ly) => { const a = rx + dir * 10, b = Math.max(8, Math.min(W - 8, rx + dir * (10 + fl))); if (Math.abs(b - a) > 8) arrow(c, a, y, b, y, col, 4);
+          c.save(); c.font = '700 12px system-ui, sans-serif'; const tw = c.measureText(txt).width; c.restore(); label(c, txt, Math.max(4 + tw / 2, Math.min(W - 4 - tw / 2, (a + b) / 2)), ly, col, 12, 'center', 700); };
+        harrow(top - 24, d, COLS.F, 'magnetic force', top - 40);
+        harrow(bot + 22, -d, COLS.ink2, 'your push', bot + 38);
+      }
+    });
+    function update() {
+      const s = vals();
+      root.querySelector('#rv-o').textContent = `${s.v.toFixed(1)} m/s`; root.querySelector('#rb-o').textContent = `${s.B.toFixed(2)} T`;
+      root.querySelector('#rl-r').innerHTML = `<div>Induced ΔV = vBl<b>${fmt(s.emf, 2)} V</b></div><div>Current ΔV/R<b>${fmt(s.I, 2)} A</b></div><div>Force on rod IlB<b>${fmt(s.F, 2)} N</b></div><div>Bulb power<b>${fmt(s.P, 2)} W</b></div>`;
+      const upI = (s.v > 0) === (bdir === 'into');
+      note.textContent = !s.v ? 'The rod is still, so its charges aren\'t moving through the field: no push along the rod, no current, dark bulb.'
+        : `Right hand: thumb ${s.v > 0 ? 'right' : 'left'} (rod's velocity), fingers ${bdir === 'into' ? 'into' : 'out of'} the page: the palm pushes positive charge ${upI ? 'up' : 'down'} the rod. That current in the field then feels a force to the ${s.v > 0 ? 'left' : 'right'}, against the motion (Lenz's law), so you have to keep pushing.`;
+    }
+    function frame(now) { const dt = Math.min(0.05, (now - last) / 1000); last = now; const v = +ivv.value; x += v * dt / 5 / 1.0; if (x > 1) x = 0; if (x < 0) x = 1; redraw(); raf = requestAnimationFrame(frame); }
+    segOn(root.querySelector('.seg'), k => { bdir = k; update(); redraw(); });
+    [ivv, ibb].forEach(i => i.addEventListener('input', () => { update(); redraw(); }));
+    update();
+    new IntersectionObserver(es => { cancelAnimationFrame(raf); if (es[0].isIntersecting && !REDUCE) { last = performance.now(); raf = requestAnimationFrame(frame); } else redraw(); }).observe(cv);
+  }
+}
 </script>
 <script>
 {
@@ -1404,13 +1760,19 @@ let uid = 0;
 const parseNum = s => { s = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/[×x*]10\^?/i, 'e').replace(/−/g, '-'); return s === '' ? NaN : Number(s); };
 /* significant digits the student typed: 13 -> 2, 0.0114 -> 3, 1.1e-2 -> 2 */
 const sigFigs = s => { const m = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/−/g, '-').split(/[eE]|[×x*]10/)[0].replace(/^[-+]/, ''); const d = m.replace('.', '').replace(/^0+/, ''); return m.includes('.') ? d.length : d.replace(/0+$/, '').length || 1; };
+/* "to the nearest tenth" and similar: how many decimal places the question asks for, or null */
+const places = q => { const m = /nearest (whole|tenth|hundredth|thousandth)/i.exec(q[1]); return m ? { whole: 0, tenth: 1, hundredth: 2, thousandth: 3 }[m[1].toLowerCase()] : null; };
+const roundTo = (x, d) => Math.round(x * 10 ** d + (x >= 0 ? 1e-9 : -1e-9)) / 10 ** d;
+const ansText = q => { const d = places(q); return (d == null ? fmt(q[2].n, 3) : roundTo(q[2].n, d).toFixed(d).replace('-', '−')) + (q[2].u ? ' ' + q[2].u : ''); };
 function grade(box, q, ans) {
   let ok;
   if (isNR(q)) {
-    const x = parseNum(ans), sf = sigFigs(ans), n = q[2].n;
-    ok = isFinite(x) && (Math.abs(x - n) <= Math.max(Math.abs(n) * 0.01, 1e-9) || (sf >= 2 && Math.abs(Number(n.toPrecision(sf)) - x) <= Math.abs(x) * 1e-9));
+    const x = parseNum(ans), sf = sigFigs(ans), n = q[2].n, d = places(q);
+    ok = isFinite(x) && (d != null
+      ? Math.abs(roundTo(x, d) - roundTo(n, d)) < 10 ** -d / 2
+      : Math.abs(x - n) <= Math.max(Math.abs(n) * 0.01, 1e-9) || (sf >= 2 && Math.abs(Number(n.toPrecision(sf)) - x) <= Math.abs(x) * 1e-9));
     const f = $('form', box); f.classList.add(ok ? 'ok' : 'no'); $$('input,button', f).forEach(el => el.disabled = true);
-    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : `Not quite. The answer is ${fmt(q[2].n, 3)} ${esc(q[2].u)}.`}</b> ${esc(q[3])}</p>`);
+    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : `Not quite. The answer is ${esc(ansText(q))}.`}</b> ${esc(q[3])}</p>`);
   } else {
     ok = ans === 0;
     $$('.opt', box).forEach(b => { b.disabled = true; const o = +b.dataset.o; if (o === 0) { b.classList.add('ok'); $('.mk', b).innerHTML = icon('check'); } else if (o === ans) { b.classList.add('no'); $('.mk', b).innerHTML = icon('x'); } else b.classList.add('dim'); });
@@ -1451,10 +1813,12 @@ for (const host of $$('.qc')) {
   const setup = $('#testSetup'), run = $('#testRun'); let len = 20, T = null;
   $('#bankn').textContent = Q.length;
   setup.addEventListener('click', e => { const c = e.target.closest('[data-len]'); if (c) { len = +c.dataset.len; $$('[data-len]', setup).forEach(x => x.setAttribute('aria-pressed', x === c)); } });
-  const start = list => { T = { list, i: 0, ans: [] }; run.hidden = false; show(); run.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  const start = (list, full) => { T = { list, i: 0, ans: [], full }; run.hidden = false; show(); run.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
   $('#testGo').addEventListener('click', () => {
     const nr = shuffle(Q.filter(isNR)), mc = shuffle(Q.filter(q => !isNR(q)));
-    const nNR = Math.round(len * 0.28); start(shuffle(nr.slice(0, nNR).concat(mc.slice(0, len - nNR))));
+    /* about 28% numerical response, but never fewer questions than chosen when a bank has few NR items */
+    const nNR = Math.min(nr.length, Math.round(len * 0.28)), list = nr.slice(0, nNR).concat(mc.slice(0, len - nNR));
+    start(shuffle(list), true);
   });
   function show() {
     uid++;
@@ -1469,7 +1833,7 @@ for (const host of $$('.qc')) {
   };
   run.addEventListener('click', e => {
     if (e.target.closest('[data-next]')) { if (++T.i < T.list.length) show(); else results(); return; }
-    if (e.target.closest('[data-retry]')) return start(shuffle(T.missed));
+    if (e.target.closest('[data-retry]')) return start(shuffle(T.missed), false);
     if (e.target.closest('[data-new]')) return $('#testGo').click();
     const o = answerFrom(e); if (o == null || T.ans[T.i] != null) return;
     T.pick = o; after(grade($('.q', run), T.list[T.i], o));
@@ -1477,13 +1841,13 @@ for (const host of $$('.qc')) {
   run.addEventListener('submit', e => { e.preventDefault(); const inp = $('input', run); if (inp.disabled || !inp.value.trim()) return; T.pick = inp.value; after(grade($('.q', run), T.list[T.i], inp.value)); });
   function results() {
     const n = T.list.length, r = T.ans.filter(Boolean).length, pct = Math.round(r / n * 100);
-    S.test = Math.max(S.test || 0, pct); S.tools.test = 1; save(); paint();
+    if (T.full) S.test = Math.max(S.test || 0, pct); S.tools.test = 1; save(); paint();
     const by = {}; T.list.forEach((q, i) => { by[q[0]] = by[q[0]] || [0, 0]; by[q[0]][1]++; if (T.ans[i]) by[q[0]][0]++; });
     const miss = T.list.filter((q, i) => !T.ans[i]); T.missed = miss;
-    run.innerHTML = `<div class="big">${r}<small> / ${n}</small></div><p style="font-weight:700;margin:10px 0 4px">${pct}%. ${pct >= 80 ? 'Strong. Review any misses and you are ready.' : pct >= 60 ? 'Getting there. Revisit the weakest topic below, then retry your misses.' : 'Go back to the topics with the shortest bars, use Recall mode, then try again.'}</p>
+    run.innerHTML = `<div class="big">${r}<small> / ${n}</small></div><p style="font-weight:700;margin:10px 0 4px">${T.full ? '' : 'Retry of missed questions (doesn\'t change your best score). '}${pct}%. ${pct >= 80 ? 'Strong. Review any misses and you are ready.' : pct >= 60 ? 'Getting there. Revisit the weakest topic below, then retry your misses.' : 'Go back to the topics with the shortest bars, use Recall mode, then try again.'}</p>
       <div class="bars">${Object.keys(by).sort().map(t => `<div><span>${t} · ${TNAME[t]}</span><span class="tr"><span style="width:${by[t][0] / by[t][1] * 100}%"></span></span><b>${by[t][0]}/${by[t][1]}</b></div>`).join('')}</div>
       <div class="btns">${miss.length ? '<button class="btn pri" type="button" data-retry>Retry the ones I missed</button>' : ''}<button class="btn" type="button" data-new>New test</button></div>
-      ${miss.length ? `<h3 style="margin:22px 0 10px;font-size:19px">Review (${miss.length})</h3><ol class="miss">${miss.map(q => `<li><p class="mq">${esc(q[1])}</p><p class="rt">${icon('check')} ${isNR(q) ? `${fmt(q[2].n, 3)} ${esc(q[2].u)}` : esc(q[2][0])}</p><p>${esc(q[3])}</p></li>`).join('')}</ol>` : ''}`;
+      ${miss.length ? `<h3 style="margin:22px 0 10px;font-size:19px">Review (${miss.length})</h3><ol class="miss">${miss.map(q => `<li><p class="mq">${esc(q[1])}</p><p class="rt">${icon('check')} ${isNR(q) ? esc(ansText(q)) : esc(q[2][0])}</p><p>${esc(q[3])}</p></li>`).join('')}</ol>` : ''}`;
     run.scrollIntoView({ block: 'start' });
   }
 }
@@ -1520,7 +1884,7 @@ if (typeof STEPS !== 'undefined' && document.getElementById('ord')) {
     if (e.target.closest('[data-up]') && i > 0) { [order[i - 1], order[i]] = [order[i], order[i - 1]]; draw(); $$('.orow', host)[i - 1].querySelector(i - 1 ? '[data-up]' : '[data-dn]').focus(); return; }
     if (e.target.closest('[data-dn]') && i < order.length - 1) { [order[i + 1], order[i]] = [order[i], order[i + 1]]; draw(); $$('.orow', host)[i + 1].querySelector(i + 1 < order.length - 1 ? '[data-dn]' : '[data-up]').focus(); return; }
     if (e.target.closest('[data-chk]')) { const n = order.filter((_, i) => okAt(i)).length; S.tools.order = 1; save(); paint(); draw(n === order.length ? 'That order works.' : `${n} of ${order.length} steps are in a working position. Red ones need to move.`, true); return; }
-    if (e.target.closest('[data-sol]')) { order = STEPS.map((_, i) => i); draw('One correct order. Choosing the direction and listing the values can swap, and so can the last two steps.', true); return; }
+    if (e.target.closest('[data-sol]')) { order = STEPS.map((_, i) => i); draw(typeof STEPS_NOTE !== 'undefined' ? STEPS_NOTE : 'One correct order.', true); return; }
     if (e.target.closest('[data-new]')) fresh();
   });
   fresh();
@@ -1532,6 +1896,8 @@ paint();
 
 </script>
 <script>
+try { IP.S.mig8 = 1; IP.save(); } catch (e) {}
+
 /* field-sorting drill: gravitational, electric or magnetic? */
 {
 const { $, $$, esc, icon, shuffle, save, paint } = IP; const S = IP.S;
@@ -1582,6 +1948,12 @@ if (box) {
   const arr = (x1, y1, x2, y2, c = 'F', w = 4) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="ws-a" style="stroke:var(--${c});stroke-width:${w}" marker-end="MK(${c})"/>`;
   const vec = (x, y, k, L, c, lab) => { const d = V[k]; return arr(x + d[0] * 24, y - d[1] * 24, x + d[0] * L, y - d[1] * L, c) + (lab ? `<text x="${x + d[0] * (L + 14)}" y="${y - d[1] * (L + 14) + 5}" class="ws-l" style="fill:var(--${c})">${lab}</text>` : ''); };
   const circ = (x, y, r, cw) => { const a = [[-40, 1], [140, 1]]; return `<circle cx="${x}" cy="${y}" r="${r}" class="ws-loop"/>` + a.map(([deg]) => { const t = deg * Math.PI / 180, px = x + r * Math.cos(t), py = y + r * Math.sin(t), s = cw ? 1 : -1, tx = -Math.sin(t) * s, ty = Math.cos(t) * s; return `<path d="M${px - tx * 9 - ty * 7} ${py - ty * 9 + tx * 7}L${px + tx * 7} ${py + ty * 7}L${px - tx * 9 + ty * 7} ${py - ty * 9 - tx * 7}z" style="fill:var(--B)"/>`; }).join(''); };
+  /* motor coils and particle tracks */
+  const turn = ([x, y], F) => (x - 160) * V[F][1] + (y - 110) * V[F][0];
+  const coilLine = P => `<line x1="${P[0][0]}" y1="${P[0][1]}" x2="${P[1][0]}" y2="${P[1][1]}" style="stroke:var(--ink);stroke-width:6;stroke-linecap:round"/><circle cx="160" cy="110" r="5" style="fill:var(--ink2)"/>`;
+  const spin = (rot, lr) => { const R = lr ? 70 : 84, [a0, a1] = lr ? [-140, -40] : [-40, 40], cw = rot === 'cw', st = cw ? a0 : a1, en = cw ? a1 : a0, pt = a => [(160 + R * Math.cos(a * Math.PI / 180)).toFixed(1), (110 + R * Math.sin(a * Math.PI / 180)).toFixed(1)], [sx, sy] = pt(st), [ex, ey] = pt(en); return `<path d="M${sx} ${sy} A${R} ${R} 0 0 ${cw ? 1 : 0} ${ex} ${ey}" style="fill:none;stroke:var(--v);stroke-width:4" marker-end="MK(v)"/>`; };
+  const fieldDots = k => { let o = ''; for (let x = 30; x < 320; x += 40) for (let y = 22; y < 220; y += 40) o += k === 'out' ? `<circle cx="${x}" cy="${y}" r="5" style="fill:none;stroke:var(--B);stroke-width:1.5;opacity:.6"/><circle cx="${x}" cy="${y}" r="1.6" style="fill:var(--B);opacity:.6"/>` : k === 'into' ? `<path d="M${x - 4} ${y - 4}L${x + 4} ${y + 4}M${x + 4} ${y - 4}L${x - 4} ${y + 4}" style="stroke:var(--B);stroke-width:1.6;opacity:.6"/>` : ''; return o + (k ? '' : `<text x="306" y="26" class="ws-l" style="fill:var(--B);text-anchor:end">B = ?</text>`); };
+  const track = (v, F) => { const u = [V[v][0], -V[v][1]], f = [V[F][0], -V[F][1]], R = 78, p0 = [160 - u[0] * 120, 110 - u[1] * 90], cx = p0[0] + f[0] * R, cy = p0[1] + f[1] * R; let d = `M${p0[0] - u[0] * 12} ${p0[1] - u[1] * 12}`; for (let i = 0; i <= 24; i++) { const ph = 1.7 * i / 24; d += ` L${(cx - f[0] * R * Math.cos(ph) + u[0] * R * Math.sin(ph)).toFixed(1)} ${(cy - f[1] * R * Math.cos(ph) + u[1] * R * Math.sin(ph)).toFixed(1)}`; } return `<path d="${d}" style="fill:none;stroke:var(--ink);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round" marker-end="MK(ink)"/><circle cx="${p0[0] - u[0] * 12}" cy="${p0[1] - u[1] * 12}" r="6" style="fill:var(--ink)"/>`; };
   /* magnet pole faces along an axis ('h': left/right faces, 'v': top/bottom faces); n = which side is N, or null for unknown */
   const poles = (axis, n) => {
     const face = (x, y, w, h, lab, side) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" class="ws-pole${lab === 'N' ? ' n' : ''}"/><text x="${x + w / 2}" y="${y + h / 2 + 7}" class="ws-pl${lab === 'N' ? ' n' : ''}">${lab}</text>`;
@@ -1687,15 +2059,35 @@ if (box) {
     motorPoles() { const I = pick(['out', 'into']), F = pick(['up', 'down', 'left', 'right']), B = K(X(V[F], V[I])), axis = (B === 'left' || B === 'right') ? 'h' : 'v', n = neg(B);
       const o = axis === 'h' ? ['left', 'right'] : ['up', 'down'];
       return { g: 'force', svg: svg(magnet(axis, null) + end(160, 110, I, 18) + vec(160, 110, F, 62, 'F', 'F')), q: `Conventional current is ${NM[I]} and the force is ${NM[F]}. Where is the magnet's north pole?`, opts: o.map(k => 'N' + k), ans: 'N' + n,
-        why: `Right hand: thumb ${I === 'out' ? 'toward you' : 'into the page'}, palm pushing ${NM[F]}: your fingers point ${NM[B]}. Field lines leave N, so N is ${axis === 'h' ? 'on the ' + n : n === 'up' ? 'at the top' : 'at the bottom'}.` }; }
+        why: `Right hand: thumb ${I === 'out' ? 'toward you' : 'into the page'}, palm pushing ${NM[F]}: your fingers point ${NM[B]}. Field lines leave N, so N is ${axis === 'h' ? 'on the ' + n : n === 'up' ? 'at the top' : 'at the bottom'}.` }; },
+    /* motor coils, seen end-on between pole faces */
+    motorSpin() { const axis = pick(['h', 'v']), n = axis === 'h' ? pick(['left', 'right']) : pick(['up', 'down']), B = neg(n), el = Math.random() < 0.25, dead = Math.random() < 0.15;
+      const lr = (axis === 'h') !== dead, P = lr ? [[105, 110], [215, 110]] : [[160, 66], [160, 154]], nm = lr ? ['left', 'right'] : ['top', 'bottom'];
+      const c1 = pick(['out', 'into']), c2 = neg(c1), k1 = el ? neg(c1) : c1, k2 = el ? neg(c2) : c2;
+      const F1 = K(X(V[k1], V[B])), F2 = K(X(V[k2], V[B])), t = turn(P[0], F1) + turn(P[1], F2), ans = Math.abs(t) < 1e-9 ? 'none' : t > 0 ? 'ccw' : 'cw';
+      return { g: 'motor', svg: svg(poles(axis, n) + coilLine(P) + end(P[0][0], P[0][1], c1, 15) + end(P[1][0], P[1][1], c2, 15)), q: `A motor coil is seen end-on. ${el ? 'Electron flow' : 'Conventional current'} in each side is marked. Which way does the coil start to turn?`, opts: ['cw', 'ccw', 'none'], ans,
+        why: `Field from N to S: ${NM[B]}. ${el ? 'Left' : 'Right'} hand on each side: the ${nm[0]} side is pushed ${NM[F1]} and the ${nm[1]} side ${NM[F2]}. ${ans === 'none' ? 'Both pushes line up with the coil, so there is no turning effect: the coil is at the dead spot.' : `Together those pushes turn the coil ${ans === 'cw' ? 'clockwise' : 'counterclockwise'}.`}` }; },
+    motorWhich() { const axis = pick(['h', 'v']), n = axis === 'h' ? pick(['left', 'right']) : pick(['up', 'down']), B = neg(n), rot = pick(['cw', 'ccw']);
+      const lr = axis === 'h', P = lr ? [[105, 110], [215, 110]] : [[160, 66], [160, 154]], nm = lr ? 'left' : 'top';
+      const c1 = ['out', 'into'].find(c => { const t = turn(P[0], K(X(V[c], V[B]))) + turn(P[1], K(X(V[neg(c)], V[B]))); return (t < 0) === (rot === 'cw'); }), F1 = K(X(V[c1], V[B]));
+      return { g: 'motor', svg: svg(poles(axis, n) + coilLine(P) + end(P[0][0], P[0][1], null, 15) + end(P[1][0], P[1][1], null, 15) + spin(rot, lr)), q: `This motor coil turns ${rot === 'cw' ? 'clockwise' : 'counterclockwise'}, as the arrow shows. Which way is conventional current in its ${nm} side?`, opts: ['out', 'into'], ans: c1,
+        why: `Field from N to S: ${NM[B]}. Turning ${rot === 'cw' ? 'clockwise' : 'counterclockwise'}, the ${nm} side must be pushed ${NM[F1]}. Right hand: fingers ${NM[B]}, palm pushing ${NM[F1]}: your thumb points ${c1 === 'out' ? 'toward you (dot)' : 'into the page (✕)'}. The other side carries the current back the opposite way.` }; },
+    /* particle tracks curving in a field */
+    trackSign() { const Bk = pick(['out', 'into']), v = pick(['right', 'left', 'up', 'down']), s = pick([1, -1]), Fp = K(X(V[v], V[Bk])), F = s > 0 ? Fp : neg(Fp);
+      return { g: 'track', svg: svg(fieldDots(Bk) + track(v, F)), q: `A charged particle enters a magnetic field pointing ${NM[Bk]}, moving ${NM[v]}. Its track curves as shown. What is the sign of its charge?`, opts: ['pos', 'neg'], ans: s > 0 ? 'pos' : 'neg',
+        why: `Right hand: fingers ${NM[Bk]} (field), thumb ${NM[v]} (velocity). The palm pushes ${NM[Fp]}: that's the way a positive charge would curve. This track bends ${NM[F]}, so the charge is ${s > 0 ? 'positive' : 'negative'}.` }; },
+    trackField() { const who = pick([['proton', 1], ['electron', -1], ['alpha particle', 1]]), v = pick(['right', 'left', 'up', 'down']), Bk = pick(['out', 'into']), Fp = K(X(V[v], V[Bk])), F = who[1] > 0 ? Fp : neg(Fp);
+      return { g: 'track', svg: svg(fieldDots(null) + track(v, F)), q: `${/^[aeiou]/.test(who[0]) ? 'An' : 'A'} ${who[0]} enters a magnetic field moving ${NM[v]} and curves as shown. Which way does the field point?`, opts: ['out', 'into'], ans: Bk,
+        why: `${who[1] > 0 ? 'Right' : 'Left'} hand (${who[1] > 0 ? 'positive' : 'negative'} charge): thumb ${NM[v]} (velocity), palm pushing ${NM[F]} (the way it bends). Your fingers point ${NM[Bk]}.` }; }
+
   };
-  Object.assign(OPT, { Nleft: 'N on the left', Nright: 'N on the right', Nup: 'N at the top', Ndown: 'N at the bottom', eL: 'The left end', eR: 'The right end', eT: 'The top end', eB: 'The bottom end' });
-  const MODES = [['all', 'Mixed'], ['field', 'Wires and compasses'], ['coil', 'Coils'], ['force', 'Wires in magnets']];
+  Object.assign(OPT, { pos: 'Positive', neg: 'Negative', none: 'It doesn\'t turn: dead spot', Nleft: 'N on the left', Nright: 'N on the right', Nup: 'N at the top', Ndown: 'N at the bottom', eL: 'The left end', eR: 'The right end', eT: 'The top end', eB: 'The bottom end' });
+  const MODES = [['all', 'Mixed'], ['field', 'Wires and compasses'], ['coil', 'Coils'], ['force', 'Wires in magnets'], ['motor', 'Motor coils'], ['track', 'Particle tracks']];
   let mode = 'all', p, n = 0, right = 0, streak = 0;
   box.innerHTML = `<div class="seg" role="group" aria-label="Question type">${MODES.map(([k, t]) => `<button type="button" data-m="${k}" aria-pressed="${k === mode}">${t}</button>`).join('')}</div><div class="ws"></div>`;
   const out = $('.ws', box);
   function next() {
-    const GRP = { wireEnd: 'field', fieldEnd: 'field', wireSide: 'field', compass: 'field', rodField: 'field', slant: 'field', cShape: 'field', loopIn: 'field', loopOut: 'field', coilPoles: 'coil', coilCurrent: 'coil', coilLeads: 'coil', motorForce: 'force', motorCurrent: 'force', motorPoles: 'force' };
+    const GRP = { wireEnd: 'field', fieldEnd: 'field', wireSide: 'field', compass: 'field', rodField: 'field', slant: 'field', cShape: 'field', loopIn: 'field', loopOut: 'field', coilPoles: 'coil', coilCurrent: 'coil', coilLeads: 'coil', motorForce: 'force', motorCurrent: 'force', motorPoles: 'force', motorSpin: 'motor', motorWhich: 'motor', trackSign: 'track', trackField: 'track' };
     const gens = Object.keys(G).filter(k => mode === 'all' || GRP[k] === mode).map(k => G[k]);
     p = pick(gens)();
     out.innerHTML = `<div class="ws-grid"><div class="fig ws-fig">${p.svg}</div><div><p class="qq">${esc(p.q)}</p><div class="opts ws-opts">${p.opts.map((k, i) => `<button class="opt" type="button" data-k="${k}"><span class="k">${i + 1}</span><span>${OPT[k]}</span><span class="mk"></span></button>`).join('')}</div><div class="ws-out"></div></div></div>`;

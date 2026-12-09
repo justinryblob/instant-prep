@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trig Equations and Identities · Instant Prep</title>
 <meta name="description" content="Math 30-1 trigonometry, part 2: solving first- and second-degree trigonometric equations, and proving identities with reciprocal, quotient, Pythagorean, sum, difference and double-angle identities, with interactive models and practice questions.">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Instant Prep">
+<meta property="og:title" content="Trig Equations and Identities · Instant Prep">
+<meta property="og:description" content="Math 30-1 trigonometry, part 2: solving first- and second-degree trigonometric equations, and proving identities with reciprocal, quotient, Pythagorean, sum, difference and double-angle identities, with interactive models and practice questions.">
+<meta property="og:url" content="https://justinryblob.github.io/instant-prep/math-30-1/equations-identities/">
+<meta property="og:image" content="https://justinryblob.github.io/instant-prep/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..600&display=swap">
@@ -154,7 +162,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 /* bites: key fact cards, coverable */
 .bites{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin:8px 0 18px}
 .bite{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:13px 15px}
-.bite b{display:block;font-weight:800;font-size:16.5px;margin-bottom:3px}
+.bite>b{display:block;font-weight:800;font-size:16.5px;margin-bottom:3px}
 .bite p{margin:0;font-size:15.5px;line-height:1.5}
 .trap,.tip,.fix{border-radius:14px;padding:13px 16px;margin:14px 0;font-size:16px}
 .trap{background:var(--tan-soft);border:2px solid var(--tan)}
@@ -910,14 +918,14 @@ const Q = [
 ["E3","Solve 2cos²x + 3cos x − 2 = 0 for 0° ≤ x < 360°. What is the sum of the solutions, in degrees?",{n:360,u:"°"},"(2cos x − 1)(cos x + 2) = 0. cos x = −2 is impossible; cos x = 1/2 gives 60° and 300°, which sum to 360°."],
 ["E3","Solve tan²x − 3 = 0 for 0 ≤ x < 2π.",["π/3, 2π/3, 4π/3, 5π/3","π/3, 4π/3","π/6, 5π/6, 7π/6, 11π/6","π/3, 5π/3"],"tan x = ±√3: reference angle π/3 in all four quadrants."],
 ["E3","Which factor gives no solutions? (sin x − 1)(2 sin x + 1)(sin x − 3) = 0",["sin x − 3 = 0","sin x − 1 = 0","2 sin x + 1 = 0","None of them"],"sin x = 3 is outside the range −1 ≤ sin x ≤ 1."],
-["E3","Solve 2 sin²x = sin x for 0 ≤ x < 2π.",["0, π/6, 5π/6, π","π/6, 5π/6","0, π","0, π/6, π"],"2 sin²x − sin x = 0, so sin x(2 sin x − 1) = 0: sin x = 0 or 1/2."],
+["E3","Solve 2 sin²x = sin x for 0 ≤ x < 2π.",["0, π/6, 5π/6, π","0, π/6, 5π/6, 2π","0, π/2, π, 3π/2","π/6, 5π/6, 7π/6, 11π/6"],"2 sin²x − sin x = 0, so sin x(2 sin x − 1) = 0: sin x = 0 or 1/2."],
 
 /* E4 graphs and general solutions */
 ["E4","What is the general solution of tan x = 1?",["x = π/4 + πn, n ∈ I","x = π/4 + 2πn, n ∈ I","x = π/4 + πn/2, n ∈ I","x = π/4 and 5π/4 only"],"Tangent has period π, so the two solutions per turn are π apart."],
 ["E4","What is the general solution of cos x = 0?",["x = π/2 + πn, n ∈ I","x = π/2 + 2πn, n ∈ I","x = πn, n ∈ I","x = 2πn, n ∈ I"],"cos x = 0 at π/2 and 3π/2, which are π apart."],
 ["E4","What is the general solution of sin 2x = 1/2?",["x = π/12 + πn and x = 5π/12 + πn, n ∈ I","x = π/6 + 2πn and x = 5π/6 + 2πn, n ∈ I","x = π/12 + 2πn and x = 5π/12 + 2πn, n ∈ I","x = π/12 + πn/2, n ∈ I"],"2x = π/6 + 2πn or 5π/6 + 2πn. Divide everything, including the period, by 2."],
 ["E4","To solve 2 sin x = 1 graphically, which method works?",["Find where y = 2 sin x and y = 1 intersect","Find the maximum of y = 2 sin x","Find the y-intercept of y = 2 sin x − 1","Find where y = 2 sin x crosses y = 0"],"The solutions are the x-values where the two sides are equal."],
-["E4","The graph of y = 2 sin x − 1 is used to solve 2 sin x = 1. The solutions are…",["the x-intercepts of the graph","the y-intercept","the maximum points","the vertical asymptotes"],"Moving everything to one side makes the solutions the zeros of the new function."],
+["E4","The graph of y = 2 sin x − 1 is used to solve 2 sin x = 1. The solutions are…",["the x-intercepts of the graph","the y-intercept of the graph","the maximum points of the graph","the vertical asymptotes of the graph"],"Moving everything to one side makes the solutions the zeros of the new function."],
 ["E4","How many solutions does sin x = 0.4 have on −2π ≤ x ≤ 2π?",{n:4,u:""},"Two full turns of x, with two solutions per turn."],
 ["E4","Solve 2 cos x = 1 for −π ≤ x ≤ π.",["−π/3, π/3","π/3, 5π/3","π/3","−2π/3, 2π/3"],"cos x = 1/2. In this domain the angles are π/3 and its mirror −π/3."],
 
@@ -926,9 +934,9 @@ const Q = [
 ["I1","Simplify (1 − cos²x)/sin x.",["sin x","cos x","1","tan x"],"1 − cos²x = sin²x, and sin²x/sin x = sin x."],
 ["I1","Simplify tan x cos x.",["sin x","cos x","1","sec x"],"(sin x/cos x) · cos x = sin x."],
 ["I1","Simplify sec²x − tan²x.",["1","−1","sec x","0"],"From 1 + tan²x = sec²x, sec²x − tan²x = 1."],
-["I1","What are the non-permissible values of tan x = sin x/cos x?",["x ≠ π/2 + πn, n ∈ I","x ≠ πn, n ∈ I","x ≠ 2πn, n ∈ I","There are none"],"Both sides are undefined where cos x = 0."],
+["I1","What are the non-permissible values of tan x = sin x/cos x?",["x ≠ π/2 + πn, n ∈ I","x ≠ πn, n ∈ I","x ≠ π/2 + 2πn, n ∈ I","x ≠ π + 2πn, n ∈ I"],"Both sides are undefined where cos x = 0."],
 ["I1","What are the non-permissible values of cot x/csc x = cos x?",["x ≠ πn, n ∈ I","x ≠ π/2 + πn, n ∈ I","x ≠ π/4 + πn, n ∈ I","There are none"],"cot x and csc x are both undefined where sin x = 0."],
-["I1","A student substitutes x = π/6 into an equation, finds both sides equal 2, and concludes it is an identity. What is the problem?",["One value verifies but does not prove an identity","π/6 is not a permissible value","They should have used degrees","Nothing: one matching value is a proof"],"A numerical check shows the identity could hold. Only an algebraic proof shows it holds for all permissible x."],
+["I1","A student substitutes x = π/6 into an equation, finds both sides equal 2, and concludes it is an identity. What is the problem?",["One value verifies but does not prove an identity","π/6 is not a permissible value for this equation","They should have tested it in degrees, not radians","Nothing: one matching value is enough for a proof"],"A numerical check shows the identity could hold. Only an algebraic proof shows it holds for all permissible x."],
 ["I1","Substituting x = π/3 gives 1 on the left side and 2 on the right side. What can you conclude?",["The equation is not an identity","The equation is an identity","π/3 is non-permissible","Nothing at all"],"One counterexample is enough to show an equation is not an identity."],
 ["I1","Which expression is equal to csc x?",["1/sin x","sin⁻¹x","1/cos x","cos x/sin x"],"Cosecant is the reciprocal of sine. sin⁻¹ is the inverse function."],
 
@@ -944,7 +952,7 @@ const Q = [
 /* I3 sum and difference */
 ["I3","What is the exact value of cos 75°?",["(√6 − √2)/4","(√6 + √2)/4","(√2 − √6)/4","√3/2 + √2/2"],"cos(45° + 30°) = cos 45° cos 30° − sin 45° sin 30° = √6/4 − √2/4."],
 ["I3","What is the exact value of sin 15°?",["(√6 − √2)/4","(√6 + √2)/4","(√3 − 1)/2","√2/4"],"sin(45° − 30°) = sin 45° cos 30° − cos 45° sin 30° = √6/4 − √2/4."],
-["I3","Simplify sin 50° cos 20° − cos 50° sin 20°.",["sin 30°, which is 1/2","sin 70°","cos 30°","cos 70°"],"The pattern sin A cos B − cos A sin B is sin(A − B)."],
+["I3","Simplify sin 50° cos 20° − cos 50° sin 20°.",["sin 30°, which is 1/2","sin 70°, which is about 0.94","cos 30°, which is about 0.87","cos 70°, which is about 0.34"],"The pattern sin A cos B − cos A sin B is sin(A − B)."],
 ["I3","Simplify cos 3x cos x − sin 3x sin x.",["cos 4x","cos 2x","sin 4x","sin 2x"],"cos A cos B − sin A sin B = cos(A + B) = cos 4x."],
 ["I3","If A and B are in quadrant I with sin A = 3/5 and cos B = 5/13, find sin(A + B) to the nearest hundredth.",{n:0.96923,u:""},"cos A = 4/5 and sin B = 12/13. sin(A + B) = 15/65 + 48/65 = 63/65 ≈ 0.97."],
 ["I3","Which is equal to cos(π/2 − x)?",["sin x","cos x","−sin x","−cos x"],"cos(π/2)cos x + sin(π/2)sin x = 0 + sin x."],
@@ -1374,13 +1382,19 @@ let uid = 0;
 const parseNum = s => { s = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/[×x*]10\^?/i, 'e').replace(/−/g, '-'); return s === '' ? NaN : Number(s); };
 /* significant digits the student typed: 13 -> 2, 0.0114 -> 3, 1.1e-2 -> 2 */
 const sigFigs = s => { const m = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/−/g, '-').split(/[eE]|[×x*]10/)[0].replace(/^[-+]/, ''); const d = m.replace('.', '').replace(/^0+/, ''); return m.includes('.') ? d.length : d.replace(/0+$/, '').length || 1; };
+/* "to the nearest tenth" and similar: how many decimal places the question asks for, or null */
+const places = q => { const m = /nearest (whole|tenth|hundredth|thousandth)/i.exec(q[1]); return m ? { whole: 0, tenth: 1, hundredth: 2, thousandth: 3 }[m[1].toLowerCase()] : null; };
+const roundTo = (x, d) => Math.round(x * 10 ** d + (x >= 0 ? 1e-9 : -1e-9)) / 10 ** d;
+const ansText = q => { const d = places(q); return (d == null ? fmt(q[2].n, 3) : roundTo(q[2].n, d).toFixed(d).replace('-', '−')) + (q[2].u ? ' ' + q[2].u : ''); };
 function grade(box, q, ans) {
   let ok;
   if (isNR(q)) {
-    const x = parseNum(ans), sf = sigFigs(ans), n = q[2].n;
-    ok = isFinite(x) && (Math.abs(x - n) <= Math.max(Math.abs(n) * 0.01, 1e-9) || (sf >= 2 && Math.abs(Number(n.toPrecision(sf)) - x) <= Math.abs(x) * 1e-9));
+    const x = parseNum(ans), sf = sigFigs(ans), n = q[2].n, d = places(q);
+    ok = isFinite(x) && (d != null
+      ? Math.abs(roundTo(x, d) - roundTo(n, d)) < 10 ** -d / 2
+      : Math.abs(x - n) <= Math.max(Math.abs(n) * 0.01, 1e-9) || (sf >= 2 && Math.abs(Number(n.toPrecision(sf)) - x) <= Math.abs(x) * 1e-9));
     const f = $('form', box); f.classList.add(ok ? 'ok' : 'no'); $$('input,button', f).forEach(el => el.disabled = true);
-    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : `Not quite. The answer is ${fmt(q[2].n, 3)} ${esc(q[2].u)}.`}</b> ${esc(q[3])}</p>`);
+    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : `Not quite. The answer is ${esc(ansText(q))}.`}</b> ${esc(q[3])}</p>`);
   } else {
     ok = ans === 0;
     $$('.opt', box).forEach(b => { b.disabled = true; const o = +b.dataset.o; if (o === 0) { b.classList.add('ok'); $('.mk', b).innerHTML = icon('check'); } else if (o === ans) { b.classList.add('no'); $('.mk', b).innerHTML = icon('x'); } else b.classList.add('dim'); });
@@ -1421,10 +1435,12 @@ for (const host of $$('.qc')) {
   const setup = $('#testSetup'), run = $('#testRun'); let len = 20, T = null;
   $('#bankn').textContent = Q.length;
   setup.addEventListener('click', e => { const c = e.target.closest('[data-len]'); if (c) { len = +c.dataset.len; $$('[data-len]', setup).forEach(x => x.setAttribute('aria-pressed', x === c)); } });
-  const start = list => { T = { list, i: 0, ans: [] }; run.hidden = false; show(); run.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  const start = (list, full) => { T = { list, i: 0, ans: [], full }; run.hidden = false; show(); run.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
   $('#testGo').addEventListener('click', () => {
     const nr = shuffle(Q.filter(isNR)), mc = shuffle(Q.filter(q => !isNR(q)));
-    const nNR = Math.round(len * 0.28); start(shuffle(nr.slice(0, nNR).concat(mc.slice(0, len - nNR))));
+    /* about 28% numerical response, but never fewer questions than chosen when a bank has few NR items */
+    const nNR = Math.min(nr.length, Math.round(len * 0.28)), list = nr.slice(0, nNR).concat(mc.slice(0, len - nNR));
+    start(shuffle(list), true);
   });
   function show() {
     uid++;
@@ -1439,7 +1455,7 @@ for (const host of $$('.qc')) {
   };
   run.addEventListener('click', e => {
     if (e.target.closest('[data-next]')) { if (++T.i < T.list.length) show(); else results(); return; }
-    if (e.target.closest('[data-retry]')) return start(shuffle(T.missed));
+    if (e.target.closest('[data-retry]')) return start(shuffle(T.missed), false);
     if (e.target.closest('[data-new]')) return $('#testGo').click();
     const o = answerFrom(e); if (o == null || T.ans[T.i] != null) return;
     T.pick = o; after(grade($('.q', run), T.list[T.i], o));
@@ -1447,13 +1463,13 @@ for (const host of $$('.qc')) {
   run.addEventListener('submit', e => { e.preventDefault(); const inp = $('input', run); if (inp.disabled || !inp.value.trim()) return; T.pick = inp.value; after(grade($('.q', run), T.list[T.i], inp.value)); });
   function results() {
     const n = T.list.length, r = T.ans.filter(Boolean).length, pct = Math.round(r / n * 100);
-    S.test = Math.max(S.test || 0, pct); S.tools.test = 1; save(); paint();
+    if (T.full) S.test = Math.max(S.test || 0, pct); S.tools.test = 1; save(); paint();
     const by = {}; T.list.forEach((q, i) => { by[q[0]] = by[q[0]] || [0, 0]; by[q[0]][1]++; if (T.ans[i]) by[q[0]][0]++; });
     const miss = T.list.filter((q, i) => !T.ans[i]); T.missed = miss;
-    run.innerHTML = `<div class="big">${r}<small> / ${n}</small></div><p style="font-weight:700;margin:10px 0 4px">${pct}%. ${pct >= 80 ? 'Strong. Review any misses and you are ready.' : pct >= 60 ? 'Getting there. Revisit the weakest topic below, then retry your misses.' : 'Go back to the topics with the shortest bars, use Recall mode, then try again.'}</p>
+    run.innerHTML = `<div class="big">${r}<small> / ${n}</small></div><p style="font-weight:700;margin:10px 0 4px">${T.full ? '' : 'Retry of missed questions (doesn\'t change your best score). '}${pct}%. ${pct >= 80 ? 'Strong. Review any misses and you are ready.' : pct >= 60 ? 'Getting there. Revisit the weakest topic below, then retry your misses.' : 'Go back to the topics with the shortest bars, use Recall mode, then try again.'}</p>
       <div class="bars">${Object.keys(by).sort().map(t => `<div><span>${t} · ${TNAME[t]}</span><span class="tr"><span style="width:${by[t][0] / by[t][1] * 100}%"></span></span><b>${by[t][0]}/${by[t][1]}</b></div>`).join('')}</div>
       <div class="btns">${miss.length ? '<button class="btn pri" type="button" data-retry>Retry the ones I missed</button>' : ''}<button class="btn" type="button" data-new>New test</button></div>
-      ${miss.length ? `<h3 style="margin:22px 0 10px;font-size:19px">Review (${miss.length})</h3><ol class="miss">${miss.map(q => `<li><p class="mq">${esc(q[1])}</p><p class="rt">${icon('check')} ${isNR(q) ? `${fmt(q[2].n, 3)} ${esc(q[2].u)}` : esc(q[2][0])}</p><p>${esc(q[3])}</p></li>`).join('')}</ol>` : ''}`;
+      ${miss.length ? `<h3 style="margin:22px 0 10px;font-size:19px">Review (${miss.length})</h3><ol class="miss">${miss.map(q => `<li><p class="mq">${esc(q[1])}</p><p class="rt">${icon('check')} ${isNR(q) ? esc(ansText(q)) : esc(q[2][0])}</p><p>${esc(q[3])}</p></li>`).join('')}</ol>` : ''}`;
     run.scrollIntoView({ block: 'start' });
   }
 }
@@ -1490,7 +1506,7 @@ if (typeof STEPS !== 'undefined' && document.getElementById('ord')) {
     if (e.target.closest('[data-up]') && i > 0) { [order[i - 1], order[i]] = [order[i], order[i - 1]]; draw(); $$('.orow', host)[i - 1].querySelector(i - 1 ? '[data-up]' : '[data-dn]').focus(); return; }
     if (e.target.closest('[data-dn]') && i < order.length - 1) { [order[i + 1], order[i]] = [order[i], order[i + 1]]; draw(); $$('.orow', host)[i + 1].querySelector(i + 1 < order.length - 1 ? '[data-dn]' : '[data-up]').focus(); return; }
     if (e.target.closest('[data-chk]')) { const n = order.filter((_, i) => okAt(i)).length; S.tools.order = 1; save(); paint(); draw(n === order.length ? 'That order works.' : `${n} of ${order.length} steps are in a working position. Red ones need to move.`, true); return; }
-    if (e.target.closest('[data-sol]')) { order = STEPS.map((_, i) => i); draw('One correct order. Choosing the direction and listing the values can swap, and so can the last two steps.', true); return; }
+    if (e.target.closest('[data-sol]')) { order = STEPS.map((_, i) => i); draw(typeof STEPS_NOTE !== 'undefined' ? STEPS_NOTE : 'One correct order.', true); return; }
     if (e.target.closest('[data-new]')) fresh();
   });
   fresh();

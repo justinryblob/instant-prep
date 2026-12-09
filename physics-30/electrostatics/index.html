@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Electric Forces and Fields · Instant Prep</title>
 <meta name="description" content="Physics 30 Unit B study guide, part 1: charge, Coulomb's law, electric fields, potential difference, charges in fields and Millikan, with live labs and practice questions.">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Instant Prep">
+<meta property="og:title" content="Electric Forces and Fields · Instant Prep">
+<meta property="og:description" content="Physics 30 Unit B study guide, part 1: charge, Coulomb's law, electric fields, potential difference, charges in fields and Millikan, with live labs and practice questions.">
+<meta property="og:url" content="https://justinryblob.github.io/instant-prep/physics-30/electrostatics/">
+<meta property="og:image" content="https://justinryblob.github.io/instant-prep/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..600&display=swap">
@@ -154,7 +162,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 /* bites: key fact cards, coverable */
 .bites{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin:8px 0 18px}
 .bite{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:13px 15px}
-.bite b{display:block;font-weight:800;font-size:16.5px;margin-bottom:3px}
+.bite>b{display:block;font-weight:800;font-size:16.5px;margin-bottom:3px}
 .bite p{margin:0;font-size:15.5px;line-height:1.5}
 .trap,.tip,.fix{border-radius:14px;padding:13px 16px;margin:14px 0;font-size:16px}
 .trap{background:var(--tan-soft);border:2px solid var(--tan)}
@@ -832,9 +840,9 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
 const Q = [
 /* E1 charge */
 ["E1","A neutral metal sphere becomes positively charged. What happened?",["It lost electrons","It gained protons","It gained electrons","It lost protons"],"In solids only electrons move. Losing negative charge leaves the object positive."],
-["E1","Which statement is the law of conservation of charge?",["Charge can be transferred but the total charge of an isolated system stays constant","Charge is created by friction","Positive and negative charges always cancel","Charge is destroyed when objects touch"],"Rubbing or touching only moves charge from one object to another; the total never changes."],
+["E1","Which statement is the law of conservation of charge?",["Charge can be transferred but the total charge of an isolated system stays constant","Charge is created by friction whenever two different materials are rubbed together","Positive and negative charges always cancel out, so every object stays neutral","Charge is destroyed when charged objects touch and their electrons combine"],"Rubbing or touching only moves charge from one object to another; the total never changes."],
 ["E1","Which charge is NOT possible for an object?",["2.4 × 10⁻¹⁹ C","3.2 × 10⁻¹⁹ C","−4.8 × 10⁻¹⁹ C","1.6 × 10⁻¹⁸ C"],"Charge comes in whole multiples of 1.60 × 10⁻¹⁹ C. 2.4 × 10⁻¹⁹ C would be 1.5 electrons."],
-["E1","Why do metals conduct charge but plastics don't?",["Metals have electrons free to move through them; in plastics electrons are tightly bound","Metals have more protons","Plastics have no electrons","Metals are always positively charged"],"Free electrons let charge spread through a conductor."],
+["E1","Why do metals conduct charge but plastics don't?",["Metals have electrons free to move through them; in plastics electrons are tightly bound","Metals have more protons than plastics, and protons carry the current through them","Plastics have no electrons at all, so there is nothing in them that can move","Metals are always positively charged, so they pull electrons through themselves"],"Free electrons let charge spread through a conductor."],
 ["E1","Two objects repel each other. What can you conclude?",["Both are charged, with the same sign","Both are neutral","One is charged and one is neutral","They have opposite charges"],"Attraction can happen between a charged object and a neutral one (polarization), but repulsion needs two like charges."],
 ["E1","A glass rod rubbed with silk becomes positive. The silk becomes…",["negative, with the same size of charge","positive","neutral","negative, with twice the charge"],"Electrons moved from glass to silk. Conservation of charge means the silk's charge is equal and opposite."],
 ["E1","An object loses 5.0 × 10¹² electrons. What is its charge, in µC?",{n:0.800,u:"µC"},"q = ne = (5.0 × 10¹²)(1.60 × 10⁻¹⁹ C) = 8.0 × 10⁻⁷ C = +0.80 µC. It lost electrons, so it is positive."],
@@ -843,18 +851,18 @@ const Q = [
 ["E2","A negatively charged rod touches a neutral metal sphere and is then removed. The sphere is…",["negative","positive","neutral","positive on one side and negative on the other"],"Conduction: electrons flow from the rod onto the sphere, so the sphere ends up with the same sign as the rod."],
 ["E2","In charging by induction with a negative rod, the sphere ends up…",["positive","negative","neutral","with the same charge as the rod"],"The rod pushes electrons away; grounding lets them escape; the sphere is left with a shortage of electrons."],
 ["E2","In charging by induction, which step must come before the charged rod is taken away?",["Removing the ground connection","Touching the rod to the sphere","Removing the electrons","Charging the ground"],"Remove the ground first, or electrons flow back and the sphere is left neutral."],
-["E2","A charged balloon sticks to a neutral wall because…",["charges in the wall shift (polarize), and the attraction to the nearer charges wins","the wall is secretly charged","the balloon transfers all its charge to the wall","gravity is weaker than the balloon's charge"],"Opposite charges in the wall move slightly closer to the balloon, so attraction beats repulsion."],
-["E2","Where does excess charge sit on a solid metal sphere?",["Spread evenly over its outer surface","Concentrated at its centre","Evenly throughout its volume","Only on the bottom"],"Like charges repel and move as far apart as possible, which on a conductor is the outer surface."],
-["E2","On a pear-shaped conductor, charge is most concentrated…",["at the sharpest, most curved point","at the flattest part","at the centre","evenly everywhere"],"Charge crowds where the surface curves most sharply. Lightning rods use this."],
+["E2","A charged balloon sticks to a neutral wall because…",["charges in the wall shift (polarize), and the attraction to the nearer charges wins","the wall is secretly charged from rubbing against the furniture and the air","the balloon transfers all of its charge to the wall, so both become neutral","gravity is weaker than the balloon's charge, so the balloon floats toward the wall"],"Opposite charges in the wall move slightly closer to the balloon, so attraction beats repulsion."],
+["E2","Where does excess charge sit on a solid metal sphere?",["Spread evenly over its outer surface","Packed tightly at its centre","Spread evenly through its volume","Only on its bottom, pulled by gravity"],"Like charges repel and move as far apart as possible, which on a conductor is the outer surface."],
+["E2","On a pear-shaped conductor, charge is most concentrated…",["at the sharpest, most curved point","at the flattest, widest part","at its centre, deep inside the metal","evenly, the same everywhere on it"],"Charge crowds where the surface curves most sharply. Lightning rods use this."],
 ["E2","An insulator is rubbed at one end. The charge…",["stays at the rubbed end","spreads evenly over the surface","moves to the centre","flows to the ground automatically"],"Electrons can't move freely through an insulator."],
 /* E3 Coulomb */
 ["E3","The distance between two charges is doubled. The electric force becomes…",["one quarter as strong","half as strong","twice as strong","four times as strong"],"Inverse square: (½)² = ¼."],
 ["E3","Both charges are doubled and the distance between them is tripled. The force becomes…",["4/9 of the original","2/3 of the original","the same","4/3 of the original"],"Charges give 2 × 2 = 4; distance gives 1/3² = 1/9. Together: 4/9."],
 ["E3","In Coulomb's torsion balance, the force between the spheres was measured by…",["the angle the fibre twisted","the mass of the spheres","the time the spheres took to touch","the current through the fibre"],"The twist angle is proportional to the force acting on the suspended sphere."],
-["E3","How did Coulomb change the charge on a sphere by a known amount?",["He touched it to an identical neutral sphere, halving its charge","He weighed it","He heated it","He used a battery"],"Identical conducting spheres share charge equally when they touch."],
-["E3","Which is a similarity between Coulomb's law and Newton's law of gravitation?",["Both forces are inversely proportional to the square of the distance","Both can be attractive or repulsive","Both depend on mass","Both have the same constant"],"Gravity only attracts and depends on mass; the electric force can repel and depends on charge. Both are inverse square."],
+["E3","How did Coulomb change the charge on a sphere by a known amount?",["He touched it to an identical neutral sphere, halving its charge","He weighed it on a balance to see how much charge it had gained","He heated it in a flame until exactly half of its charge escaped","He connected it to a battery that supplied a measured amount of charge"],"Identical conducting spheres share charge equally when they touch."],
+["E3","Which is a similarity between Coulomb's law and Newton's law of gravitation?",["Both forces are inversely proportional to the square of the distance","Both forces can be either attractive or repulsive, depending on the objects","Both forces depend on the masses of the two objects involved","Both laws use exactly the same constant of proportionality"],"Gravity only attracts and depends on mass; the electric force can repel and depends on charge. Both are inverse square."],
 ["E3","Compared with the gravitational force between a proton and an electron, the electric force between them is…",["about 10³⁹ times stronger","about the same","about 10³⁹ times weaker","exactly double"],"Fe/Fg ≈ 2.3 × 10³⁹. Gravity matters for planets only because they are electrically neutral."],
-["E3","A charge q₁ exerts a force F on a much larger charge q₂. The force q₂ exerts on q₁ is…",["F, in the opposite direction","larger than F","smaller than F","zero"],"Newton's third law applies to electric forces: equal and opposite."],
+["E3","A charge q₁ exerts a force F on a much larger charge q₂. The force q₂ exerts on q₁ is…",["F, in the opposite direction","larger than F, because q₂ is larger","smaller than F, in the same direction","zero, since q₂ is too big to be pushed"],"Newton's third law applies to electric forces: equal and opposite."],
 ["E3","What is the force between a +1.5 µC and a +2.5 µC charge 5.0 cm apart?",{n:13.485,u:"N"},"F = (8.99 × 10⁹)(1.5 × 10⁻⁶)(2.5 × 10⁻⁶) ÷ (0.050)² = 13.5 N, repulsive."],
 ["E3","Two charges repel with 9.0 N. If the distance between them is tripled, what is the new force?",{n:1.00,u:"N"},"Tripling r divides the force by 3² = 9: 9.0 ÷ 9 = 1.0 N."],
 /* E4 superposition */
@@ -862,45 +870,45 @@ const Q = [
 ["E4","A test charge sits exactly midway between two identical positive charges. The net force on it is…",["zero","double the force from one charge","directed toward one of the charges","impossible to find"],"Equal and opposite forces cancel at the midpoint."],
 ["E4","A positive test charge is between a positive charge on its left and a negative charge on its right. Both forces on it point…",["right","left","in opposite directions","up"],"Pushed away from the left (+) charge and pulled toward the right (−) charge: both to the right."],
 ["E4","Two forces on a charge are 3.0 N east and 4.0 N north. The net force is…",["5.0 N, about 53° north of east","7.0 N east","1.0 N north","5.0 N, about 37° north of east"],"√(3² + 4²) = 5.0 N; tan⁻¹(4/3) = 53° north of east."],
-["E4","When solving a 2D electric force problem, the safest way to get directions is to…",["use magnitudes in Coulomb's law and decide each direction from a diagram","trust the sign that Coulomb's law gives","always assume attraction","ignore the signs of the charges"],"Signs from the formula only say attract/repel along the line; a diagram turns that into a direction."],
-["E4","A +1.0 µC charge has a +2.0 µC charge 0.10 m east of it and another +2.0 µC charge 0.10 m north of it. What is the magnitude of the net force on it?",{n:2.5456,u:"N"},"Each force is (8.99 × 10⁹)(2.0 × 10⁻⁶)(1.0 × 10⁻⁶) ÷ (0.10)² = 1.80 N (west and south). Net = 1.80√2 = 2.54 N."],
+["E4","When solving a 2D electric force problem, the safest way to get directions is to…",["use magnitudes in Coulomb's law and decide each direction from a diagram","trust the sign that Coulomb's law gives to set the direction of each force","always assume each force is an attraction, then correct it at the end","ignore the signs of the charges, since only magnitudes affect direction"],"Signs from the formula only say attract/repel along the line; a diagram turns that into a direction."],
+["E4","A +1.0 µC charge has a +2.0 µC charge 0.10 m east of it and another +2.0 µC charge 0.10 m north of it. What is the magnitude of the net force on it?",{n:2.5428,u:"N"},"Each force is (8.99 × 10⁹)(2.0 × 10⁻⁶)(1.0 × 10⁻⁶) ÷ (0.10)² = 1.80 N (west and south). Net = 1.80√2 = 2.54 N."],
 /* E5 fields */
-["E5","The direction of an electric field at a point is the direction of the force on…",["a small positive test charge placed there","a negative charge placed there","the source charge","an electron placed there"],"By definition the field points the way a positive test charge would be pushed."],
+["E5","The direction of an electric field at a point is the direction of the force on…",["a small positive test charge placed there","a negative test charge placed at that point","the source charge that creates the field","an electron placed at that point in the field"],"By definition the field points the way a positive test charge would be pushed."],
 ["E5","Which is a correct unit for electric field strength?",["N/C","C/N","N·C","J·C"],"E = F/q gives N/C, which is the same as V/m."],
 ["E5","Electric field lines around a single negative charge point…",["inward, toward the charge","outward, away from the charge","in circles around the charge","nowhere: negative charges have no field"],"A positive test charge would be pulled toward a negative charge."],
-["E5","Why can't electric field lines cross?",["The field can have only one direction at any point","They are made of charge","Crossing would create new charge","They can cross near negative charges"],"If two lines crossed, a test charge there would be pushed two ways at once."],
-["E5","What is the key difference between a force and a field?",["A field exists around a source charge on its own; a force needs a second charge in the field","They are the same thing","A force exists without any charges","A field is a scalar and a force is a vector"],"E is a property of the space around the source; F = qE appears only when a charge is placed there."],
-["E5","The distance from a point charge doubles. The electric field there becomes…",["one quarter as strong","half as strong","twice as strong","unchanged"],"E = kq/r² is inverse square."],
+["E5","Why can't electric field lines cross?",["The field can have only one direction at any point","They are made of charge, which would collide where they met","Crossing would create new charge at the point where they meet","They can cross, but only in the space near negative charges"],"If two lines crossed, a test charge there would be pushed two ways at once."],
+["E5","What is the key difference between a force and a field?",["A field exists around a source charge on its own; a force needs a second charge in the field","They are the same thing, measured in N for forces and in N/C for fields","A force can exist without any charges, but a field needs two charges to interact","A field is a scalar with no direction, while a force is a vector with a direction"],"E is a property of the space around the source; F = qE appears only when a charge is placed there."],
+["E5","The distance from a point charge doubles. The electric field there becomes…",["one quarter as strong","half as strong as before","four times as strong","unchanged, the same as before"],"E = kq/r² is inverse square."],
 ["E5","An electron is placed in a field pointing east. The force on it points…",["west","east","north","nowhere"],"Negative charges feel a force opposite to the field direction."],
 ["E5","What is the electric field 0.25 m from a 4.0 µC charge?",{n:5.75e5,u:"N/C"},"E = (8.99 × 10⁹)(4.0 × 10⁻⁶) ÷ (0.25)² = 5.75 × 10⁵ N/C."],
 ["E5","What is the size of the force on an electron in a 3.0 × 10⁴ N/C electric field?",{n:4.80e-15,u:"N"},"F = qE = (1.60 × 10⁻¹⁹)(3.0 × 10⁴) = 4.8 × 10⁻¹⁵ N."],
 /* E6 potential, plates */
-["E6","Electric potential difference is defined as…",["the change in electric potential energy per unit charge","the force per unit charge","the charge per unit time","the energy per unit mass"],"ΔV = ΔE/q, in J/C (volts). Force per unit charge is the field."],
-["E6","Between two parallel plates, the electric field is…",["uniform: the same size and direction everywhere between them","strongest at the middle","zero at the middle","strongest near the negative plate"],"That uniformity is why parallel plates are used to make controlled fields."],
-["E6","Moving a positive charge from the negative plate to the positive plate…",["increases its electric potential energy, like lifting a mass","decreases its electric potential energy","doesn't change its energy","makes it lose charge"],"You push it against the field, doing work on it, just as lifting a book against gravity does."],
+["E6","Electric potential difference is defined as…",["the change in electric potential energy per unit charge","the electric force per unit charge at a point in a field","the amount of charge passing a point per unit of time","the change in potential energy per unit of mass"],"ΔV = ΔE/q, in J/C (volts). Force per unit charge is the field."],
+["E6","Between two parallel plates, the electric field is…",["uniform: the same size and direction everywhere between them","strongest at the middle and weaker close to each plate","zero at the middle, where the two plates' fields cancel","strongest near the negative plate, where electrons gather"],"That uniformity is why parallel plates are used to make controlled fields."],
+["E6","Moving a positive charge from the negative plate to the positive plate…",["increases its electric potential energy, like lifting a mass","decreases its electric potential energy, like a falling mass","doesn't change its energy, since the field is uniform","makes it lose charge to the positive plate as it moves"],"You push it against the field, doing work on it, just as lifting a book against gravity does."],
 ["E6","The potential difference across a pair of plates is doubled while their separation stays the same. The field between them…",["doubles","halves","quadruples","stays the same"],"E = ΔV/d."],
-["E6","One electron volt is…",["the energy one elementary charge gains moving through 1 V: 1.60 × 10⁻¹⁹ J","a unit of potential difference","1 volt per electron","1 joule"],"The eV is a unit of energy, convenient for single particles."],
-["E6","Which comparison between gravitational and electric potential energy is correct?",["Both depend on position in a field and change when work is done against the field","Electric potential energy depends on mass","Gravitational potential energy can be negative charge","Only electric potential energy is conserved"],"Both are stored energy due to position in a field."],
+["E6","One electron volt is…",["the energy one elementary charge gains moving through 1 V: 1.60 × 10⁻¹⁹ J","a unit of potential difference, equal to one volt per electron","the charge on one electron, measured in volts instead of coulombs","1.60 × 10⁻¹⁹ V, the potential difference across one electron"],"The eV is a unit of energy, convenient for single particles."],
+["E6","Which comparison between gravitational and electric potential energy is correct?",["Both depend on position in a field and change when work is done against the field","Electric potential energy depends on the mass of the charge as well as its position","Only electric potential energy changes when work is done against a field","Gravitational potential energy depends on charge, so both obey the same law"],"Both are stored energy due to position in a field."],
 ["E6","Two plates 2.0 cm apart have a potential difference of 250 V. What is the field between them?",{n:1.25e4,u:"N/C"},"E = ΔV/d = 250 ÷ 0.020 = 1.25 × 10⁴ N/C (V/m)."],
 ["E6","A uniform field of 6.0 × 10³ V/m exists between plates 3.0 cm apart. What is the potential difference across them?",{n:180,u:"V"},"ΔV = Ed = (6.0 × 10³)(0.030) = 180 V."],
 ["E6","An alpha particle (charge +2e) is accelerated through 300 V. How much energy does it gain, in electron volts?",{n:600,u:"eV"},"Energy = qΔV = (2e)(300 V) = 600 eV (9.6 × 10⁻¹⁷ J)."],
 /* E7 motion, Millikan, current */
-["E7","A charged particle enters a uniform electric field moving perpendicular to it. Its path is…",["a parabola, like a projectile","a circle","a straight line","a spiral"],"Constant sideways velocity plus constant acceleration along the field gives a parabola."],
+["E7","A charged particle enters a uniform electric field moving perpendicular to it. Its path is…",["a parabola, like a projectile","a circle, like a planet's orbit","a straight line, at constant speed","a spiral that winds inward"],"Constant sideways velocity plus constant acceleration along the field gives a parabola."],
 ["E7","An electron and a proton enter the same field between plates at the same speed. Which is deflected more?",["The electron, because its mass is much smaller","The proton, because it is heavier","Both equally, because the charges are equal in size","Neither"],"Same size of force, but a = F/m is far larger for the electron (and in the opposite direction)."],
 ["E7","A charge accelerated from rest through a potential difference gains kinetic energy equal to…",["qΔV","q/ΔV","ΔV/q","½qΔV"],"Conservation of energy: electric potential energy qΔV becomes ½mv²."],
-["E7","What did Millikan's oil-drop experiment show?",["Charge is quantized: every charge is a whole-number multiple of 1.60 × 10⁻¹⁹ C","Electrons have no mass","Oil is a conductor","Charge is continuous"],"Every measured charge came in multiples of e."],
-["E7","An oil drop hangs motionless between horizontal plates. Which forces balance?",["The upward electric force and the downward force of gravity","Buoyancy and friction","Two electric forces","Magnetic and electric forces"],"In the simplified model used on the diploma, qE = mg."],
-["E7","An oil drop with excess electrons hangs still between plates. The top plate must be…",["positive, so the field points down and the force on the negative drop points up","negative","neutral","either; it doesn't matter"],"The force on a negative charge is opposite the field. To push it up, the field must point down: top plate positive."],
-["E7","Conventional current in a wire flows…",["the way positive charge would flow, opposite to the electrons' motion","the same way as the electrons","only in insulators","in both directions at once"],"In metal wires the electrons move opposite to conventional current."],
+["E7","What did Millikan's oil-drop experiment show?",["Charge is quantized: every charge is a whole-number multiple of 1.60 × 10⁻¹⁹ C","Electrons have no mass, so only their charge affects how the oil drops move","Oil is a good conductor, so charge spreads evenly over every drop","Charge is continuous: a drop can carry any amount, however small"],"Every measured charge came in multiples of e."],
+["E7","An oil drop hangs motionless between horizontal plates. Which forces balance?",["The upward electric force and the downward force of gravity","Buoyancy upward and air friction downward on the drop","Two electric forces, one from each plate, pulling equally","A magnetic force upward and an electric force downward"],"In the simplified model used on the diploma, qE = mg."],
+["E7","An oil drop with excess electrons hangs still between plates. The top plate must be…",["positive, so the field points down and the force on the negative drop points up","negative, so the field points up and the force on the negative drop points up","neutral, since only the bottom plate needs a charge to hold the drop up","either sign: the drop hangs still as long as both plates are charged"],"The force on a negative charge is opposite the field. To push it up, the field must point down: top plate positive."],
+["E7","Conventional current in a wire flows…",["the way positive charge would flow, opposite to the electrons' motion","the same way as the electrons, from the negative terminal to the positive","only in insulators, since conductors carry electron flow instead","in both directions at once, so the net flow of charge is zero"],"In metal wires the electrons move opposite to conventional current."],
 ["E7","A proton starts from rest and is accelerated through 2000 V. What is its final speed?",{n:6.19e5,u:"m/s"},"½mv² = qΔV, so v = √(2 × 1.60 × 10⁻¹⁹ × 2000 ÷ 1.67 × 10⁻²⁷) = 6.19 × 10⁵ m/s."],
 ["E7","A 1.96 × 10⁻¹⁵ kg oil drop is suspended between plates 2.0 cm apart at 600 V. How many excess elementary charges does it carry?",{n:4,u:"charges"},"q = mgd/ΔV = (1.96 × 10⁻¹⁵)(9.81)(0.020) ÷ 600 = 6.4 × 10⁻¹⁹ C, which is 4 × 1.60 × 10⁻¹⁹ C."],
 ["E7","A current of 0.50 A flows for 2.0 minutes. How much charge passes?",{n:60,u:"C"},"q = It = (0.50 A)(120 s) = 60 C. Convert minutes to seconds."],
 /* E8 applications */
-["E8","Why is a lightning rod pointed?",["Charge concentrates at sharp points, so the rod gives lightning an easy path to ground","Points are cheaper to make","Points repel lightning","Points store charge permanently"],"High charge density at the tip and a good ground connection carry charge safely down."],
-["E8","Why are electronics shipped in metallic anti-static bags?",["The electric field inside a closed conductor is zero, shielding the parts","The bags are magnetic","The bags store charge on the parts","The metal adds weight"],"A conducting shell (Faraday cage) keeps external electric fields out."],
-["E8","How does an electrostatic precipitator clean smoke?",["It charges the particles, then attracts them to oppositely charged plates","It cools the smoke","It filters smoke through paper","It neutralizes the smoke with protons"],"Charged particles are pulled out of the gas by an electric field."],
-["E8","In a photocopier, light falling on the charged drum…",["discharges those areas, so toner sticks only where the image is","adds charge to the drum","melts the toner","magnetizes the paper"],"Only the still-charged areas attract the charged toner."],
-["E8","A person inside a car struck by lightning is usually safe because…",["the metal body acts as a conducting shell and charge stays on its outside","the tires are perfect insulators","lightning can't hit moving objects","the car's battery absorbs the charge"],"The field inside a closed conductor is zero; charge travels over the outer surface to the ground. (It's the metal shell, not the rubber tires.)"]
+["E8","Why is a lightning rod pointed?",["Charge concentrates at sharp points, so the rod gives lightning an easy path to ground","Points are cheaper to make, and the shape has no effect on how charge behaves","Points repel lightning, so a strike is pushed away from the building completely","Points store charge permanently, so the building itself can never become charged"],"High charge density at the tip and a good ground connection carry charge safely down."],
+["E8","Why are electronics shipped in metallic anti-static bags?",["The electric field inside a closed conductor is zero, shielding the parts","The bags are magnetic, which pulls stray electrons away from the parts","The bags store extra charge on the parts so static can't reach them","The metal adds weight, which keeps the parts from rubbing and charging"],"A conducting shell (Faraday cage) keeps external electric fields out."],
+["E8","How does an electrostatic precipitator clean smoke?",["It charges the particles, then attracts them to oppositely charged plates","It cools the smoke until the particles freeze and fall out of the air","It forces the smoke through paper filters that trap the particles","It neutralizes the smoke by spraying protons into the chimney"],"Charged particles are pulled out of the gas by an electric field."],
+["E8","In a photocopier, light falling on the charged drum…",["discharges those areas, so toner sticks only where the image is","adds extra charge to the drum, so toner sticks to the lit areas","melts the toner powder onto the drum in the shape of the image","magnetizes the paper so that it pulls toner off the drum"],"Only the still-charged areas attract the charged toner."],
+["E8","A person inside a car struck by lightning is usually safe because…",["the metal body acts as a conducting shell and charge stays on its outside","the rubber tires are perfect insulators that block the current from passing","lightning cannot strike moving objects, since the charge can't keep up","the car's battery absorbs the extra charge and stores it safely"],"The field inside a closed conductor is zero; charge travels over the outer surface to the ground. (It's the metal shell, not the rubber tires.)"]
 ];
 
 /* Flashcards */
@@ -1443,13 +1451,19 @@ let uid = 0;
 const parseNum = s => { s = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/[×x*]10\^?/i, 'e').replace(/−/g, '-'); return s === '' ? NaN : Number(s); };
 /* significant digits the student typed: 13 -> 2, 0.0114 -> 3, 1.1e-2 -> 2 */
 const sigFigs = s => { const m = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/−/g, '-').split(/[eE]|[×x*]10/)[0].replace(/^[-+]/, ''); const d = m.replace('.', '').replace(/^0+/, ''); return m.includes('.') ? d.length : d.replace(/0+$/, '').length || 1; };
+/* "to the nearest tenth" and similar: how many decimal places the question asks for, or null */
+const places = q => { const m = /nearest (whole|tenth|hundredth|thousandth)/i.exec(q[1]); return m ? { whole: 0, tenth: 1, hundredth: 2, thousandth: 3 }[m[1].toLowerCase()] : null; };
+const roundTo = (x, d) => Math.round(x * 10 ** d + (x >= 0 ? 1e-9 : -1e-9)) / 10 ** d;
+const ansText = q => { const d = places(q); return (d == null ? fmt(q[2].n, 3) : roundTo(q[2].n, d).toFixed(d).replace('-', '−')) + (q[2].u ? ' ' + q[2].u : ''); };
 function grade(box, q, ans) {
   let ok;
   if (isNR(q)) {
-    const x = parseNum(ans), sf = sigFigs(ans), n = q[2].n;
-    ok = isFinite(x) && (Math.abs(x - n) <= Math.max(Math.abs(n) * 0.01, 1e-9) || (sf >= 2 && Math.abs(Number(n.toPrecision(sf)) - x) <= Math.abs(x) * 1e-9));
+    const x = parseNum(ans), sf = sigFigs(ans), n = q[2].n, d = places(q);
+    ok = isFinite(x) && (d != null
+      ? Math.abs(roundTo(x, d) - roundTo(n, d)) < 10 ** -d / 2
+      : Math.abs(x - n) <= Math.max(Math.abs(n) * 0.01, 1e-9) || (sf >= 2 && Math.abs(Number(n.toPrecision(sf)) - x) <= Math.abs(x) * 1e-9));
     const f = $('form', box); f.classList.add(ok ? 'ok' : 'no'); $$('input,button', f).forEach(el => el.disabled = true);
-    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : `Not quite. The answer is ${fmt(q[2].n, 3)} ${esc(q[2].u)}.`}</b> ${esc(q[3])}</p>`);
+    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : `Not quite. The answer is ${esc(ansText(q))}.`}</b> ${esc(q[3])}</p>`);
   } else {
     ok = ans === 0;
     $$('.opt', box).forEach(b => { b.disabled = true; const o = +b.dataset.o; if (o === 0) { b.classList.add('ok'); $('.mk', b).innerHTML = icon('check'); } else if (o === ans) { b.classList.add('no'); $('.mk', b).innerHTML = icon('x'); } else b.classList.add('dim'); });
@@ -1490,10 +1504,12 @@ for (const host of $$('.qc')) {
   const setup = $('#testSetup'), run = $('#testRun'); let len = 20, T = null;
   $('#bankn').textContent = Q.length;
   setup.addEventListener('click', e => { const c = e.target.closest('[data-len]'); if (c) { len = +c.dataset.len; $$('[data-len]', setup).forEach(x => x.setAttribute('aria-pressed', x === c)); } });
-  const start = list => { T = { list, i: 0, ans: [] }; run.hidden = false; show(); run.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  const start = (list, full) => { T = { list, i: 0, ans: [], full }; run.hidden = false; show(); run.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
   $('#testGo').addEventListener('click', () => {
     const nr = shuffle(Q.filter(isNR)), mc = shuffle(Q.filter(q => !isNR(q)));
-    const nNR = Math.round(len * 0.28); start(shuffle(nr.slice(0, nNR).concat(mc.slice(0, len - nNR))));
+    /* about 28% numerical response, but never fewer questions than chosen when a bank has few NR items */
+    const nNR = Math.min(nr.length, Math.round(len * 0.28)), list = nr.slice(0, nNR).concat(mc.slice(0, len - nNR));
+    start(shuffle(list), true);
   });
   function show() {
     uid++;
@@ -1508,7 +1524,7 @@ for (const host of $$('.qc')) {
   };
   run.addEventListener('click', e => {
     if (e.target.closest('[data-next]')) { if (++T.i < T.list.length) show(); else results(); return; }
-    if (e.target.closest('[data-retry]')) return start(shuffle(T.missed));
+    if (e.target.closest('[data-retry]')) return start(shuffle(T.missed), false);
     if (e.target.closest('[data-new]')) return $('#testGo').click();
     const o = answerFrom(e); if (o == null || T.ans[T.i] != null) return;
     T.pick = o; after(grade($('.q', run), T.list[T.i], o));
@@ -1516,13 +1532,13 @@ for (const host of $$('.qc')) {
   run.addEventListener('submit', e => { e.preventDefault(); const inp = $('input', run); if (inp.disabled || !inp.value.trim()) return; T.pick = inp.value; after(grade($('.q', run), T.list[T.i], inp.value)); });
   function results() {
     const n = T.list.length, r = T.ans.filter(Boolean).length, pct = Math.round(r / n * 100);
-    S.test = Math.max(S.test || 0, pct); S.tools.test = 1; save(); paint();
+    if (T.full) S.test = Math.max(S.test || 0, pct); S.tools.test = 1; save(); paint();
     const by = {}; T.list.forEach((q, i) => { by[q[0]] = by[q[0]] || [0, 0]; by[q[0]][1]++; if (T.ans[i]) by[q[0]][0]++; });
     const miss = T.list.filter((q, i) => !T.ans[i]); T.missed = miss;
-    run.innerHTML = `<div class="big">${r}<small> / ${n}</small></div><p style="font-weight:700;margin:10px 0 4px">${pct}%. ${pct >= 80 ? 'Strong. Review any misses and you are ready.' : pct >= 60 ? 'Getting there. Revisit the weakest topic below, then retry your misses.' : 'Go back to the topics with the shortest bars, use Recall mode, then try again.'}</p>
+    run.innerHTML = `<div class="big">${r}<small> / ${n}</small></div><p style="font-weight:700;margin:10px 0 4px">${T.full ? '' : 'Retry of missed questions (doesn\'t change your best score). '}${pct}%. ${pct >= 80 ? 'Strong. Review any misses and you are ready.' : pct >= 60 ? 'Getting there. Revisit the weakest topic below, then retry your misses.' : 'Go back to the topics with the shortest bars, use Recall mode, then try again.'}</p>
       <div class="bars">${Object.keys(by).sort().map(t => `<div><span>${t} · ${TNAME[t]}</span><span class="tr"><span style="width:${by[t][0] / by[t][1] * 100}%"></span></span><b>${by[t][0]}/${by[t][1]}</b></div>`).join('')}</div>
       <div class="btns">${miss.length ? '<button class="btn pri" type="button" data-retry>Retry the ones I missed</button>' : ''}<button class="btn" type="button" data-new>New test</button></div>
-      ${miss.length ? `<h3 style="margin:22px 0 10px;font-size:19px">Review (${miss.length})</h3><ol class="miss">${miss.map(q => `<li><p class="mq">${esc(q[1])}</p><p class="rt">${icon('check')} ${isNR(q) ? `${fmt(q[2].n, 3)} ${esc(q[2].u)}` : esc(q[2][0])}</p><p>${esc(q[3])}</p></li>`).join('')}</ol>` : ''}`;
+      ${miss.length ? `<h3 style="margin:22px 0 10px;font-size:19px">Review (${miss.length})</h3><ol class="miss">${miss.map(q => `<li><p class="mq">${esc(q[1])}</p><p class="rt">${icon('check')} ${isNR(q) ? esc(ansText(q)) : esc(q[2][0])}</p><p>${esc(q[3])}</p></li>`).join('')}</ol>` : ''}`;
     run.scrollIntoView({ block: 'start' });
   }
 }
@@ -1559,7 +1575,7 @@ if (typeof STEPS !== 'undefined' && document.getElementById('ord')) {
     if (e.target.closest('[data-up]') && i > 0) { [order[i - 1], order[i]] = [order[i], order[i - 1]]; draw(); $$('.orow', host)[i - 1].querySelector(i - 1 ? '[data-up]' : '[data-dn]').focus(); return; }
     if (e.target.closest('[data-dn]') && i < order.length - 1) { [order[i + 1], order[i]] = [order[i], order[i + 1]]; draw(); $$('.orow', host)[i + 1].querySelector(i + 1 < order.length - 1 ? '[data-dn]' : '[data-up]').focus(); return; }
     if (e.target.closest('[data-chk]')) { const n = order.filter((_, i) => okAt(i)).length; S.tools.order = 1; save(); paint(); draw(n === order.length ? 'That order works.' : `${n} of ${order.length} steps are in a working position. Red ones need to move.`, true); return; }
-    if (e.target.closest('[data-sol]')) { order = STEPS.map((_, i) => i); draw('One correct order. Choosing the direction and listing the values can swap, and so can the last two steps.', true); return; }
+    if (e.target.closest('[data-sol]')) { order = STEPS.map((_, i) => i); draw(typeof STEPS_NOTE !== 'undefined' ? STEPS_NOTE : 'One correct order.', true); return; }
     if (e.target.closest('[data-new]')) fresh();
   });
   fresh();
