@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Momentum and Impulse · Instant Prep</title>
 <meta name="description" content="Physics 30 Unit A study guide: momentum, impulse, conservation and collisions, with live simulations and practice questions.">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Instant Prep">
+<meta property="og:title" content="Momentum and Impulse · Instant Prep">
+<meta property="og:description" content="Physics 30 Unit A study guide: momentum, impulse, conservation and collisions, with live simulations and practice questions.">
+<meta property="og:url" content="https://justinryblob.github.io/instant-prep/physics-30/momentum/">
+<meta property="og:image" content="https://justinryblob.github.io/instant-prep/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..600&display=swap">
@@ -154,7 +162,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 /* bites: key fact cards, coverable */
 .bites{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin:8px 0 18px}
 .bite{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:13px 15px}
-.bite b{display:block;font-weight:800;font-size:16.5px;margin-bottom:3px}
+.bite>b{display:block;font-weight:800;font-size:16.5px;margin-bottom:3px}
 .bite p{margin:0;font-size:15.5px;line-height:1.5}
 .trap,.tip,.fix{border-radius:14px;padding:13px 16px;margin:14px 0;font-size:16px}
 .trap{background:var(--tan-soft);border:2px solid var(--tan)}
@@ -836,7 +844,7 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
 const Q = [
 /* A1 */
 ["A1","What are the units of momentum?",["kg·m/s","J","N","kg·m/s²"],"Momentum is mass × velocity: kg × m/s. J is energy and kg·m/s² is a newton."],
-["A1","Which statement about momentum is correct?",["It is a vector that points in the same direction as the velocity.","It is a scalar, so direction doesn't matter.","It points opposite to the velocity.","It depends only on mass."],"p = mv, and mass is always positive, so momentum points wherever the velocity points."],
+["A1","Which statement about momentum is correct?",["It is a vector that points in the same direction as the velocity.","It is a scalar, so its direction doesn't matter in a calculation.","It is a vector that always points opposite to the velocity.","It depends only on mass, so a moving and a resting object match."],"p = mv, and mass is always positive, so momentum points wherever the velocity points."],
 ["A1","If an object's speed doubles, its momentum…",["doubles","quadruples","halves","stays the same"],"p = mv is linear in v. It's kinetic energy (½mv²) that quadruples, which is the trap here."],
 ["A1","Which has the greatest momentum?",["A 1000 kg car rolling at 2.0 m/s","A 0.010 kg bullet at 500 m/s","A 60 kg runner at 8.0 m/s","A 0.15 kg baseball at 40 m/s"],"Car: 2000 kg·m/s. Runner: 480. Baseball: 6.0. Bullet: 5.0. A big mass can beat a big speed."],
 ["A1","A 2.0 kg cart moves at +3.0 m/s and a 3.0 kg cart moves at −2.0 m/s. What is the total momentum of the two carts?",["0 kg·m/s","12 kg·m/s","6.0 kg·m/s","13 kg·m/s"],"(2.0)(+3.0) + (3.0)(−2.0) = 6.0 − 6.0 = 0. Momenta in opposite directions cancel."],
@@ -845,40 +853,40 @@ const Q = [
 ["A1","A 0.0450 kg golf ball has a momentum of 3.06 kg·m/s. How fast is it moving?",{n:68.0,u:"m/s"},"v = p/m = 3.06 ÷ 0.0450 = 68.0 m/s."],
 /* A2 */
 ["A2","Impulse is equal to…",["the change in momentum","force × distance","mass × acceleration","the change in kinetic energy"],"FΔt = mΔv = Δp. Force × distance is work, which changes kinetic energy instead."],
-["A2","Which unit is equivalent to N·s?",["kg·m/s","J","W","N/s"],"1 N = 1 kg·m/s², so N·s = kg·m/s. That's why impulse and momentum share units."],
+["A2","Which unit is equivalent to N·s?",["kg·m/s","kg·m/s²","J·s","N/s"],"1 N = 1 kg·m/s², so N·s = kg·m/s. That's why impulse and momentum share units."],
 ["A2","On a force–time graph, the area under the curve represents…",["impulse","work","acceleration","power"],"Area = force × time = impulse. On a force–distance graph the area would be work."],
 ["A2","A ball hits a wall at 10 m/s and bounces straight back at 10 m/s. What is the magnitude of its change in velocity?",["20 m/s","0 m/s","10 m/s","100 m/s"],"Take the rebound direction as positive: Δv = (+10) − (−10) = 20 m/s. Zero is the trap: speed is the same, velocity isn't."],
 ["A2","The change in momentum stays the same but the contact time is halved. The average force…",["doubles","halves","stays the same","quadruples"],"F = Δp/Δt. Halve Δt with the same Δp and the force doubles."],
 ["A2","Two identical balls hit a wall at the same speed. One sticks to it; the other bounces back. Which receives the larger impulse from the wall?",["The ball that bounces","The ball that sticks","They receive equal impulses","It depends only on the contact time"],"Bouncing reverses the velocity, so Δv (and Δp) is bigger. A bigger Δp needs a bigger impulse."],
-["A2","The impulse on an object points in the same direction as…",["the average net force on it (and its change in momentum)","its initial velocity","its final velocity","its displacement"],"Impulse = F_net Δt, so it shares the net force's direction. That's also the direction of Δp, which may differ from the motion."],
+["A2","The impulse on an object points in the same direction as…",["the average net force on it (and its change in momentum)","its initial velocity, before the force started to act","its final velocity, after the force has stopped acting","its displacement during the time the force acts on it"],"Impulse = F_net Δt, so it shares the net force's direction. That's also the direction of Δp, which may differ from the motion."],
 ["A2","A 0.160 kg puck goes from rest to 40.0 m/s in 0.0200 s. What is the average net force on it?",{n:320,u:"N"},"Δp = (0.160)(40.0) = 6.40 kg·m/s. F = Δp/Δt = 6.40 ÷ 0.0200 = 320 N."],
 ["A2","A 0.500 kg ball hits a wall at 6.00 m/s and rebounds at 4.00 m/s. What is the magnitude of the impulse on the ball?",{n:5.00,u:"N·s"},"Rebound positive: Δv = 4.00 − (−6.00) = 10.0 m/s. Impulse = (0.500)(10.0) = 5.00 N·s."],
 ["A2","A constant 250 N force acts for 0.0400 s on a 1.25 kg object initially at rest. What is its final speed?",{n:8.00,u:"m/s"},"Impulse = (250)(0.0400) = 10.0 N·s. Δv = 10.0 ÷ 1.25 = 8.00 m/s."],
 /* A3 */
 ["A3","How does an airbag reduce injuries?",["It increases the stopping time, so the average force is smaller.","It reduces the impulse on the occupant.","It reduces the occupant's change in momentum.","It increases the force so the occupant stops faster."],"The occupant still goes from their speed to zero, so Δp and the impulse are the same. A longer Δt means a smaller F."],
-["A3","Why do golfers and tennis players follow through on their swings?",["A longer contact time gives a larger impulse, so the ball leaves faster.","Following through reduces the force on the ball.","It keeps the ball's kinetic energy constant.","It reduces the club's momentum."],"With a similar force acting for longer, FΔt is bigger, so the ball's change in momentum is bigger."],
-["A3","Bending your knees when you land from a jump…",["increases the stopping time and decreases the average force","decreases the impulse","decreases your change in momentum","increases the average force"],"You still stop, so Δp is fixed. More time, less force."],
-["A3","Early airbags caused some serious injuries mainly because…",["they inflated very forcefully to protect an unbelted average adult, which could harm children and small adults sitting close","they inflated too slowly to help anyone","they reduced the occupant's stopping time","they added mass to the car"],"Designs based on an idealized 'average' occupant didn't suit everyone. Later airbags inflate less forcefully or adapt to the occupant."],
+["A3","Why do golfers and tennis players follow through on their swings?",["A longer contact time gives a larger impulse, so the ball leaves faster.","Following through reduces the force the club puts on the ball.","It keeps the ball's kinetic energy constant during contact.","It reduces the club's momentum so the club doesn't break."],"With a similar force acting for longer, FΔt is bigger, so the ball's change in momentum is bigger."],
+["A3","Bending your knees when you land from a jump…",["increases the stopping time and decreases the average force","decreases the impulse needed to bring your body to a stop","decreases your total change in momentum as you land","increases the average force so you stop more quickly"],"You still stop, so Δp is fixed. More time, less force."],
+["A3","Early airbags caused some serious injuries mainly because…",["they inflated very forcefully to protect an unbelted average adult, which could harm children and small adults sitting close","they inflated too slowly to help anyone, so passengers hit the dashboard before the bag was full","they reduced the occupant's stopping time, which increased the average force in every crash","they added so much mass to the front of the car that crashes became more violent for everyone inside"],"Designs based on an idealized 'average' occupant didn't suit everyone. Later airbags inflate less forcefully or adapt to the occupant."],
 ["A3","What does a car's crumple zone do?",["Increases the collision time for the occupants","Makes the car stiffer so it stops instantly","Increases the occupants' change in momentum","Reduces the car's mass"],"The front crushes on purpose, adding time to the stop, which lowers the forces on the people inside."],
 ["A3","A driver stops from the same speed with or without an airbag. Compared with no airbag, the impulse on the driver with an airbag is…",["the same","smaller","larger","zero"],"Impulse = Δp, which depends only on mass and the change in velocity. The airbag changes the force and the time, not their product."],
 ["A3","A 60.0 kg person lands at 6.00 m/s and bends their knees, stopping in 0.400 s. What is the average net force on them?",{n:900,u:"N"},"Δp = (60.0)(6.00) = 360 kg·m/s. F = 360 ÷ 0.400 = 900 N."],
 /* A4 */
 ["A4","A system is isolated when…",["the net external force on it is zero","there are no forces at all between its objects","all its objects are at rest","only friction acts on it"],"Internal forces are fine (they cancel in pairs). It's external forces that change the total momentum."],
-["A4","Why is momentum conserved in a collision between two objects?",["The objects exert equal and opposite forces on each other for the same time, giving equal and opposite impulses.","Kinetic energy is always conserved.","Mass is conserved.","Gravity balances the collision forces."],"Newton's third law plus equal contact times means Δp_A = −Δp_B, so the total doesn't change."],
+["A4","Why is momentum conserved in a collision between two objects?",["The objects exert equal and opposite forces on each other for the same time, giving equal and opposite impulses.","Kinetic energy is always conserved in a collision, and momentum is calculated from kinetic energy.","Mass is conserved, and momentum is just mass measured in a different way.","Gravity balances the collision forces, so the total force on each object is zero."],"Newton's third law plus equal contact times means Δp_A = −Δp_B, so the total doesn't change."],
 ["A4","A small car collides head-on with a large truck. During the collision, the force on the car is…",["equal in size to the force on the truck","larger than the force on the truck","smaller than the force on the truck","larger if the car was moving faster"],"Newton's third law: the forces are always equal and opposite, whatever the masses or speeds."],
 ["A4","In that same car–truck collision, which vehicle has the larger change in velocity?",["The small car","The large truck","Both are equal","Neither changes velocity"],"Their changes in momentum are equal in size. The car has less mass, so its Δv = Δp/m is larger."],
 ["A4","When a rifle fires a bullet, both starting at rest…",["the bullet and rifle get equal and opposite momenta","the bullet and rifle get equal speeds","the rifle gets more momentum than the bullet","the total momentum afterwards points forward"],"Total momentum starts at zero and stays zero. The light bullet moves fast; the heavy rifle recoils slowly."],
-["A4","A ball falls toward the ground, speeding up. Why doesn't this break the law of conservation of momentum?",["The ball alone is not an isolated system: gravity is an external force on it.","Momentum is only conserved for objects at rest.","Falling objects have no momentum.","Air resistance cancels the change."],"Include Earth in the system and the momentum is conserved: Earth gains an equal, opposite (and tiny) velocity."],
+["A4","A ball falls toward the ground, speeding up. Why doesn't this break the law of conservation of momentum?",["The ball alone is not an isolated system: gravity is an external force on it.","Momentum is only conserved for objects that start at rest, like a dropped ball.","Falling objects have no momentum until they hit the ground and stop.","Air resistance cancels the change, so the ball's momentum stays constant."],"Include Earth in the system and the momentum is conserved: Earth gains an equal, opposite (and tiny) velocity."],
 ["A4","Someone standing on frictionless ice throws a heavy ball forward. They will…",["slide backward","stay still","slide forward","rise upward"],"The total momentum stays zero, so the person gets momentum equal and opposite to the ball's."],
-["A4","How does a rocket accelerate in empty space?",["It throws exhaust gas backward, so it gains forward momentum.","It pushes against the air behind it.","Gravity pulls it forward.","Burning fuel creates new momentum."],"Rocket plus exhaust is an isolated system. Gas goes back, the rocket goes forward. No air is needed."],
+["A4","How does a rocket accelerate in empty space?",["It throws exhaust gas backward, so it gains forward momentum.","It pushes against the air behind it, like a swimmer pushing water.","Gravity from the Sun pulls it forward along its path.","Burning fuel creates new momentum out of chemical energy."],"Rocket plus exhaust is an isolated system. Gas goes back, the rocket goes forward. No air is needed."],
 ["A4","A 50.0 kg skater and a 75.0 kg skater push apart from rest. The 50.0 kg skater moves off at 3.00 m/s. How fast does the 75.0 kg skater move?",{n:2.00,u:"m/s"},"0 = (50.0)(3.00) + (75.0)v, so v = −2.00 m/s: 2.00 m/s the other way."],
 ["A4","A 1500 kg cannon fires a 12.0 kg shell at 300 m/s. Both start at rest. What is the cannon's recoil speed?",{n:2.40,u:"m/s"},"(12.0)(300) = 3600 kg·m/s, so v = 3600 ÷ 1500 = 2.40 m/s backward."],
 /* A5 */
 ["A5","In any collision within an isolated system…",["momentum is conserved","kinetic energy is conserved","both momentum and kinetic energy are conserved","neither is conserved"],"Momentum is always conserved in an isolated system. Kinetic energy is conserved only in elastic collisions."],
-["A5","A collision is elastic when…",["the total kinetic energy is the same before and after","the objects stick together","the objects bounce apart","no momentum is transferred"],"Bouncing apart doesn't guarantee an elastic collision; most bouncy collisions still lose some kinetic energy. Check the energy."],
-["A5","A perfectly inelastic collision is one in which…",["the objects stick together and the most kinetic energy is lost","kinetic energy is conserved","momentum is lost to heat","both objects end up at rest"],"Sticking together loses the most kinetic energy that momentum conservation allows. The pair can still be moving."],
+["A5","A collision is elastic when…",["the total kinetic energy is the same before and after","the objects stick together and move off as one object","the objects bounce apart after touching, whatever their speeds","no momentum is transferred from one object to the other"],"Bouncing apart doesn't guarantee an elastic collision; most bouncy collisions still lose some kinetic energy. Check the energy."],
+["A5","A perfectly inelastic collision is one in which…",["the objects stick together and the most kinetic energy is lost","kinetic energy is conserved and the objects bounce apart","momentum is lost to heat and sound during the collision","both objects always end up at rest after they collide"],"Sticking together loses the most kinetic energy that momentum conservation allows. The pair can still be moving."],
 ["A5","In a collision, the total kinetic energy is 50 J before and 35 J after. The collision is…",["inelastic","elastic","an explosion","impossible"],"Kinetic energy decreased, so it's inelastic. The missing 15 J became heat, sound and deformation."],
-["A5","After a collision, the total kinetic energy is larger than before. This means…",["stored energy (such as in a spring or explosive) was released","the collision was elastic","energy conservation was broken","the collision was inelastic"],"Kinetic energy can only increase if another form of energy turns into it, as in an explosion."],
+["A5","After a collision, the total kinetic energy is larger than before. This means…",["stored energy (such as in a spring or explosive) was released","the collision was elastic, since kinetic energy was conserved","energy conservation was broken, which can happen in collisions","the collision was inelastic, so some energy became heat"],"Kinetic energy can only increase if another form of energy turns into it, as in an explosion."],
 ["A5","A 2.0 kg cart at 3.0 m/s hits a 1.0 kg cart at rest and they stick together. What is their speed afterwards?",["2.0 m/s","3.0 m/s","1.5 m/s","6.0 m/s"],"(2.0)(3.0) = (3.0)v, so v = 2.0 m/s."],
 ["A5","Two identical carts moving toward each other at the same speed collide and stick. Afterwards they…",["are at rest","move in the direction of the faster cart","move at half the original speed","move at double the original speed"],"The total momentum was zero, so the combined cart must have zero velocity."],
 ["A5","A 0.0500 kg ball of clay moving at 8.00 m/s sticks to a 0.450 kg cart at rest. What is their speed afterwards?",{n:0.800,u:"m/s"},"(0.0500)(8.00) = 0.400 kg·m/s = (0.500)v, so v = 0.800 m/s."],
@@ -887,7 +895,7 @@ const Q = [
 ["A5","A 2.00 kg cart moving at +5.00 m/s collides with a 3.00 kg cart moving at −2.00 m/s. They stick together. What is their speed afterwards?",{n:0.800,u:"m/s"},"(2.00)(5.00) + (3.00)(−2.00) = 4.00 kg·m/s = (5.00)v, so v = +0.800 m/s."],
 /* A6 */
 ["A6","In a two-dimensional collision in an isolated system, momentum is conserved…",["separately in the x and y directions","only as the total of the magnitudes","only in the direction of the original motion","only if the collision is elastic"],"Momentum is a vector, so each component is conserved on its own."],
-["A6","In a scaled vector diagram of a 2D collision…",["the momentum before equals the tip-to-tail sum of the momenta after","the magnitudes after add up to the magnitude before","kinetic energies are drawn as vectors","the vectors after are always at right angles"],"Join the 'after' vectors tip-to-tail: the result must match the 'before' vector exactly."],
+["A6","In a scaled vector diagram of a 2D collision…",["the momentum before equals the tip-to-tail sum of the momenta after","the magnitudes after add up to the magnitude before, like numbers","the kinetic energies are drawn as vectors along with the momenta","the vectors after the collision are always at right angles"],"Join the 'after' vectors tip-to-tail: the result must match the 'before' vector exactly."],
 ["A6","A moving ball strikes an identical ball at rest in a glancing, elastic collision. The angle between their paths afterwards is…",["90°","180°","45°","0°"],"For equal masses, one at rest, elastic and glancing, the two paths are always perpendicular."],
 ["A6","A puck sliding east hits a stationary puck and is deflected north of east. The second puck must move…",["south of east","north of east","west","due north"],"The y-momentum started at zero. If the first puck gains northward momentum, the second must gain an equal southward amount."],
 ["A6","An object at rest explodes into three pieces. Which must be true?",["The vector sum of the three momenta is zero","The three pieces have equal speeds","All three pieces move in the same direction","The total kinetic energy is zero"],"The total momentum was zero before, so the three momentum vectors must form a closed triangle."],
@@ -895,11 +903,11 @@ const Q = [
 ["A6","A 1000 kg car moving east at 20.0 m/s collides with a 2000 kg truck moving north at 10.0 m/s. They lock together. What is their speed just afterwards?",{n:9.4281,u:"m/s"},"p_x = 2.00 × 10⁴ and p_y = 2.00 × 10⁴ kg·m/s. |p| = 2.83 × 10⁴ kg·m/s, so v = 2.83 × 10⁴ ÷ 3000 = 9.43 m/s."],
 ["A6","In that car–truck collision, at what angle north of east does the wreckage move?",{n:45.0,u:"°"},"tan θ = p_y/p_x = (2.00 × 10⁴)/(2.00 × 10⁴) = 1, so θ = 45.0° north of east."],
 /* A7 */
-["A7","What should be the first step in a conservation of momentum problem?",["Define the system and check that it is isolated","Calculate the kinetic energy","Pick the answer that looks right","Draw a force–time graph"],"If the system isn't isolated, conservation of momentum doesn't apply."],
+["A7","What should be the first step in a conservation of momentum problem?",["Define the system and check that it is isolated","Calculate the kinetic energy of each object first","Pick the answer choice that looks most reasonable","Draw a force–time graph for each of the objects"],"If the system isn't isolated, conservation of momentum doesn't apply."],
 ["A7","A 25.0 g bullet has a mass of…",["0.0250 kg","25.0 kg","2.50 kg","0.250 kg"],"Divide grams by 1000. This one slip changes an answer by a factor of 1000."],
-["A7","You solve for a velocity and get −3.0 m/s. This means…",["the object moves at 3.0 m/s opposite your chosen positive direction","you made a mistake","the object is slowing down","the object is at rest"],"A negative sign is a direction, not an error. Say it in words in your answer."],
-["A7","Which quantity can never be negative?",["Kinetic energy","Momentum","Velocity","Impulse"],"½mv² is always zero or positive. The other three are vectors, and a sign shows direction."],
-["A7","Conservation of momentum can be used whenever…",["the net external force on the system is zero","kinetic energy is conserved","the objects stick together","the speeds are low"],"Isolation is the only requirement. It works for elastic, inelastic and explosive events alike."],
+["A7","You solve for a velocity and get −3.0 m/s. This means…",["the object moves at 3.0 m/s opposite your chosen positive direction","you made a mistake, since speeds can never be negative","the object is slowing down by 3.0 m/s every second","the object has stopped and is at rest after the collision"],"A negative sign is a direction, not an error. Say it in words in your answer."],
+["A7","Which quantity can never be negative?",["Kinetic energy","Momentum","Final velocity","Change in momentum"],"½mv² is always zero or positive. The other three are vectors, and a sign shows direction."],
+["A7","Conservation of momentum can be used whenever…",["the net external force on the system is zero","kinetic energy is conserved during the collision","the objects stick together after they collide","the speeds are low compared with the speed of light"],"Isolation is the only requirement. It works for elastic, inelastic and explosive events alike."],
 ["A7","A 25.0 g bullet moving at 350 m/s embeds in a 2.00 kg wooden block at rest on ice. How fast does the block move afterwards?",{n:4.3210,u:"m/s"},"(0.0250)(350) = 8.75 kg·m/s = (2.025)v, so v = 4.32 m/s. Convert the grams first."]
 ];
 
@@ -939,6 +947,7 @@ const STEPS = [
 ];
 const SWAPS = [[1,2],[5,6]];
 
+const STEPS_NOTE = 'One correct order. Choosing the direction and listing the values can swap, and so can the last two steps.';
 const GUIDE = "p30a", DECK = "Unit A", TOPICS = {"A1": "Momentum", "A2": "Impulse", "A3": "Safety & sport", "A4": "Conservation", "A5": "Collisions in a line", "A6": "Collisions in 2D", "A7": "Method & traps"};
 </script>
 <script>
@@ -1410,13 +1419,19 @@ let uid = 0;
 const parseNum = s => { s = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/[×x*]10\^?/i, 'e').replace(/−/g, '-'); return s === '' ? NaN : Number(s); };
 /* significant digits the student typed: 13 -> 2, 0.0114 -> 3, 1.1e-2 -> 2 */
 const sigFigs = s => { const m = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/−/g, '-').split(/[eE]|[×x*]10/)[0].replace(/^[-+]/, ''); const d = m.replace('.', '').replace(/^0+/, ''); return m.includes('.') ? d.length : d.replace(/0+$/, '').length || 1; };
+/* "to the nearest tenth" and similar: how many decimal places the question asks for, or null */
+const places = q => { const m = /nearest (whole|tenth|hundredth|thousandth)/i.exec(q[1]); return m ? { whole: 0, tenth: 1, hundredth: 2, thousandth: 3 }[m[1].toLowerCase()] : null; };
+const roundTo = (x, d) => Math.round(x * 10 ** d + (x >= 0 ? 1e-9 : -1e-9)) / 10 ** d;
+const ansText = q => { const d = places(q); return (d == null ? fmt(q[2].n, 3) : roundTo(q[2].n, d).toFixed(d).replace('-', '−')) + (q[2].u ? ' ' + q[2].u : ''); };
 function grade(box, q, ans) {
   let ok;
   if (isNR(q)) {
-    const x = parseNum(ans), sf = sigFigs(ans), n = q[2].n;
-    ok = isFinite(x) && (Math.abs(x - n) <= Math.max(Math.abs(n) * 0.01, 1e-9) || (sf >= 2 && Math.abs(Number(n.toPrecision(sf)) - x) <= Math.abs(x) * 1e-9));
+    const x = parseNum(ans), sf = sigFigs(ans), n = q[2].n, d = places(q);
+    ok = isFinite(x) && (d != null
+      ? Math.abs(roundTo(x, d) - roundTo(n, d)) < 10 ** -d / 2
+      : Math.abs(x - n) <= Math.max(Math.abs(n) * 0.01, 1e-9) || (sf >= 2 && Math.abs(Number(n.toPrecision(sf)) - x) <= Math.abs(x) * 1e-9));
     const f = $('form', box); f.classList.add(ok ? 'ok' : 'no'); $$('input,button', f).forEach(el => el.disabled = true);
-    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : `Not quite. The answer is ${fmt(q[2].n, 3)} ${esc(q[2].u)}.`}</b> ${esc(q[3])}</p>`);
+    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : `Not quite. The answer is ${esc(ansText(q))}.`}</b> ${esc(q[3])}</p>`);
   } else {
     ok = ans === 0;
     $$('.opt', box).forEach(b => { b.disabled = true; const o = +b.dataset.o; if (o === 0) { b.classList.add('ok'); $('.mk', b).innerHTML = icon('check'); } else if (o === ans) { b.classList.add('no'); $('.mk', b).innerHTML = icon('x'); } else b.classList.add('dim'); });
@@ -1457,10 +1472,12 @@ for (const host of $$('.qc')) {
   const setup = $('#testSetup'), run = $('#testRun'); let len = 20, T = null;
   $('#bankn').textContent = Q.length;
   setup.addEventListener('click', e => { const c = e.target.closest('[data-len]'); if (c) { len = +c.dataset.len; $$('[data-len]', setup).forEach(x => x.setAttribute('aria-pressed', x === c)); } });
-  const start = list => { T = { list, i: 0, ans: [] }; run.hidden = false; show(); run.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  const start = (list, full) => { T = { list, i: 0, ans: [], full }; run.hidden = false; show(); run.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
   $('#testGo').addEventListener('click', () => {
     const nr = shuffle(Q.filter(isNR)), mc = shuffle(Q.filter(q => !isNR(q)));
-    const nNR = Math.round(len * 0.28); start(shuffle(nr.slice(0, nNR).concat(mc.slice(0, len - nNR))));
+    /* about 28% numerical response, but never fewer questions than chosen when a bank has few NR items */
+    const nNR = Math.min(nr.length, Math.round(len * 0.28)), list = nr.slice(0, nNR).concat(mc.slice(0, len - nNR));
+    start(shuffle(list), true);
   });
   function show() {
     uid++;
@@ -1475,7 +1492,7 @@ for (const host of $$('.qc')) {
   };
   run.addEventListener('click', e => {
     if (e.target.closest('[data-next]')) { if (++T.i < T.list.length) show(); else results(); return; }
-    if (e.target.closest('[data-retry]')) return start(shuffle(T.missed));
+    if (e.target.closest('[data-retry]')) return start(shuffle(T.missed), false);
     if (e.target.closest('[data-new]')) return $('#testGo').click();
     const o = answerFrom(e); if (o == null || T.ans[T.i] != null) return;
     T.pick = o; after(grade($('.q', run), T.list[T.i], o));
@@ -1483,13 +1500,13 @@ for (const host of $$('.qc')) {
   run.addEventListener('submit', e => { e.preventDefault(); const inp = $('input', run); if (inp.disabled || !inp.value.trim()) return; T.pick = inp.value; after(grade($('.q', run), T.list[T.i], inp.value)); });
   function results() {
     const n = T.list.length, r = T.ans.filter(Boolean).length, pct = Math.round(r / n * 100);
-    S.test = Math.max(S.test || 0, pct); S.tools.test = 1; save(); paint();
+    if (T.full) S.test = Math.max(S.test || 0, pct); S.tools.test = 1; save(); paint();
     const by = {}; T.list.forEach((q, i) => { by[q[0]] = by[q[0]] || [0, 0]; by[q[0]][1]++; if (T.ans[i]) by[q[0]][0]++; });
     const miss = T.list.filter((q, i) => !T.ans[i]); T.missed = miss;
-    run.innerHTML = `<div class="big">${r}<small> / ${n}</small></div><p style="font-weight:700;margin:10px 0 4px">${pct}%. ${pct >= 80 ? 'Strong. Review any misses and you are ready.' : pct >= 60 ? 'Getting there. Revisit the weakest topic below, then retry your misses.' : 'Go back to the topics with the shortest bars, use Recall mode, then try again.'}</p>
+    run.innerHTML = `<div class="big">${r}<small> / ${n}</small></div><p style="font-weight:700;margin:10px 0 4px">${T.full ? '' : 'Retry of missed questions (doesn\'t change your best score). '}${pct}%. ${pct >= 80 ? 'Strong. Review any misses and you are ready.' : pct >= 60 ? 'Getting there. Revisit the weakest topic below, then retry your misses.' : 'Go back to the topics with the shortest bars, use Recall mode, then try again.'}</p>
       <div class="bars">${Object.keys(by).sort().map(t => `<div><span>${t} · ${TNAME[t]}</span><span class="tr"><span style="width:${by[t][0] / by[t][1] * 100}%"></span></span><b>${by[t][0]}/${by[t][1]}</b></div>`).join('')}</div>
       <div class="btns">${miss.length ? '<button class="btn pri" type="button" data-retry>Retry the ones I missed</button>' : ''}<button class="btn" type="button" data-new>New test</button></div>
-      ${miss.length ? `<h3 style="margin:22px 0 10px;font-size:19px">Review (${miss.length})</h3><ol class="miss">${miss.map(q => `<li><p class="mq">${esc(q[1])}</p><p class="rt">${icon('check')} ${isNR(q) ? `${fmt(q[2].n, 3)} ${esc(q[2].u)}` : esc(q[2][0])}</p><p>${esc(q[3])}</p></li>`).join('')}</ol>` : ''}`;
+      ${miss.length ? `<h3 style="margin:22px 0 10px;font-size:19px">Review (${miss.length})</h3><ol class="miss">${miss.map(q => `<li><p class="mq">${esc(q[1])}</p><p class="rt">${icon('check')} ${isNR(q) ? esc(ansText(q)) : esc(q[2][0])}</p><p>${esc(q[3])}</p></li>`).join('')}</ol>` : ''}`;
     run.scrollIntoView({ block: 'start' });
   }
 }
@@ -1526,7 +1543,7 @@ if (typeof STEPS !== 'undefined' && document.getElementById('ord')) {
     if (e.target.closest('[data-up]') && i > 0) { [order[i - 1], order[i]] = [order[i], order[i - 1]]; draw(); $$('.orow', host)[i - 1].querySelector(i - 1 ? '[data-up]' : '[data-dn]').focus(); return; }
     if (e.target.closest('[data-dn]') && i < order.length - 1) { [order[i + 1], order[i]] = [order[i], order[i + 1]]; draw(); $$('.orow', host)[i + 1].querySelector(i + 1 < order.length - 1 ? '[data-dn]' : '[data-up]').focus(); return; }
     if (e.target.closest('[data-chk]')) { const n = order.filter((_, i) => okAt(i)).length; S.tools.order = 1; save(); paint(); draw(n === order.length ? 'That order works.' : `${n} of ${order.length} steps are in a working position. Red ones need to move.`, true); return; }
-    if (e.target.closest('[data-sol]')) { order = STEPS.map((_, i) => i); draw('One correct order. Choosing the direction and listing the values can swap, and so can the last two steps.', true); return; }
+    if (e.target.closest('[data-sol]')) { order = STEPS.map((_, i) => i); draw(typeof STEPS_NOTE !== 'undefined' ? STEPS_NOTE : 'One correct order.', true); return; }
     if (e.target.closest('[data-new]')) fresh();
   });
   fresh();

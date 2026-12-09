@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Unit Circle and Trig Graphs · Instant Prep</title>
 <meta name="description" content="Math 30-1 trigonometry, part 1: angles in degrees and radians, arc length, the unit circle, the six trigonometric ratios, and graphs of sine, cosine and tangent, with interactive models and practice questions.">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Instant Prep">
+<meta property="og:title" content="The Unit Circle and Trig Graphs · Instant Prep">
+<meta property="og:description" content="Math 30-1 trigonometry, part 1: angles in degrees and radians, arc length, the unit circle, the six trigonometric ratios, and graphs of sine, cosine and tangent, with interactive models and practice questions.">
+<meta property="og:url" content="https://justinryblob.github.io/instant-prep/math-30-1/unit-circle/">
+<meta property="og:image" content="https://justinryblob.github.io/instant-prep/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..600&display=swap">
@@ -154,7 +162,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 /* bites: key fact cards, coverable */
 .bites{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin:8px 0 18px}
 .bite{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:13px 15px}
-.bite b{display:block;font-weight:800;font-size:16.5px;margin-bottom:3px}
+.bite>b{display:block;font-weight:800;font-size:16.5px;margin-bottom:3px}
 .bite p{margin:0;font-size:15.5px;line-height:1.5}
 .trap,.tip,.fix{border-radius:14px;padding:13px 16px;margin:14px 0;font-size:16px}
 .trap{background:var(--tan-soft);border:2px solid var(--tan)}
@@ -839,7 +847,7 @@ const Q = [
 ["U1","Which expression gives every angle coterminal with 40°?",["40° + 360°n, n ∈ I","40° + 180°n, n ∈ I","40°n, n ∈ I","360° − 40°n, n ∈ I"],"Coterminal angles differ by whole turns: add 360° any integer number of times."],
 ["U1","What is the reference angle of 5π/3?",["π/3","2π/3","5π/3","π/6"],"5π/3 is in quadrant IV, so the reference angle is 2π − 5π/3 = π/3."],
 ["U1","An angle of 3 radians in standard position has its terminal arm in which quadrant?",["Quadrant II","Quadrant I","Quadrant III","Quadrant IV"],"3 rad ≈ 171.9°, between 90° and 180°. Also: π/2 ≈ 1.57 < 3 < π ≈ 3.14."],
-["U1","Which statement about one radian is true?",["It is the central angle whose arc length equals the radius","It equals exactly 60°","It is 1/360 of a full turn","It equals π degrees"],"One radian cuts off an arc as long as the radius, about 57.3°."],
+["U1","Which statement about one radian is true?",["It is the central angle whose arc length equals the radius","It equals exactly 60°, one sixth of a full turn","It is 1/360 of a full turn, the same as a degree","It equals π degrees, a little more than 3°"],"One radian cuts off an arc as long as the radius, about 57.3°."],
 ["U1","An angle of −3π/2 in standard position has the same terminal arm as…",["π/2","3π/2","−π/2","π"],"−3π/2 + 2π = π/2: a clockwise three-quarter turn ends pointing straight up."],
 
 /* U2 arc length */
@@ -848,7 +856,7 @@ const Q = [
 ["U2","An arc of 15 cm lies on a circle of radius 6 cm. What is the central angle?",["2.5 radians","90°","0.4 radians","2.5°"],"θ = a/r = 15/6 = 2.5, and the answer comes out in radians."],
 ["U2","A bike wheel of radius 0.35 m turns exactly 4 times. How far does the bike travel, to the nearest hundredth of a metre?",{n:8.796,u:"m"},"Four turns is 8π rad, so a = 0.35 × 8π ≈ 8.80 m."],
 ["U2","The tip of a 9.0 cm minute hand moves for 20 minutes. How far does it travel, to the nearest tenth of a centimetre?",{n:18.85,u:"cm"},"20 minutes is a third of a turn, 2π/3 rad. a = 9.0 × 2π/3 = 6π ≈ 18.8 cm."],
-["U2","A student finds the arc for r = 5 cm and θ = 60° by calculating 5 × 60 = 300 cm. What went wrong?",["The angle must be in radians: a = 5 × π/3 ≈ 5.2 cm","Nothing; the answer is correct","They should have divided: 60 ÷ 5","They should use the diameter, 10 cm"],"a = rθ only works with θ in radians. 60° = π/3."],
+["U2","A student finds the arc for r = 5 cm and θ = 60° by calculating 5 × 60 = 300 cm. What went wrong?",["The angle must be in radians: a = 5 × π/3 ≈ 5.2 cm","Nothing; arc length is radius times angle in degrees","They should have divided instead: 60 ÷ 5 = 12 cm","They should use the diameter: 10 × 60 = 600 cm"],"a = rθ only works with θ in radians. 60° = π/3."],
 ["U2","An arc of 10π cm lies on a circle of radius 20 cm. What is the central angle in degrees?",["90°","45°","180°","π/2°"],"θ = 10π/20 = π/2 radians, which is 90°."],
 ["U2","An arc of 5.2 m subtends a central angle on a circle of radius 3.5 m. Find the angle in degrees, to the nearest tenth.",{n:85.13,u:"°"},"θ = 5.2/3.5 ≈ 1.486 rad, × 180°/π ≈ 85.1°."],
 
@@ -897,7 +905,7 @@ const Q = [
 ["U6","Which equation has a maximum at (2, 7) and the next minimum at (6, −1)?",["y = 4 cos[π/4 (x − 2)] + 3","y = 4 sin[π/4 (x − 2)] + 3","y = 8 cos[π/4 (x − 2)] + 3","y = 4 cos[π/8 (x − 2)] + 3"],"a = 4, d = 3, period 8 so b = 2π/8 = π/4, and cosine starts at the maximum, x = 2."],
 ["U6","For y = 4 cos[π/4 (x − 2)] + 3, find y when x = 3, to the nearest hundredth.",{n:5.828,u:""},"4 cos(π/4) + 3 = 2√2 + 3 ≈ 5.83."],
 ["U6","A spring bobs between 4 cm and 18 cm above a table, completing 3 full bounces every 2 s. What is b in a model with t in seconds?",["3π","2π/3","π/3","6π"],"Period = 2/3 s, so b = 2π ÷ (2/3) = 3π."],
-["U6","Which is the best reason more than one equation can describe the same sinusoidal graph?",["The graph repeats, so phase shifts that differ by a full period (or switching sine and cosine with a shift) give the same curve","Amplitude can be positive or negative without changing the graph","The midline can be chosen freely","The period depends on the window"],"Repeating graphs allow many phase shifts, and sine and cosine differ only by a shift of π/2."],
+["U6","Which is the best reason more than one equation can describe the same sinusoidal graph?",["The graph repeats, so shifts that differ by a full period, or sine swapped for cosine with a shift, give the same curve","Amplitude can be positive or negative without changing the graph, so every sinusoid has two equations","The midline can be chosen freely, since moving it up or down does not change the shape of the curve","The period depends on the viewing window, so different windows give different equations for one graph"],"Repeating graphs allow many phase shifts, and sine and cosine differ only by a shift of π/2."],
 
 /* U7 tangent */
 ["U7","What is the period of y = tan x?",["π","2π","π/2","There is none"],"The slope of the terminal arm repeats after half a turn."],
@@ -1421,13 +1429,19 @@ let uid = 0;
 const parseNum = s => { s = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/[×x*]10\^?/i, 'e').replace(/−/g, '-'); return s === '' ? NaN : Number(s); };
 /* significant digits the student typed: 13 -> 2, 0.0114 -> 3, 1.1e-2 -> 2 */
 const sigFigs = s => { const m = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/−/g, '-').split(/[eE]|[×x*]10/)[0].replace(/^[-+]/, ''); const d = m.replace('.', '').replace(/^0+/, ''); return m.includes('.') ? d.length : d.replace(/0+$/, '').length || 1; };
+/* "to the nearest tenth" and similar: how many decimal places the question asks for, or null */
+const places = q => { const m = /nearest (whole|tenth|hundredth|thousandth)/i.exec(q[1]); return m ? { whole: 0, tenth: 1, hundredth: 2, thousandth: 3 }[m[1].toLowerCase()] : null; };
+const roundTo = (x, d) => Math.round(x * 10 ** d + (x >= 0 ? 1e-9 : -1e-9)) / 10 ** d;
+const ansText = q => { const d = places(q); return (d == null ? fmt(q[2].n, 3) : roundTo(q[2].n, d).toFixed(d).replace('-', '−')) + (q[2].u ? ' ' + q[2].u : ''); };
 function grade(box, q, ans) {
   let ok;
   if (isNR(q)) {
-    const x = parseNum(ans), sf = sigFigs(ans), n = q[2].n;
-    ok = isFinite(x) && (Math.abs(x - n) <= Math.max(Math.abs(n) * 0.01, 1e-9) || (sf >= 2 && Math.abs(Number(n.toPrecision(sf)) - x) <= Math.abs(x) * 1e-9));
+    const x = parseNum(ans), sf = sigFigs(ans), n = q[2].n, d = places(q);
+    ok = isFinite(x) && (d != null
+      ? Math.abs(roundTo(x, d) - roundTo(n, d)) < 10 ** -d / 2
+      : Math.abs(x - n) <= Math.max(Math.abs(n) * 0.01, 1e-9) || (sf >= 2 && Math.abs(Number(n.toPrecision(sf)) - x) <= Math.abs(x) * 1e-9));
     const f = $('form', box); f.classList.add(ok ? 'ok' : 'no'); $$('input,button', f).forEach(el => el.disabled = true);
-    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : `Not quite. The answer is ${fmt(q[2].n, 3)} ${esc(q[2].u)}.`}</b> ${esc(q[3])}</p>`);
+    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : `Not quite. The answer is ${esc(ansText(q))}.`}</b> ${esc(q[3])}</p>`);
   } else {
     ok = ans === 0;
     $$('.opt', box).forEach(b => { b.disabled = true; const o = +b.dataset.o; if (o === 0) { b.classList.add('ok'); $('.mk', b).innerHTML = icon('check'); } else if (o === ans) { b.classList.add('no'); $('.mk', b).innerHTML = icon('x'); } else b.classList.add('dim'); });
@@ -1468,10 +1482,12 @@ for (const host of $$('.qc')) {
   const setup = $('#testSetup'), run = $('#testRun'); let len = 20, T = null;
   $('#bankn').textContent = Q.length;
   setup.addEventListener('click', e => { const c = e.target.closest('[data-len]'); if (c) { len = +c.dataset.len; $$('[data-len]', setup).forEach(x => x.setAttribute('aria-pressed', x === c)); } });
-  const start = list => { T = { list, i: 0, ans: [] }; run.hidden = false; show(); run.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  const start = (list, full) => { T = { list, i: 0, ans: [], full }; run.hidden = false; show(); run.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
   $('#testGo').addEventListener('click', () => {
     const nr = shuffle(Q.filter(isNR)), mc = shuffle(Q.filter(q => !isNR(q)));
-    const nNR = Math.round(len * 0.28); start(shuffle(nr.slice(0, nNR).concat(mc.slice(0, len - nNR))));
+    /* about 28% numerical response, but never fewer questions than chosen when a bank has few NR items */
+    const nNR = Math.min(nr.length, Math.round(len * 0.28)), list = nr.slice(0, nNR).concat(mc.slice(0, len - nNR));
+    start(shuffle(list), true);
   });
   function show() {
     uid++;
@@ -1486,7 +1502,7 @@ for (const host of $$('.qc')) {
   };
   run.addEventListener('click', e => {
     if (e.target.closest('[data-next]')) { if (++T.i < T.list.length) show(); else results(); return; }
-    if (e.target.closest('[data-retry]')) return start(shuffle(T.missed));
+    if (e.target.closest('[data-retry]')) return start(shuffle(T.missed), false);
     if (e.target.closest('[data-new]')) return $('#testGo').click();
     const o = answerFrom(e); if (o == null || T.ans[T.i] != null) return;
     T.pick = o; after(grade($('.q', run), T.list[T.i], o));
@@ -1494,13 +1510,13 @@ for (const host of $$('.qc')) {
   run.addEventListener('submit', e => { e.preventDefault(); const inp = $('input', run); if (inp.disabled || !inp.value.trim()) return; T.pick = inp.value; after(grade($('.q', run), T.list[T.i], inp.value)); });
   function results() {
     const n = T.list.length, r = T.ans.filter(Boolean).length, pct = Math.round(r / n * 100);
-    S.test = Math.max(S.test || 0, pct); S.tools.test = 1; save(); paint();
+    if (T.full) S.test = Math.max(S.test || 0, pct); S.tools.test = 1; save(); paint();
     const by = {}; T.list.forEach((q, i) => { by[q[0]] = by[q[0]] || [0, 0]; by[q[0]][1]++; if (T.ans[i]) by[q[0]][0]++; });
     const miss = T.list.filter((q, i) => !T.ans[i]); T.missed = miss;
-    run.innerHTML = `<div class="big">${r}<small> / ${n}</small></div><p style="font-weight:700;margin:10px 0 4px">${pct}%. ${pct >= 80 ? 'Strong. Review any misses and you are ready.' : pct >= 60 ? 'Getting there. Revisit the weakest topic below, then retry your misses.' : 'Go back to the topics with the shortest bars, use Recall mode, then try again.'}</p>
+    run.innerHTML = `<div class="big">${r}<small> / ${n}</small></div><p style="font-weight:700;margin:10px 0 4px">${T.full ? '' : 'Retry of missed questions (doesn\'t change your best score). '}${pct}%. ${pct >= 80 ? 'Strong. Review any misses and you are ready.' : pct >= 60 ? 'Getting there. Revisit the weakest topic below, then retry your misses.' : 'Go back to the topics with the shortest bars, use Recall mode, then try again.'}</p>
       <div class="bars">${Object.keys(by).sort().map(t => `<div><span>${t} · ${TNAME[t]}</span><span class="tr"><span style="width:${by[t][0] / by[t][1] * 100}%"></span></span><b>${by[t][0]}/${by[t][1]}</b></div>`).join('')}</div>
       <div class="btns">${miss.length ? '<button class="btn pri" type="button" data-retry>Retry the ones I missed</button>' : ''}<button class="btn" type="button" data-new>New test</button></div>
-      ${miss.length ? `<h3 style="margin:22px 0 10px;font-size:19px">Review (${miss.length})</h3><ol class="miss">${miss.map(q => `<li><p class="mq">${esc(q[1])}</p><p class="rt">${icon('check')} ${isNR(q) ? `${fmt(q[2].n, 3)} ${esc(q[2].u)}` : esc(q[2][0])}</p><p>${esc(q[3])}</p></li>`).join('')}</ol>` : ''}`;
+      ${miss.length ? `<h3 style="margin:22px 0 10px;font-size:19px">Review (${miss.length})</h3><ol class="miss">${miss.map(q => `<li><p class="mq">${esc(q[1])}</p><p class="rt">${icon('check')} ${isNR(q) ? esc(ansText(q)) : esc(q[2][0])}</p><p>${esc(q[3])}</p></li>`).join('')}</ol>` : ''}`;
     run.scrollIntoView({ block: 'start' });
   }
 }
@@ -1537,7 +1553,7 @@ if (typeof STEPS !== 'undefined' && document.getElementById('ord')) {
     if (e.target.closest('[data-up]') && i > 0) { [order[i - 1], order[i]] = [order[i], order[i - 1]]; draw(); $$('.orow', host)[i - 1].querySelector(i - 1 ? '[data-up]' : '[data-dn]').focus(); return; }
     if (e.target.closest('[data-dn]') && i < order.length - 1) { [order[i + 1], order[i]] = [order[i], order[i + 1]]; draw(); $$('.orow', host)[i + 1].querySelector(i + 1 < order.length - 1 ? '[data-dn]' : '[data-up]').focus(); return; }
     if (e.target.closest('[data-chk]')) { const n = order.filter((_, i) => okAt(i)).length; S.tools.order = 1; save(); paint(); draw(n === order.length ? 'That order works.' : `${n} of ${order.length} steps are in a working position. Red ones need to move.`, true); return; }
-    if (e.target.closest('[data-sol]')) { order = STEPS.map((_, i) => i); draw('One correct order. Choosing the direction and listing the values can swap, and so can the last two steps.', true); return; }
+    if (e.target.closest('[data-sol]')) { order = STEPS.map((_, i) => i); draw(typeof STEPS_NOTE !== 'undefined' ? STEPS_NOTE : 'One correct order.', true); return; }
     if (e.target.closest('[data-new]')) fresh();
   });
   fresh();
