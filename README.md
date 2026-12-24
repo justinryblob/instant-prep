@@ -22,6 +22,14 @@ Free, interactive study guides for the Alberta curriculum. Studying made quick a
 | Biology 20 | Ecosystems and population change | `biology-20/ecosystems/` |
 | Biology 20 | Photosynthesis and cellular respiration | `biology-20/photosynthesis-respiration/` |
 | Biology 20 | Human systems | `biology-20/human-systems/` |
+| Chemistry 20 | Chemical bonding | `chemistry-20/chemical-bonding/` |
+| Chemistry 20 | Gases | `chemistry-20/gases/` |
+| Chemistry 20 | Solutions, acids and bases | `chemistry-20/solutions-acids-bases/` |
+| Chemistry 20 | Stoichiometry | `chemistry-20/stoichiometry/` |
+| Physics 20 | Kinematics | `physics-20/kinematics/` |
+| Physics 20 | Dynamics | `physics-20/dynamics/` |
+| Physics 20 | Circular motion, work and energy | `physics-20/circular-motion-work-energy/` |
+| Physics 20 | Oscillations and mechanical waves | `physics-20/oscillations-waves/` |
 | Physics 30 | Momentum and impulse | `physics-30/momentum/` |
 | Physics 30 | Electric forces and fields | `physics-30/electrostatics/` |
 | Physics 30 | Magnetism, electric motors and generators | `physics-30/magnetism/` |
@@ -39,6 +47,10 @@ Free, interactive study guides for the Alberta curriculum. Studying made quick a
 | Math 30-1 | Exponents and logarithms | `math-30-1/exponents-logarithms/` |
 | Math 30-1 | Polynomial, radical and rational functions | `math-30-1/polynomial-radical-rational/` |
 | Math 30-1 | Permutations and combinations | `math-30-1/permutations-combinations/` |
+| Social Studies 10-1 | Globalization and identity (Related Issue 1) | `social-10-1/identity/` |
+| Social Studies 10-1 | Legacies of historical globalization (Related Issue 2) | `social-10-1/legacies/` |
+| Social Studies 10-1 | Should globalization be pursued? (Related Issue 3) | `social-10-1/prosperity/` |
+| Social Studies 10-1 | Citizenship in a globalizing world (Related Issue 4) | `social-10-1/citizenship/` |
 | Social Studies 20-1 | Nation and identity (Related Issue 1) | `social-20-1/nation-and-identity/` |
 | Social Studies 20-1 | National interest (Related Issue 2) | `social-20-1/national-interest/` |
 | Social Studies 30-1 | Ideology and identity (Related Issue 1) | `social-30-1/ideology-identity/` |
