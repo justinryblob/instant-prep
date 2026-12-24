@@ -759,6 +759,19 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
 /* [topic, question, [CORRECT, wrong, wrong, wrong], explanation] or [topic, question, {n, u}, explanation] for numerical response.
    Every question is original. ^{…} and _{…} are shown as superscripts and subscripts (see the last script). */
 const Q = [
+/* A3 curve sketching */
+["A3","f(−x) = f(x) for every x. What does the graph look like?",["Symmetric in the y-axis","Symmetric about the origin","Symmetric in the x-axis","It has no symmetry"],"That is an even function, such as x² or cos x."],
+
+/* A4 optimization */
+["A4","The cost of making x items is C(x) = x² + 400 dollars. Which x makes the average cost per item, C(x)/x, least?",["20","200","40","10"],"Average cost = x + 400/x, and 1 − 400/x² = 0 at x = 20."],
+["A4","Two numbers have a difference of 10. What is the smallest possible product?",["−25","0","−100","−24"],"P = x(x − 10), P′ = 2x − 10 = 0 at x = 5: 5 × (−5)."],
+
+/* A5 related rates */
+["A5","A sphere grows so that dr/dt = 0.5 cm/s. What is dV/dt when r = 4 cm?",["32π cm³/s","64π cm³/s","8π cm³/s","128π cm³/s"],"dV/dt = 4πr²(dr/dt) = 4π(16)(0.5)."],
+
+/* A2 concavity */
+["A2","f is increasing and concave down. Which is true?",["f′ > 0 and f′ is decreasing","f′ < 0 and f′ is increasing","f′ > 0 and f′ is increasing","f′ < 0 and f′ is decreasing"],"It climbs, but less and less steeply, like √x."],
+
 /* A1 increasing, decreasing, extrema */
 ["A1","f′(x) = (x − 2)(x + 5). On which interval is f decreasing?",["(−5, 2)","(−2, 5)","(2, ∞)","(−∞, −5)"],"f′ is negative between its zeros."],
 ["A1","At which x does f(x) = x³ − 12x have a local maximum?",{n:-2,u:""},"f′ = 3(x − 2)(x + 2) changes from + to − at x = −2."],
@@ -961,7 +974,7 @@ const lead = (k, t) => k === 1 ? t : k === -1 ? '−' + t : sn(k) + t;
 
 /* ---------- the models in this guide ---------- */
 /* a coloured strip that shows where g is positive or negative */
-function signStrip(c, g, X, x0, x1, y, h) { for (let i = 0; i < 200; i++) { const a = x0 + (x1 - x0) * i / 200, b = x0 + (x1 - x0) * (i + 1) / 200, v = g((a + b) / 2); c.fillStyle = alpha(v > 0 ? COLS.ok : COLS.bad, .45); c.fillRect(X(a), y, X(b) - X(a) + .6, h); } }
+function signStrip(c, g, X, x0, x1, y, h) { for (let i = 0; i < 200; i++) { const a = x0 + (x1 - x0) * i / 200, b = x0 + (x1 - x0) * (i + 1) / 200, v = g((a + b) / 2); c.fillStyle = alpha(v > 0 ? COLS.ok : COLS.bad, .45); c.fillRect(Math.round(X(a)), y, Math.round(X(b)) - Math.round(X(a)), h); } }
 const cub = { f: x => x ** 3 - 6 * x * x + 9 * x + 1, d: x => 3 * (x - 1) * (x - 3), s: x => 6 * x - 12 };
 lab('[data-hero]', { aria: 'A cubic curve with its tangent and a strip showing where it rises and falls', h: 300, sliders: [['x', 'Point x', -.3, 4.4, .1, 1]],
   draw(c, W, H, p) { const { X, Y } = grid(c, W, H, -1, 5, -4, 8); curve(c, cub.f, X, Y, -1, 5, H, COLS.red, 3.2); signStrip(c, cub.d, X, -1, 5, H - 20, 12); const m = cub.d(p.x), r = .9 / Math.hypot(1, m / 3); curve(c, x => cub.f(p.x) + m * (x - p.x), X, Y, p.x - r, p.x + r, H, COLS.v, 3.4); dot(c, X(p.x), Y(cub.f(p.x)), COLS.E, 7, COLS.panel); },
@@ -971,7 +984,7 @@ lab('[data-inc]', { aria: 'A function with coloured strips where its derivative 
   draw(c, W, H, p) { const [, f, d, x0, x1, y0, y1, cr] = F[p.mode], { X, Y } = grid(c, W, H, x0, x1, y0, y1), x = x0 + p.t / 100 * (x1 - x0); curve(c, f, X, Y, x0, x1, H, COLS.red, 3.2); signStrip(c, d, X, x0, x1, H - 20, 12); cr.forEach(k => { dash(c, X(k), 8, X(k), H - 8, COLS.ink2); dot(c, X(k), Y(f(k)), COLS.E, 7, COLS.panel); }); dot(c, X(x), Y(f(x)), COLS.v, 6, COLS.panel); },
   read(p) { const [, , d, x0, x1, , , cr] = F[p.mode], x = x0 + p.t / 100 * (x1 - x0); return [['At x = ' + sn(x, 2), "f′ " + (cr.some(k => Math.abs(k - x) < 1e-9) ? (p.mode === 'c' ? 'does not exist' : '= 0') : (d(x) > 0 ? '> 0, rising' : '< 0, falling'))], ['Critical numbers', cr.join(' and ')], ['What is there', { a: 'max at 1, min at 3', b: 'neither: no sign change', c: 'min: a corner' }[p.mode]]]; } }); }
 lab('[data-three]', { aria: 'Graphs of a function, its first derivative and its second derivative stacked on one x scale', h: 420, sliders: [['x', 'x', -2.5, 2.5, .1, 1]],
-  draw(c, W, H, p) { const G = [[x => (x ** 4 - 6 * x * x) / 2, COLS.red, 'f'], [x => (4 * x ** 3 - 12 * x) / 4, COLS.v, "f′ (scaled)"], [x => (12 * x * x - 12) / 8, COLS.F, "f″ (scaled)"]], h = H / 3; G.forEach(([f, col, t], i) => { c.save(); c.translate(0, i * h); const { X, Y } = grid(c, W, h, -3, 3, -5, 5, 1, 2.5, 1, 20); if (i === 2) signStrip(c, f, X, -3, 3, h - 14, 8); curve(c, f, X, Y, -3, 3, h, col, 3); if (Math.abs(f(p.x)) < 5) dot(c, X(p.x), Y(f(p.x)), COLS.E, 6, COLS.panel); label(c, t, 14, 18, col, 13); c.restore(); }); },
+  draw(c, W, H, p) { const G = [[x => (x ** 4 - 6 * x * x) / 2, COLS.red, 'f'], [x => (4 * x ** 3 - 12 * x) / 4, COLS.v, "f′ (scaled)"], [x => (12 * x * x - 12) / 8, COLS.F, "f″ (scaled)"]], h = H / 3; G.forEach(([f, col, t], i) => { c.save(); c.translate(0, i * h); const { X, Y } = grid(c, W, h, -3, 3, -5, 5, 1, 2.5, 1, 20); if (i === 2) signStrip(c, f, X, -3, 3, h - 14, 8); curve(c, f, X, Y, -3, 3, h, col, 3); if (Math.abs(f(p.x)) < 5) dot(c, X(p.x), Y(f(p.x)), COLS.E, 6, COLS.panel); label(c, t, W / 2 + 10, 18, col, 13); c.restore(); }); },
   read(p) { const s = 12 * p.x * p.x - 12, d = 4 * p.x ** 3 - 12 * p.x; return [["f′", nf(d, 2)], ["f″", nf(s, 2)], ['Shape', Math.abs(s) < 1e-9 ? 'inflection point' : s > 0 ? 'concave up' : 'concave down'], ['Direction', Math.abs(d) < 1e-9 ? 'flat' : d > 0 ? 'rising' : 'falling']]; }, note: "f(x) = x⁴ − 6x² is drawn at half height, and the derivatives are scaled to fit." });
 lab('[data-sk]', { aria: 'The curve x plus k over x with its asymptotes and extrema', h: 300, sliders: [['k', 'k', -6, 9, 1, 4]],
   draw(c, W, H, p) { const f = x => Math.abs(x) < 1e-6 ? NaN : x + p.k / x, { X, Y } = grid(c, W, H, -9, 9, -10, 10); dash(c, X(-9), Y(-9), X(9), Y(9), COLS.ink2, 2); if (p.k) dash(c, X(0), 8, X(0), H - 8, COLS.v, 2.4); curve(c, f, X, Y, -9, -.02, H, COLS.red, 3.2); curve(c, f, X, Y, .02, 9, H, COLS.red, 3.2); if (p.k > 0) { const r = Math.sqrt(p.k); [r, -r].forEach(x => dot(c, X(x), Y(2 * x), COLS.E, 7, COLS.panel)); } if (p.k < 0) { const r = Math.sqrt(-p.k); [r, -r].forEach(x => dot(c, X(x), Y(0), COLS.E, 6, COLS.panel)); } if (p.k === 0) dot(c, X(0), Y(0), COLS.panel, 6, COLS.red); },
