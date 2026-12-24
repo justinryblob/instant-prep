@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Electromagnetic Radiation · Instant Prep</title>
+<meta name="description" content="Physics 30 Unit C study guide: the electromagnetic spectrum, the speed of light, refraction, lenses and mirrors, interference, the photoelectric effect and the Compton effect, with live labs and practice questions.">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Instant Prep">
+<meta property="og:title" content="Electromagnetic Radiation · Instant Prep">
+<meta property="og:description" content="Physics 30 Unit C study guide: the electromagnetic spectrum, the speed of light, refraction, lenses and mirrors, interference, the photoelectric effect and the Compton effect, with live labs and practice questions.">
+<meta property="og:url" content="https://justinryblob.github.io/instant-prep/physics-30/electromagnetic-radiation/">
+<meta property="og:image" content="https://justinryblob.github.io/instant-prep/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..600&display=swap">
+<style>
+/*
+VOICE: a friendly older student who is good at physics: short sentences, exact numbers, warns you before the trap.
+IDEA: the Instant Prep cup on a lab bench: the tan-and-red sleeve frames the unit, each topic is a bite with a working experiment beside it.
+PICTURE: the live 1D collision lab in the hero, then one adjustable model per topic; vector colours stay fixed across every diagram.
+COLOUR and TYPE: logo palette (ink, sleeve tan, sleeve red, broth, cup grey) plus fixed vector colours; Bungee for loud lines, Atkinson Hyperlegible Next for reading.
+LAYOUT: sticky floor-plan rail of topics with progress dots, topics as notes beside a sticky demo, study hall at the end.
+*/
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#161514);
+  --bg2:light-dark(#f4f4f2,#201f1d);
+  --panel:light-dark(#ffffff,#2a2826);
+  --ink:light-dark(#1d1712,#f2f1ee);
+  --ink2:light-dark(#5f5b57,#a9a59f);
+  --rule:light-dark(#e4e2de,#3a3835);
+  --tan:#f4b266; --red:light-dark(#b23a26,#c2452f); --red-d:light-dark(#b23a26,#f08a74); --broth:#ce7249; --cup:#d8d8d8;
+  --tan-soft:light-dark(#fbefdd,#2a2418);
+  --sheet:light-dark(#d4d2cd,#3b3b3b); --sheet2:light-dark(#c6c4be,#474747);
+  /* vector colours, fixed meaning in every diagram */
+  --v:light-dark(#1f5fa8,#7db4f2);
+  --p:light-dark(#b9501a,#f29a62);
+  --F:light-dark(#7a3fb0,#c49af0);
+  --E:light-dark(#8a6a00,#e6c24e);
+  --pos:light-dark(#c62f3b,#ff6b74);
+  --neg:light-dark(#1d5fd8,#72a3ff);
+  --B:light-dark(#0f766e,#5ad1c4);
+  --fld:light-dark(#4b5563,#aab3c0);
+  --ok:light-dark(#2f6b4a,#6fc293); --ok-bg:light-dark(#f1f7f2,#17291f);
+  --bad:light-dark(#b23a26,#f08a74); --bad-bg:light-dark(#fbf0ee,#2e1a17);
+  --loud:"Bungee","Arial Black",Impact,sans-serif;
+  --sans:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,"Segoe UI",Arial,sans-serif;
+  --math:"Cambria Math","STIX Two Math","Times New Roman",serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+::selection{background:var(--tan);color:#111}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--broth);outline-offset:2px}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+p{margin:0 0 12px}
+sub,sup{line-height:0}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:60;background:#111;color:#fff;padding:10px 14px}
+.skip:focus{top:12px}
+.eq{font-family:var(--math);font-style:italic;font-size:1.08em;white-space:nowrap}
+.eqb{display:block;font-family:var(--math);font-size:22px;text-align:center;padding:12px 10px;margin:12px 0;background:var(--bg2);border-radius:12px;overflow-x:auto;white-space:nowrap}
+.cv-v{color:var(--v);font-weight:700}.pos{color:var(--pos);font-weight:800}.neg{color:var(--neg);font-weight:800}.cv-p{color:var(--p);font-weight:700}.cv-F{color:var(--F);font-weight:700}.cv-E{color:var(--E);font-weight:700}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top-in{display:flex;align-items:center;gap:14px;height:62px;padding:0 18px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;flex:none}
+.brand img{width:36px;height:auto}
+.brand span{font:18px/1 var(--loud)}
+.crumb{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink2);white-space:nowrap;overflow:hidden}
+.crumb b{color:var(--ink)}
+.top .sp{flex:1}
+.menu-btn{display:none}
+.rc{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:6px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--panel);font-weight:700;font-size:15px;cursor:pointer}
+.rc .sw{width:34px;height:20px;border-radius:10px;border:2px solid currentColor;position:relative}
+.rc .sw::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:currentColor;transition:transform .25s var(--ease)}
+.rc[aria-pressed=true]{background:var(--tan);color:#111;border-color:#111}
+.rc[aria-pressed=true] .sw::after{transform:translateX(14px)}
+
+/* frame */
+.site{display:grid;grid-template-columns:280px minmax(0,1fr)}
+.rail{position:sticky;top:62px;height:calc(100vh - 62px);overflow:auto;border-right:1px solid var(--rule);background:var(--bg2);padding:18px 14px 30px;z-index:20}
+.rail h2{font:15px/1.2 var(--loud);margin:0 6px 10px}
+.search{position:relative;margin-bottom:16px}
+.search input{width:100%;height:44px;padding:0 12px 0 38px;border:2px solid var(--rule);border-radius:10px;background:var(--panel);font-size:16px}
+.search input:focus{border-color:var(--ink)}
+.search svg{position:absolute;left:11px;top:12px;color:var(--ink2)}
+.results{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
+.results a{display:block;padding:7px 10px;border-radius:8px;text-decoration:none;font-size:14.5px;line-height:1.3;background:var(--panel)}
+.results a:hover,.results a:focus-visible{background:var(--tan);color:#111}
+.results small{display:block;color:var(--ink2);font-size:12.5px}
+.results .none{font-size:14px;color:var(--ink2);padding:4px}
+.plan{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.plan a{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 8px;border-radius:10px;text-decoration:none;font-size:15px;line-height:1.25}
+.plan a:hover{background:var(--panel)}
+.plan a[aria-current=true]{background:var(--panel);box-shadow:inset 0 0 0 2px var(--ink)}
+.plan .n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font:13px/1 var(--loud)}
+.plan .hall .n{background:var(--tan);color:#111}
+.plan .st{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink2)}
+.dot.v{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 30%,transparent)}
+.dot.d{border-color:var(--ink);background:var(--ink)}
+.dot.p{border-color:var(--ok);background:var(--ok)}
+.plan-sep{margin:14px 8px 6px;font-size:13px;font-weight:700;color:var(--ink2)}
+.legend{margin:20px 6px 0;padding-top:14px;border-top:1px solid var(--rule);display:grid;gap:6px;font-size:13.5px}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend b{width:24px;height:4px;border-radius:2px;display:inline-block}
+.scrim{display:none}
+
+/* hero sleeve */
+.sleeve{background:var(--tan);color:#111;border-block:18px solid var(--red)}
+.sleeve-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,3vw,40px);align-items:center;padding:clamp(26px,3vw,40px) clamp(18px,3.4vw,48px)}
+.course{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:#111;color:#fff;font-weight:700;font-size:14px}
+.sleeve h1{font:clamp(34px,4.4vw,58px)/1.02 var(--loud);margin:14px 0 12px}
+.sleeve .lede{font-size:17.5px;max-width:52ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.chips>span{padding:6px 12px;border-radius:10px;background:rgb(255 255 255/.55);font-size:14.5px;font-weight:600}
+.chips .eq{font-size:16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:10px 18px;border:2px solid var(--ink);border-radius:12px;background:var(--panel);color:var(--ink);font-weight:750;font-size:15.5px;text-decoration:none;cursor:pointer;transition:transform .15s var(--ease),background .15s}
+.btn:hover{background:var(--bg2)}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:#111;color:#fff;border-color:#111}
+.btn.pri:hover{background:#2b2b2b}
+.sleeve .btn{border-color:#111;color:#111;background:rgb(255 255 255/.4)}
+.sleeve .btn.pri{background:#111;color:#fff}
+.btn.sm{min-height:40px;padding:7px 13px;font-size:14.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero-lab{background:var(--panel);color:var(--ink);border:2px solid #111;border-radius:18px;padding:12px}
+
+/* topics */
+.topic{padding:clamp(34px,4.5vw,64px) clamp(18px,3.4vw,48px);border-bottom:1px solid var(--rule)}
+.topic:nth-of-type(even){background:var(--bg2)}
+.topic:nth-of-type(even) .demo,.topic:nth-of-type(even) .work,.topic:nth-of-type(even) .qbox{background:var(--panel)}
+.thead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:12px}
+.thead .n{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;font:19px/1 var(--loud);flex:none}
+.thead h2{font:clamp(26px,3vw,38px)/1.05 var(--loud)}
+.meter{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--ink2);margin-left:auto}
+.meter i{width:10px;height:16px;border-radius:3px;background:var(--rule)}
+.meter i.on{background:var(--ink)}
+.meter.hot i.on{background:var(--red)}
+.out{font-size:14px;color:var(--ink2);margin:0 0 6px}
+.intro{font-size:18.5px;max-width:68ch;margin-bottom:22px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(22px,3vw,44px);align-items:start}
+@media(min-width:1000px){.cols>.stick{position:sticky;top:80px}}
+.notes h3{font-size:21px;font-weight:800;margin:24px 0 8px}
+.notes h3:first-child{margin-top:0}
+.notes ul,.notes ol{padding-left:1.25em;margin:0 0 14px}
+.notes li{margin-bottom:6px}
+.notes li::marker{color:var(--red)}
+
+/* bites: key fact cards, coverable */
+.bites{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin:8px 0 18px}
+.bite{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:13px 15px}
+.bite>b{display:block;font-weight:800;font-size:16.5px;margin-bottom:3px}
+.bite p{margin:0;font-size:15.5px;line-height:1.5}
+.trap,.tip,.fix{border-radius:14px;padding:13px 16px;margin:14px 0;font-size:16px}
+.trap{background:var(--tan-soft);border:2px solid var(--tan)}
+.tip{background:var(--panel);border:2px solid var(--rule)}
+.fix{background:light-dark(#e8f0f8,#17222c);border:2px solid light-dark(#9db8d2,#34506a)}
+.trap>b:first-child,.tip>b:first-child,.fix>b:first-child{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:4px}
+.trap>b:first-child svg{color:var(--red-d)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;background:var(--panel);border-radius:12px;overflow:hidden}
+th,td{padding:9px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+thead th{background:var(--bg2);font-weight:800;font-size:14.5px}
+tbody tr:last-child>*{border-bottom:0}
+.tw{overflow-x:auto;margin:10px 0 16px;border:2px solid var(--rule);border-radius:14px}
+
+/* demos */
+.demo{background:var(--bg2);border:2px solid var(--rule);border-radius:18px;padding:12px}
+.demo h3{font-size:18px;font-weight:800;margin:2px 4px 10px}
+.fig{position:relative;border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--rule)}
+.fig canvas{display:block;width:100%;height:100%;touch-action:none}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:10px}
+.rg{display:grid;grid-template-columns:7.6em minmax(0,1fr) 6.6em;align-items:center;gap:8px;width:100%;font-size:14.5px}
+.rg output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--broth);height:28px;margin:0}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;border-right:1px solid var(--rule);background:transparent;min-height:40px;padding:6px 12px;font-size:14.5px;font-weight:650;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:#111;color:#fff}
+:root[data-theme=dark] .seg button[aria-pressed=true]{background:var(--tan);color:#111}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .seg button[aria-pressed=true]{background:var(--tan);color:#111}}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;margin-top:10px}
+.readout div{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:7px 10px;font-size:13px;color:var(--ink2);line-height:1.35}
+.readout b{display:block;font-size:16.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+.note{font-size:14.5px;color:var(--ink2);margin:10px 4px 2px}
+.warn{color:var(--bad);font-weight:700}
+
+/* worked examples */
+.work{background:var(--bg2);border:2px solid var(--ink);border-radius:16px;padding:16px 18px 18px;margin:18px 0}
+.work h4{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;margin-bottom:6px}
+.work h4 span{font:12.5px/1 var(--loud);background:var(--tan);color:#111;padding:6px 9px;border-radius:8px}
+.work .prob{font-size:16.5px;margin-bottom:10px}
+.work ol{margin:0 0 10px;padding-left:1.35em}
+.work li{margin-bottom:6px;font-size:16px}
+.work li[hidden]{display:none}
+.work li::marker{font-weight:800}
+.work .ans{display:none;background:var(--panel);border:2px solid var(--ok);border-radius:10px;padding:9px 12px;font-weight:750}
+.work.done .ans{display:block}
+.work .wb{display:flex;gap:8px;flex-wrap:wrap}
+
+/* recall */
+.recall .cv:not(.shown){color:transparent;background:var(--sheet);border-radius:6px;cursor:pointer;user-select:none;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.recall .cv:not(.shown) *{color:transparent!important;border-color:transparent!important}
+.recall .cv:not(.shown):hover{background:var(--sheet2)}
+.cv.shown{animation:unc .5s var(--ease)}
+@keyframes unc{from{background:color-mix(in srgb,var(--tan) 70%,transparent)}to{background:transparent}}
+
+/* quick check + test */
+.qbox{background:var(--bg2);border:2px solid var(--ink);border-radius:18px;padding:18px 20px 20px;margin-top:22px;max-width:860px}
+.qhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px}
+.qhead h3{font:20px/1.2 var(--loud)}
+.qhead span{font-size:14px;color:var(--ink2)}
+.q{padding-top:14px;margin-top:14px;border-top:1px solid var(--rule)}
+.qhead+.q{border-top:0;margin-top:4px}
+.qq{font-weight:750;font-size:17px;line-height:1.45;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:30px minmax(0,1fr) 22px;align-items:center;gap:10px;width:100%;min-height:48px;padding:9px 12px;border:2px solid var(--rule);border-radius:12px;background:var(--panel);text-align:left;font-size:16px;line-height:1.4;cursor:pointer;transition:border-color .15s,background .15s}
+.opt .k{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--bg2);font-weight:800;font-size:13.5px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.ok .k{background:var(--ok);color:var(--panel)}
+.opt.no{border-color:var(--bad);background:var(--bad-bg)}
+.opt.no .k{background:var(--bad);color:var(--panel)}
+.opt.dim{opacity:.55}
+.opt .mk svg{width:20px;height:20px}
+.opt.ok .mk{color:var(--ok)}.opt.no .mk{color:var(--bad)}
+.nr{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nr input{width:11em;height:48px;padding:0 12px;border:2px solid var(--rule);border-radius:12px;background:var(--panel);font-size:17px;font-variant-numeric:tabular-nums}
+.nr input:focus{border-color:var(--ink)}
+.nr .u{font-weight:700}
+.nr.ok input{border-color:var(--ok);background:var(--ok-bg)}
+.nr.no input{border-color:var(--bad);background:var(--bad-bg)}
+.why{margin:12px 0 0;padding:11px 14px;border-radius:10px;background:var(--panel);border:1px solid var(--rule);font-size:15.5px}
+.qfoot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);font-weight:700}
+
+/* study hall */
+.hall-band{background:var(--tan);color:#111;border-top:18px solid var(--red);padding:clamp(30px,4vw,52px) clamp(18px,3.4vw,48px)}
+.hall-band h2{font:clamp(30px,3.6vw,46px)/1.04 var(--loud)}
+.hall-band p{max-width:62ch;font-size:18px;margin:10px 0 0}
+.tool{padding:clamp(30px,4vw,52px) clamp(18px,3.4vw,48px);border-bottom:1px solid var(--rule)}
+.tool:nth-of-type(even){background:var(--bg2)}
+.tool>h2{font:clamp(24px,2.6vw,32px)/1.1 var(--loud);margin-bottom:8px}
+.tool>p{max-width:68ch;color:var(--ink2)}
+.setup{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0}
+.run{max-width:860px;background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:20px 22px 22px}
+.ebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-weight:650;font-size:14.5px;color:var(--ink2);margin-bottom:8px}
+.ebar .sp{flex:1}
+.prog{height:8px;border-radius:4px;background:var(--bg2);margin-bottom:18px;overflow:hidden}
+.prog span{display:block;height:100%;background:var(--red);transition:width .4s var(--ease)}
+.big{font:clamp(44px,6vw,72px)/1 var(--loud);font-variant-numeric:tabular-nums}
+.big small{font-size:.45em;color:var(--ink2)}
+.bars{display:grid;gap:8px;margin:12px 0 20px}
+.bars div{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 54px;gap:12px;align-items:center;font-size:14.5px}
+.bars .tr{height:14px;border-radius:7px;background:var(--bg2);overflow:hidden;border:1px solid var(--rule)}
+.bars .tr span{display:block;height:100%;background:var(--red)}
+.bars b{text-align:right;font-variant-numeric:tabular-nums}
+.miss{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.miss li{background:var(--bg2);border-radius:12px;padding:12px 14px}
+.miss p{margin:0 0 5px;font-size:15.5px}
+.miss .mq{font-weight:750}
+.miss .yo{color:var(--bad);font-weight:700}.miss .rt{color:var(--ok);font-weight:700}
+.chipset{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:6px 13px;border:2px solid var(--rule);border-radius:999px;background:var(--panel);font-weight:650;font-size:14.5px;cursor:pointer}
+.chip[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:var(--tan);color:#111;border-color:var(--tan)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true]{background:var(--tan);color:#111;border-color:var(--tan)}}
+/* flashcards */
+.card-wrap{perspective:1400px;max-width:760px;margin-top:14px}
+.card{position:relative;display:block;width:100%;height:280px;border:0;padding:0;background:none;cursor:pointer;color:var(--ink);transform-style:preserve-3d;transition:transform .55s var(--ease)}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:26px 30px;border-radius:18px;border:2px solid var(--ink);background:var(--panel);text-align:left}
+.face .fg{position:absolute;top:14px;left:30px;right:30px;display:flex;justify-content:space-between;font-size:13.5px;color:var(--ink2)}
+.face strong{font:clamp(26px,3.4vw,40px)/1.08 var(--loud)}
+.face.back{transform:rotateY(180deg);background:var(--tan-soft)}
+.face.back p{margin:0;font-size:clamp(18px,1.9vw,22px);line-height:1.5}
+.face .hint{position:absolute;bottom:14px;left:30px;font-size:13px;color:var(--ink2)}
+.fcbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;max-width:760px}
+.fcbar .sp{flex:1}
+/* classifier */
+.cls{max-width:860px;background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:18px 20px 20px}
+.cls table{margin:6px 0 12px}
+.cls td,.cls th{font-variant-numeric:tabular-nums}
+/* order steps */
+.olist{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:6px;max-width:860px}
+.orow{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:52px;padding:6px 8px 6px 10px;background:var(--panel);border:2px solid var(--rule);border-radius:12px;font-size:15.5px;line-height:1.35}
+.orow .pos{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--bg2);font-weight:800;font-size:13.5px}
+.orow.ok{border-color:var(--ok);background:var(--ok-bg)}
+.orow.no{border-color:var(--bad);background:var(--bad-bg)}
+.mv{display:flex;gap:4px}
+.ib{display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--rule);border-radius:10px;background:var(--bg2);cursor:pointer}
+.ib:hover{border-color:var(--ink)}
+.ib:disabled{opacity:.35;cursor:default}
+.msg{font-weight:700;min-height:26px;margin:6px 0}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;max-width:1000px}
+.sheet div{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:12px 14px}
+.sheet .eq{font-size:21px}
+.sheet small{display:block;color:var(--ink2);font-size:14px;margin-top:4px}
+.refs{max-width:860px;font-size:15px}
+.refs li{margin-bottom:4px}
+footer{background:#111;color:#d8d8d8;padding:30px clamp(18px,3.4vw,48px) 40px;font-size:14.5px}
+footer p{margin:0 0 6px;max-width:80ch}
+.flash{animation:fl 1.6s var(--ease)}
+@keyframes fl{0%,30%{box-shadow:0 0 0 4px var(--broth)}100%{box-shadow:0 0 0 12px transparent}}
+
+@media (max-width:1100px){
+  .sleeve-in{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:1000px){
+  .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:900px){
+  .site{grid-template-columns:minmax(0,1fr)}
+  .menu-btn{display:grid}
+  .crumb{display:none}
+  .rail{position:fixed;top:0;left:0;bottom:0;height:100vh;width:min(320px,86vw);transform:translateX(-102%);transition:transform .35s var(--ease);box-shadow:0 0 40px rgb(0 0 0/.3);z-index:50}
+  .rail.open{transform:none}
+  .scrim{display:block;position:fixed;inset:0;background:rgb(0 0 0/.4);z-index:45;opacity:0;pointer-events:none;transition:opacity .3s}
+  .scrim.on{opacity:1;pointer-events:auto}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .top-in{padding:0 10px;gap:8px}
+  .brand span{display:none}
+  .rc{padding:6px 9px}
+  .rc .lbl{display:none}
+  .rg{grid-template-columns:6.2em minmax(0,1fr) 5.6em;font-size:13.5px}
+  .meter{margin-left:0;width:100%}
+  .bars div{grid-template-columns:minmax(0,1fr) 54px}
+  .bars .tr{grid-column:1/-1;grid-row:2}
+  .card{height:320px}
+  .face{padding:24px 20px}
+  .face .fg,.face .hint{left:20px;right:20px}
+  .eqb{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .card.flip{transform:none}.card .back{transform:none;opacity:0}.card.flip .back{opacity:1}.card.flip .front{opacity:0}
+}
+
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:14.5px;font-weight:600}
+.chk input{width:20px;height:20px;accent-color:var(--broth)}
+.demo-in .fig{margin-bottom:0}
+.hero-lab .fig{border:0}
+.step-cap{font-weight:700;margin:10px 4px 0;min-height:48px}
+/* ---------- Cup & Ink (December 2026 redesign) ----------
+   Calm grounds, ink text; chili for the main action and wrong answers, scallion for correct,
+   noodle gold for highlights. The tan-and-red sleeve no longer sits behind reading;
+   diagram vector colours above are unchanged. */
+:root{--rule2:light-dark(#d3d0cb,#4a4743);--action:light-dark(#b23a26,#c2452f);--shadow:light-dark(#1d1712,#000000)}
+::selection{color:#1d1712}
+.skip{background:var(--ink);color:var(--bg)}
+.sleeve{background:var(--bg2);color:var(--ink);border-block:0;border-bottom:1px solid var(--rule)}
+.course{background:var(--ink);color:var(--bg);border-radius:6px}
+.btn{border-width:1.5px;border-radius:8px}
+.sleeve .btn{border-color:var(--ink);color:var(--ink);background:var(--panel)}
+.btn.pri,.sleeve .btn.pri{background:var(--action);color:#fff;border-color:var(--shadow);box-shadow:3px 3px 0 var(--shadow);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+.btn.pri:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow)}
+.btn.pri:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.hero-lab{border:1.5px solid var(--rule2);border-radius:12px}
+.hall-band{background:var(--bg2);color:var(--ink);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.chips>span{background:var(--panel);border:1px solid var(--rule);border-radius:6px}
+.rc[aria-pressed=true]{color:#1d1712;border-color:#1d1712}
+.qbox,.run,.cls,.work{border:1.5px solid var(--rule2);border-radius:12px}
+.demo,.face{border-radius:12px}
+.bite,.trap,.tip,.fix,.tw,.case,.sheet div{border-radius:10px}
+.opt,.orow,.seg,.chip{border-radius:8px}
+.succ-p{background:var(--ink);color:var(--bg)}
+footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
+.cols>.stick.tall{position:static}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 10 6 6 6-6"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5 2.8 19.5h18.4Z"/><path d="M12 10v4.2M12 17.2v.1"/></symbol>
+
+</svg>
+<header class="top">
+  <div class="top-in">
+    <button class="ib menu-btn" id="menuBtn" type="button" aria-controls="rail" aria-expanded="false" aria-label="Open the topic list"><svg class="i"><use href="#i-menu"/></svg></button>
+    <a class="brand" href="../../"><img src="data:image/png;base64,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" alt=""><span>Instant Prep</span></a>
+    <span class="crumb">Physics 30 › <b>Unit C: Electromagnetic radiation</b></span>
+    <span class="sp"></span>
+    <button class="rc" type="button" data-recall aria-pressed="false"><span class="lbl">Recall mode</span><span class="sr">Recall mode</span><span class="sw" aria-hidden="true"></span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="site">
+<aside class="rail" id="rail" aria-label="Topics">
+  <div class="search" role="search">
+    <label class="sr" for="q">Search this unit</label>
+    <svg class="i"><use href="#i-search"/></svg>
+    <input id="q" type="search" placeholder="Search: Snell, photon…" autocomplete="off">
+    <ul class="results" id="results" aria-live="polite"></ul>
+  </div>
+  <h2>Topics</h2>
+  <ol class="plan">
+    <li><a href="#l1" data-t="L1"><span class="n">L1</span><span>What light is</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#l2" data-t="L2"><span class="n">L2</span><span>Speed of light</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#l3" data-t="L3"><span class="n">L3</span><span>Reflection &amp; refraction</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#l4" data-t="L4"><span class="n">L4</span><span>Lenses &amp; mirrors</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#l5" data-t="L5"><span class="n">L5</span><span>Diffraction &amp; interference</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#l6" data-t="L6"><span class="n">L6</span><span>Polarization &amp; spectra</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#l7" data-t="L7"><span class="n">L7</span><span>Photoelectric effect</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#l8" data-t="L8"><span class="n">L8</span><span>Photons &amp; Compton</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+  </ol>
+  <p class="plan-sep">Study hall</p>
+  <ol class="plan">
+    <li class="hall"><a href="#test" data-t="test"><span class="n">T</span><span>Practice test</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#gym" data-t="gym"><span class="n">G</span><span>Problem gym</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#sort" data-t="sort"><span class="n">S</span><span>Wave or particle?</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#cards" data-t="cards"><span class="n">F</span><span>Flashcards</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#sheet" data-t="sheet"><span class="n">D</span><span>Data sheet</span><span class="st"><i class="dot"></i></span></a></li>
+  </ol>
+  <div class="legend" aria-label="Colours used in every diagram"><span><b style="background:var(--v)"></b>Light ray</span><span><b style="background:var(--E)"></b>Electric field</span><span><b style="background:var(--B)"></b>Magnetic field</span><span><b style="background:var(--F)"></b>Electron</span></div>
+</aside>
+<main id="main">
+<div class="sleeve" id="top">
+  <div class="sleeve-in">
+    <div>
+      <span class="course">Physics 30 · Unit C</span>
+      <h1>Light &amp; EM radiation</h1>
+      <p class="lede">What light is, how fast it goes, how it bends, and why it sometimes acts like a stream of particles. Eight bite-sized topics, a live lab in every one, an endless problem gym and a practice test that explains every answer.</p>
+      <div class="chips"><span>25–35% of the diploma exam</span><span><span class="eq">n₁ sin θ₁ = n₂ sin θ₂</span></span><span><span class="eq">hf = W + E<sub>k</sub></span></span></div>
+      <div class="btns"><a class="btn pri" href="#l1">Start with topic 1</a><a class="btn" href="#test">Take the practice test</a></div>
+    </div>
+    <div class="hero-lab">
+      <div class="demo-in" data-spectrum></div>
+    </div>
+  </div>
+</div>
+
+<!-- L1 -->
+<section class="topic" id="l1" data-t="L1">
+  <div class="thead"><span class="n">L1</span><h2>What electromagnetic radiation is</h2><span class="meter" aria-label="Difficulty 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+  <p class="out">Outcomes C1.1k, C1.2k, C1.3k and C2.2k: accelerating charges produce EMR; the parts of the spectrum; how perpendicular electric and magnetic fields travel; classifying the spectrum by photon energy.</p>
+  <p class="intro">Radio, microwaves, visible light and X-rays are all the same thing: electromagnetic radiation (EMR). Only the wavelength and frequency are different. Drag the slider at the top of the page to travel through the whole spectrum.</p>
+  <div class="cols">
+    <div class="notes">
+      <h3>Where it comes from</h3>
+      <p><b>Accelerating charges produce EMR.</b> A charge at rest has an electric field. A charge at constant velocity has a steady magnetic field too. When a charge speeds up, slows down or changes direction, the changing fields break away and travel outward as a wave.</p>
+      <div class="bites">
+        <div class="bite"><b>Maxwell (1860s)</b><p class="cv">Predicted that a changing electric field makes a magnetic field and a changing magnetic field makes an electric field, so the pair keeps itself going, at the speed of light.</p></div>
+        <div class="bite"><b>Hertz (1887)</b><p class="cv">Made and detected radio waves with sparking wires, confirming Maxwell's prediction.</p></div>
+        <div class="bite"><b>Transverse wave</b><p class="cv"><span class="eq">E</span> and <span class="eq">B</span> are perpendicular to each other <b>and</b> to the direction the wave travels.</p></div>
+        <div class="bite"><b>No medium needed</b><p class="cv">EMR travels through empty space. In a vacuum every type moves at <span class="eq">c</span> = 3.00 × 10⁸ m/s.</p></div>
+        <div class="bite"><b>Frequency</b><p class="cv">Set by the source: charges vibrating at 10⁶ Hz give off 10⁶ Hz radio waves.</p></div>
+        <div class="bite"><b>Direction</b><p class="cv">Point your right-hand fingers along <span class="eq">E</span> and curl them toward <span class="eq">B</span>: your thumb shows the way the wave travels.</p></div>
+      </div>
+      <span class="eqb">c = fλ</span>
+      <h3>The spectrum, longest wavelength first</h3>
+      <div class="tw"><table><thead><tr><th>Region</th><th>Rough wavelength</th><th>How it is made</th></tr></thead><tbody>
+        <tr><th scope="row">Radio</th><td class="cv">Longer than 10 cm</td><td class="cv">Charges driven back and forth in antennas</td></tr>
+        <tr><th scope="row">Microwave</th><td class="cv">1 mm to 10 cm</td><td class="cv">Charges oscillating in special vacuum tubes and circuits</td></tr>
+        <tr><th scope="row">Infrared</th><td class="cv">700 nm to 1 mm</td><td class="cv">Vibrating atoms and molecules in warm objects</td></tr>
+        <tr><th scope="row">Visible</th><td class="cv">400 nm (violet) to 700 nm (red)</td><td class="cv">Outer electrons dropping to lower energy levels</td></tr>
+        <tr><th scope="row">Ultraviolet</th><td class="cv">10 nm to 400 nm</td><td class="cv">Electrons making bigger drops</td></tr>
+        <tr><th scope="row">X-ray</th><td class="cv">0.01 nm to 10 nm</td><td class="cv">Fast electrons stopped suddenly by metal, or inner electrons dropping</td></tr>
+        <tr><th scope="row">Gamma</th><td class="cv">Shorter than 0.01 nm</td><td class="cv">Changes inside the nucleus</td></tr>
+      </tbody></table></div>
+      <div class="work">
+        <h4><span>Worked</span>Tuning in</h4>
+        <p class="prob">A radio station broadcasts at 101.5 MHz. What is the wavelength of its signal?</p>
+        <ol>
+          <li>Convert: 101.5 MHz = 1.015 × 10⁸ Hz.</li>
+          <li>All EMR travels at <span class="eq">c</span>, so <span class="eq">λ = c/f</span> = (3.00 × 10⁸) ÷ (1.015 × 10⁸).</li>
+          <li><span class="eq">λ</span> = 2.96 m. That is why FM antennas are around a metre long.</li>
+        </ol>
+        <div class="ans">2.96 m</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: gamma rays are not "faster"</b>Higher frequency means shorter wavelength and more energy per photon, never more speed. In a vacuum they all travel at <span class="eq">c</span>.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>An electromagnetic wave</h3>
+        <div class="demo-in" data-emwave></div>
+      </div>
+      <div class="tip"><b>The boundaries are fuzzy</b>The regions overlap, and different books put the edges in slightly different places. X-rays and gamma rays are really told apart by where they come from: electrons or the nucleus.</div>
+    </div>
+  </div>
+  <div class="qc" data-t="L1"></div>
+</section>
+
+<!-- L2 -->
+<section class="topic" id="l2" data-t="L2">
+  <div class="thead"><span class="n">L2</span><h2>Measuring the speed of light</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <p class="out">Outcomes C1.4k and C1.5k: explain how the speed of EMR has been measured, and calculate it from Michelson-type data.</p>
+  <p class="intro">Light covers 300 000 km every second, so measuring its speed means timing something absurdly short, or using an enormous distance. Michelson got around the problem with a spinning mirror.</p>
+  <div class="cols">
+    <div class="notes">
+      <h3>Four ways people tried</h3>
+      <div class="tw"><table><thead><tr><th>Who</th><th>Idea</th></tr></thead><tbody>
+        <tr><th scope="row">Galileo (1600s)</th><td class="cv">Two people with lanterns on hills. Human reactions were far too slow; he could only say light is very fast.</td></tr>
+        <tr><th scope="row">Rømer (1676)</th><td class="cv">Eclipses of Jupiter's moon Io ran late when Earth was farther away, because the light had farther to travel. First evidence that light's speed is finite.</td></tr>
+        <tr><th scope="row">Fizeau (1849)</th><td class="cv">Light passed through a gap in a spinning toothed wheel, reflected off a mirror kilometres away, and came back through the next gap.</td></tr>
+        <tr><th scope="row">Michelson (1920s)</th><td class="cv">A rotating eight-sided mirror and a mirror about 35 km away.</td></tr>
+      </tbody></table></div>
+      <h3>How Michelson's mirror works</h3>
+      <ol>
+        <li>Light reflects off one side of the rotating mirror, travels to a distant fixed mirror and comes back.</li>
+        <li>While it is gone, the rotating mirror keeps turning.</li>
+        <li>The observer sees the light only if another side has moved into <b>exactly</b> the right place.</li>
+        <li>For an eight-sided mirror at the lowest speed that works, that is <b>1/8 of a turn</b>.</li>
+      </ol>
+      <span class="eqb">c = 2d ÷ (T/8) = 16df</span>
+      <p>Here <span class="eq">d</span> is the one-way distance, <span class="eq">T</span> is the time for one full turn and <span class="eq">f</span> is the rotation frequency. For a mirror with <span class="eq">N</span> sides, use <span class="eq">T/N</span>.</p>
+      <div class="work">
+        <h4><span>Worked</span>Michelson's calculation</h4>
+        <p class="prob">An eight-sided mirror must rotate at 536 Hz before light returning from a mirror 35.0 km away can be seen. What speed of light does this give?</p>
+        <ol>
+          <li>Period of one turn: <span class="eq">T = 1/f</span> = 1 ÷ 536 = 1.866 × 10⁻³ s.</li>
+          <li>Time for 1/8 turn: 1.866 × 10⁻³ ÷ 8 = 2.332 × 10⁻⁴ s.</li>
+          <li>The light travels there <b>and back</b>: 2 × 3.50 × 10⁴ m = 7.00 × 10⁴ m.</li>
+          <li><span class="eq">v = d/t</span> = 7.00 × 10⁴ ÷ 2.332 × 10⁻⁴ = 3.00 × 10⁸ m/s.</li>
+        </ol>
+        <div class="ans">3.00 × 10⁸ m/s</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: the factor of 2, and the factor of 8</b>The two most common slips are forgetting the round trip and using the time for a whole turn. Write down both the total distance and the fraction of a turn before you divide.</div>
+      <div class="fix"><b>The exam goes beyond history</b>The diploma bulletin says you may be asked to design or analyze <b>any</b> experiment that measures the speed of light, not only the famous ones. It always comes down to a known distance and a way to time it.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Rotating-mirror lab</h3>
+        <div class="demo-in" data-mich></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="L2"></div>
+</section>
+
+<!-- L3 -->
+<section class="topic" id="l3" data-t="L3">
+  <div class="thead"><span class="n">L3</span><h2>Reflection &amp; refraction</h2><span class="meter hot" aria-label="Difficulty 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+  <p class="out">Outcomes C1.6k and C1.11k: describe reflection, refraction and total internal reflection quantitatively; explain how refraction supports the wave model.</p>
+  <p class="intro">When light meets a boundary, some bounces back and some carries on at a new speed. The change of speed is what bends it.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="bites">
+        <div class="bite"><b>Law of reflection</b><p class="cv">The angle of incidence equals the angle of reflection.</p></div>
+        <div class="bite"><b>Measure from the normal</b><p class="cv">Every angle is measured from the line perpendicular to the surface, not from the surface.</p></div>
+        <div class="bite"><b>Index of refraction, <span class="eq">n</span></b><p class="cv">How many times slower light is in the material: <span class="eq">n = c/v</span>. Air is 1.00; it is never less than 1 in this course.</p></div>
+        <div class="bite"><b>Into a higher <span class="eq">n</span></b><p class="cv">Light slows down, its wavelength shrinks and it bends <b>toward</b> the normal.</p></div>
+        <div class="bite"><b>Into a lower <span class="eq">n</span></b><p class="cv">Light speeds up, its wavelength grows and it bends <b>away from</b> the normal.</p></div>
+        <div class="bite"><b>Frequency</b><p class="cv">Never changes at a boundary. It is set by the source.</p></div>
+      </div>
+      <span class="eqb">n₂/n₁ = sin θ₁/sin θ₂ = v₁/v₂ = λ₁/λ₂</span>
+      <div class="work">
+        <h4><span>Worked</span>Into the water</h4>
+        <p class="prob">Light with a wavelength of 600 nm in air hits water (<span class="eq">n</span> = 1.33) at 40.0° to the normal. Find the angle of refraction and the wavelength in the water.</p>
+        <ol>
+          <li><span class="eq">n₁ sin θ₁ = n₂ sin θ₂</span>, so sin <span class="eq">θ₂</span> = (1.00)(sin 40.0°) ÷ 1.33 = 0.4833.</li>
+          <li><span class="eq">θ₂</span> = 28.9°. It is smaller than 40.0°, as expected when light slows down.</li>
+          <li><span class="eq">λ₂ = λ₁n₁/n₂</span> = 600 nm ÷ 1.33 = 451 nm.</li>
+        </ol>
+        <div class="ans">28.9° and 451 nm</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <h3>Total internal reflection</h3>
+      <p>Going from a high <span class="eq">n</span> to a low <span class="eq">n</span>, the refracted ray bends away from the normal. At the <b>critical angle</b> it skims along the surface at 90°. Any steeper and no light gets out: it all reflects.</p>
+      <span class="eqb">sin θ<sub>c</sub> = n₂/n₁ &nbsp; (n₁ &gt; n₂)</span>
+      <div class="bites">
+        <div class="bite"><b>Two conditions</b><p class="cv">The light must be going from a higher <span class="eq">n</span> to a lower <span class="eq">n</span>, <b>and</b> hit at more than the critical angle.</p></div>
+        <div class="bite"><b>Uses</b><p class="cv">Optical fibres, periscope prisms and the sparkle of a diamond (critical angle about 24°).</p></div>
+      </div>
+      <h3>Why this supports the wave model</h3>
+      <p>Newton's particle model said light bends toward the normal in water because it is pulled in and <b>speeds up</b>. The wave model said it <b>slows down</b>. In 1850 Foucault measured it: light is slower in water. Turn on the wavefronts in the lab to see how one side of a wave slowing first swings the wave around.</p>
+      <div class="trap"><b>Watch out: mixing up the subscripts</b>Side 1 is where the light comes from. In the ratio, <span class="eq">n</span> is upside down compared with the other three: <span class="eq">n₂/n₁</span> but <span class="eq">v₁/v₂</span>. Check your answer: slower medium, smaller angle.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Refraction lab</h3>
+        <div class="demo-in" data-refr></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="L3"></div>
+</section>
+
+<!-- L4 -->
+<section class="topic" id="l4" data-t="L4">
+  <div class="thead"><span class="n">L4</span><h2>Lenses &amp; curved mirrors</h2><span class="meter hot" aria-label="Difficulty 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+  <p class="out">Outcome C1.7k: describe, quantitatively, images formed by single thin lenses and single curved mirrors.</p>
+  <p class="intro">One equation handles converging lenses, diverging lenses, concave mirrors and convex mirrors. The physics is in the signs.</p>
+  <div class="cols">
+    <div class="notes">
+      <span class="eqb">1/f = 1/d<sub>o</sub> + 1/d<sub>i</sub></span>
+      <span class="eqb">m = h<sub>i</sub>/h<sub>o</sub> = −d<sub>i</sub>/d<sub>o</sub></span>
+      <div class="tw"><table><thead><tr><th>Quantity</th><th>Positive</th><th>Negative</th></tr></thead><tbody>
+        <tr><th scope="row"><span class="eq">f</span></th><td class="cv">Converging lens, concave mirror</td><td class="cv">Diverging lens, convex mirror</td></tr>
+        <tr><th scope="row"><span class="eq">d<sub>i</sub></span></th><td class="cv">Real image</td><td class="cv">Virtual image</td></tr>
+        <tr><th scope="row"><span class="eq">h<sub>i</sub></span> and <span class="eq">m</span></th><td class="cv">Upright</td><td class="cv">Inverted</td></tr>
+      </tbody></table></div>
+      <h3>Drawing a ray diagram</h3>
+      <ol>
+        <li><b>Parallel ray:</b> goes in parallel to the axis, comes out through the focal point (or as if it came from it).</li>
+        <li><b>Centre ray:</b> goes straight through the middle of a thin lens. At the centre of a mirror it reflects at an equal angle on the other side of the axis.</li>
+        <li>The image is where the rays cross. If they spread apart, trace them <b>backward</b> with dashed lines to find a virtual image.</li>
+      </ol>
+      <div class="tw"><table><thead><tr><th>Converging lens or concave mirror</th><th>Image</th></tr></thead><tbody>
+        <tr><th scope="row">Object beyond 2<span class="eq">f</span></th><td class="cv">Real, inverted, smaller</td></tr>
+        <tr><th scope="row">Object at 2<span class="eq">f</span></th><td class="cv">Real, inverted, same size</td></tr>
+        <tr><th scope="row">Object between <span class="eq">f</span> and 2<span class="eq">f</span></th><td class="cv">Real, inverted, larger</td></tr>
+        <tr><th scope="row">Object at <span class="eq">f</span></th><td class="cv">No image: the rays leave parallel</td></tr>
+        <tr><th scope="row">Object inside <span class="eq">f</span></th><td class="cv">Virtual, upright, larger (a magnifying glass or makeup mirror)</td></tr>
+      </tbody></table></div>
+      <p>Diverging lenses and convex mirrors are simpler: for a real object the image is <b>always</b> virtual, upright and smaller.</p>
+      <div class="work">
+        <h4><span>Worked</span>A shop security mirror</h4>
+        <p class="prob">A convex mirror has a focal length of 60 cm. A shopper stands 180 cm from it. Where is the image, and what is the magnification?</p>
+        <ol>
+          <li>Convex mirror, so <span class="eq">f</span> = −60 cm.</li>
+          <li>1/<span class="eq">d<sub>i</sub></span> = 1/(−60) − 1/180 = −4/180, so <span class="eq">d<sub>i</sub></span> = −45 cm.</li>
+          <li><span class="eq">m = −d<sub>i</sub>/d<sub>o</sub></span> = −(−45)/180 = +0.25.</li>
+          <li>Negative <span class="eq">d<sub>i</sub></span>: virtual, behind the mirror. Positive <span class="eq">m</span> less than 1: upright and a quarter of the size.</li>
+        </ol>
+        <div class="ans">45 cm behind the mirror; m = +0.25</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: forgetting to flip at the end</b>You solve for 1/<span class="eq">d<sub>i</sub></span>, so take the reciprocal as the last step. And put the negative sign on <span class="eq">f</span> <b>before</b> you start for a diverging lens or convex mirror.</div>
+      <div class="tip"><b>Curved mirrors</b>The centre of curvature is twice as far away as the focal point: <span class="eq">r</span> = 2<span class="eq">f</span>. This one is not printed on the data sheet.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Ray-diagram lab</h3>
+        <div class="demo-in" data-lens></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="L4"></div>
+</section>
+
+<!-- L5 -->
+<section class="topic" id="l5" data-t="L5">
+  <div class="thead"><span class="n">L5</span><h2>Diffraction &amp; interference</h2><span class="meter hot" aria-label="Difficulty 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+  <p class="out">Outcomes C1.8k, C1.9k and C1.10k: describe diffraction and interference; explain how Young's experiment supports the wave model; solve double-slit and grating problems.</p>
+  <p class="intro">In 1801 Thomas Young let light through two narrow openings. Particles should have made two bright bands. He saw many, with darkness in between. Light plus light can make dark, and only waves do that.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="bites">
+        <div class="bite"><b>Diffraction</b><p class="cv">Waves spreading out as they pass an edge or go through a gap. Most noticeable when the gap is about as small as the wavelength.</p></div>
+        <div class="bite"><b>Interference</b><p class="cv">What happens when waves <b>overlap</b> and add together.</p></div>
+        <div class="bite"><b>Constructive</b><p class="cv">Crest meets crest. The path difference is a whole number of wavelengths: <span class="eq">nλ</span>. Bright.</p></div>
+        <div class="bite"><b>Destructive</b><p class="cv">Crest meets trough. The path difference is ½<span class="eq">λ</span>, 1½<span class="eq">λ</span>, 2½<span class="eq">λ</span>… Dark.</p></div>
+      </div>
+      <div class="fix"><b>Diploma weak spot</b>The bulletin says students mix these two up. Diffraction is one wave spreading out past a barrier. Interference is waves combining. In Young's experiment the light diffracts at each slit, and <b>then</b> the two waves interfere.</div>
+      <span class="eqb">λ = xd/(nl) &nbsp;&nbsp; and &nbsp;&nbsp; λ = d sin θ/n</span>
+      <div class="tw"><table><thead><tr><th>Symbol</th><th>Meaning</th></tr></thead><tbody>
+        <tr><th scope="row"><span class="eq">d</span></th><td class="cv">Distance between slits</td></tr>
+        <tr><th scope="row"><span class="eq">x</span></th><td class="cv">Distance on the screen from the central bright spot to the <span class="eq">n</span>th bright spot</td></tr>
+        <tr><th scope="row"><span class="eq">l</span></th><td class="cv">Distance from the slits to the screen</td></tr>
+        <tr><th scope="row"><span class="eq">n</span></th><td class="cv">Order: 1 for the first bright spot beside the centre, 2 for the next…</td></tr>
+        <tr><th scope="row"><span class="eq">θ</span></th><td class="cv">Angle from the centre line to the <span class="eq">n</span>th bright spot</td></tr>
+      </tbody></table></div>
+      <div class="tip"><b>Which equation?</b><span class="eq">λ = d sin θ/n</span> always works. <span class="eq">λ = xd/(nl)</span> uses the small-angle approximation, so save it for angles under about 10°. Gratings usually spread light too far for it.</div>
+      <div class="work">
+        <h4><span>Worked</span>Finding a wavelength</h4>
+        <p class="prob">Slits 0.100 mm apart make a pattern on a screen 2.00 m away. The third bright spot is 3.60 cm from the centre. What is the wavelength?</p>
+        <ol>
+          <li>In metres: <span class="eq">d</span> = 1.00 × 10⁻⁴ m, <span class="eq">x</span> = 3.60 × 10⁻² m, <span class="eq">l</span> = 2.00 m, <span class="eq">n</span> = 3.</li>
+          <li><span class="eq">λ = xd/(nl)</span> = (3.60 × 10⁻²)(1.00 × 10⁻⁴) ÷ [(3)(2.00)].</li>
+          <li><span class="eq">λ</span> = 6.00 × 10⁻⁷ m = 600 nm, which is orange. An answer between 400 and 700 nm is a good sign.</li>
+        </ol>
+        <div class="ans">6.00 × 10⁻⁷ m</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <h3>Diffraction gratings</h3>
+      <p>A grating has thousands of slits. The bright spots land in the places the double-slit equation predicts, but they are much sharper and brighter. A grating with 500 lines/mm has <span class="eq">d</span> = 1 mm ÷ 500 = 2.00 × 10⁻⁶ m.</p>
+      <div class="work">
+        <h4><span>Worked</span>Using a grating</h4>
+        <p class="prob">Light of wavelength 550 nm shines on a grating with 500 lines/mm. At what angle is the first-order spot?</p>
+        <ol>
+          <li><span class="eq">d</span> = 1 ÷ (5.00 × 10⁵ lines/m) = 2.00 × 10⁻⁶ m.</li>
+          <li>sin <span class="eq">θ = nλ/d</span> = (1)(5.50 × 10⁻⁷) ÷ (2.00 × 10⁻⁶) = 0.275.</li>
+          <li><span class="eq">θ</span> = 16.0°.</li>
+        </ol>
+        <div class="ans">16.0°</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: lines per metre is not d</b>If a question gives you lines, take the reciprocal to get the spacing.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Slits and gratings</h3>
+        <div class="demo-in" data-slits></div>
+      </div>
+      <div class="tip"><b>What spreads the pattern out?</b>A longer wavelength, slits closer together or a screen farther away all make <span class="eq">x</span> bigger. Test each one.</div>
+    </div>
+  </div>
+  <div class="qc" data-t="L5"></div>
+</section>
+
+<!-- L6 -->
+<section class="topic" id="l6" data-t="L6">
+  <div class="thead"><span class="n">L6</span><h2>Polarization &amp; spectra</h2><span class="meter" aria-label="Difficulty 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+  <p class="out">Outcomes C1.8k and C1.12k: describe polarization; compare the visible spectra made by diffraction gratings and prisms.</p>
+  <p class="intro">Two quick topics, each a favourite for a multiple-choice question.</p>
+  <div class="cols">
+    <div class="notes">
+      <h3>Polarization</h3>
+      <p>In ordinary light the electric field vibrates in every direction perpendicular to the beam. A polarizing filter passes only one direction of vibration.</p>
+      <div class="bites">
+        <div class="bite"><b>What it proves</b><p class="cv">Light is a <b>transverse</b> wave. A longitudinal wave such as sound has no sideways direction to filter, so it can't be polarized.</p></div>
+        <div class="bite"><b>Crossed filters</b><p class="cv">Two filters at 90° to each other let through almost nothing.</p></div>
+        <div class="bite"><b>Glare</b><p class="cv">Light reflected off water or a road is partly polarized horizontally. Polarized sunglasses block that direction.</p></div>
+        <div class="bite"><b>Other uses</b><p class="cv">LCD screens, camera filters, and showing stress patterns in clear plastic.</p></div>
+      </div>
+      <h3>Two ways to split white light</h3>
+      <div class="tw"><table><thead><tr><th></th><th>Prism</th><th>Diffraction grating</th></tr></thead><tbody>
+        <tr><th scope="row">What does the work</th><td class="cv">Refraction (dispersion): <span class="eq">n</span> is slightly larger for violet</td><td class="cv">Diffraction and interference</td></tr>
+        <tr><th scope="row">Bends the most</th><td class="cv"><b>Violet</b></td><td class="cv"><b>Red</b></td></tr>
+        <tr><th scope="row">Bends the least</th><td class="cv">Red</td><td class="cv">Violet</td></tr>
+        <tr><th scope="row">How many spectra</th><td class="cv">One</td><td class="cv">Several: a pair for each order, one on each side</td></tr>
+        <tr><th scope="row">Middle</th><td class="cv">No central white line</td><td class="cv">A bright white line in the centre (<span class="eq">n</span> = 0)</td></tr>
+      </tbody></table></div>
+      <div class="trap"><b>Watch out: the order flips</b>In a prism violet bends most because glass slows it more. In a grating red bends most because it has the longest wavelength and sin <span class="eq">θ = nλ/d</span>. If you mix them up, go back to the equation.</div>
+      <div class="work">
+        <h4><span>Worked</span>Which one made it?</h4>
+        <p class="prob">A spectrum shows a white line with rainbows on both sides. In each rainbow violet is closest to the white line. Was it made by a prism or a grating?</p>
+        <ol>
+          <li>More than one spectrum: a prism makes only one.</li>
+          <li>A white centre is where every colour has zero path difference.</li>
+          <li>Violet has the shortest wavelength, so the smallest <span class="eq">θ</span>. That fits sin <span class="eq">θ = nλ/d</span>.</li>
+        </ol>
+        <div class="ans">A diffraction grating</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Filters and spectra</h3>
+        <div class="demo-in" data-spectra></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="L6"></div>
+</section>
+
+<!-- L7 -->
+<section class="topic" id="l7" data-t="L7">
+  <div class="thead"><span class="n">L7</span><h2>The photoelectric effect</h2><span class="meter hot" aria-label="Difficulty 5 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+  <p class="out">Outcomes C2.1k, C2.3k, C2.4k and C2.5k: define the photon and calculate its energy; describe photoelectric emission using intensity, frequency and surface material, and with conservation of energy.</p>
+  <p class="intro">Shine light on clean metal and electrons can jump out. The wave model got nearly every detail wrong. Einstein fixed it in 1905 by treating light as particles, and this is what his Nobel Prize was for.</p>
+  <div class="cols">
+    <div class="notes">
+      <span class="eqb">E = hf = hc/λ</span>
+      <div class="bites">
+        <div class="bite"><b>Photon</b><p class="cv">A quantum (packet) of EMR. Its energy depends only on its frequency.</p></div>
+        <div class="bite"><b>Planck's constant</b><p class="cv"><span class="eq">h</span> = 6.63 × 10⁻³⁴ J·s, or 4.14 × 10⁻¹⁵ eV·s. Choose the one that matches your energy unit.</p></div>
+        <div class="bite"><b>Electronvolt</b><p class="cv">1 eV = 1.60 × 10⁻¹⁹ J: the energy an electron gains crossing 1 V.</p></div>
+        <div class="bite"><b>Intensity</b><p class="cv">The number of photons arriving each second (for light of one frequency). Brighter means more photons, not stronger ones.</p></div>
+      </div>
+      <h3>What waves predicted, and what happened</h3>
+      <div class="tw"><table><thead><tr><th>Test</th><th>Wave model says</th><th>What really happens</th></tr></thead><tbody>
+        <tr><th scope="row">Dim light</th><td class="cv">Energy builds up slowly, so electrons take time to escape</td><td class="cv">Emission starts at once, if the frequency is high enough</td></tr>
+        <tr><th scope="row">Bright light of low frequency</th><td class="cv">Enough energy will arrive eventually</td><td class="cv">No electrons at all below the threshold frequency</td></tr>
+        <tr><th scope="row">Brighter light</th><td class="cv">Electrons come out with more kinetic energy</td><td class="cv"><b>More</b> electrons, with the same maximum kinetic energy</td></tr>
+        <tr><th scope="row">Higher frequency</th><td class="cv">Shouldn't matter much</td><td class="cv">Electrons come out with more kinetic energy</td></tr>
+      </tbody></table></div>
+      <h3>One photon, one electron</h3>
+      <span class="eqb">hf = W + E<sub>k max</sub></span>
+      <div class="bites">
+        <div class="bite"><b>Work function, <span class="eq">W</span></b><p class="cv">The least energy needed to free an electron. It depends on the metal.</p></div>
+        <div class="bite"><b>Threshold frequency, <span class="eq">f₀</span></b><p class="cv">The lowest frequency that works: <span class="eq">W = hf₀</span>.</p></div>
+        <div class="bite"><b>Stopping voltage</b><p class="cv">The voltage that stops even the fastest electrons: <span class="eq">E<sub>k max</sub> = qV<sub>stop</sub></span>.</p></div>
+        <div class="bite"><b>Why "max"</b><p class="cv">Electrons deeper in the metal lose some energy on the way out.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Finding a stopping voltage</h4>
+        <p class="prob">Light of wavelength 250 nm shines on a metal with a work function of 2.30 eV. Find the maximum kinetic energy of the photoelectrons and the stopping voltage.</p>
+        <ol>
+          <li>Photon energy: <span class="eq">hc/λ</span> = (4.14 × 10⁻¹⁵)(3.00 × 10⁸) ÷ (2.50 × 10⁻⁷) = 4.97 eV.</li>
+          <li><span class="eq">E<sub>k max</sub> = hf − W</span> = 4.97 − 2.30 = 2.67 eV.</li>
+          <li>An electron with 2.67 eV is stopped by 2.67 V.</li>
+        </ol>
+        <div class="ans">2.67 eV; 2.67 V</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <h3>The graph everyone gets asked about</h3>
+      <p>Plot <span class="eq">E<sub>k max</sub></span> (vertical) against <span class="eq">f</span> (horizontal). <span class="eq">E<sub>k max</sub> = hf − W</span> is a straight line, <span class="eq">y = mx + b</span>:</p>
+      <ul>
+        <li><b>Slope</b> = Planck's constant, the same for every metal.</li>
+        <li><b>Horizontal intercept</b> = threshold frequency <span class="eq">f₀</span>.</li>
+        <li><b>Vertical intercept</b> = −<span class="eq">W</span>.</li>
+      </ul>
+      <div class="trap"><b>Watch out: brighter is not more energetic</b>Doubling the intensity doubles the number of electrons per second. It does nothing to <span class="eq">E<sub>k max</sub></span> or the stopping voltage. Only frequency and the metal change those.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Photoelectric lab</h3>
+        <div class="demo-in" data-photo></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="L7"></div>
+</section>
+
+<!-- L8 -->
+<section class="topic" id="l8" data-t="L8">
+  <div class="thead"><span class="n">L8</span><h2>Photon momentum &amp; the Compton effect</h2><span class="meter hot" aria-label="Difficulty 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+  <p class="out">Outcomes C2.5k and C2.6k: wave-particle duality; explain the Compton effect using conservation of momentum and of energy.</p>
+  <p class="intro">If light is made of particles, they should be able to hit things. In 1923 Arthur Compton fired X-rays at electrons and found exactly that: a collision that obeys the same rules as two pucks.</p>
+  <div class="cols">
+    <div class="notes">
+      <span class="eqb">p = h/λ = E/c</span>
+      <div class="bites">
+        <div class="bite"><b>Photon momentum</b><p class="cv">A photon has no mass, but it does have momentum. Shorter wavelength, more momentum.</p></div>
+        <div class="bite"><b>The Compton effect</b><p class="cv">An X-ray photon hits an electron and leaves with <b>less</b> energy: a longer wavelength and lower frequency.</p></div>
+        <div class="bite"><b>Where the energy went</b><p class="cv">To the electron, as kinetic energy.</p></div>
+        <div class="bite"><b>What it proved</b><p class="cv">Photons carry momentum. Along with the photoelectric effect, it is the main evidence for the particle model.</p></div>
+      </div>
+      <span class="eqb">Δλ = (h/mc)(1 − cos θ)</span>
+      <p><span class="eq">θ</span> is the angle the photon is scattered through and <span class="eq">m</span> is the mass of the electron. The change is zero at 0° and largest at 180°. It doesn't depend on the original wavelength.</p>
+      <div class="work">
+        <h4><span>Worked</span>A Compton event</h4>
+        <p class="prob">An X-ray with a wavelength of 5.00 × 10⁻¹² m scatters off an electron at 60.0°. Find its new wavelength.</p>
+        <ol>
+          <li><span class="eq">h/mc</span> = (6.63 × 10⁻³⁴) ÷ [(9.11 × 10⁻³¹)(3.00 × 10⁸)] = 2.43 × 10⁻¹² m.</li>
+          <li><span class="eq">Δλ</span> = (2.43 × 10⁻¹²)(1 − cos 60.0°) = 1.21 × 10⁻¹² m.</li>
+          <li>The wavelength gets longer: 5.00 × 10⁻¹² + 1.21 × 10⁻¹² = 6.21 × 10⁻¹² m.</li>
+        </ol>
+        <div class="ans">6.21 × 10⁻¹² m</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Conservation in two directions</h4>
+        <p class="prob">A photon with momentum 1.33 × 10⁻²² kg·m/s travelling east hits an electron at rest and scatters due north with momentum 9.00 × 10⁻²³ kg·m/s. What is the electron's momentum?</p>
+        <ol>
+          <li>East–west: before, 1.33 × 10⁻²². After, the photon has none, so the electron has 1.33 × 10⁻²² kg·m/s east.</li>
+          <li>North–south: before, 0. The photon has 9.00 × 10⁻²³ north, so the electron has 9.00 × 10⁻²³ south.</li>
+          <li>Size: √[(1.33 × 10⁻²²)² + (9.00 × 10⁻²³)²] = 1.61 × 10⁻²² kg·m/s.</li>
+          <li>Angle: tan⁻¹(9.00 × 10⁻²³ ÷ 1.33 × 10⁻²²) = 34.1° S of E.</li>
+        </ol>
+        <div class="ans">1.61 × 10⁻²² kg·m/s, 34.1° S of E</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="fix"><b>Diploma weak spot</b>The bulletin reports that students do worse on Compton questions that use conservation of <b>energy</b>. You don't always need the angle formula: photon energy before = photon energy after + electron kinetic energy.</div>
+      <h3>So is light a wave or a particle?</h3>
+      <p>Both, depending on what you measure. This is <b>wave-particle duality</b>. Light travels and spreads like a wave, and it trades energy and momentum like a particle.</p>
+      <div class="trap"><b>Watch out: E = ½mv² and p = mv don't work for photons</b>A photon has no mass. Use <span class="eq">E = hf</span> and <span class="eq">p = h/λ</span>.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Compton scattering lab</h3>
+        <div class="demo-in" data-compton></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="L8"></div>
+</section>
+
+<!-- STUDY HALL -->
+<div class="hall-band" id="hall">
+  <h2>Study hall</h2>
+  <p>A practice test, an endless problem gym, a wave-or-particle sorting drill and flashcards.</p>
+</div>
+
+<section class="tool" id="test" data-t="test">
+  <h2>Practice test</h2>
+  <p>Questions drawn at random from a bank of <span id="bankn">0</span>, multiple choice and numerical response, all explained. Give numerical answers to three significant digits. Use the data sheet values: <span class="eq">c</span> = 3.00 × 10⁸ m/s, <span class="eq">h</span> = 6.63 × 10⁻³⁴ J·s or 4.14 × 10⁻¹⁵ eV·s, and 9.11 × 10⁻³¹ kg for an electron. If an answer is negative, include the sign.</p>
+  <div class="setup" id="testSetup">
+    <span class="chipset" role="group" aria-label="Length"><button class="chip" type="button" data-len="10" aria-pressed="false">10 questions</button><button class="chip" type="button" data-len="20" aria-pressed="true">20 questions</button><button class="chip" type="button" data-len="40" aria-pressed="false">40 questions</button></span>
+    <button class="btn pri" type="button" id="testGo">Start the test</button>
+    <span class="note" id="testBest"></span>
+  </div>
+  <div class="run" id="testRun" hidden></div>
+</section>
+
+<section class="tool" id="gym" data-t="gym">
+  <h2>Problem gym</h2>
+  <p>New numbers every time. Pick a type or mix them all, and keep a streak going. Answers within 1.5% are accepted.</p>
+  <div class="cls" id="gymBox"></div>
+</section>
+
+<section class="tool" id="sort" data-t="sort">
+  <h2>Wave or particle?</h2>
+  <p>Sort each piece of evidence: does it support the wave model of light, the particle model, or does it fit both?</p>
+  <div class="cls" id="sortBox"></div>
+</section>
+
+<section class="tool" id="cards" data-t="cards">
+  <h2>Flashcards</h2>
+  <p>Say the answer before you flip. "Again" sends the card to the back; "Got it" removes it.</p>
+  <div id="fc"></div>
+</section>
+
+<section class="tool" id="sheet" data-t="sheet">
+  <h2>Your data sheet, decoded</h2>
+  <p>The equations from the Physics 30 data sheet that this unit uses.</p>
+  <div class="sheet">
+    <div><span class="eq">c = fλ</span><small>The wave equation. It is printed as <span class="eq">v = fλ</span>; for EMR in a vacuum <span class="eq">v = c</span>.</small></div>
+    <div><span class="eq">T = 1/f</span><small>Turns a rotation frequency into the time for one turn (Michelson).</small></div>
+    <div><span class="eq">n₂/n₁ = sin θ₁/sin θ₂</span><small>Snell's law. For the critical angle set the angle in the lower-<span class="eq">n</span> side to 90°.</small></div>
+    <div><span class="eq">n₂/n₁ = v₁/v₂ = λ₁/λ₂</span><small>Speed and wavelength in two materials.</small></div>
+    <div><span class="eq">1/f = 1/d<sub>o</sub> + 1/d<sub>i</sub></span><small>Thin lenses and curved mirrors.</small></div>
+    <div><span class="eq">m = h<sub>i</sub>/h<sub>o</sub> = −d<sub>i</sub>/d<sub>o</sub></span><small>Magnification. Negative means inverted.</small></div>
+    <div><span class="eq">λ = xd/(nl)</span><small>Double slit, small angles only.</small></div>
+    <div><span class="eq">λ = d sin θ/n</span><small>Double slit or grating, any angle.</small></div>
+    <div><span class="eq">E = hf = hc/λ</span><small>Energy of one photon.</small></div>
+    <div><span class="eq">W = hf₀</span><small>Work function and threshold frequency.</small></div>
+    <div><span class="eq">E<sub>k max</sub> = qV<sub>stop</sub></span><small>Fastest photoelectrons and the stopping voltage.</small></div>
+    <div><span class="eq">p = h/λ, E = pc</span><small>Photon momentum.</small></div>
+    <div><span class="eq">Δλ = (h/mc)(1 − cos θ)</span><small>Compton effect, with <span class="eq">m</span> the electron mass.</small></div>
+  </div>
+  <h3 style="margin:26px 0 8px;font-size:19px">Notes on this first version</h3>
+  <ul class="refs">
+    <li>Work functions in the photoelectric lab (cesium 2.1 eV, sodium 2.3 eV, zinc 4.3 eV, copper 4.7 eV) are rounded handbook values. Published values vary by a few tenths of an eV with how the surface is prepared. Use the value a question gives you.</li>
+    <li>The wavelengths that separate parts of the spectrum are approximate; books differ.</li>
+    <li>The current in the photoelectric lab and the brightness in the polarizer lab are simplified models, and are labelled that way.</li>
+  </ul>
+  <h3 style="margin:26px 0 8px;font-size:19px">Sources</h3>
+  <ul class="refs">
+    <li><a href="https://open.alberta.ca/publications/3949185">Alberta Education: Physics 20–30 Program of Studies</a> (Unit C outcomes)</li>
+    <li><a href="https://www.alberta.ca/system/files/ecc-physics-30-info-bulletin.pdf">Alberta Education and Childcare: Physics 30 Information Bulletin 2026–2027</a> (exam weighting, clarified outcomes, common errors)</li>
+    <li><a href="https://www.alberta.ca/writing-diploma-exams">Alberta: Writing diploma exams</a> (where the Physics 30 data booklet is published)</li>
+  </ul>
+</section>
+
+<footer>
+  <p><b>Instant Prep</b> · Physics 30, Unit C (outcomes C1 and C2). Built from the public Alberta Physics 20–30 program of studies and the Physics 30 information bulletin. All questions are original. Not affiliated with or endorsed by Alberta Education.</p>
+  <p>Your progress is saved only in this browser.</p>
+</footer>
+</main>
+</div>
+<script>
+/* [topic, question, [CORRECT, wrong, wrong, wrong], explanation] or [topic, question, {n, u}, explanation]. */
+const Q = [
+/* L1 */
+["L1","Which of these produces electromagnetic radiation?",["An electron that is slowing down","An electron at rest in an electric field","A proton moving at constant velocity","A neutron moving at constant velocity"],"Only an accelerating charge gives off EMR. Slowing down is an acceleration; constant velocity and rest are not, and a neutron has no charge."],
+["L1","In a vacuum, how does the speed of gamma rays compare with the speed of radio waves?",["They are the same","Gamma rays are faster","Radio waves are faster","It depends on the source"],"All EMR travels at 3.00 × 10⁸ m/s in a vacuum. Gamma rays have a higher frequency, not a higher speed."],
+["L1","In an electromagnetic wave, the electric field, the magnetic field and the direction of travel are…",["all perpendicular to one another","all parallel to one another","perpendicular fields, with travel along the electric field","parallel fields, with travel perpendicular to both"],"That makes EMR a transverse wave: both fields are at right angles to the motion and to each other."],
+["L1","Which list goes from longest to shortest wavelength?",["Microwave, infrared, visible, ultraviolet","Ultraviolet, visible, infrared, microwave","Infrared, microwave, ultraviolet, visible","Visible, infrared, microwave, ultraviolet"],"Radio, microwave, infrared, visible, ultraviolet, X-ray, gamma: wavelength falls while frequency and photon energy rise."],
+["L1","Which photons carry the most energy?",["X-ray","Ultraviolet","Infrared","Microwave"],"E = hf, and X-rays have the highest frequency of the four."],
+["L1","X-rays are commonly produced when…",["fast electrons are stopped suddenly by a metal target","slow electrons drift along a copper wire","warm objects give off their extra heat","a radio antenna is switched off"],"A sudden stop is a very large acceleration, so it gives high-frequency EMR."],
+["L1","What did Hertz's 1887 experiment do for Maxwell's theory?",["It confirmed that electromagnetic waves exist","It showed that light needs a medium to travel","It proved that light is made only of particles","It measured the charge on one electron"],"Hertz produced and detected radio waves and showed they behave like light."],
+["L1","An electromagnetic wave travels east. At one instant its electric field points up. Its magnetic field must point…",["either north or south","either up or down","either east or west","in no direction, since it is zero"],"B is perpendicular to both E (vertical) and the motion (east), which leaves the north–south line. (With E up it is south.)"],
+["L1","What is the frequency of light with a wavelength of 5.00 × 10⁻⁷ m in a vacuum?",{n:6.00e14,u:"Hz"},"f = c/λ = (3.00 × 10⁸) ÷ (5.00 × 10⁻⁷) = 6.00 × 10¹⁴ Hz."],
+["L1","A wireless router uses a frequency of 2.40 × 10⁹ Hz. What is the wavelength of its signal?",{n:0.125,u:"m"},"λ = c/f = (3.00 × 10⁸) ÷ (2.40 × 10⁹) = 0.125 m."],
+["L1","The Sun is 1.50 × 10¹¹ m from Earth. How long does its light take to reach us?",{n:500,u:"s"},"t = d/c = (1.50 × 10¹¹) ÷ (3.00 × 10⁸) = 500 s, a bit over 8 minutes."],
+/* L2 */
+["L2","An eight-sided rotating mirror is at the lowest speed that lets an observer see the returning light. While the light is travelling, the mirror makes…",["one-eighth of a turn","one full turn","one-quarter of a turn","one-half of a turn"],"The next side has to move into the place of the one before it, which is 1/8 of a turn."],
+["L2","Why did Galileo's lantern experiment fail to measure the speed of light?",["Human reaction time was far longer than the light's travel time","The lanterns were too dim to be seen from the other hill","Light does not travel in straight lines at night","The two hills were too far apart for light to cross"],"Light crosses a few kilometres in about ten-millionths of a second."],
+["L2","Rømer's evidence that light has a finite speed came from…",["late eclipses of one of Jupiter's moons when Earth was farther away","the time that sunlight takes to warm Earth's surface each morning","the colours seen when sunlight passes through a glass prism","light passing through the gaps of a spinning toothed wheel"],"When Earth was farther from Jupiter the light had farther to travel, so the eclipses were seen later."],
+["L2","In a Michelson experiment, the distance to the fixed mirror is doubled. The lowest rotation frequency that works becomes…",["half as large","twice as large","four times as large","unchanged"],"The light is away for twice as long, so the mirror can take twice as long to make 1/8 of a turn."],
+["L2","A student calculates 1.5 × 10⁸ m/s from good Michelson-type data. The most likely mistake is…",["using the one-way distance instead of the round trip","using the round trip instead of the one-way distance","using 1/16 of a turn instead of 1/8 of a turn","forgetting to convert the period into a frequency"],"Half of the right answer points to half of the right distance."],
+["L2","Which plan would measure the speed of light most directly?",["Time a laser pulse to a distant mirror and back, then divide the total distance by the time","Measure the brightness of a laser at several distances and find the slope of the graph","Measure the wavelength of a laser with a grating and divide it by the slit spacing","Time how long a lamp takes to reach full brightness after it is switched on"],"Speed needs a known distance and a measured time."],
+["L2","Light returns from a mirror 35.0 km away when an eight-sided mirror rotates at 536 Hz, the lowest frequency that works. What speed of light does this give?",{n:3.0016e8,u:"m/s"},"c = 2d ÷ (T/8) = 16df = 16(3.50 × 10⁴)(536) = 3.00 × 10⁸ m/s."],
+["L2","A fixed mirror is 20.0 km from an eight-sided rotating mirror. What is the lowest rotation frequency that lets the light be seen?",{n:937.5,u:"Hz"},"Travel time = 4.00 × 10⁴ ÷ 3.00 × 10⁸ = 1.333 × 10⁻⁴ s, which is T/8. T = 1.067 × 10⁻³ s, so f = 938 Hz."],
+["L2","A laser pulse travels to a mirror 120 m away and back in 8.04 × 10⁻⁷ s. What speed does this give?",{n:2.98507e8,u:"m/s"},"v = 240 ÷ (8.04 × 10⁻⁷) = 2.99 × 10⁸ m/s."],
+["L2","A six-sided rotating mirror works at a lowest frequency of 500 Hz. How far away is the fixed mirror (one way)?",{n:5.0e4,u:"m"},"T/6 = (1/500) ÷ 6 = 3.333 × 10⁻⁴ s. Round trip = (3.00 × 10⁸)(3.333 × 10⁻⁴) = 1.00 × 10⁵ m, so one way is 5.00 × 10⁴ m."],
+/* L3 */
+["L3","Light passes from air into glass. Which quantity stays the same?",["Frequency","Speed","Wavelength","Direction, at any angle"],"The source sets the frequency. Speed and wavelength both drop, and the ray bends unless it arrives along the normal."],
+["L3","Light goes from water (n = 1.33) into air (n = 1.00) at a small angle to the normal. It…",["speeds up and bends away from the normal","speeds up and bends toward the normal","slows down and bends away from the normal","slows down and bends toward the normal"],"Lower n means faster light and a larger angle."],
+["L3","Total internal reflection can happen when light travels…",["from glass toward air, at more than the critical angle","from air toward glass, at more than the critical angle","from glass toward air, at less than the critical angle","from air toward water, at any angle of incidence"],"It needs a higher n to a lower n and an angle bigger than the critical angle."],
+["L3","Which measurement supported the wave model of refraction over Newton's particle model?",["Light travels more slowly in water than in air","Light travels more quickly in water than in air","Light travels at the same speed in water and air","Light reflects at the same angle that it arrives at"],"Newton's model needed light to speed up in water. Both models explain reflection."],
+["L3","A ray hits a boundary along the normal (angle of incidence 0°) and enters glass. The ray…",["slows down but does not bend","bends toward the normal and slows down","bends away from the normal and slows down","is completely reflected back into the air"],"sin 0° = 0 on both sides, so there is no change of direction, but the speed still changes."],
+["L3","A ray in air makes a 30° angle with the surface of a pond. What is its angle of incidence?",["60°","30°","90°","22°"],"Angles are measured from the normal: 90° − 30° = 60°."],
+["L3","Light enters a new material and its wavelength becomes shorter. Its speed…",["decreases, because the frequency is constant","increases, because the frequency increases","stays the same, because c is a constant","increases, because the wavelength is shorter"],"v = fλ with f fixed, so v and λ shrink together."],
+["L3","Light in air meets water (n = 1.33) at 40.0° to the normal. What is the angle of refraction?",{n:28.902,u:"°"},"sin θ₂ = (1.00)(sin 40.0°) ÷ 1.33 = 0.4833, so θ₂ = 28.9°."],
+["L3","What is the critical angle for light going from glass (n = 1.50) into air?",{n:41.810,u:"°"},"sin θc = n₂/n₁ = 1.00 ÷ 1.50 = 0.6667, so θc = 41.8°."],
+["L3","What is the speed of light in diamond (n = 2.42)?",{n:1.23967e8,u:"m/s"},"v = c/n = (3.00 × 10⁸) ÷ 2.42 = 1.24 × 10⁸ m/s."],
+["L3","Light with a wavelength of 600 nm in air enters water (n = 1.33). What is its wavelength in the water?",{n:451.128,u:"nm"},"λ₂ = λ₁n₁/n₂ = 600 ÷ 1.33 = 451 nm."],
+["L3","A ray in air hits a clear block at 50.0° to the normal and refracts to 30.0°. What is the block's index of refraction?",{n:1.53209,u:""},"n₂ = n₁ sin θ₁/sin θ₂ = sin 50.0° ÷ sin 30.0° = 1.53."],
+/* L4 */
+["L4","An object is placed inside the focal length of a converging lens. The image is…",["virtual, upright and larger","real, inverted and larger","virtual, upright and smaller","real, inverted and smaller"],"This is how a magnifying glass works."],
+["L4","For a real object, a diverging lens always makes an image that is…",["virtual, upright and smaller","virtual, inverted and smaller","real, upright and larger","real, inverted and smaller"],"The rays spread out, so the image is virtual and on the same side as the object."],
+["L4","An image can be caught on a screen. It must be…",["real","virtual","upright","larger than the object"],"Real light rays meet at a real image. A virtual image is only where they appear to come from."],
+["L4","A magnification of −0.50 means the image is…",["inverted and half the size of the object","upright and half the size of the object","inverted and twice the size of the object","virtual and half the size of the object"],"The minus sign means inverted; 0.50 is the size ratio."],
+["L4","Where should an object go to make a real image the same size with a converging lens?",["At twice the focal length","At the focal point","Halfway to the focal point","As far away as possible"],"At do = 2f the equation gives di = 2f, so m = −1."],
+["L4","A ray travels parallel to the principal axis and hits a concave mirror. It reflects…",["through the focal point","back along its own path","parallel to the axis again","through the centre of curvature"],"Parallel rays converge at the focal point of a concave mirror."],
+["L4","Which device can form a real image of a real object?",["Concave mirror","Convex mirror","Diverging lens","Plane mirror"],"Only converging devices (concave mirrors and converging lenses) can bring light from a real object together."],
+["L4","An object is 15.0 cm from a converging lens with a focal length of 10.0 cm. What is the image distance?",{n:30.0,u:"cm"},"1/di = 1/10.0 − 1/15.0 = 1/30.0, so di = 30.0 cm (real)."],
+["L4","An object is 24.0 cm from a diverging lens with a focal length of 12.0 cm. What is the image distance, with its sign?",{n:-8.0,u:"cm"},"f = −12.0 cm. 1/di = −1/12.0 − 1/24.0 = −3/24.0, so di = −8.00 cm (virtual)."],
+["L4","A face is 12.0 cm from a concave mirror with a focal length of 20.0 cm. What is the magnification?",{n:2.5,u:""},"1/di = 1/20.0 − 1/12.0 gives di = −30.0 cm. m = −di/do = 30.0 ÷ 12.0 = +2.50."],
+["L4","A 4.00 cm tall candle is 18.0 cm from a converging lens. Its real image is 36.0 cm from the lens. What is the image height, with its sign?",{n:-8.0,u:"cm"},"hi = −ho(di/do) = −4.00(36.0 ÷ 18.0) = −8.00 cm. Negative means inverted."],
+["L4","A lens makes a real image 100 cm away of an object 25.0 cm away. What is its focal length?",{n:20.0,u:"cm"},"1/f = 1/25.0 + 1/100 = 0.0500, so f = 20.0 cm."],
+/* L5 */
+["L5","Waves spread out after passing through a narrow gap. This is called…",["diffraction","interference","refraction","polarization"],"Diffraction is spreading past an edge or gap. Interference is waves overlapping and combining."],
+["L5","Dark bands in Young's experiment appear where…",["waves from the two slits arrive half a wavelength out of step","waves from the two slits arrive exactly in step with each other","no light from either slit is able to reach the screen","the slits absorb certain colours of light"],"A path difference of ½λ, 1½λ… puts a crest on a trough, so they cancel."],
+["L5","Young's experiment supported the wave model because…",["particles alone would not make alternating bright and dark bands","particles alone would travel more slowly than the light he measured","only waves are able to pass through a pair of narrow slits","only waves can carry energy from a source to a screen"],"Interference is a wave behaviour. Simple particles would pile up in two bands."],
+["L5","Which change makes double-slit bright spots closer together?",["Increasing the slit spacing","Using a longer wavelength","Moving the screen farther away","Swapping blue light for red"],"x = nλl/d, so a bigger d gives a smaller x. The others make it bigger."],
+["L5","Red light in a double-slit setup is replaced with blue. The bright spots…",["move closer together","move farther apart","stay in the same places","disappear completely"],"Blue has a shorter wavelength and x is proportional to λ."],
+["L5","At the second bright spot beside the centre (n = 2), the path difference between waves from the two slits is…",["2λ","λ","½λ","1½λ"],"Bright spots happen when the path difference is nλ."],
+["L5","A grating has 400 lines per millimetre. The slit spacing d is…",["2.50 × 10⁻⁶ m","4.00 × 10⁵ m","4.00 × 10⁻⁴ m","2.50 × 10⁻³ m"],"1 × 10⁻³ m ÷ 400 = 2.50 × 10⁻⁶ m."],
+["L5","When is λ = xd/(nl) a good choice?",["When the angle to the bright spot is small","When the light contains many wavelengths","When the bright spot is close to 90° from centre","When the slit spacing is smaller than the wavelength"],"It relies on sin θ ≈ tan θ, which holds for angles under about 10°."],
+["L5","Slits 1.00 × 10⁻⁴ m apart are 2.00 m from a screen. The first bright spot is 1.20 × 10⁻² m from the centre. What is the wavelength?",{n:6.00e-7,u:"m"},"λ = xd/(nl) = (1.20 × 10⁻²)(1.00 × 10⁻⁴) ÷ [(1)(2.00)] = 6.00 × 10⁻⁷ m."],
+["L5","550 nm light shines on a grating with 5.00 × 10⁵ lines/m. What is the angle to the first-order bright spot?",{n:15.962,u:"°"},"d = 2.00 × 10⁻⁶ m. sin θ = λ/d = 0.275, so θ = 16.0°."],
+["L5","500 nm light shines on a grating with a slit spacing of 2.00 × 10⁻⁶ m. What is the angle to the second-order bright spot?",{n:30.0,u:"°"},"sin θ = 2(5.00 × 10⁻⁷) ÷ (2.00 × 10⁻⁶) = 0.500, so θ = 30.0°."],
+["L5","A 633 nm laser makes bright spots 5.00 mm apart on a screen 1.50 m from two slits. What is the slit spacing?",{n:1.899e-4,u:"m"},"d = nλl/x = (6.33 × 10⁻⁷)(1.50) ÷ (5.00 × 10⁻³) = 1.90 × 10⁻⁴ m."],
+/* L6 */
+["L6","The fact that light can be polarized shows that light is…",["a transverse wave","a longitudinal wave","a stream of particles","made of moving charges"],"Only a transverse wave has a sideways direction of vibration to filter."],
+["L6","Two polarizing filters are lined up, then one is turned by 90°. The light getting through…",["drops to almost nothing","stays at full brightness","changes from white to violet","doubles in brightness"],"The second filter blocks the only direction of vibration the first lets through."],
+["L6","White light goes through a glass prism. Which colour bends the most?",["Violet","Red","Green","They all bend equally"],"Glass has a slightly larger n for violet."],
+["L6","White light goes through a diffraction grating. In the first-order spectrum, which colour is farthest from the centre?",["Red","Violet","Green","White"],"sin θ = nλ/d, so the longest wavelength has the largest angle."],
+["L6","What is found at the very centre of a grating's pattern when white light is used?",["A white line","A dark line","A red line","A violet line"],"At the centre the path difference is zero for every wavelength, so all colours overlap."],
+["L6","A prism separates white light into colours because…",["each wavelength travels at a slightly different speed in glass","each wavelength is absorbed by a different part of the glass","waves from two sides of the prism interfere with each other","the glass changes the frequency of each colour it passes"],"This is dispersion: different speeds mean different amounts of bending."],
+["L6","Polarized sunglasses cut glare from a lake because light reflected from the water is…",["partly polarized horizontally","partly polarized vertically","mostly ultraviolet","moving more slowly than sunlight"],"The glasses pass vertical vibrations and block the horizontal glare."],
+["L6","Which wave can NOT be polarized?",["Sound in air","Microwaves","Visible light","Radio waves"],"Sound in air is longitudinal. All EMR is transverse, so all of it can be polarized."],
+/* L7 */
+["L7","Light below a metal's threshold frequency shines on it. Making the light much brighter will…",["still release no electrons","release electrons after a delay","release a few slow electrons","lower the metal's work function"],"No single photon has enough energy, and one electron absorbs one photon."],
+["L7","Light above the threshold frequency is made brighter without changing its colour. What increases?",["The number of electrons released per second","The maximum kinetic energy of the electrons","The stopping voltage of the electrons","The work function of the metal surface"],"More photons per second release more electrons, but each photon still carries the same energy."],
+["L7","On a graph of maximum kinetic energy against frequency, the slope is…",["Planck's constant","the work function","the threshold frequency","the elementary charge"],"Ek max = hf − W has the form y = mx + b with slope h."],
+["L7","Two metals are tested and each gives a line on a graph of Ek max against frequency. The two lines are…",["parallel, with different intercepts","crossing, with different slopes","identical, one on top of the other","curved, with the same intercept"],"The slope is h for every metal. The intercepts depend on the work function."],
+["L7","Which observation could the wave model NOT explain?",["Electrons leave at once, even in very dim light","Bright light carries more energy than dim light","Light can be reflected by a metal surface","Light travels through a vacuum without a medium"],"A spread-out wave would need time to deliver enough energy. A single photon does it in one hit."],
+["L7","A metal has a work function of 4.3 eV. Photons of 4.0 eV hit it. What happens?",["No electrons are released","Electrons leave with 0.3 eV","Electrons leave with 8.3 eV","Electrons leave with 4.0 eV"],"Each photon falls short of the work function."],
+["L7","The voltage needed to stop the photoelectrons is 1.8 V. The fastest ones have a kinetic energy of…",["1.8 eV","1.8 J","2.9 × 10⁻¹⁹ eV","0.9 eV"],"Ek max = qV. One elementary charge across 1.8 V is 1.8 eV (2.9 × 10⁻¹⁹ J)."],
+["L7","What is the energy, in electronvolts, of a photon of 450 nm light?",{n:2.76,u:"eV"},"E = hc/λ = (4.14 × 10⁻¹⁵)(3.00 × 10⁸) ÷ (4.50 × 10⁻⁷) = 2.76 eV."],
+["L7","What is the energy, in joules, of a photon with a frequency of 6.00 × 10¹⁴ Hz?",{n:3.978e-19,u:"J"},"E = hf = (6.63 × 10⁻³⁴)(6.00 × 10¹⁴) = 3.98 × 10⁻¹⁹ J."],
+["L7","A metal has a work function of 2.30 eV. What is its threshold frequency?",{n:5.5556e14,u:"Hz"},"f₀ = W/h = 2.30 ÷ (4.14 × 10⁻¹⁵) = 5.56 × 10¹⁴ Hz."],
+["L7","Light of wavelength 250 nm hits a metal with a work function of 2.30 eV. What is the maximum kinetic energy of the electrons, in eV?",{n:2.668,u:"eV"},"hc/λ = 4.968 eV. Ek max = 4.968 − 2.30 = 2.67 eV."],
+["L7","Light with a frequency of 1.20 × 10¹⁵ Hz hits a metal with a work function of 3.50 eV. What is the stopping voltage?",{n:1.468,u:"V"},"hf = 4.968 eV. Ek max = 4.968 − 3.50 = 1.47 eV, so 1.47 V stops the electrons."],
+["L7","A photoelectron leaves with 1.50 eV of kinetic energy. What is its speed?",{n:7.2587e5,u:"m/s"},"1.50 eV = 2.40 × 10⁻¹⁹ J. v = √(2E/m) = √[2(2.40 × 10⁻¹⁹) ÷ (9.11 × 10⁻³¹)] = 7.26 × 10⁵ m/s."],
+["L7","A 5.00 mW laser gives off 633 nm light. How many photons does it emit each second?",{n:1.59127e16,u:"photons/s"},"Each photon has hc/λ = 3.142 × 10⁻¹⁹ J. (5.00 × 10⁻³) ÷ (3.142 × 10⁻¹⁹) = 1.59 × 10¹⁶ per second."],
+/* L8 */
+["L8","In the Compton effect, the scattered X-ray has…",["a longer wavelength than the incoming X-ray","a shorter wavelength than the incoming X-ray","a higher frequency than the incoming X-ray","a higher speed than the incoming X-ray"],"It gave some energy to the electron. Less energy means lower f and longer λ; its speed is still c."],
+["L8","The Compton effect was important because it showed that photons…",["have momentum","have a small mass","have electric charge","can be polarized"],"The results fit a collision that conserves both momentum and energy."],
+["L8","At which scattering angle does an X-ray's wavelength change the most?",["180°","90°","45°","0°"],"Δλ = (h/mc)(1 − cos θ) is greatest when cos θ = −1: the photon bounces straight back."],
+["L8","A photon's wavelength is halved. Its momentum…",["doubles","halves","quadruples","stays the same"],"p = h/λ."],
+["L8","Which pair of experiments gives the strongest evidence that light acts like particles?",["Photoelectric effect and Compton effect","Young's double slit and polarization","Refraction and Young's double slit","Polarization and the photoelectric effect"],"One shows photons deliver energy in packets, the other that they carry momentum."],
+["L8","An X-ray photon scatters off an electron that was at rest. The electron's kinetic energy equals…",["the energy lost by the photon","the energy of the incoming photon","the energy of the scattered photon","the photon's change in momentum"],"Energy is conserved: E before = E after + Ek of the electron."],
+["L8","\"Wave-particle duality\" means that light…",["shows wave or particle behaviour depending on the experiment","is a wave in a vacuum and turns into a particle inside matter","is half made of waves and half made of particles at all times","was once a wave but has been proven to be only a particle"],"Neither model is enough alone; each explains different observations."],
+["L8","What is the momentum of an X-ray photon with a wavelength of 5.00 × 10⁻¹¹ m?",{n:1.326e-23,u:"kg·m/s"},"p = h/λ = (6.63 × 10⁻³⁴) ÷ (5.00 × 10⁻¹¹) = 1.33 × 10⁻²³ kg·m/s."],
+["L8","An X-ray scatters off an electron at 90.0°. By how much does its wavelength increase?",{n:2.42591e-12,u:"m"},"cos 90° = 0, so Δλ = h/mc = (6.63 × 10⁻³⁴) ÷ [(9.11 × 10⁻³¹)(3.00 × 10⁸)] = 2.43 × 10⁻¹² m."],
+["L8","An X-ray with a wavelength of 5.00 × 10⁻¹² m scatters at 60.0°. What is its new wavelength?",{n:6.21296e-12,u:"m"},"Δλ = (2.426 × 10⁻¹²)(1 − 0.500) = 1.213 × 10⁻¹² m. λ = 6.21 × 10⁻¹² m."],
+["L8","A 20.0 keV photon hits an electron at rest and scatters with 18.5 keV. What is the electron's kinetic energy, in joules?",{n:2.4e-16,u:"J"},"Ek = 20.0 − 18.5 = 1.5 keV = (1500)(1.60 × 10⁻¹⁹) = 2.40 × 10⁻¹⁶ J."],
+["L8","A photon has 3.20 × 10⁻¹⁵ J of energy. What is its momentum?",{n:1.06667e-23,u:"kg·m/s"},"p = E/c = (3.20 × 10⁻¹⁵) ÷ (3.00 × 10⁸) = 1.07 × 10⁻²³ kg·m/s."]
+];
+
+const FC = [
+["Source of EMR","Accelerating charges."],
+["Speed of EMR","3.00 × 10⁸ m/s in a vacuum for every type; slower in a material."],
+["Spectrum, long to short","Radio, microwave, infrared, visible, ultraviolet, X-ray, gamma."],
+["Visible light","About 400 nm (violet) to 700 nm (red)."],
+["Maxwell","Predicted electromagnetic waves: changing E makes B, changing B makes E."],
+["Hertz","First to produce and detect radio waves, confirming Maxwell."],
+["Transverse wave","Vibrates perpendicular to the direction it travels. EMR is transverse."],
+["Michelson's mirror","Eight sides; light returns while the mirror makes 1/8 of a turn. c = 2d ÷ (T/8)."],
+["Law of reflection","Angle of incidence = angle of reflection, measured from the normal."],
+["Index of refraction","n = c/v. A bigger n means slower light."],
+["Into a higher n","Slows down, shorter wavelength, bends toward the normal, same frequency."],
+["Critical angle","sin θc = n₂/n₁, going from a higher n₁ to a lower n₂."],
+["Total internal reflection","High n to low n, at more than the critical angle."],
+["Negative f","Diverging lens or convex mirror."],
+["Negative image distance","Virtual image."],
+["Negative magnification","Inverted image."],
+["Object inside f (converging)","Virtual, upright, larger."],
+["Object beyond 2f (converging)","Real, inverted, smaller."],
+["Diffraction","Waves spreading out past an edge or through a gap."],
+["Interference","Overlapping waves adding (constructive) or cancelling (destructive)."],
+["Bright spot condition","Path difference = nλ."],
+["Dark spot condition","Path difference = ½λ, 1½λ, 2½λ…"],
+["Small-angle equation","λ = xd/(nl), for angles under about 10°."],
+["Grating spacing","d = 1 ÷ (lines per metre)."],
+["Polarization proves…","Light is a transverse wave."],
+["Prism spectrum","One spectrum; violet bends most (refraction)."],
+["Grating spectrum","Many spectra around a white centre; red bends most (interference)."],
+["Photon","A quantum of EMR with energy E = hf."],
+["Electronvolt","1.60 × 10⁻¹⁹ J."],
+["Work function","Least energy needed to free an electron from a metal: W = hf₀."],
+["Threshold frequency","Lowest frequency that releases electrons from a metal."],
+["Brighter light (same colour)","More photoelectrons per second, same maximum kinetic energy."],
+["Stopping voltage","Ek max = qVstop."],
+["Slope of Ek max against f","Planck's constant."],
+["Photon momentum","p = h/λ = E/c."],
+["Compton effect","A photon gives energy and momentum to an electron and leaves with a longer wavelength."],
+["Wave-particle duality","Light behaves as a wave or a particle depending on the experiment."]
+];
+
+const SORT_NAMES = { w: 'Wave model', p: 'Particle model', b: 'Fits both models' };
+const SORT = [
+["Two narrow slits make many bright and dark bands","w","Interference is a wave behaviour."],
+["Light can be polarized","w","Polarization needs a transverse wave."],
+["Light spreads out after a very narrow gap","w","Spreading past a gap is diffraction."],
+["Light is slower in water than in air","w","The particle model predicted it would speed up in water."],
+["No electrons leave a metal below a certain frequency, however bright the light","p","One photon gives its energy to one electron, and low-frequency photons don't have enough."],
+["Electrons leave a metal the instant dim light hits it","p","A photon delivers its energy all at once. A wave would need time."],
+["X-rays leave a collision with an electron with a longer wavelength","p","The Compton effect: photons collide and trade energy and momentum."],
+["The kinetic energy of photoelectrons depends on frequency, not brightness","p","E = hf for each photon."],
+["Light carries momentum p = h/λ and gives it to electrons one hit at a time","p","This is what Compton's data showed."],
+["Light reflects at the same angle it arrives at","b","Bouncing balls and water waves both do this."],
+["Light travels in straight lines through empty space","b","Fast particles and very short waves would both look this way."],
+["Light carries energy","b","Both waves and particles carry energy. The difference is how it is delivered."],
+["A grating sends red light to a bigger angle than violet","w","sin θ = nλ/d depends on wavelength and interference."],
+["Light plus light can make darkness","w","Destructive interference: a crest meets a trough."]
+];
+
+/* problem gym: every problem is generated, and its answer is calculated from the same numbers */
+const pick = a => a[Math.floor(Math.random() * a.length)], rnd = (lo, hi, step) => lo + step * Math.floor(Math.random() * (Math.round((hi - lo) / step) + 1));
+const DEG = Math.PI / 180, MEDIA = [['air', 1.00], ['water', 1.33], ['glass', 1.50], ['diamond', 2.42]];
+const GYM = {
+  snell: ['Refraction', () => {
+    let a = pick(MEDIA), b; do b = pick(MEDIA); while (a === b);
+    const crit = a[1] > b[1] ? Math.asin(b[1] / a[1]) / DEG : 90;
+    if (a[1] > b[1] && Math.random() < 0.35) return { q: `What is the critical angle for light going from ${a[0]} (n = ${a[1].toFixed(2)}) toward ${b[0]} (n = ${b[1].toFixed(2)})?`, n: crit, u: '°', why: `sin θc = ${b[1].toFixed(2)} ÷ ${a[1].toFixed(2)}, so θc = ${fmt(crit)}°.` };
+    const t = rnd(10, Math.min(75, Math.floor(crit) - 3), 1), r = Math.asin(a[1] * Math.sin(t * DEG) / b[1]) / DEG;
+    return { q: `Light in ${a[0]} (n = ${a[1].toFixed(2)}) meets ${b[0]} (n = ${b[1].toFixed(2)}) at ${t}.0° to the normal. What is the angle of refraction?`, n: r, u: '°', why: `sin θ₂ = (${a[1].toFixed(2)})(sin ${t}.0°) ÷ ${b[1].toFixed(2)}, so θ₂ = ${fmt(r)}°. ${b[1] > a[1] ? 'Slower medium, smaller angle.' : 'Faster medium, larger angle.'}` };
+  }],
+  lens: ['Lenses & mirrors', () => {
+    const [name, s] = pick([['converging lens', 1], ['diverging lens', -1], ['concave mirror', 1], ['convex mirror', -1]]), F = rnd(8, 30, 1); let o; do o = rnd(5, 80, 1); while (Math.abs(o - F) < 3);
+    const f = s * F, i = 1 / (1 / f - 1 / o), m = -i / o, kind = i > 0 ? 'real and inverted' : 'virtual and upright';
+    if (Math.random() < 0.5) return { q: `An object is ${o}.0 cm from a ${name} with a focal length of ${F}.0 cm. What is the image distance? Include the sign.`, n: i, u: 'cm', why: `f = ${s < 0 ? '−' : '+'}${F}.0 cm. 1/di = 1/f − 1/do gives di = ${fmt(i)} cm: ${kind}.` };
+    return { q: `An object is ${o}.0 cm from a ${name} with a focal length of ${F}.0 cm. What is the magnification? Include the sign.`, n: m, u: '', why: `f = ${s < 0 ? '−' : '+'}${F}.0 cm, so di = ${fmt(i)} cm. m = −di/do = ${fmt(m)}: ${kind}.` };
+  }],
+  slit: ['Interference', () => {
+    if (Math.random() < 0.5) { const lam = rnd(420, 680, 10), d = rnd(0.10, 0.30, 0.01), l = rnd(1.5, 4, 0.5), n = pick([1, 2, 3]), x = n * lam * 1e-9 * l / (d * 1e-3); return { q: `Light of wavelength ${lam} nm passes through slits ${d.toFixed(2)}0 mm apart. The screen is ${l.toFixed(2)} m away. How far from the centre is bright spot n = ${n}, in metres?`, n: x, u: 'm', why: `x = nλl/d = (${n})(${lam} × 10⁻⁹)(${l.toFixed(2)}) ÷ (${d.toFixed(2)}0 × 10⁻³) = ${fmt(x)} m.` }; }
+    const lam = rnd(420, 680, 10), N = pick([200, 300, 400, 500, 600]), n = N <= 400 ? pick([1, 2]) : 1, s = n * lam * 1e-9 * N * 1e3, th = Math.asin(s) / DEG;
+    return { q: `Light of wavelength ${lam} nm shines on a grating with ${N} lines/mm. What is the angle to bright spot n = ${n}?`, n: th, u: '°', why: `d = 1 ÷ ${N} mm = ${fmt(1e-3 / N)} m. sin θ = nλ/d = ${fmt(s)}, so θ = ${fmt(th)}°.` };
+  }],
+  photo: ['Photoelectric', () => {
+    const W = rnd(2.0, 4.6, 0.1); let lam; do lam = rnd(150, 500, 10); while (1242 / lam < W + 0.3);
+    const E = 4.14e-15 * 3e8 / (lam * 1e-9), K = E - W;
+    const c = Math.floor(Math.random() * 3);
+    if (c === 0) return { q: `What is the energy, in eV, of a photon with a wavelength of ${lam} nm?`, n: E, u: 'eV', why: `E = hc/λ = (4.14 × 10⁻¹⁵)(3.00 × 10⁸) ÷ (${lam} × 10⁻⁹) = ${fmt(E)} eV.` };
+    if (c === 1) return { q: `A metal has a work function of ${W.toFixed(2)} eV. What is its threshold frequency?`, n: W / 4.14e-15, u: 'Hz', why: `f₀ = W/h = ${W.toFixed(2)} ÷ (4.14 × 10⁻¹⁵) = ${fmt(W / 4.14e-15)} Hz.` };
+    return { q: `Light of wavelength ${lam} nm hits a metal with a work function of ${W.toFixed(2)} eV. What is the stopping voltage?`, n: K, u: 'V', why: `Photon energy = ${fmt(E, 4)} eV. Ek max = ${fmt(E, 4)} − ${W.toFixed(2)} = ${fmt(K)} eV, so the stopping voltage is ${fmt(K)} V.` };
+  }],
+  compton: ['Compton', () => {
+    const hmc = 6.63e-34 / (9.11e-31 * 3e8), th = rnd(20, 180, 10), lam = rnd(2, 20, 0.5);
+    if (Math.random() < 0.4) return { q: `What is the momentum of a photon with a wavelength of ${lam.toFixed(2)} × 10⁻¹² m?`, n: 6.63e-34 / (lam * 1e-12), u: 'kg·m/s', why: `p = h/λ = ${fmt(6.63e-34 / (lam * 1e-12))} kg·m/s.` };
+    const out = lam * 1e-12 + hmc * (1 - Math.cos(th * DEG));
+    return { q: `An X-ray with a wavelength of ${lam.toFixed(2)} × 10⁻¹² m scatters off an electron at ${th}°. What is its new wavelength?`, n: out, u: 'm', why: `Δλ = (h/mc)(1 − cos ${th}°) = ${fmt(out - lam * 1e-12)} m. Add it to the original: ${fmt(out)} m.` };
+  }]
+};
+
+const GUIDE = "p30c", DECK = "EMR", TOPICS = {"L1": "What light is", "L2": "Speed of light", "L3": "Reflection & refraction", "L4": "Lenses & mirrors", "L5": "Diffraction & interference", "L6": "Polarization & spectra", "L7": "Photoelectric effect", "L8": "Photons & Compton"};
+</script>
+<script>
+/* ---------- shared helpers for every simulation ---------- */
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe = document.createElement('span'); probe.style.display = 'none'; document.body.appendChild(probe);
+const COLS = {};
+function readCols() {
+  for (const k of ['ink', 'ink2', 'rule', 'bg', 'bg2', 'panel', 'v', 'p', 'F', 'E', 'ok', 'bad', 'tan', 'red', 'cup', 'broth', 'pos', 'neg', 'B', 'fld']) {
+    probe.style.color = `var(--${k})`; COLS[k] = getComputedStyle(probe).color;
+  }
+}
+readCols();
+const REDRAW = new Set();
+const recolor = () => { readCols(); REDRAW.forEach(f => f()); };
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolor);
+new MutationObserver(recolor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+function fmt(x, sig = 3) {
+  if (!isFinite(x)) return '—';
+  if (x === 0) return '0';
+  const a = Math.abs(x);
+  if (a >= 1e4 || a < 1e-2) {
+    const e = Math.floor(Math.log10(a)); const m = x / 10 ** e;
+    return `${m.toFixed(sig - 1).replace('-', '−')} × 10${String(e).replace(/-/g, '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d])}`;
+  }
+  const d = Math.max(0, sig - 1 - Math.floor(Math.log10(a)));
+  return Number(Number(x.toPrecision(sig)).toFixed(Math.min(d, 6))).toLocaleString('en-CA', { minimumFractionDigits: Math.min(d, 6), maximumFractionDigits: Math.min(d, 6) }).replace('-', '−');
+}
+function setupCanvas(cv, draw) {
+  const ctx = cv.getContext('2d');
+  const size = () => {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw(r.width, r.height);
+  };
+  const ro = new ResizeObserver(size); ro.observe(cv);
+  REDRAW.add(() => { const r = cv.getBoundingClientRect(); draw(r.width, r.height); });
+  return { ctx, redraw: () => { const r = cv.getBoundingClientRect(); draw(r.width, r.height); } };
+}
+function arrow(ctx, x1, y1, x2, y2, col, w = 3, dash) {
+  const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
+  if (L < 1) return;
+  const h = Math.min(12, L * 0.45), ux = dx / L, uy = dy / L;
+  ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round';
+  if (dash) ctx.setLineDash(dash);
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - ux * h * .8, y2 - uy * h * .8); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - ux * h - uy * h * .55, y2 - uy * h + ux * h * .55); ctx.lineTo(x2 - ux * h + uy * h * .55, y2 - uy * h - ux * h * .55); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function label(ctx, txt, x, y, col, size = 13, align = 'left', weight = 700) {
+  ctx.save(); ctx.font = `${weight} ${size}px "Atkinson Hyperlegible Next", system-ui, sans-serif`; ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = 'middle';
+  ctx.fillText(txt, x, y); ctx.restore();
+}
+function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
+const $d = id => document.getElementById(id);
+
+
+/* shared: alpha version of a computed rgb colour */
+const alpha = (col, a) => col.replace('rgb(', 'rgba(').replace(')', `, ${a})`);
+/* shared: drag helper. pick(x,y) returns a handle or null; move(h,x,y) updates it */
+function draggable(cv, pick, move, done) {
+  let h = null;
+  cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); h = pick(e.clientX - r.left, e.clientY - r.top); if (h) { cv.setPointerCapture(e.pointerId); e.preventDefault(); cv.style.cursor = 'grabbing'; } });
+  cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; if (h) move(h, x, y); else cv.style.cursor = pick(x, y) ? 'grab' : 'default'; });
+  const end = () => { if (h) { h = null; cv.style.cursor = 'default'; done && done(); } };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+}
+/* shared: format a direction from x (east) and y (north) components */
+function compass(x, y) { if (Math.abs(y) < 1e-12 && Math.abs(x) < 1e-12) return '—'; if (Math.abs(y) < 1e-9 * Math.abs(x)) return x > 0 ? 'east' : 'west'; if (Math.abs(x) < 1e-9 * Math.abs(y)) return y > 0 ? 'north' : 'south'; return `${fmt(Math.atan(Math.abs(y) / Math.abs(x)) * 180 / Math.PI, 3)}° ${y > 0 ? 'N' : 'S'} of ${x > 0 ? 'E' : 'W'}`; }
+
+const QE = 1.60e-19, MEL = 9.11e-31, MPR = 1.67e-27, GRAV = 9.81;
+const ctrlHTML = (id, label, min, max, step, val) => `<label class="rg"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><output id="${id}-o"></output></label>`;
+const segHTML = (name, opts, cur) => `<div class="seg" role="group" aria-label="${name}">${opts.map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`;
+function segOn(el, cb) { el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); cb(b.dataset.k); }); }
+function dotX(c, x, y, out, col, r = 7) { c.save(); c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 1.6; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.stroke(); if (out) { c.beginPath(); c.arc(x, y, 2.2, 0, Math.PI * 2); c.fill(); } else { c.beginPath(); c.moveTo(x - r * .6, y - r * .6); c.lineTo(x + r * .6, y + r * .6); c.moveTo(x + r * .6, y - r * .6); c.lineTo(x - r * .6, y + r * .6); c.stroke(); } c.restore(); }
+function needle(c, x, y, ang, L = 15) { const dx = Math.cos(ang) * L, dy = Math.sin(ang) * L, px = -dy * .28, py = dx * .28; c.beginPath(); c.moveTo(x + dx, y + dy); c.lineTo(x + px, y + py); c.lineTo(x - px, y - py); c.closePath(); c.fillStyle = COLS.red; c.fill(); c.beginPath(); c.moveTo(x - dx, y - dy); c.lineTo(x + px, y + py); c.lineTo(x - px, y - py); c.closePath(); c.fillStyle = COLS.cup; c.fill(); c.strokeStyle = '#111'; c.lineWidth = 1; c.beginPath(); c.moveTo(x + dx, y + dy); c.lineTo(x + px, y + py); c.lineTo(x - dx, y - dy); c.lineTo(x - px, y - py); c.closePath(); c.stroke(); }
+const logMap = (s, lo, hi) => lo * (hi / lo) ** s, logInv = (v, lo, hi) => Math.log(v / lo) / Math.log(hi / lo);
+
+/* shared: colour of visible light, from its wavelength in nm */
+function lightRGB(nm) {
+  let r = 0, g = 0, b = 0;
+  if (nm < 380 || nm > 750) return null;
+  if (nm < 440) { r = (440 - nm) / 60; b = 1; } else if (nm < 490) { g = (nm - 440) / 50; b = 1; } else if (nm < 510) { g = 1; b = (510 - nm) / 20; } else if (nm < 580) { r = (nm - 510) / 70; g = 1; } else if (nm < 645) { r = 1; g = (645 - nm) / 65; } else r = 1;
+  const k = nm < 420 ? 0.45 + 0.55 * (nm - 380) / 40 : nm > 700 ? 0.45 + 0.55 * (750 - nm) / 50 : 1;
+  return [r, g, b].map(v => Math.round(255 * Math.pow(v * k, 0.8)));
+}
+const lightCol = (nm, a = 1) => { const c = lightRGB(nm); return c ? `rgba(${c.join(',')},${a})` : alpha(COLS.ink2, a); };
+const line = (c, x1, y1, x2, y2, col, w = 2, dash) => { c.save(); c.strokeStyle = col; c.lineWidth = w; if (dash) c.setLineDash(dash); c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); c.restore(); };
+/* shared: wire up sliders. Each id shows text from its formatter and calls back on change */
+function sliders(root, defs, cb) { const get = {}; for (const [id, f] of Object.entries(defs)) { const el = root.querySelector('#' + id), o = root.querySelector('#' + id + '-o'); get[id] = () => +el.value; el.addEventListener('input', () => { o.textContent = f(+el.value); cb(); }); o.textContent = f(+el.value); get[id].set = v => { el.value = v; o.textContent = f(+el.value); }; } return get; }
+const cells = o => Object.entries(o).map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join('');
+
+/* ---------- spectrum explorer (hero) ---------- */
+{
+  const root = document.querySelector('[data-spectrum]'); if (root) {
+    const LO = 1e-13, HI = 1e3;
+    const REG = [['Radio', 0.1, 1e9, 'radio, TV, phone networks'], ['Microwave', 1e-3, 0.1, 'ovens, radar, Wi-Fi'], ['Infrared', 7e-7, 1e-3, 'remote controls, heat cameras'], ['Visible', 4e-7, 7e-7, 'the only part your eyes detect'], ['Ultraviolet', 1e-8, 4e-7, 'sunburn, sterilizing'], ['X-ray', 1e-11, 1e-8, 'medical images'], ['Gamma', 0, 1e-11, 'cancer treatment, nuclear decay']];
+    root.innerHTML = `<div class="fig" style="height:250px"><canvas aria-label="The electromagnetic spectrum from radio waves to gamma rays"></canvas></div>
+      <div class="ctrl">${ctrlHTML('sp-l', 'Wavelength', 0, 1, 0.001, 0.579)}</div><div class="readout" id="sp-r" aria-live="off"></div><p class="note" id="sp-n"></p>`;
+    const cv = root.querySelector('canvas');
+    const lam = () => HI * (LO / HI) ** g['sp-l'](), xOf = (l, W) => 14 + (W - 28) * Math.log(l / HI) / Math.log(LO / HI);
+    const g = sliders(root, { 'sp-l': v => `${fmt(HI * (LO / HI) ** v, 2)} m` }, () => up());
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'), l = lam(), s = g['sp-l'](); c.clearRect(0, 0, W, H);
+      const y0 = 150, h = 34;
+      REG.forEach(([n, a, b], i) => {
+        const x0 = xOf(Math.min(b, HI), W), x1 = xOf(Math.max(a, LO), W);
+        if (n === 'Visible') { const gr = c.createLinearGradient(x0, 0, x1, 0); for (let k = 0; k <= 8; k++) gr.addColorStop(k / 8, lightCol(700 - 300 * k / 8)); c.fillStyle = gr; } else c.fillStyle = i % 2 ? COLS.bg2 : COLS.cup;
+        c.fillRect(x0, y0, x1 - x0, h);
+        if (n !== 'Visible') { const small = W < 460, t = small ? { Radio: 'Radio', Microwave: 'Micro', Infrared: 'IR', Ultraviolet: 'UV', 'X-ray': 'X', Gamma: 'γ' }[n] : n === 'Ultraviolet' ? 'UV' : n; label(c, t, (x0 + x1) / 2, y0 + h / 2, i % 2 ? COLS.ink : '#1d1712', small ? 11 : 12.5, 'center'); }
+      });
+      c.strokeStyle = COLS.ink2; c.lineWidth = 1; c.strokeRect(14, y0, W - 28, h);
+      label(c, 'Visible', xOf(5.3e-7, W), y0 + h + 12, COLS.ink2, 11.5, 'center');
+      const X = xOf(l, W); c.fillStyle = COLS.red; c.beginPath(); c.moveTo(X, y0 - 2); c.lineTo(X - 8, y0 - 15); c.lineTo(X + 8, y0 - 15); c.closePath(); c.fill(); line(c, X, y0, X, y0 + h, COLS.red, 2.5);
+      const per = 190 * (7 / 190) ** s; c.strokeStyle = l >= 3.8e-7 && l <= 7.5e-7 ? lightCol(l * 1e9) : COLS.v; c.lineWidth = 2.6; c.beginPath();
+      for (let x = 0; x <= W; x++) { const y = 68 - 38 * Math.sin(x / per * 2 * Math.PI); x ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke();
+      label(c, 'Low frequency', 14, H - 20, COLS.ink2, W < 460 ? 10.5 : 12, 'left', 600); label(c, 'High frequency', W - 14, H - 20, COLS.ink2, W < 460 ? 10.5 : 12, 'right', 600);
+    });
+    function up() {
+      const l = lam(), r = REG.find(q => l >= q[1] && l < q[2]) || REG[6];
+      root.querySelector('#sp-r').innerHTML = cells({ Region: r[0], Frequency: fmt(3e8 / l) + ' Hz', 'Photon energy': fmt(4.14e-15 * 3e8 / l) + ' eV', 'Speed in a vacuum': '3.00 × 10⁸ m/s' });
+      root.querySelector('#sp-n').textContent = `${r[0]}: ${r[3]}. The wave is a sketch: the real range is far too big to draw to scale.`; redraw();
+    }
+    up();
+  }
+}
+
+/* ---------- travelling E and B fields (L1) ---------- */
+{
+  const root = document.querySelector('[data-emwave]'); if (root) {
+    root.innerHTML = `<div class="fig" style="height:290px"><canvas aria-label="An electromagnetic wave with perpendicular electric and magnetic fields"></canvas></div>
+      <div class="ctrl">${segHTML('Show', [['both', 'Both fields'], ['e', 'Electric only'], ['b', 'Magnetic only']], 'both')}<button class="btn sm" type="button" data-play></button></div>
+      <p class="note">The electric field is vertical and the magnetic field is horizontal, drawn here on a slant. They peak together, and both are perpendicular to the direction of travel.</p>`;
+    const cv = root.querySelector('canvas'), pb = root.querySelector('[data-play]'); let show = 'both', ph = 0, on = !REDUCE, vis = false, last = 0;
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'); c.clearRect(0, 0, W, H); const y0 = H * 0.5, x0 = 24, L = W - 60, A = 88, per = Math.max(170, W * 0.42);
+      arrow(c, x0, y0, W - 12, y0, COLS.ink, 2); label(c, 'travels this way →', W - 14, 22, COLS.ink2, 12, 'right');
+      const f = x => Math.sin(2 * Math.PI * x / per - ph);
+      if (show !== 'e') { c.strokeStyle = COLS.B; for (let x = 0; x <= L; x += 9) { const v = f(x) * A * 0.62; line(c, x0 + x, y0, x0 + x - v * 0.72, y0 + v * 0.72, alpha(COLS.B, 0.45), 1.5); } c.lineWidth = 3; c.beginPath(); for (let x = 0; x <= L; x += 2) { const v = f(x) * A * 0.62, X = x0 + x - v * 0.72, Y = y0 + v * 0.72; x ? c.lineTo(X, Y) : c.moveTo(X, Y); } c.stroke(); }
+      if (show !== 'b') { for (let x = 0; x <= L; x += 9) line(c, x0 + x, y0, x0 + x, y0 - f(x) * A, alpha(COLS.E, 0.5), 1.5); c.strokeStyle = COLS.E; c.lineWidth = 3; c.beginPath(); for (let x = 0; x <= L; x += 2) { const Y = y0 - f(x) * A; x ? c.lineTo(x0 + x, Y) : c.moveTo(x0 + x, Y); } c.stroke(); }
+      if (show !== 'b') label(c, 'E', 14, 22, COLS.E, 17, 'left', 800); if (show !== 'e') label(c, 'B', show === 'b' ? 14 : 36, 22, COLS.B, 17, 'left', 800);
+    });
+    const tick = t => { if (!on || !vis) return; ph += Math.min(50, t - (last || t)) * 0.0022; last = t; redraw(); requestAnimationFrame(tick); };
+    const go = () => { pb.textContent = on ? 'Pause' : 'Play'; last = 0; if (on && vis) requestAnimationFrame(tick); };
+    new IntersectionObserver(e => { const v = e[0].isIntersecting; if (v !== vis) { vis = v; go(); } }).observe(cv);
+    pb.addEventListener('click', () => { on = !on; go(); }); segOn(root.querySelector('.seg'), k => { show = k; redraw(); }); go(); redraw();
+  }
+}
+
+/* ---------- Michelson's rotating mirror (L2) ---------- */
+{
+  const root = document.querySelector('[data-mich]'); if (root) {
+    root.innerHTML = `<div class="fig" style="height:330px"><canvas aria-label="An eight-sided rotating mirror, seen from above"></canvas></div>
+      <div class="ctrl">${ctrlHTML('mi-f', 'Rotation', 0, 1500, 1, 300)}${ctrlHTML('mi-d', 'Distance', 15, 50, 1, 35)}<button class="btn sm" type="button" data-snap>Find the lowest speed that works</button></div>
+      <div class="readout" id="mi-r"></div><p class="note" id="mi-n" aria-live="polite"></p>`;
+    const cv = root.querySelector('canvas'), g = sliders(root, { 'mi-f': v => `${v} Hz`, 'mi-d': v => `${v}.0 km` }, () => up());
+    const calc = () => { const f = g['mi-f'](), d = g['mi-d']() * 1e3, t = 2 * d / 3e8, turn = f * t, n = Math.round(turn * 8), off = turn * 8 - n; return { f, d, t, turn, n, off, seen: n >= 1 && Math.abs(off) < 0.012 }; };
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'), q = calc(); c.clearRect(0, 0, W, H); const cx = Math.max(92, W * 0.24), cy = H / 2, R = 62, ap = R * Math.cos(Math.PI / 8), xm = W - 34;
+      const oct = (rot, fill, stroke, dash) => { c.save(); c.beginPath(); for (let k = 0; k < 8; k++) { const a = rot + Math.PI / 8 + k * Math.PI / 4; c[k ? 'lineTo' : 'moveTo'](cx + R * Math.cos(a), cy + R * Math.sin(a)); } c.closePath(); if (fill) { c.fillStyle = fill; c.fill(); } if (dash) c.setLineDash([4, 4]); c.strokeStyle = stroke; c.lineWidth = 2; c.stroke(); c.restore(); };
+      const hx = cx + ap * Math.SQRT1_2, yu = cy - ap * Math.SQRT1_2, yl = cy + ap * Math.SQRT1_2, dl = q.off * Math.PI / 4;
+      oct(dl, COLS.cup, '#1d1712'); oct(0, null, COLS.ink2, true);
+      arrow(c, hx, 24, hx, yu, COLS.v, 3); arrow(c, hx, yu, xm, yu, COLS.v, 3); line(c, xm, yu, xm, yl, COLS.v, 3);
+      const nx = Math.cos(Math.PI / 4 + dl), ny = Math.sin(Math.PI / 4 + dl), s = ((cx - hx) * nx + (cy - yl) * ny + ap) / nx, X = hx + s; arrow(c, xm, yl, X, yl, COLS.v, 3);
+      const dot = -nx, rx = -1 - 2 * dot * nx, ry = -2 * dot * ny; const len = (H - 34 - yl) / Math.max(0.3, ry); arrow(c, X, yl, X + rx * len, yl + ry * len, q.seen ? COLS.ok : COLS.bad, 3, q.seen ? null : [6, 5]);
+      line(c, xm + 5, yu - 14, xm + 5, yl + 14, COLS.ink, 5); label(c, 'Fixed mirror', xm + 6, yu - 28, COLS.ink, 12, 'right'); label(c, `${g['mi-d']()} km away`, xm - 10, cy, COLS.ink2, 12, 'right');
+      label(c, 'Light source', hx + 10, 16, COLS.ink, 12); c.beginPath(); c.ellipse(hx, H - 18, 13, 8, 0, 0, Math.PI * 2); c.strokeStyle = COLS.ink; c.lineWidth = 2; c.stroke(); c.beginPath(); c.arc(hx, H - 18, 3.5, 0, 7); c.fillStyle = COLS.ink; c.fill(); label(c, q.seen ? 'Observer: light!' : 'Observer: dark', hx + 22, H - 18, q.seen ? COLS.ok : COLS.ink2, 13);
+    });
+    function up() {
+      const q = calc(); root.querySelector('#mi-r').innerHTML = cells({ 'Round trip': fmt(q.t * 1e6) + ' μs', 'Mirror turns': fmt(q.turn * 8, 3) + ' eighths', 'Observer sees': q.seen ? 'Light' : 'Nothing' });
+      root.querySelector('#mi-n').textContent = q.seen ? `The mirror made ${q.n === 1 ? 'exactly one eighth of a turn' : q.n + ' eighths of a turn'} while the light was away.${q.n === 1 ? ` So c = 16df = 16(${fmt(q.d)})(${q.f}) = ${fmt(16 * q.d * q.f)} m/s.` : ' This works too, but it is not the lowest speed.'}` : 'The dashed outline is the mirror when the light left; the solid one is where it is when the light returns. The next side is not in position, so the light misses the observer.'; redraw();
+    }
+    root.querySelector('[data-snap]').addEventListener('click', () => { g['mi-f'].set(Math.round(3e8 / (16 * g['mi-d']() * 1e3))); up(); }); up();
+  }
+}
+
+/* ---------- refraction and total internal reflection (L3) ---------- */
+{
+  const root = document.querySelector('[data-refr]'); if (root) {
+    const N = { air: 1.00, water: 1.33, glass: 1.50, diamond: 2.42 }, opt = Object.keys(N).map(k => [k, k[0].toUpperCase() + k.slice(1)]);
+    root.innerHTML = `<div class="fig" style="height:330px"><canvas aria-label="A light ray meeting a boundary between two materials"></canvas></div>
+      <div class="ctrl"><span class="note" style="margin:0">From</span>${segHTML('From', opt, 'air')}</div><div class="ctrl"><span class="note" style="margin:0">Into</span>${segHTML('Into', opt, 'water')}</div>
+      <div class="ctrl">${ctrlHTML('rf-a', 'Incidence', 0, 85, 1, 40)}<label class="chk"><input type="checkbox" id="rf-w"> Show wavefronts</label></div><div class="readout" id="rf-r"></div><p class="note" id="rf-n" aria-live="polite"></p>`;
+    const cv = root.querySelector('canvas'), wf = root.querySelector('#rf-w'); let a = 'air', b = 'water'; const g = sliders(root, { 'rf-a': v => `${v}°` }, () => up());
+    const calc = () => { const t = g['rf-a']() * Math.PI / 180, s = N[a] * Math.sin(t) / N[b]; return { t, s, tir: s > 1, r: s > 1 ? null : Math.asin(s), crit: N[a] > N[b] ? Math.asin(N[b] / N[a]) * 180 / Math.PI : null }; };
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'), q = calc(), cx = W / 2, cy = H / 2, L = Math.min(W * 0.46, H * 0.46); c.clearRect(0, 0, W, H);
+      const sh = n => alpha(COLS.v, (n - 1) * 0.22); c.fillStyle = sh(N[a]); c.fillRect(0, 0, W, cy); c.fillStyle = sh(N[b]); c.fillRect(0, cy, W, cy);
+      line(c, 0, cy, W, cy, COLS.ink, 2); line(c, cx, 14, cx, H - 14, COLS.ink2, 1.5, [6, 6]); label(c, 'normal', cx + 6, 16, COLS.ink2, 11.5);
+      label(c, `${a}, n = ${N[a].toFixed(2)}`, 12, 18, COLS.ink, 13); label(c, `${b}, n = ${N[b].toFixed(2)}`, 12, H - 16, COLS.ink, 13);
+      const fronts = (x, y, ux, uy, n, col) => { if (!wf.checked) return; const gap = 26 / n; for (let d = gap; d < L - 6; d += gap) line(c, x + ux * d - uy * 15, y + uy * d + ux * 15, x + ux * d + uy * 15, y + uy * d - ux * 15, col, 1.6); };
+      const s = Math.sin(q.t), k = Math.cos(q.t), ix = cx - s * L, iy = cy - k * L;
+      arrow(c, ix, iy, cx, cy, COLS.v, 4); fronts(ix, iy, s, k, N[a], COLS.v);
+      arrow(c, cx, cy, cx + s * L, cy - k * L, alpha(COLS.v, q.tir ? 1 : 0.35), q.tir ? 4 : 2.5);
+      if (!q.tir) { const S = Math.sin(q.r), K = Math.cos(q.r); arrow(c, cx, cy, cx + S * L, cy + K * L, COLS.v, 4); fronts(cx, cy, S, K, N[b], COLS.v); c.strokeStyle = COLS.red; c.lineWidth = 2; c.beginPath(); c.arc(cx, cy, 42, Math.PI / 2 - q.r, Math.PI / 2); c.stroke(); label(c, 'θ₂', cx + 56 * Math.sin(q.r / 2) + 2, cy + 58 * Math.cos(q.r / 2), COLS.red, 14, 'center'); }
+      c.strokeStyle = COLS.red; c.lineWidth = 2; c.beginPath(); c.arc(cx, cy, 42, -Math.PI / 2 - q.t, -Math.PI / 2); c.stroke(); label(c, 'θ₁', cx - 56 * Math.sin(q.t / 2) - 2, cy - 58 * Math.cos(q.t / 2), COLS.red, 14, 'center');
+    });
+    function up() {
+      const q = calc(); root.querySelector('#rf-r').innerHTML = cells({ 'Refraction angle': q.tir ? 'none' : fmt(q.r * 180 / Math.PI) + '°', 'Critical angle': q.crit ? fmt(q.crit) + '°' : 'none this way', 'New speed': q.tir ? '—' : fmt(3e8 / N[b]) + ' m/s', 'λ₂ / λ₁': q.tir ? '—' : fmt(N[a] / N[b]) });
+      root.querySelector('#rf-n').textContent = q.tir ? 'Total internal reflection: past the critical angle, nothing gets through.' : a === b ? 'Same material on both sides: no change in speed, so no bend.' : N[b] > N[a] ? 'Light slows down, its wavelength shrinks, and it bends toward the normal.' : 'Light speeds up, its wavelength grows, and it bends away from the normal. Increase the angle to find the critical angle.'; redraw();
+    }
+    const sg = root.querySelectorAll('.seg'); segOn(sg[0], k => { a = k; up(); }); segOn(sg[1], k => { b = k; up(); }); wf.addEventListener('change', redraw); up();
+  }
+}
+
+/* ---------- lenses and curved mirrors (L4) ---------- */
+{
+  const root = document.querySelector('[data-lens]'); if (root) {
+    root.innerHTML = `<div class="fig" style="height:320px"><canvas aria-label="Ray diagram for a lens or mirror. Drag the object left or right."></canvas></div>
+      <div class="ctrl">${segHTML('Device', [['cl', 'Converging lens'], ['dl', 'Diverging lens'], ['cm', 'Concave mirror'], ['vm', 'Convex mirror']], 'cl')}</div>
+      <div class="ctrl">${ctrlHTML('ln-o', 'Object distance', 4, 50, 0.5, 30)}${ctrlHTML('ln-f', 'Focal length', 6, 18, 0.5, 12)}</div><div class="readout" id="ln-r"></div><p class="note" id="ln-n" aria-live="polite"></p>`;
+    const cv = root.querySelector('canvas'); let dev = 'cl', K = 5; const g = sliders(root, { 'ln-o': v => `${v.toFixed(1)} cm`, 'ln-f': v => `${v.toFixed(1)} cm` }, () => up());
+    const calc = () => { const o = g['ln-o'](), f = (dev === 'cl' || dev === 'cm' ? 1 : -1) * g['ln-f'](), par = Math.abs(o - f) < 0.01, i = par ? Infinity : 1 / (1 / f - 1 / o); return { o, f, i, par, m: -i / o, lens: dev[1] === 'l' }; };
+    const cxOf = W => calc().lens ? W / 2 : W * 0.62;
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'), q = calc(), cx = cxOf(W), cy = H / 2, V = 13, ho = 4.2; K = Math.min(cx / 53, W / 106 * 1.15); c.clearRect(0, 0, W, H);
+      line(c, 0, cy, W, cy, COLS.ink2, 1.5); const X = x => cx + x * K, Y = y => cy - y * V, out = q.lens ? 1 : -1;
+      const F = Math.abs(q.f); for (const [t, d] of [['F', F], [q.lens ? '2F' : 'C', 2 * F]]) for (const s of q.lens ? [-1, 1] : [dev === 'cm' ? -1 : 1]) { c.beginPath(); c.arc(X(s * d), cy, 4, 0, 7); c.fillStyle = COLS.ink; c.fill(); label(c, t, X(s * d), cy + 16, COLS.ink, 12, 'center'); }
+      c.save(); c.strokeStyle = COLS.ink; c.lineWidth = 2.5; c.fillStyle = alpha(COLS.v, 0.18); const h = H * 0.44;
+      if (dev === 'cl') { c.beginPath(); c.moveTo(cx, cy - h); c.quadraticCurveTo(cx + 22, cy, cx, cy + h); c.quadraticCurveTo(cx - 22, cy, cx, cy - h); c.fill(); c.stroke(); }
+      else if (dev === 'dl') { c.beginPath(); c.moveTo(cx - 12, cy - h); c.lineTo(cx + 12, cy - h); c.quadraticCurveTo(cx - 6, cy, cx + 12, cy + h); c.lineTo(cx - 12, cy + h); c.quadraticCurveTo(cx + 6, cy, cx - 12, cy - h); c.fill(); c.stroke(); }
+      else { const b = dev === 'cm' ? -16 : 16; c.lineWidth = 4; c.beginPath(); c.moveTo(cx + b, cy - h); c.quadraticCurveTo(cx - b, cy, cx + b, cy + h); c.stroke(); }
+      c.restore();
+      const ray = (y0, slope) => { const far = (q.lens ? W - cx : cx) / K + 5; line(c, X(0), Y(y0), X(out * far), Y(y0 + slope * far), COLS.v, 2.2); if (q.i < 0) line(c, X(0), Y(y0), X(-out * -q.i), Y(y0 + slope * q.i), COLS.v, 1.6, [5, 5]); };
+      line(c, X(-q.o), Y(ho), X(0), Y(ho), COLS.v, 2.2); ray(ho, -ho / q.f);
+      line(c, X(-q.o), Y(ho), X(0), Y(0), COLS.v, 2.2); ray(0, -ho / q.o);
+      arrow(c, X(-q.o), cy, X(-q.o), Y(ho), COLS.red, 5); label(c, 'object', X(-q.o), cy + (F * 1 > 0 ? 32 : 16), COLS.red, 12, 'center');
+      if (!q.par) { const xi = X(out * q.i), yi = Y(ho * q.m); if (xi > 2 && xi < W - 2) { arrow(c, xi, cy, xi, yi, COLS.ok, 5, q.i < 0 ? [6, 4] : null); label(c, 'image', xi, q.m > 0 ? cy + 46 : Math.max(14, cy - 14), COLS.ok, 12, 'center'); } }
+    });
+    draggable(cv, x => Math.abs(x - (cxOf(cv.clientWidth) - g['ln-o']() * K)) < 26 ? 1 : null, (h, x) => { g['ln-o'].set(Math.max(4, Math.min(50, (cxOf(cv.clientWidth) - x) / K))); up(); });
+    function up() {
+      const q = calc(); root.querySelector('#ln-r').innerHTML = cells({ 'Focal length f': fmt(q.f) + ' cm', 'Image distance': q.par ? 'none' : fmt(q.i) + ' cm', Magnification: q.par ? 'none' : fmt(q.m), Image: q.par ? 'none' : q.i > 0 ? 'Real' : 'Virtual' });
+      const sz = Math.abs(Math.abs(q.m) - 1) < 0.02 ? 'the same size' : Math.abs(q.m) > 1 ? 'larger' : 'smaller';
+      root.querySelector('#ln-n').textContent = q.par ? 'Object at the focal point: the rays leave parallel and never meet, so there is no image.' : `${q.i > 0 ? 'Real, inverted' : 'Virtual, upright'}, ${sz}.${q.i < 0 ? ' The dashed lines trace the rays back to where they seem to come from.' : q.i > 48 ? ' The image is off the edge of the drawing.' : ''} Drag the object.`; redraw();
+    }
+    segOn(root.querySelector('.seg'), k => { dev = k; up(); }); up();
+  }
+}
+
+/* ---------- double slit and grating (L5) ---------- */
+{
+  const root = document.querySelector('[data-slits]'); if (root) {
+    root.innerHTML = `<div class="fig" style="height:260px"><canvas aria-label="Interference pattern on a screen"></canvas></div>
+      <div class="ctrl">${segHTML('Slits', [['two', 'Double slit'], ['gr', 'Grating']], 'two')}</div>
+      <div class="ctrl">${ctrlHTML('sl-w', 'Wavelength', 400, 700, 5, 600)}<div data-g="two" style="width:100%">${ctrlHTML('sl-d', 'Slit spacing d', 0.05, 0.30, 0.01, 0.10)}${ctrlHTML('sl-l', 'Screen distance', 1, 4, 0.1, 2)}</div><div data-g="gr" style="width:100%" hidden>${ctrlHTML('sl-n', 'Lines per mm', 100, 1000, 50, 500)}</div></div>
+      <div class="readout" id="sl-r"></div><p class="note" id="sl-n1"></p>`;
+    const cv = root.querySelector('canvas'); let mode = 'two'; const g = sliders(root, { 'sl-w': v => `${v} nm`, 'sl-d': v => `${v.toFixed(2)} mm`, 'sl-l': v => `${v.toFixed(1)} m`, 'sl-n': v => `${v}` }, () => up());
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'), nm = g['sl-w'](), lam = nm * 1e-9; c.clearRect(0, 0, W, H); const y0 = 24, h = 62, base = H - 40, A = 104; c.fillStyle = '#0c0b0a'; c.fillRect(0, y0, W, h);
+      const two = mode === 'two', half = two ? 0.04 : 90, xm = lam * g['sl-l']() / (g['sl-d']() * 1e-3), d = 1e-3 / g['sl-n']();
+      const I = u => { if (two) { const e = u / 0.055, s = e ? Math.sin(Math.PI * e) / (Math.PI * e) : 1; return Math.cos(Math.PI * u / xm) ** 2 * s * s; } let v = 0; for (let n = -10; n <= 10; n++) { const s = n * lam / d; if (Math.abs(s) >= 1) continue; const t = Math.asin(s) * 180 / Math.PI; v = Math.max(v, Math.exp(-(((u - t) / 0.7) ** 2)) * (1 - 0.06 * Math.abs(n))); } return v; };
+      c.beginPath(); for (let x = 0; x <= W; x++) { const v = I((x / W * 2 - 1) * half); c.fillStyle = lightCol(nm, Math.min(1, v * 1.1)); c.fillRect(x, y0, 1.2, h); const Y = base - v * A; x ? c.lineTo(x, Y) : c.moveTo(x, Y); } c.strokeStyle = lightCol(nm); c.lineWidth = 2.4; c.stroke(); line(c, 0, base, W, base, COLS.ink2, 1);
+      label(c, 'What you see on the screen', 8, 12, COLS.ink2, 12); label(c, 'Brightness', 8, y0 + h + 14, COLS.ink2, 12);
+      for (let k = -4; k <= 4; k++) { const v = two ? k * 0.01 : k * 20, x = W / 2 + v / half * W / 2; if (x < 14 || x > W - 14) continue; line(c, x, base, x, base + 5, COLS.ink2, 1); label(c, (two ? `${k}` : `${v}°`).replace('-', '−'), x, base + 15, COLS.ink2, 11, 'center'); } label(c, two ? 'cm from the centre' : 'angle from the centre', W / 2, H - 8, COLS.ink2, 11.5, 'center');
+    });
+    function up() {
+      const lam = g['sl-w']() * 1e-9, two = mode === 'two'; root.querySelectorAll('[data-g]').forEach(e => e.hidden = e.dataset.g !== mode);
+      if (two) { const d = g['sl-d']() * 1e-3, x = lam * g['sl-l']() / d; root.querySelector('#sl-r').innerHTML = cells({ 'Spot spacing x': fmt(x * 100) + ' cm', 'Angle to n = 1': fmt(Math.asin(lam / d) * 180 / Math.PI) + '°' }); root.querySelector('#sl-n1').textContent = 'The angles are tiny, so λ = xd/(nl) works well. The spots fade toward the edges because each slit also diffracts the light.'; }
+      else { const d = 1e-3 / g['sl-n'](), s = lam / d; root.querySelector('#sl-r').innerHTML = cells({ 'Spacing d': fmt(d) + ' m', 'Angle to n = 1': s < 1 ? fmt(Math.asin(s) * 180 / Math.PI) + '°' : 'none', 'Highest order': Math.floor(1 / s - 1e-9) }); root.querySelector('#sl-n1').textContent = 'A grating makes sharp spots at large angles, so use λ = d sin θ/n. No order can go past 90°.'; }
+      redraw();
+    }
+    segOn(root.querySelector('.seg'), k => { mode = k; up(); }); up();
+  }
+}
+
+/* ---------- polarizers, prism and grating spectra (L6) ---------- */
+{
+  const root = document.querySelector('[data-spectra]'); if (root) {
+    root.innerHTML = `<div class="fig" style="height:300px"><canvas aria-label="Polarizing filters, a prism or a diffraction grating"></canvas></div>
+      <div class="ctrl">${segHTML('Show', [['pol', 'Two filters'], ['pr', 'Prism'], ['gr', 'Grating']], 'pol')}</div><div class="ctrl" id="pz-c">${ctrlHTML('pz-a', 'Second filter', 0, 90, 5, 30)}</div><p class="note" id="pz-n" aria-live="polite"></p>`;
+    const cv = root.querySelector('canvas'); let mode = 'pol'; const g = sliders(root, { 'pz-a': v => `${v}°` }, () => up());
+    const HUES = [680, 610, 580, 530, 480, 420];
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'); c.clearRect(0, 0, W, H); const cy = H / 2;
+      if (mode === 'pol') {
+        const a = g['pz-a']() * Math.PI / 180, I = Math.cos(a) ** 2, R = Math.min(46, W * 0.11), xs = [W * 0.13, W * 0.36, W * 0.64, W * 0.88];
+        line(c, 10, cy, xs[1], cy, COLS.tan, 14); line(c, xs[1], cy, xs[2], cy, alpha(COLS.tan, 0.6), 14); if (I > 0.005) line(c, xs[2], cy, W - 10, cy, alpha(COLS.tan, 0.6 * I), 14);
+        for (let k = 0; k < 4; k++) { const t = k * Math.PI / 4, r = 26; line(c, xs[0] - Math.cos(t) * r, cy - Math.sin(t) * r, xs[0] + Math.cos(t) * r, cy + Math.sin(t) * r, COLS.E, 2.5); }
+        const filt = (x, t) => { c.beginPath(); c.arc(x, cy, R, 0, 7); c.fillStyle = COLS.panel; c.fill(); c.save(); c.clip(); for (let k = -5; k <= 5; k++) { const o = k * 10, dx = Math.sin(t), dy = -Math.cos(t); line(c, x + Math.cos(t) * o - dx * 60, cy + Math.sin(t) * o - dy * 60, x + Math.cos(t) * o + dx * 60, cy + Math.sin(t) * o + dy * 60, COLS.ink2, 2); } c.restore(); c.strokeStyle = COLS.ink; c.lineWidth = 2.5; c.beginPath(); c.arc(x, cy, R, 0, 7); c.stroke(); };
+        filt(xs[1], 0); filt(xs[2], a); const mx = (xs[1] + xs[2]) / 2; line(c, mx, cy - 26, mx, cy + 26, COLS.E, 3); if (I > 0.005) { const r = 26 * Math.sqrt(I); line(c, xs[3] - Math.sin(a) * r, cy + Math.cos(a) * r, xs[3] + Math.sin(a) * r, cy - Math.cos(a) * r, COLS.E, 3); }
+        label(c, W < 460 ? 'all ways' : 'vibrates all ways', xs[0], cy + 44, COLS.ink2, 11.5, 'center'); label(c, 'filter 1', xs[1], cy - R - 12, COLS.ink, 12, 'center'); label(c, 'filter 2', xs[2], cy - R - 12, COLS.ink, 12, 'center'); label(c, I > 0.005 ? 'gets through' : 'dark', xs[3], cy + 44, COLS.ink2, 11.5, 'center');
+      } else if (mode === 'pr') {
+        const px = W * 0.4, s = Math.min(150, W * 0.36), top = cy - s * 0.5, bot = cy + s * 0.37, A = [px - s * 0.25, cy - 0.065 * s], xs = W - 46;
+        c.beginPath(); c.moveTo(px, top); c.lineTo(px - s / 2, bot); c.lineTo(px + s / 2, bot); c.closePath(); c.fillStyle = alpha(COLS.v, 0.15); c.fill(); c.strokeStyle = COLS.ink; c.lineWidth = 2.5; c.stroke();
+        line(c, 8, A[1] + (A[0] - 8) * 0.36, A[0], A[1], COLS.ink, 6); line(c, 8, A[1] + (A[0] - 8) * 0.36, A[0], A[1], '#fff', 3.5);
+        HUES.forEach((nm, k) => { const f = 0.24 + k * 0.012, x = px + s * f, y = top + (x - px) * (bot - top) / (s / 2); line(c, A[0], A[1], x, y, lightCol(nm), 2.5); line(c, x, y, xs, y + (xs - x) * (0.24 + k * 0.075), lightCol(nm), 4); });
+        const ye = A[1] + (xs - px) * 0.24; label(c, 'red', W - 8, cy + (xs - px - s * 0.24) * 0.24 - 4, COLS.ink, 12.5, 'right'); label(c, 'violet', W - 8, Math.min(H - 10, cy + (xs - px - s * 0.3) * 0.615 + 22), COLS.ink, 12.5, 'right'); label(c, 'white light', 10, cy + 8 + W * 0.16, COLS.ink2, 12);
+      } else {
+        const gx = W * 0.32, L = W * 0.6; line(c, 8, cy, gx, cy, COLS.ink, 6); line(c, 8, cy, gx, cy, '#fff', 3.5); line(c, gx, cy, gx + L, cy, COLS.ink, 6); line(c, gx, cy, gx + L, cy, '#fff', 3.5);
+        const sc = Math.min(1, (H / 2 - 18) / (L * Math.tan(Math.asin(0.34)))); for (const s of [-1, 1]) for (const nm of HUES) line(c, gx, cy, gx + L, cy + s * L * Math.tan(Math.asin(nm / 2000)) * sc, lightCol(nm), 4);
+        line(c, gx, cy - 62, gx, cy + 62, COLS.ink, 5, [3, 3]); label(c, 'grating', gx, cy - 76, COLS.ink, 12.5, 'center'); label(c, 'white', W - 4, cy - 12, COLS.ink, 12, 'right'); label(c, 'violet', W - 4, cy - L * 0.215 * sc + 13, COLS.ink, 12, 'right'); label(c, 'red', W - 4, cy - L * 0.362 * sc - 8, COLS.ink, 12, 'right');
+      }
+    });
+    function up() {
+      root.querySelector('#pz-c').hidden = mode !== 'pol'; const a = g['pz-a']();
+      root.querySelector('#pz-n').textContent = mode === 'pol' ? (a >= 90 ? 'Crossed filters: the second blocks everything the first lets through.' : a === 0 ? 'Lined up: everything that passes the first filter passes the second.' : 'Turn the second filter toward 90° and watch the beam fade. (The brightness is a model; you only need to describe it in words.)') : mode === 'pr' ? 'One spectrum. Violet slows down most in glass, so it bends most. (The spread is exaggerated.)' : 'A white centre with a spectrum on each side. Red has the longest wavelength, so it goes to the biggest angle.'; redraw();
+    }
+    segOn(root.querySelector('.seg'), k => { mode = k; up(); }); up();
+  }
+}
+
+/* ---------- photoelectric effect (L7) ---------- */
+{
+  const root = document.querySelector('[data-photo]'); if (root) {
+    const MET = { Cesium: 2.1, Sodium: 2.3, Zinc: 4.3, Copper: 4.7 };
+    root.innerHTML = `<div class="fig" style="height:210px"><canvas aria-label="Light shining on a metal plate and releasing electrons"></canvas></div>
+      <div class="ctrl">${segHTML('Metal', Object.keys(MET).map(k => [k, k]), 'Sodium')}</div><div class="ctrl">${ctrlHTML('ph-l', 'Wavelength', 150, 700, 5, 400)}${ctrlHTML('ph-i', 'Brightness', 0, 10, 1, 5)}${ctrlHTML('ph-v', 'Opposing voltage', 0, 6, 0.05, 0)}</div>
+      <div class="readout" id="ph-r"></div><div class="fig" style="height:220px;margin-top:10px"><canvas aria-label="Graph of maximum kinetic energy against frequency"></canvas></div><p class="note" id="ph-n" aria-live="polite"></p>`;
+    const [cv, gv] = root.querySelectorAll('canvas'); let met = 'Sodium'; const g = sliders(root, { 'ph-l': v => `${v} nm`, 'ph-i': v => `${v}`, 'ph-v': v => `${v.toFixed(2)} V` }, () => up());
+    const calc = () => { const nm = g['ph-l'](), E = 4.14e-15 * 3e8 / (nm * 1e-9), W = MET[met], K = E - W, V = g['ph-v'](), B = g['ph-i'](); return { nm, E, W, K, V, B, I: K > 0 && V < K ? B * (1 - V / K) : 0 }; };
+    const A = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'), q = calc(); c.clearRect(0, 0, W, H); const x0 = 46, x1 = W - 46, cy = H / 2 + 12;
+      c.strokeStyle = COLS.ink2; c.lineWidth = 2; rrect(c, 20, 34, W - 40, H - 54, 26); c.stroke(); c.fillStyle = COLS.cup; c.fillRect(x0 - 8, 58, 12, H - 100); c.fillRect(x1 - 4, 58, 12, H - 100); c.strokeStyle = '#1d1712'; c.strokeRect(x0 - 8, 58, 12, H - 100); c.strokeRect(x1 - 4, 58, 12, H - 100);
+      label(c, met, x0 - 8, 48, COLS.ink, 12); label(c, 'collector', x1 + 8, 48, COLS.ink, 12, 'right');
+      for (let k = 0; k < q.B; k++) { const y = 66 + k * (H - 116) / 9.5, sx = Math.min(W * 0.5, x0 + 200), sy = y - 52; c.strokeStyle = lightCol(q.nm); c.lineWidth = 2; c.beginPath(); const n = 60, L = Math.hypot(sx - x0 - 6, sy - y); for (let j = 0; j <= n; j++) { const f = j / n, X = sx + (x0 + 6 - sx) * f, Y = sy + (y - sy) * f + 3.5 * Math.sin(f * L / (q.nm / 38) * Math.PI); j ? c.lineTo(X, Y) : c.moveTo(X, Y); } c.stroke(); }
+      if (q.K > 0) for (let k = 0; k < q.B; k++) { const y = 66 + k * (H - 116) / 9.5, part = [0.98, 0.35, 0.8, 0.55, 0.9, 0.2, 0.7, 0.45, 0.85, 0.6][k], Ek = q.K * part, reach = q.V > Ek ? Ek / q.V : 1, xe = x0 + 14 + (x1 - x0 - 26) * Math.min(1, reach) * (reach < 1 ? 1 : 0.35 + 0.6 * ((k * 0.37) % 1)); c.beginPath(); c.arc(xe, y, 5.5, 0, 7); c.fillStyle = COLS.F; c.fill(); if (reach >= 1) arrow(c, xe + 7, y, xe + 12 + 14 * Math.sqrt(Ek), y, COLS.F, 2); else arrow(c, xe - 7, y, xe - 22, y, COLS.F, 2); }
+      else label(c, q.B ? 'no electrons' : 'no light', W / 2 + 30, cy + 20, COLS.bad, 15, 'center');
+    });
+    const G = setupCanvas(gv, (W, H) => {
+      const c = gv.getContext('2d'), q = calc(); c.clearRect(0, 0, W, H); const X = f => 40 + (W - 60) * f / 20, Y = e => 16 + (H - 50) * (6.5 - e) / 11.5;
+      line(c, X(0), Y(0), W - 10, Y(0), COLS.ink, 1.6); line(c, X(0), 10, X(0), H - 16, COLS.ink, 1.6); label(c, 'Ek max (eV)', X(0) + 6, 14, COLS.ink2, 11.5); label(c, 'f (10¹⁴ Hz)', W - 8, Y(0) + 26, COLS.ink2, 11.5, 'right');
+      for (const v of [-4, -2, 2, 4, 6]) label(c, String(v).replace('-', '−'), X(0) - 6, Y(v), COLS.ink2, 11, 'right'); for (const v of [5, 10, 15, 20]) label(c, String(v), X(v), Y(0) + 12, COLS.ink2, 11, 'center');
+      for (const [k, w] of Object.entries(MET)) { const f0 = w / 0.414, on = k === met, f1 = Math.min(20, (6.4 + w) / 0.414); line(c, X(f0), Y(0), X(f1), Y(0.414 * f1 - w), on ? COLS.red : COLS.rule, on ? 3 : 2); if (on) { line(c, X(0), Y(-w), X(f0), Y(0), COLS.red, 1.6, [5, 5]); label(c, '−W', X(0) + 8, Y(-w) + 4, COLS.red, 12.5); label(c, 'f₀', X(f0) + 2, Y(0) - 12, COLS.red, 13, 'right'); } }
+      const f = 3e8 / (q.nm * 1e-9) / 1e14; c.beginPath(); c.arc(X(f), Y(Math.max(0, q.K)), 6, 0, 7); c.fillStyle = q.K > 0 ? COLS.F : COLS.bad; c.fill();
+    });
+    function up() {
+      const q = calc(); root.querySelector('#ph-r').innerHTML = cells({ 'Photon energy': fmt(q.E) + ' eV', 'Work function': q.W.toFixed(1) + ' eV', 'Ek max': q.K > 0 ? fmt(q.K) + ' eV' : 'no emission', Current: fmt(q.I * 10, 2) + ' (model)' });
+      root.querySelector('#ph-n').textContent = q.K <= 0 ? 'Below the threshold frequency. Turn up the brightness: still nothing.' : q.V >= q.K ? 'The opposing voltage is at or above the stopping voltage: even the fastest electrons turn back.' : `More brightness gives more electrons, but Ek max stays at ${fmt(q.K)} eV. Only the wavelength or the metal changes it.`; A.redraw(); G.redraw();
+    }
+    segOn(root.querySelector('.seg'), k => { met = k; up(); }); up();
+  }
+}
+
+/* ---------- Compton scattering (L8) ---------- */
+{
+  const root = document.querySelector('[data-compton]'); if (root) {
+    root.innerHTML = `<div class="fig" style="height:310px"><canvas aria-label="A photon scattering off an electron"></canvas></div>
+      <div class="ctrl">${ctrlHTML('co-a', 'Photon angle θ', 0, 180, 5, 60)}${ctrlHTML('co-l', 'Incoming λ', 2, 30, 0.5, 5)}</div><div class="readout" id="co-r"></div><p class="note">The arrows are momentum, drawn to scale. Tip to tail, the two outgoing arrows always add up to the incoming one.</p>`;
+    const cv = root.querySelector('canvas'), g = sliders(root, { 'co-a': v => `${v}°`, 'co-l': v => `${v.toFixed(1)} pm` }, () => up());
+    const calc = () => { const h = 6.63e-34, t = g['co-a']() * Math.PI / 180, l = g['co-l']() * 1e-12, d = h / (MEL * 3e8) * (1 - Math.cos(t)), l2 = l + d, p = h / l, p2 = h / l2, ex = p - p2 * Math.cos(t), ey = -p2 * Math.sin(t); return { t, l, d, l2, p, p2, ex, ey, Ek: h * 3e8 / 1.6e-19 * (1 / l - 1 / l2) }; };
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'), q = calc(), cx = W * 0.5, cy = H / 2, s = Math.min(W * 0.25, H * 0.4) / q.p; c.clearRect(0, 0, W, H);
+      line(c, cx, cy, W - 14, cy, COLS.ink2, 1.2, [5, 6]);
+      const wav = (x1, y1, x2, y2, per, col) => { const L = Math.hypot(x2 - x1, y2 - y1); if (L < 6) return; const ux = (x2 - x1) / L, uy = (y2 - y1) / L; c.strokeStyle = col; c.lineWidth = 2.5; c.beginPath(); for (let d = 0; d <= L - 12; d++) { const w = 6 * Math.sin(d / per * 2 * Math.PI); c[d ? 'lineTo' : 'moveTo'](x1 + ux * d - uy * w, y1 + uy * d + ux * w); } c.stroke(); arrow(c, x2 - ux * 16, y2 - uy * 16, x2, y2, col, 2.5); };
+      wav(cx - q.p * s, cy, cx - 10, cy, 14, COLS.v); const X = cx + q.p2 * s * Math.cos(q.t), Y = cy - q.p2 * s * Math.sin(q.t); if (q.t < 3.1) wav(cx, cy, X, Y, 14 * q.l2 / q.l, COLS.red); else wav(cx, cy - 16, X, Y - 16, 14 * q.l2 / q.l, COLS.red);
+      if (Math.hypot(q.ex, q.ey) > q.p * 0.01) arrow(c, cx, cy, cx + q.ex * s, cy - q.ey * s, COLS.F, 4); c.beginPath(); c.arc(cx, cy, 8, 0, 7); c.fillStyle = COLS.F; c.fill();
+      label(c, 'incoming photon', cx - q.p * s, cy + 24, COLS.v, 12.5); label(c, 'scattered photon', W - 12, 16, COLS.red, 12.5, 'right'); label(c, 'electron', W - 12, H - 14, COLS.F, 12.5, 'right');
+      if (q.t > 0.1) { c.strokeStyle = COLS.ink2; c.lineWidth = 1.6; c.beginPath(); c.arc(cx, cy, 30, -q.t, 0); c.stroke(); label(c, 'θ', cx + 42 * Math.cos(q.t / 2), cy - 42 * Math.sin(q.t / 2), COLS.ink, 14, 'center'); }
+    });
+    function up() { const q = calc(); root.querySelector('#co-r').innerHTML = cells({ 'Change Δλ': fmt(q.d) + ' m', 'New wavelength': fmt(q.l2) + ' m', 'Photon momentum after': fmt(q.p2) + ' kg·m/s', 'Electron energy': fmt(q.Ek / 1000) + ' keV' }); redraw(); }
+    up();
+  }
+}
+</script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const icon = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const TNAME = TOPICS;
+
+/* storage (optional) */
+const KEY = 'instantprep-' + GUIDE + '-v1';
+let S = { v: {}, qc: {}, test: null, tools: {} };
+try { const r = localStorage.getItem(KEY); if (r) S = Object.assign(S, JSON.parse(r)); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+function paint() {
+  for (const a of $$('.plan a[data-t]')) {
+    const t = a.dataset.t, d = $('.dot', a), sc = $('.sc', a);
+    const done = S.qc[t] || S.tools[t];
+    d.className = 'dot' + (done ? ' d' : S.v[t] ? ' v' : '') + (S.qc[t] && S.qc[t][0] === S.qc[t][1] ? ' p' : '');
+    if (sc) sc.textContent = S.qc[t] ? `${S.qc[t][0]}/${S.qc[t][1]}` : t === 'test' && S.test != null ? `${S.test}%` : '';
+  }
+  const tb = $('#testBest'); if (tb) tb.textContent = S.test != null ? `Best so far: ${S.test}%` : '';
+}
+
+/* notes get icons */
+$$('.trap>b:first-child').forEach(b => b.insertAdjacentHTML('afterbegin', icon('warn')));
+
+/* recall mode */
+const covers = $$('.cv'); let recall = false;
+function setRecall(on) {
+  recall = on; document.body.classList.toggle('recall', on);
+  $$('[data-recall]').forEach(b => b.setAttribute('aria-pressed', on));
+  covers.forEach(c => { c.classList.remove('shown'); if (on) { c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-label', 'Covered answer. Press to uncover.'); } else { c.removeAttribute('tabindex'); c.removeAttribute('role'); c.removeAttribute('aria-label'); } });
+}
+const uncover = c => { c.classList.add('shown'); c.removeAttribute('tabindex'); c.removeAttribute('role'); c.removeAttribute('aria-label'); };
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-recall]')) return setRecall(!recall);
+  if (recall) { const c = e.target.closest('.cv:not(.shown)'); if (c) { e.preventDefault(); uncover(c); } }
+});
+document.addEventListener('keydown', e => { if (!recall) return; const c = e.target.closest && e.target.closest('.cv:not(.shown)'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); uncover(c); } });
+
+/* drawer */
+const rail = $('#rail'), scrim = $('#scrim'), mb = $('#menuBtn');
+const drawer = on => { rail.classList.toggle('open', on); scrim.classList.toggle('on', on); mb.setAttribute('aria-expanded', on); };
+mb.addEventListener('click', () => drawer(!rail.classList.contains('open')));
+scrim.addEventListener('click', () => drawer(false));
+rail.addEventListener('click', e => { if (e.target.closest('a') && matchMedia('(max-width:900px)').matches) drawer(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && rail.classList.contains('open')) { drawer(false); mb.focus(); } });
+
+/* where am I */
+const secs = $$('[data-t]').filter(x => x.matches('section'));
+const io = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting) {
+    const t = e.target.dataset.t;
+    if (!S.v[t]) { S.v[t] = 1; save(); paint(); }
+    $$('.plan a').forEach(a => a.setAttribute('aria-current', a.dataset.t === t));
+  }
+}, { rootMargin: '-40% 0px -55% 0px' });
+secs.forEach(s => io.observe(s));
+
+/* worked examples, one step at a time */
+for (const w of $$('.work')) {
+  const steps = $$('ol li', w); let n = 0;
+  steps.forEach(li => li.hidden = true);
+  const sb = $('[data-step]', w), ab = $('[data-all]', w);
+  const show = k => { n = k; steps.forEach((li, i) => li.hidden = i >= n); w.classList.toggle('done', n >= steps.length); sb.textContent = n >= steps.length ? 'Hide steps' : n ? 'Next step' : 'Show first step'; ab.hidden = n >= steps.length; };
+  sb.addEventListener('click', () => { show(n >= steps.length ? 0 : n + 1); if (n) steps[n - 1].setAttribute('tabindex', '-1'), steps[n - 1].focus({ preventScroll: true }); });
+  ab.addEventListener('click', () => show(steps.length));
+  show(0);
+}
+
+/* search */
+const idx = [];
+let k = 0;
+for (const s of secs) {
+  const h = $('h2', s); if (!h) continue;
+  const tag = TOPICS[s.dataset.t] ? `Topic ${s.dataset.t}` : 'Study hall';
+  idx.push({ t: h.textContent, s: tag, id: s.id, b: s.textContent });
+  for (const el of $$('.bite, .work, .trap, .tip, .fix, tbody tr', s)) {
+    const title = $('b, h4, th', el); if (!title) continue;
+    if (!el.id) el.id = 'x' + (++k);
+    idx.push({ t: title.textContent.replace(/^Worked/, '').trim(), s: `${tag} · ${h.textContent}`, id: el.id, b: el.textContent });
+  }
+}
+const qi = $('#q'), res = $('#results');
+qi.addEventListener('input', () => {
+  const q = qi.value.trim().toLowerCase();
+  if (q.length < 2) { res.innerHTML = ''; return; }
+  const hits = idx.map(x => ({ x, s: x.t.toLowerCase().includes(q) ? 2 : x.b.toLowerCase().includes(q) ? 1 : 0 })).filter(o => o.s).sort((a, b) => b.s - a.s).slice(0, 8);
+  res.innerHTML = hits.length ? hits.map(({ x }) => `<li><a href="#${x.id}" data-j="${x.id}">${esc(x.t)}<small>${esc(x.s)}</small></a></li>`).join('') : `<li class="none">Nothing found for "${esc(qi.value.trim())}".</li>`;
+});
+res.addEventListener('click', e => { const a = e.target.closest('[data-j]'); if (!a) return; const t = document.getElementById(a.dataset.j); if (t) setTimeout(() => { t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); }, 350); });
+
+/* question rendering shared by quick checks and the test */
+const isNR = q => !Array.isArray(q[2]);
+function qHTML(q, i) {
+  if (isNR(q)) return `<div class="q" data-i="${i}"><p class="qq" id="qq${i}-${uid}">${esc(q[1])}</p><form class="nr" data-nr><label class="sr" for="nr${i}-${uid}">Your answer</label><input id="nr${i}-${uid}" inputmode="decimal" autocomplete="off" placeholder="e.g. 4.32 or 4.32e3"><span class="u">${esc(q[2].u)}</span><button class="btn sm" type="submit">Check</button></form></div>`;
+  return `<div class="q" data-i="${i}"><p class="qq" id="qq${i}-${uid}">${esc(q[1])}</p><div class="opts" role="group" aria-labelledby="qq${i}-${uid}">${shuffle([0, 1, 2, 3]).map((o, n) => `<button class="opt" type="button" data-o="${o}"><span class="k">${'ABCD'[n]}</span><span>${esc(q[2][o])}</span><span class="mk"></span></button>`).join('')}</div></div>`;
+}
+let uid = 0;
+const parseNum = s => { s = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/[×x*]10\^?/i, 'e').replace(/−/g, '-'); return s === '' ? NaN : Number(s); };
+/* significant digits the student typed: 13 -> 2, 0.0114 -> 3, 1.1e-2 -> 2 */
+const sigFigs = s => { const m = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/−/g, '-').split(/[eE]|[×x*]10/)[0].replace(/^[-+]/, ''); const d = m.replace('.', '').replace(/^0+/, ''); return m.includes('.') ? d.length : d.replace(/0+$/, '').length || 1; };
+/* "to the nearest tenth" and similar: how many decimal places the question asks for, or null */
+const places = q => { const m = /nearest (whole|tenth|hundredth|thousandth)/i.exec(q[1]); return m ? { whole: 0, tenth: 1, hundredth: 2, thousandth: 3 }[m[1].toLowerCase()] : null; };
+const roundTo = (x, d) => Math.round(x * 10 ** d + (x >= 0 ? 1e-9 : -1e-9)) / 10 ** d;
+const ansText = q => { const d = places(q); return (d == null ? fmt(q[2].n, 3) : roundTo(q[2].n, d).toFixed(d).replace('-', '−')) + (q[2].u ? ' ' + q[2].u : ''); };
+function grade(box, q, ans) {
+  let ok;
+  if (isNR(q)) {
+    const x = parseNum(ans), sf = sigFigs(ans), n = q[2].n, d = places(q);
+    ok = isFinite(x) && (d != null
+      ? Math.abs(roundTo(x, d) - roundTo(n, d)) < 10 ** -d / 2
+      : Math.abs(x - n) <= Math.max(Math.abs(n) * 0.01, 1e-9) || (sf >= 2 && Math.abs(Number(n.toPrecision(sf)) - x) <= Math.abs(x) * 1e-9));
+    const f = $('form', box); f.classList.add(ok ? 'ok' : 'no'); $$('input,button', f).forEach(el => el.disabled = true);
+    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : `Not quite. The answer is ${esc(ansText(q))}.`}</b> ${esc(q[3])}</p>`);
+  } else {
+    ok = ans === 0;
+    $$('.opt', box).forEach(b => { b.disabled = true; const o = +b.dataset.o; if (o === 0) { b.classList.add('ok'); $('.mk', b).innerHTML = icon('check'); } else if (o === ans) { b.classList.add('no'); $('.mk', b).innerHTML = icon('x'); } else b.classList.add('dim'); });
+    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(q[3])}</p>`);
+  }
+  return ok;
+}
+function answerFrom(e, box) {
+  const b = e.target.closest('.opt'); if (b && !b.disabled) return +b.dataset.o;
+  return null;
+}
+
+/* quick checks */
+for (const host of $$('.qc')) {
+  const t = host.dataset.t, pool = Q.filter(q => q[0] === t);
+  const draw = () => {
+    uid++;
+    const mc = shuffle(pool.filter(q => !isNR(q))).slice(0, 3), nr = shuffle(pool.filter(isNR)).slice(0, 1);
+    const set = shuffle(mc.concat(nr)); let n = 0, right = 0;
+    host.innerHTML = `<div class="qbox"><div class="qhead"><h3>Quick check</h3><span>${set.length} questions from a pool of ${pool.length}</span></div>${set.map(qHTML).join('')}<div class="qfoot" aria-live="polite">Answer all ${set.length} to see your score.</div></div>`;
+    const done = () => {
+      if (++n < set.length) return;
+      const prev = S.qc[t]; if (!prev || right / set.length >= prev[0] / prev[1]) S.qc[t] = [right, set.length]; save(); paint();
+      $('.qfoot', host).innerHTML = `<span>You got ${right} of ${set.length}.</span><span>${right === set.length ? 'All right. On to the next topic.' : 'Reread the cards above with Recall mode on, then try a new set.'}</span><button class="btn sm" type="button" data-again>Try a new set</button>`;
+    };
+    host.onclick = e => {
+      if (e.target.closest('[data-again]')) { draw(); $('.opt, input', host).focus(); return; }
+      const o = answerFrom(e); if (o == null) return;
+      const box = e.target.closest('.q'); if (grade(box, set[+box.dataset.i], o)) right++; done();
+    };
+    host.onsubmit = e => { e.preventDefault(); const box = e.target.closest('.q'); const inp = $('input', box); if (inp.disabled || !inp.value.trim()) return; if (grade(box, set[+box.dataset.i], inp.value)) right++; done(); };
+  };
+  draw();
+}
+
+/* practice test */
+{
+  const setup = $('#testSetup'), run = $('#testRun'); let len = 20, T = null;
+  $('#bankn').textContent = Q.length;
+  setup.addEventListener('click', e => { const c = e.target.closest('[data-len]'); if (c) { len = +c.dataset.len; $$('[data-len]', setup).forEach(x => x.setAttribute('aria-pressed', x === c)); } });
+  const start = (list, full) => { T = { list, i: 0, ans: [], full }; run.hidden = false; show(); run.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  $('#testGo').addEventListener('click', () => {
+    const nr = shuffle(Q.filter(isNR)), mc = shuffle(Q.filter(q => !isNR(q)));
+    /* about 28% numerical response, but never fewer questions than chosen when a bank has few NR items */
+    const nNR = Math.min(nr.length, Math.round(len * 0.28)), list = nr.slice(0, nNR).concat(mc.slice(0, len - nNR));
+    start(shuffle(list), true);
+  });
+  function show() {
+    uid++;
+    const q = T.list[T.i];
+    run.innerHTML = `<div class="ebar"><span>Question ${T.i + 1} of ${T.list.length}</span><span>Topic ${q[0]} · ${TNAME[q[0]]}</span><span class="sp"></span><span>${isNR(q) ? 'Numerical response' : 'Multiple choice'}</span></div><div class="prog"><span style="width:${T.i / T.list.length * 100}%"></span></div>${qHTML(q, 0).replace('class="q"', 'class="q tq"')}<div class="qfoot" id="tnav"></div>`;
+    const f = $('.opt, input', run); if (f) f.focus({ preventScroll: true });
+  }
+  const after = ok => {
+    T.ans[T.i] = ok;
+    $('#tnav', run).innerHTML = `<button class="btn pri" type="button" data-next>${T.i === T.list.length - 1 ? 'See my results' : 'Next question'} ${icon('arrow')}</button>`;
+    $('[data-next]', run).focus({ preventScroll: true });
+  };
+  run.addEventListener('click', e => {
+    if (e.target.closest('[data-next]')) { if (++T.i < T.list.length) show(); else results(); return; }
+    if (e.target.closest('[data-retry]')) return start(shuffle(T.missed), false);
+    if (e.target.closest('[data-new]')) return $('#testGo').click();
+    const o = answerFrom(e); if (o == null || T.ans[T.i] != null) return;
+    T.pick = o; after(grade($('.q', run), T.list[T.i], o));
+  });
+  run.addEventListener('submit', e => { e.preventDefault(); const inp = $('input', run); if (inp.disabled || !inp.value.trim()) return; T.pick = inp.value; after(grade($('.q', run), T.list[T.i], inp.value)); });
+  function results() {
+    const n = T.list.length, r = T.ans.filter(Boolean).length, pct = Math.round(r / n * 100);
+    if (T.full) S.test = Math.max(S.test || 0, pct); S.tools.test = 1; save(); paint();
+    const by = {}; T.list.forEach((q, i) => { by[q[0]] = by[q[0]] || [0, 0]; by[q[0]][1]++; if (T.ans[i]) by[q[0]][0]++; });
+    const miss = T.list.filter((q, i) => !T.ans[i]); T.missed = miss;
+    run.innerHTML = `<div class="big">${r}<small> / ${n}</small></div><p style="font-weight:700;margin:10px 0 4px">${T.full ? '' : 'Retry of missed questions (doesn\'t change your best score). '}${pct}%. ${pct >= 80 ? 'Strong. Review any misses and you are ready.' : pct >= 60 ? 'Getting there. Revisit the weakest topic below, then retry your misses.' : 'Go back to the topics with the shortest bars, use Recall mode, then try again.'}</p>
+      <div class="bars">${Object.keys(by).sort().map(t => `<div><span>${t} · ${TNAME[t]}</span><span class="tr"><span style="width:${by[t][0] / by[t][1] * 100}%"></span></span><b>${by[t][0]}/${by[t][1]}</b></div>`).join('')}</div>
+      <div class="btns">${miss.length ? '<button class="btn pri" type="button" data-retry>Retry the ones I missed</button>' : ''}<button class="btn" type="button" data-new>New test</button></div>
+      ${miss.length ? `<h3 style="margin:22px 0 10px;font-size:19px">Review (${miss.length})</h3><ol class="miss">${miss.map(q => `<li><p class="mq">${esc(q[1])}</p><p class="rt">${icon('check')} ${isNR(q) ? esc(ansText(q)) : esc(q[2][0])}</p><p>${esc(q[3])}</p></li>`).join('')}</ol>` : ''}`;
+    run.scrollIntoView({ block: 'start' });
+  }
+}
+
+/* flashcards */
+{
+  const host = $('#fc'); let q = shuffle(FC), got = 0, flip = false;
+  function draw() {
+    if (!q.length) { S.tools.cards = 1; save(); paint(); host.innerHTML = `<div class="tip" style="max-width:760px"><b>Deck finished</b>Every card sorted into "Got it".<div class="btns" style="margin-top:10px"><button class="btn pri" type="button" data-re>Shuffle and go again</button></div></div>`; return; }
+    const c = q[0];
+    host.innerHTML = `<div class="card-wrap"><button class="card${flip ? ' flip' : ''}" type="button" aria-label="${flip ? 'Answer: ' + esc(c[1]) : 'Term: ' + esc(c[0]) + '. Press to flip.'}"><span class="face front"><span class="fg"><span>${esc(DECK)}</span><span>${q.length} left</span></span><strong>${esc(c[0])}</strong><span class="hint">Click or press Space to flip</span></span><span class="face back"><span class="fg"><span>${esc(c[0])}</span><span>${q.length} left</span></span><p>${esc(c[1])}</p></span></button></div>
+      <div class="fcbar"><button class="btn" type="button" data-ag>Again</button><button class="btn pri" type="button" data-got>Got it</button><span class="sp"></span><span class="note" style="margin:0">${got} got it · ${q.length} to go</span></div>`;
+  }
+  host.addEventListener('click', e => {
+    if (e.target.closest('[data-re]')) { q = shuffle(FC); got = 0; flip = false; draw(); return; }
+    if (e.target.closest('.card')) { flip = !flip; const c = $('.card', host); c.classList.toggle('flip', flip); c.setAttribute('aria-label', flip ? 'Answer: ' + q[0][1] : 'Term: ' + q[0][0] + '. Press to flip.'); return; }
+    if (e.target.closest('[data-got]')) { q.shift(); got++; flip = false; draw(); const c = $('.card', host); if (c) c.focus(); return; }
+    if (e.target.closest('[data-ag]')) { q.push(q.shift()); flip = false; draw(); $('.card', host).focus(); }
+  });
+  draw();
+}
+
+/* step sorter */
+if (typeof STEPS !== 'undefined' && document.getElementById('ord')) {
+  const host = $('#ord'); let order;
+  const fresh = () => { do order = shuffle(STEPS.map((_, i) => i)); while (order.every((v, i) => v === i)); draw(); };
+  const okAt = (i) => { const v = order[i]; if (v === i) return true; return SWAPS.some(([a, b]) => (i === a && v === b && order[b] === a) || (i === b && v === a && order[a] === b)); };
+  function draw(msg = '', marks = false) {
+    host.innerHTML = `<p class="msg" aria-live="polite">${msg}</p><ol class="olist">${order.map((v, i) => `<li class="orow${marks ? okAt(i) ? ' ok' : ' no' : ''}"><span class="pos">${i + 1}</span><span>${esc(STEPS[v])}</span><span class="mv"><button class="ib" type="button" data-up aria-label="Move earlier: ${esc(STEPS[v])}" ${i ? '' : 'disabled'}>${icon('up')}</button><button class="ib" type="button" data-dn aria-label="Move later: ${esc(STEPS[v])}" ${i < order.length - 1 ? '' : 'disabled'}>${icon('down')}</button></span></li>`).join('')}</ol>
+      <div class="btns"><button class="btn pri" type="button" data-chk>Check my order</button><button class="btn" type="button" data-sol>Show a correct order</button><button class="btn" type="button" data-new>Shuffle</button></div>`;
+  }
+  host.addEventListener('click', e => {
+    const row = e.target.closest('.orow'), i = row ? $$('.orow', host).indexOf(row) : -1;
+    if (e.target.closest('[data-up]') && i > 0) { [order[i - 1], order[i]] = [order[i], order[i - 1]]; draw(); $$('.orow', host)[i - 1].querySelector(i - 1 ? '[data-up]' : '[data-dn]').focus(); return; }
+    if (e.target.closest('[data-dn]') && i < order.length - 1) { [order[i + 1], order[i]] = [order[i], order[i + 1]]; draw(); $$('.orow', host)[i + 1].querySelector(i + 1 < order.length - 1 ? '[data-dn]' : '[data-up]').focus(); return; }
+    if (e.target.closest('[data-chk]')) { const n = order.filter((_, i) => okAt(i)).length; S.tools.order = 1; save(); paint(); draw(n === order.length ? 'That order works.' : `${n} of ${order.length} steps are in a working position. Red ones need to move.`, true); return; }
+    if (e.target.closest('[data-sol]')) { order = STEPS.map((_, i) => i); draw(typeof STEPS_NOTE !== 'undefined' ? STEPS_NOTE : 'One correct order.', true); return; }
+    if (e.target.closest('[data-new]')) fresh();
+  });
+  fresh();
+}
+
+window.IP = { $, $$, esc, icon, shuffle, save, paint, get S() { return S; } };
+paint();
+}
+
+</script>
+<script>
+{
+const { $, $$, esc, icon, shuffle, save, paint } = IP; const S = IP.S;
+
+/* ---------- sorting drill ---------- */
+{
+const box = $('#sortBox'), KEYS = Object.keys(SORT_NAMES);
+let deck, i, right;
+function start() { deck = shuffle(SORT); i = 0; right = 0; show(); }
+function show() {
+  if (i >= deck.length) {
+    S.tools.sort = 1; save(); paint();
+    box.innerHTML = `<div class="tip" style="max-width:760px"><b>${right} of ${deck.length} sorted correctly</b>${right === deck.length ? 'A clean sweep.' : 'Go round again and watch the ones that tripped you up.'}<div class="btns" style="margin-top:10px"><button class="btn pri" type="button" data-re>Shuffle and go again</button></div></div>`;
+    return;
+  }
+  box.innerHTML = `<p class="note" style="margin:0 2px 6px">Statement ${i + 1} of ${deck.length}</p><p class="qq">${esc(deck[i][0])}</p>
+    <div class="opts" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))">${KEYS.map((k, n) => `<button class="opt" type="button" data-k="${k}"><span class="k">${n + 1}</span><span>${SORT_NAMES[k]}</span><span class="mk"></span></button>`).join('')}</div><div class="so-out" aria-live="polite"></div>`;
+}
+box.addEventListener('click', e => {
+  if (e.target.closest('[data-re]')) { start(); $('.opt', box).focus(); return; }
+  if (e.target.closest('[data-more]')) { i++; show(); const f = $('.opt', box) || $('[data-re]', box); f && f.focus(); return; }
+  const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+  const [, ans, why] = deck[i], ok = b.dataset.k === ans; if (ok) right++;
+  $$('.opt', box).forEach(x => { x.disabled = true; if (x.dataset.k === ans) { x.classList.add('ok'); $('.mk', x).innerHTML = icon('check'); } else if (x === b) { x.classList.add('no'); $('.mk', x).innerHTML = icon('x'); } else x.classList.add('dim'); });
+  $('.so-out', box).innerHTML = `<p class="why"><b>${ok ? 'Correct.' : `It's "${SORT_NAMES[ans]}".`}</b> ${esc(why)}</p><div class="qfoot"><span>${right} of ${i + 1} right</span><button class="btn pri sm" type="button" data-more>${i + 1 < deck.length ? 'Next statement' : 'See your score'}</button></div>`;
+  $('[data-more]', box).focus({ preventScroll: true });
+});
+start();
+}
+
+/* ---------- problem gym: GYM = { key: [label, generator] }; a generator returns { q, n, u, why } or { q, opts: [correct, ...wrong], why } ---------- */
+{
+const box = $('#gymBox'); let kind = 'mix', cur, streak = 0, best = 0;
+box.innerHTML = `${segHTML('Problem type', [['mix', 'Mix'], ...Object.entries(GYM).map(([k, v]) => [k, v[0]])], 'mix')}<div class="gy-q" style="margin-top:14px"></div>`;
+const host = $('.gy-q', box);
+function next() {
+  const ks = Object.keys(GYM), k = kind === 'mix' ? ks[Math.floor(Math.random() * ks.length)] : kind;
+  cur = GYM[k][1]();
+  host.innerHTML = `<p class="qq">${esc(cur.q)}</p>` + (cur.opts
+    ? `<div class="opts">${shuffle(cur.opts.map((_, i) => i)).map((o, n) => `<button class="opt" type="button" data-o="${o}"><span class="k">${'ABCD'[n]}</span><span>${esc(cur.opts[o])}</span><span class="mk"></span></button>`).join('')}</div>`
+    : `<form class="nr"><label class="sr" for="gyIn">Your answer</label><input id="gyIn" inputmode="decimal" autocomplete="off" placeholder="e.g. 4.32 or 4.32e3"><span class="u">${esc(cur.u)}</span><button class="btn sm" type="submit">Check</button></form>`) + '<div class="gy-out" aria-live="polite"></div>';
+}
+function finish(ok) {
+  streak = ok ? streak + 1 : 0; best = Math.max(best, streak); S.tools.gym = 1; save(); paint();
+  $('.gy-out', host).innerHTML = `<p class="why"><b>${ok ? 'Correct.' : cur.opts ? 'Not quite.' : `Not quite. The answer is ${esc(fmt(cur.n) + (cur.u ? ' ' + cur.u : ''))}.`}</b> ${esc(cur.why)}</p><div class="qfoot"><span>Streak: ${streak} · best ${best}</span><button class="btn pri sm" type="button" data-more>Next problem</button></div>`;
+  $('[data-more]', host).focus({ preventScroll: true });
+}
+segOn($('.seg', box), k => { kind = k; next(); });
+host.addEventListener('click', e => {
+  if (e.target.closest('[data-more]')) { next(); const f = $('.opt, input', host); f && f.focus({ preventScroll: true }); return; }
+  const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+  $$('.opt', host).forEach(x => { x.disabled = true; if (x.dataset.o === '0') { x.classList.add('ok'); $('.mk', x).innerHTML = icon('check'); } else if (x === b) { x.classList.add('no'); $('.mk', x).innerHTML = icon('x'); } else x.classList.add('dim'); });
+  finish(b.dataset.o === '0');
+});
+host.addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target, inp = $('input', f); if (inp.disabled || !inp.value.trim()) return;
+  const x = Number(inp.value.replace(/[\s,]/g, '').replace(/[×x*]10\^?/i, 'e').replace(/−/g, '-'));
+  const ok = isFinite(x) && Math.abs(x - cur.n) <= Math.abs(cur.n) * 0.015;
+  f.classList.add(ok ? 'ok' : 'no'); $$('input,button', f).forEach(el => el.disabled = true); finish(ok);
+});
+next();
+}
+}
+</script>
+</body>
+</html>
