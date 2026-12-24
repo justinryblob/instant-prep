@@ -6,6 +6,10 @@ Free, interactive study guides for the Alberta curriculum. Studying made quick a
 
 | Course | Unit | Path |
 |---|---|---|
+| Social Studies 10-1 | Globalization and identity (Related Issue 1) | `social-10-1/identity/` |
+| Social Studies 10-1 | Legacies of historical globalization (Related Issue 2) | `social-10-1/legacies/` |
+| Social Studies 10-1 | Globalization and sustainable prosperity (Related Issue 3) | `social-10-1/prosperity/` |
+| Social Studies 10-1 | Citizenship in a globalizing world (Related Issue 4) | `social-10-1/citizenship/` |
 | Physics 30 | Momentum and impulse | `physics-30/momentum/` |
 | Physics 30 | Electric forces and fields | `physics-30/electrostatics/` |
 | Physics 30 | Magnetism, electric motors and generators | `physics-30/magnetism/` |
