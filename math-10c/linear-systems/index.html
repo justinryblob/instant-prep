@@ -717,6 +717,7 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
    Every question is original. ^{…} and _{…} are shown as superscripts and subscripts (see the last script). */
 const Q = [
 /* S1 solving by graphing */
+["S1","How many equations must a point satisfy to be the solution of a system of two equations?",["Both of them","Either one","Only the first","Only the one with the steeper line"],"The solution lies on both lines."],
 ["S1","Which point is the solution of y = x + 1 and y = −x + 5?",["(2, 3)","(3, 2)","(1, 2)","(4, 1)"],"3 = 2 + 1 and 3 = −2 + 5 are both true."],
 ["S1","What does the point where two lines cross tell you?",["The values that make both equations true","The slope of both lines","The y-intercept of both lines","The largest value of each line"],"It is the only point on both lines."],
 ["S1","Is (4, −1) a solution of x + 2y = 2 and 3x − y = 11?",["No, it works only in the first equation","Yes, it works in both","No, it works only in the second equation","No, it works in neither"],"4 − 2 = 2 is true, but 12 + 1 = 13, not 11."],
@@ -726,6 +727,7 @@ const Q = [
 ["S1","A graph shows the cost of two phone plans against time. The lines cross at (6, 180). What does this mean?",["At 6 months both plans have cost $180","At 180 months both plans cost $6","Both plans cost $30 to start","The first plan is always cheaper"],"The crossing point is the same time and the same cost for both."],
 
 /* S2 how many solutions? */
+["S2","A system has infinitely many solutions. Which is true?",["Every point on the shared line is a solution","Every point on the grid is a solution","Only (0, 0) is a solution","The lines are parallel but separate"],"The two equations are the same line, so only points on that line work."],
 ["S2","How many solutions does y = 4x + 1 and y = 4x − 3 have?",["None","One","Two","Infinitely many"],"Same slope, different intercepts: parallel."],
 ["S2","How many solutions does x + 2y = 6 and 3x + 6y = 18 have?",["Infinitely many","None","One","Three"],"The second equation is 3 times the first, so it is the same line."],
 ["S2","Solving a system leads to 0 = −8. What does that mean?",["There is no solution","The solution is −8","The solution is (0, −8)","There are infinitely many solutions"],"0 = −8 is never true, so no point can satisfy both equations."],
@@ -735,6 +737,7 @@ const Q = [
 ["S2","What are coincident lines?",["Two equations for the same line","Lines that cross at 90°","Lines that never meet","Lines that cross at the origin"],"Every point on one is on the other."],
 
 /* S3 substitution */
+["S3","For which system is substitution the quickest?",["y = 4x − 1 and 3x + 2y = 9","3x + 5y = 7 and 4x − 5y = 2","6x + 7y = 1 and 5x + 3y = 8","2x + 3y = 4 and 5x − 3y = 3"],"y is already alone. Two of the others are ready for elimination."],
 ["S3","Solve y = 2x and x + y = 12.",["(4, 8)","(8, 4)","(6, 6)","(4, 12)"],"x + 2x = 12 gives x = 4, then y = 8."],
 ["S3","To solve 4x + y = 9 and 3x − 2y = 4, which first step is easiest?",["Write y = 9 − 4x","Write x = (9 − y)/4","Write x = (4 + 2y)/3","Write y = (3x − 4)/2"],"y has coefficient 1 in the first equation, so there are no fractions."],
 ["S3","After you write y = 9 − 4x, what does 3x − 2y = 4 become?",["3x − 18 + 8x = 4","3x − 18 − 8x = 4","3x − 18 − 4x = 4","3x − 9 + 4x = 4"],"−2(9 − 4x) = −18 + 8x. Multiply both terms, signs included."],
@@ -744,6 +747,7 @@ const Q = [
 ["S3","A student isolates y in the first equation, then substitutes into the first equation again. What happens?",["The variables cancel and they get a true statement like 7 = 7","They get the correct answer more slowly","They find that there is no solution","They get x = 0"],"An equation put into itself is always true. Use the other equation."],
 
 /* S4 elimination */
+["S4","Multiplying both sides of 2x − y = 5 by 3 gives 6x − 3y = 15. What happens to its graph?",["Nothing, it is the same line","It gets 3 times as steep","It moves up by 3","It moves right by 3"],"Every point that worked before still works."],
 ["S4","Add 2x + 3y = 7 and 5x − 3y = 14. What is x?",{n:3,u:""},"7x = 21."],
 ["S4","Solve 2x + 3y = 13 and 2x − y = 1. What is y?",{n:3,u:""},"Subtract: 3y − (−y) = 4y = 12."],
 ["S4","To eliminate x from 3x + 2y = 8 and 4x − 5y = 3, what could you multiply by?",["The first by 4 and the second by 3","The first by 3 and the second by 4","The first by 5 and the second by 2","Both by 7"],"Both x-terms become 12x. Then subtract."],
@@ -754,6 +758,7 @@ const Q = [
 ["S4","x + y = 11 and x − y = 3. What is the product xy?",{n:28,u:""},"2x = 14, so x = 7 and y = 4."],
 
 /* S5 word problems */
+["S5","A taxi charges $5 plus $2 per km and another charges $3 per km. Which system finds when they cost the same?",["C = 2d + 5 and C = 3d","C = 5d + 2 and C = 3d","C = 7d and C = 3d","C = 2d + 5 and C = d + 3"],"The $5 is a fixed fee, and the amounts per km are the slopes."],
 ["S5","Two numbers add to 45, and one is 9 more than the other. What is the larger number?",{n:27,u:""},"x + y = 45 and x − y = 9 give 2x = 54."],
 ["S5","There are 3 times as many cats as dogs. Which equation is right?",["c = 3d","d = 3c","c + 3 = d","3c + d = 0"],"Test it: 2 dogs means 6 cats, and 6 = 3(2)."],
 ["S5","A jar has 30 dimes and quarters worth $4.80. Which system fits?",["d + q = 30 and 0.10d + 0.25q = 4.80","d + q = 4.80 and 0.10d + 0.25q = 30","d + q = 30 and 10d + 25q = 4.80","d + q = 30 and 0.25d + 0.10q = 4.80"],"One equation counts the coins, and the other adds their values in dollars."],
@@ -1204,7 +1209,7 @@ function drill(make) {
 
 /* each maker returns { q: question, a: answer, w: tempting wrong answers, why } */
 drill([
-() => { const x = ri(-5, 7), y = ri(-5, 7); return { q: `x + y = ${neg(x + y)} and x − y = ${neg(x - y)}`, a: `(${neg(x)}, ${neg(y)})`, w: [`(${neg(x === y ? y + 1 : y)}, ${neg(x)})`, `(${neg(x + y)}, ${neg(x - y + (y ? 0 : 1))})`, `(${neg(x + 1)}, ${neg(y - 1)})`, `(${neg(x - 1)}, ${neg(y + 1)})`], why: `Add: 2x = ${neg(2 * x)}, so x = ${neg(x)}.` }; },
+() => { const x = ri(-5, 7), y = ri(-5, 7); return { q: `x + y = ${neg(x + y)} and x − y = ${neg(x - y)}`, a: `(${neg(x)}, ${neg(y)})`, w: [`(${neg(x === y ? y + 1 : y)}, ${neg(x)})`, `(${neg(x + y)}, ${neg(x - y + (y ? 0 : 1))})`, `(${neg(x + 1)}, ${neg(y - 1)})`, `(${neg(x - 1)}, ${neg(y + 1)})`, `(${neg(x + 2)}, ${neg(y - 2)})`], why: `Add: 2x = ${neg(2 * x)}, so x = ${neg(x)}.` }; },
   () => { const k = pick([2, 3, 4]), x = ri(1, 8) * pick([1, 1, -1]); return { q: `y = ${k}x and x + y = ${neg((k + 1) * x)}`, a: `(${neg(x)}, ${neg(k * x)})`, w: [`(${neg(k * x)}, ${neg(x)})`, `(${neg(x)}, ${neg(x)})`, `(${neg(x + 1)}, ${neg(k * x + k)})`, `(${neg((k + 1) * x)}, 0)`], why: `x + ${k}x = ${k + 1}x, so x = ${neg(x)}.` }; },
   () => { const m = pick([-3, -2, 2, 3, 4]), b = ri(-6, 6), t = pick([0, 1, 2]), k = ri(2, 4), m2 = t === 0 ? -m : m, b2 = t === 1 ? b + ri(1, 5) : t === 2 ? b : b + 2, A = ['One', 'None', 'Infinitely many'][t]; return { q: `y = ${neg(m)}x${tail(b)} and ${k}y = ${neg(k * m2)}x${tail(k * b2)}. How many solutions?`, a: A, w: ['One', 'None', 'Infinitely many', 'Two'].filter(z => z !== A), why: `Divide by ${k}: y = ${neg(m2)}x${tail(b2)}. ${['Different slopes, so they cross once.', 'Same slope, different intercepts: parallel.', 'It is the same line.'][t]}` }; },
   () => { const a = ri(2, 6), b = pick([2, 3, 4, 5, 7].filter(z => z !== a)), s = pick([1, -1]); return { q: `The y-terms are ${a}y and ${s < 0 ? '−' : ''}${b}y. How can you eliminate y?`, a: `× ${b} and × ${a}, then ${s < 0 ? 'add' : 'subtract'}`, w: [`× ${b} and × ${a}, then ${s < 0 ? 'subtract' : 'add'}`, `× ${a} and × ${b}, then ${s < 0 ? 'add' : 'subtract'}`, `× ${a} and × ${b}, then ${s < 0 ? 'subtract' : 'add'}`], why: `Both become ${a * b}y in size. ${s < 0 ? 'Opposite signs: add.' : 'Same signs: subtract.'}` }; }
