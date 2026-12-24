@@ -18,6 +18,10 @@ Free, interactive study guides for the Alberta curriculum. Studying made quick a
 | ELA 30-1 | Critical/analytical response | `ela-30-1/critical-analytical-response/` |
 | ELA 30-1 | Reading comprehension | `ela-30-1/reading-comprehension/` |
 | ELA 30-1 | Timed writing practice | `ela-30-1/timed-writing/` |
+| Biology 20 | Energy and matter in the biosphere | `biology-20/biosphere/` |
+| Biology 20 | Ecosystems and population change | `biology-20/ecosystems/` |
+| Biology 20 | Photosynthesis and cellular respiration | `biology-20/photosynthesis-respiration/` |
+| Biology 20 | Human systems | `biology-20/human-systems/` |
 | Physics 30 | Momentum and impulse | `physics-30/momentum/` |
 | Physics 30 | Electric forces and fields | `physics-30/electrostatics/` |
 | Physics 30 | Magnetism, electric motors and generators | `physics-30/magnetism/` |
