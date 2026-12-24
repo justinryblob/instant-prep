@@ -10,10 +10,10 @@ Free, interactive study guides for the Alberta curriculum. Studying made quick a
 | ELA 10-1 | Personal response to texts | `ela-10-1/personal-response/` |
 | ELA 10-1 | Critical/analytical response | `ela-10-1/critical-analytical-response/` |
 | ELA 10-1 | Visuals and poetry | `ela-10-1/visuals-and-poetry/` |
-| Chemistry 20 | Chemical bonding | `chemistry-20/chemical-bonding/` |
-| Chemistry 20 | Gases | `chemistry-20/gases/` |
-| Chemistry 20 | Solutions, acids and bases | `chemistry-20/solutions-acids-bases/` |
-| Chemistry 20 | Stoichiometry | `chemistry-20/stoichiometry/` |
+| Physics 20 | Kinematics | `physics-20/kinematics/` |
+| Physics 20 | Dynamics | `physics-20/dynamics/` |
+| Physics 20 | Circular motion, work and energy | `physics-20/circular-motion-work-energy/` |
+| Physics 20 | Oscillations and mechanical waves | `physics-20/oscillations-waves/` |
 | Physics 30 | Momentum and impulse | `physics-30/momentum/` |
 | Physics 30 | Electric forces and fields | `physics-30/electrostatics/` |
 | Physics 30 | Magnetism, electric motors and generators | `physics-30/magnetism/` |
