@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nervous and Endocrine Systems · Instant Prep</title>
+<meta name="description" content="Biology 30 Unit A study guide: action potentials, synapses, reflexes, the brain, the eye and ear, hormones, feedback, blood sugar and stress, with live models and practice questions.">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Instant Prep">
+<meta property="og:title" content="Nervous and Endocrine Systems · Instant Prep">
+<meta property="og:description" content="Biology 30 Unit A study guide: action potentials, synapses, reflexes, the brain, the eye and ear, hormones, feedback, blood sugar and stress, with live models and practice questions.">
+<meta property="og:url" content="https://justinryblob.github.io/instant-prep/biology-30/nervous-endocrine/">
+<meta property="og:image" content="https://justinryblob.github.io/instant-prep/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..600&display=swap">
+<style>
+/*
+VOICE: a friendly older student who is good at biology: short sentences, exact words, warns you before the trap.
+IDEA: the Instant Prep cup on a biology lab bench: the tan-and-red sleeve frames the unit, each topic is a bite with a working experiment beside it.
+PICTURE: one live model in the hero, then a diagram or model per topic; colours keep one meaning inside a guide.
+COLOUR and TYPE: logo palette (ink, sleeve tan, sleeve red, broth, cup grey) plus fixed vector colours; Bungee for loud lines, Atkinson Hyperlegible Next for reading.
+LAYOUT: sticky floor-plan rail of topics with progress dots, topics as notes beside a sticky demo, study hall at the end.
+*/
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#161514);
+  --bg2:light-dark(#f4f4f2,#201f1d);
+  --panel:light-dark(#ffffff,#2a2826);
+  --ink:light-dark(#1d1712,#f2f1ee);
+  --ink2:light-dark(#5f5b57,#a9a59f);
+  --rule:light-dark(#e4e2de,#3a3835);
+  --tan:#f4b266; --red:light-dark(#b23a26,#c2452f); --red-d:light-dark(#b23a26,#f08a74); --broth:#ce7249; --cup:#d8d8d8;
+  --tan-soft:light-dark(#fbefdd,#2a2418);
+  --sheet:light-dark(#d4d2cd,#3b3b3b); --sheet2:light-dark(#c6c4be,#474747);
+  /* diagram colours, fixed meaning inside a guide (see the legend) */
+  --v:light-dark(#1f5fa8,#7db4f2);
+  --p:light-dark(#b9501a,#f29a62);
+  --F:light-dark(#7a3fb0,#c49af0);
+  --E:light-dark(#8a6a00,#e6c24e);
+  --pos:light-dark(#c62f3b,#ff6b74);
+  --neg:light-dark(#1d5fd8,#72a3ff);
+  --B:light-dark(#0f766e,#5ad1c4);
+  --fld:light-dark(#4b5563,#aab3c0);
+  --ok:light-dark(#2f6b4a,#6fc293); --ok-bg:light-dark(#f1f7f2,#17291f);
+  --bad:light-dark(#b23a26,#f08a74); --bad-bg:light-dark(#fbf0ee,#2e1a17);
+  --loud:"Bungee","Arial Black",Impact,sans-serif;
+  --sans:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,"Segoe UI",Arial,sans-serif;
+  --math:"Cambria Math","STIX Two Math","Times New Roman",serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+::selection{background:var(--tan);color:#111}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--broth);outline-offset:2px}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+p{margin:0 0 12px}
+sub,sup{line-height:0}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:60;background:#111;color:#fff;padding:10px 14px}
+.skip:focus{top:12px}
+.eq{font-family:var(--math);font-style:italic;font-size:1.08em;white-space:nowrap}
+.eqb{display:block;font-family:var(--math);font-size:22px;text-align:center;padding:12px 10px;margin:12px 0;background:var(--bg2);border-radius:12px;overflow-x:auto;white-space:nowrap}
+.cv-v{color:var(--v);font-weight:700}.pos{color:var(--pos);font-weight:800}.neg{color:var(--neg);font-weight:800}.cv-p{color:var(--p);font-weight:700}.cv-F{color:var(--F);font-weight:700}.cv-E{color:var(--E);font-weight:700}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top-in{display:flex;align-items:center;gap:14px;height:62px;padding:0 18px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;flex:none}
+.brand img{width:36px;height:auto}
+.brand span{font:18px/1 var(--loud)}
+.crumb{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink2);white-space:nowrap;overflow:hidden}
+.crumb b{color:var(--ink)}
+.top .sp{flex:1}
+.menu-btn{display:none}
+.rc{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:6px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--panel);font-weight:700;font-size:15px;cursor:pointer}
+.rc .sw{width:34px;height:20px;border-radius:10px;border:2px solid currentColor;position:relative}
+.rc .sw::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:currentColor;transition:transform .25s var(--ease)}
+.rc[aria-pressed=true]{background:var(--tan);color:#111;border-color:#111}
+.rc[aria-pressed=true] .sw::after{transform:translateX(14px)}
+
+/* frame */
+.site{display:grid;grid-template-columns:280px minmax(0,1fr)}
+.rail{position:sticky;top:62px;height:calc(100vh - 62px);overflow:auto;border-right:1px solid var(--rule);background:var(--bg2);padding:18px 14px 30px;z-index:20}
+.rail h2{font:15px/1.2 var(--loud);margin:0 6px 10px}
+.search{position:relative;margin-bottom:16px}
+.search input{width:100%;height:44px;padding:0 12px 0 38px;border:2px solid var(--rule);border-radius:10px;background:var(--panel);font-size:16px}
+.search input:focus{border-color:var(--ink)}
+.search svg{position:absolute;left:11px;top:12px;color:var(--ink2)}
+.results{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
+.results a{display:block;padding:7px 10px;border-radius:8px;text-decoration:none;font-size:14.5px;line-height:1.3;background:var(--panel)}
+.results a:hover,.results a:focus-visible{background:var(--tan);color:#111}
+.results small{display:block;color:var(--ink2);font-size:12.5px}
+.results .none{font-size:14px;color:var(--ink2);padding:4px}
+.plan{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.plan a{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 8px;border-radius:10px;text-decoration:none;font-size:15px;line-height:1.25}
+.plan a:hover{background:var(--panel)}
+.plan a[aria-current=true]{background:var(--panel);box-shadow:inset 0 0 0 2px var(--ink)}
+.plan .n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font:13px/1 var(--loud)}
+.plan .hall .n{background:var(--tan);color:#111}
+.plan .st{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink2)}
+.dot.v{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 30%,transparent)}
+.dot.d{border-color:var(--ink);background:var(--ink)}
+.dot.p{border-color:var(--ok);background:var(--ok)}
+.plan-sep{margin:14px 8px 6px;font-size:13px;font-weight:700;color:var(--ink2)}
+.legend{margin:20px 6px 0;padding-top:14px;border-top:1px solid var(--rule);display:grid;gap:6px;font-size:13.5px}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend b{width:24px;height:4px;border-radius:2px;display:inline-block}
+.scrim{display:none}
+
+/* hero sleeve */
+.sleeve{background:var(--tan);color:#111;border-block:18px solid var(--red)}
+.sleeve-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,3vw,40px);align-items:center;padding:clamp(26px,3vw,40px) clamp(18px,3.4vw,48px)}
+.course{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:#111;color:#fff;font-weight:700;font-size:14px}
+.sleeve h1{font:clamp(34px,4.4vw,58px)/1.02 var(--loud);margin:14px 0 12px}
+.sleeve .lede{font-size:17.5px;max-width:52ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.chips>span{padding:6px 12px;border-radius:10px;background:rgb(255 255 255/.55);font-size:14.5px;font-weight:600}
+.chips .eq{font-size:16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:10px 18px;border:2px solid var(--ink);border-radius:12px;background:var(--panel);color:var(--ink);font-weight:750;font-size:15.5px;text-decoration:none;cursor:pointer;transition:transform .15s var(--ease),background .15s}
+.btn:hover{background:var(--bg2)}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:#111;color:#fff;border-color:#111}
+.btn.pri:hover{background:#2b2b2b}
+.sleeve .btn{border-color:#111;color:#111;background:rgb(255 255 255/.4)}
+.sleeve .btn.pri{background:#111;color:#fff}
+.btn.sm{min-height:40px;padding:7px 13px;font-size:14.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero-lab{background:var(--panel);color:var(--ink);border:2px solid #111;border-radius:18px;padding:12px}
+
+/* topics */
+.topic{padding:clamp(34px,4.5vw,64px) clamp(18px,3.4vw,48px);border-bottom:1px solid var(--rule)}
+.topic:nth-of-type(even){background:var(--bg2)}
+.topic:nth-of-type(even) .demo,.topic:nth-of-type(even) .work,.topic:nth-of-type(even) .qbox{background:var(--panel)}
+.thead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:12px}
+.thead .n{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;font:19px/1 var(--loud);flex:none}
+.thead h2{font:clamp(26px,3vw,38px)/1.05 var(--loud)}
+.meter{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--ink2);margin-left:auto}
+.meter i{width:10px;height:16px;border-radius:3px;background:var(--rule)}
+.meter i.on{background:var(--ink)}
+.meter.hot i.on{background:var(--red)}
+.out{font-size:14px;color:var(--ink2);margin:0 0 6px}
+.intro{font-size:18.5px;max-width:68ch;margin-bottom:22px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(22px,3vw,44px);align-items:start}
+@media(min-width:1000px){.cols>.stick{position:sticky;top:80px}}
+.notes h3{font-size:21px;font-weight:800;margin:24px 0 8px}
+.notes h3:first-child{margin-top:0}
+.notes ul,.notes ol{padding-left:1.25em;margin:0 0 14px}
+.notes li{margin-bottom:6px}
+.notes li::marker{color:var(--red)}
+
+/* bites: key fact cards, coverable */
+.bites{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin:8px 0 18px}
+.bite{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:13px 15px}
+.bite>b{display:block;font-weight:800;font-size:16.5px;margin-bottom:3px}
+.bite p{margin:0;font-size:15.5px;line-height:1.5}
+.trap,.tip,.fix{border-radius:14px;padding:13px 16px;margin:14px 0;font-size:16px}
+.trap{background:var(--tan-soft);border:2px solid var(--tan)}
+.tip{background:var(--panel);border:2px solid var(--rule)}
+.fix{background:light-dark(#e8f0f8,#17222c);border:2px solid light-dark(#9db8d2,#34506a)}
+.trap>b:first-child,.tip>b:first-child,.fix>b:first-child{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:4px}
+.trap>b:first-child svg{color:var(--red-d)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;background:var(--panel);border-radius:12px;overflow:hidden}
+th,td{padding:9px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+thead th{background:var(--bg2);font-weight:800;font-size:14.5px}
+tbody tr:last-child>*{border-bottom:0}
+.tw{overflow-x:auto;margin:10px 0 16px;border:2px solid var(--rule);border-radius:14px}
+
+/* demos */
+.demo{background:var(--bg2);border:2px solid var(--rule);border-radius:18px;padding:12px}
+.demo h3{font-size:18px;font-weight:800;margin:2px 4px 10px}
+.fig{position:relative;border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--rule)}
+.fig canvas{display:block;width:100%;height:100%;touch-action:none}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:10px}
+.rg{display:grid;grid-template-columns:7.6em minmax(0,1fr) 6.6em;align-items:center;gap:8px;width:100%;font-size:14.5px}
+.rg output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--broth);height:28px;margin:0}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;border-right:1px solid var(--rule);background:transparent;min-height:40px;padding:6px 12px;font-size:14.5px;font-weight:650;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:#111;color:#fff}
+:root[data-theme=dark] .seg button[aria-pressed=true]{background:var(--tan);color:#111}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .seg button[aria-pressed=true]{background:var(--tan);color:#111}}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;margin-top:10px}
+.readout div{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:7px 10px;font-size:13px;color:var(--ink2);line-height:1.35}
+.readout b{display:block;font-size:16.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+.note{font-size:14.5px;color:var(--ink2);margin:10px 4px 2px}
+.warn{color:var(--bad);font-weight:700}
+
+/* worked examples */
+.work{background:var(--bg2);border:2px solid var(--ink);border-radius:16px;padding:16px 18px 18px;margin:18px 0}
+.work h4{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;margin-bottom:6px}
+.work h4 span{font:12.5px/1 var(--loud);background:var(--tan);color:#111;padding:6px 9px;border-radius:8px}
+.work .prob{font-size:16.5px;margin-bottom:10px}
+.work ol{margin:0 0 10px;padding-left:1.35em}
+.work li{margin-bottom:6px;font-size:16px}
+.work li[hidden]{display:none}
+.work li::marker{font-weight:800}
+.work .ans{display:none;background:var(--panel);border:2px solid var(--ok);border-radius:10px;padding:9px 12px;font-weight:750}
+.work.done .ans{display:block}
+.work .wb{display:flex;gap:8px;flex-wrap:wrap}
+
+/* recall */
+.recall .cv:not(.shown){color:transparent;background:var(--sheet);border-radius:6px;cursor:pointer;user-select:none;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.recall .cv:not(.shown) *{color:transparent!important;border-color:transparent!important}
+.recall .cv:not(.shown):hover{background:var(--sheet2)}
+.cv.shown{animation:unc .5s var(--ease)}
+@keyframes unc{from{background:color-mix(in srgb,var(--tan) 70%,transparent)}to{background:transparent}}
+
+/* quick check + test */
+.qbox{background:var(--bg2);border:2px solid var(--ink);border-radius:18px;padding:18px 20px 20px;margin-top:22px;max-width:860px}
+.qhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px}
+.qhead h3{font:20px/1.2 var(--loud)}
+.qhead span{font-size:14px;color:var(--ink2)}
+.q{padding-top:14px;margin-top:14px;border-top:1px solid var(--rule)}
+.qhead+.q{border-top:0;margin-top:4px}
+.qq{font-weight:750;font-size:17px;line-height:1.45;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:30px minmax(0,1fr) 22px;align-items:center;gap:10px;width:100%;min-height:48px;padding:9px 12px;border:2px solid var(--rule);border-radius:12px;background:var(--panel);text-align:left;font-size:16px;line-height:1.4;cursor:pointer;transition:border-color .15s,background .15s}
+.opt .k{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--bg2);font-weight:800;font-size:13.5px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.ok .k{background:var(--ok);color:var(--panel)}
+.opt.no{border-color:var(--bad);background:var(--bad-bg)}
+.opt.no .k{background:var(--bad);color:var(--panel)}
+.opt.dim{opacity:.55}
+.opt .mk svg{width:20px;height:20px}
+.opt.ok .mk{color:var(--ok)}.opt.no .mk{color:var(--bad)}
+.nr{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nr input{width:11em;height:48px;padding:0 12px;border:2px solid var(--rule);border-radius:12px;background:var(--panel);font-size:17px;font-variant-numeric:tabular-nums}
+.nr input:focus{border-color:var(--ink)}
+.nr .u{font-weight:700}
+.nr.ok input{border-color:var(--ok);background:var(--ok-bg)}
+.nr.no input{border-color:var(--bad);background:var(--bad-bg)}
+.why{margin:12px 0 0;padding:11px 14px;border-radius:10px;background:var(--panel);border:1px solid var(--rule);font-size:15.5px}
+.qfoot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);font-weight:700}
+
+/* study hall */
+.hall-band{background:var(--tan);color:#111;border-top:18px solid var(--red);padding:clamp(30px,4vw,52px) clamp(18px,3.4vw,48px)}
+.hall-band h2{font:clamp(30px,3.6vw,46px)/1.04 var(--loud)}
+.hall-band p{max-width:62ch;font-size:18px;margin:10px 0 0}
+.tool{padding:clamp(30px,4vw,52px) clamp(18px,3.4vw,48px);border-bottom:1px solid var(--rule)}
+.tool:nth-of-type(even){background:var(--bg2)}
+.tool>h2{font:clamp(24px,2.6vw,32px)/1.1 var(--loud);margin-bottom:8px}
+.tool>p{max-width:68ch;color:var(--ink2)}
+.setup{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0}
+.run{max-width:860px;background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:20px 22px 22px}
+.ebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-weight:650;font-size:14.5px;color:var(--ink2);margin-bottom:8px}
+.ebar .sp{flex:1}
+.prog{height:8px;border-radius:4px;background:var(--bg2);margin-bottom:18px;overflow:hidden}
+.prog span{display:block;height:100%;background:var(--red);transition:width .4s var(--ease)}
+.big{font:clamp(44px,6vw,72px)/1 var(--loud);font-variant-numeric:tabular-nums}
+.big small{font-size:.45em;color:var(--ink2)}
+.bars{display:grid;gap:8px;margin:12px 0 20px}
+.bars div{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 54px;gap:12px;align-items:center;font-size:14.5px}
+.bars .tr{height:14px;border-radius:7px;background:var(--bg2);overflow:hidden;border:1px solid var(--rule)}
+.bars .tr span{display:block;height:100%;background:var(--red)}
+.bars b{text-align:right;font-variant-numeric:tabular-nums}
+.miss{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.miss li{background:var(--bg2);border-radius:12px;padding:12px 14px}
+.miss p{margin:0 0 5px;font-size:15.5px}
+.miss .mq{font-weight:750}
+.miss .yo{color:var(--bad);font-weight:700}.miss .rt{color:var(--ok);font-weight:700}
+.chipset{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:6px 13px;border:2px solid var(--rule);border-radius:999px;background:var(--panel);font-weight:650;font-size:14.5px;cursor:pointer}
+.chip[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:var(--tan);color:#111;border-color:var(--tan)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true]{background:var(--tan);color:#111;border-color:var(--tan)}}
+/* flashcards */
+.card-wrap{perspective:1400px;max-width:760px;margin-top:14px}
+.card{position:relative;display:block;width:100%;height:280px;border:0;padding:0;background:none;cursor:pointer;color:var(--ink);transform-style:preserve-3d;transition:transform .55s var(--ease)}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:26px 30px;border-radius:18px;border:2px solid var(--ink);background:var(--panel);text-align:left}
+.face .fg{position:absolute;top:14px;left:30px;right:30px;display:flex;justify-content:space-between;font-size:13.5px;color:var(--ink2)}
+.face strong{font:clamp(26px,3.4vw,40px)/1.08 var(--loud)}
+.face.back{transform:rotateY(180deg);background:var(--tan-soft)}
+.face.back p{margin:0;font-size:clamp(18px,1.9vw,22px);line-height:1.5}
+.face .hint{position:absolute;bottom:14px;left:30px;font-size:13px;color:var(--ink2)}
+.fcbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;max-width:760px}
+.fcbar .sp{flex:1}
+/* classifier */
+.cls{max-width:860px;background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:18px 20px 20px}
+.cls table{margin:6px 0 12px}
+.cls td,.cls th{font-variant-numeric:tabular-nums}
+/* order steps */
+.olist{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:6px;max-width:860px}
+.orow{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:52px;padding:6px 8px 6px 10px;background:var(--panel);border:2px solid var(--rule);border-radius:12px;font-size:15.5px;line-height:1.35}
+.orow .pos{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--bg2);font-weight:800;font-size:13.5px}
+.orow.ok{border-color:var(--ok);background:var(--ok-bg)}
+.orow.no{border-color:var(--bad);background:var(--bad-bg)}
+.mv{display:flex;gap:4px}
+.ib{display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--rule);border-radius:10px;background:var(--bg2);cursor:pointer}
+.ib:hover{border-color:var(--ink)}
+.ib:disabled{opacity:.35;cursor:default}
+.msg{font-weight:700;min-height:26px;margin:6px 0}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;max-width:1000px}
+.sheet div{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:12px 14px}
+.sheet .eq{font-size:21px}
+.sheet small{display:block;color:var(--ink2);font-size:14px;margin-top:4px}
+.refs{max-width:860px;font-size:15px}
+.refs li{margin-bottom:4px}
+footer{background:#111;color:#d8d8d8;padding:30px clamp(18px,3.4vw,48px) 40px;font-size:14.5px}
+footer p{margin:0 0 6px;max-width:80ch}
+.flash{animation:fl 1.6s var(--ease)}
+@keyframes fl{0%,30%{box-shadow:0 0 0 4px var(--broth)}100%{box-shadow:0 0 0 12px transparent}}
+
+@media (max-width:1100px){
+  .sleeve-in{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:1000px){
+  .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:900px){
+  .site{grid-template-columns:minmax(0,1fr)}
+  .menu-btn{display:grid}
+  .crumb{display:none}
+  .rail{position:fixed;top:0;left:0;bottom:0;height:100vh;width:min(320px,86vw);transform:translateX(-102%);transition:transform .35s var(--ease);box-shadow:0 0 40px rgb(0 0 0/.3);z-index:50}
+  .rail.open{transform:none}
+  .scrim{display:block;position:fixed;inset:0;background:rgb(0 0 0/.4);z-index:45;opacity:0;pointer-events:none;transition:opacity .3s}
+  .scrim.on{opacity:1;pointer-events:auto}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .top-in{padding:0 10px;gap:8px}
+  .brand span{display:none}
+  .rc{padding:6px 9px}
+  .rc .lbl{display:none}
+  .rg{grid-template-columns:6.2em minmax(0,1fr) 5.6em;font-size:13.5px}
+  .meter{margin-left:0;width:100%}
+  .bars div{grid-template-columns:minmax(0,1fr) 54px}
+  .bars .tr{grid-column:1/-1;grid-row:2}
+  .card{height:320px}
+  .face{padding:24px 20px}
+  .face .fg,.face .hint{left:20px;right:20px}
+  .eqb{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .card.flip{transform:none}.card .back{transform:none;opacity:0}.card.flip .back{opacity:1}.card.flip .front{opacity:0}
+}
+
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:14.5px;font-weight:600}
+.chk input{width:20px;height:20px;accent-color:var(--broth)}
+.demo-in .fig{margin-bottom:0}
+.hero-lab .fig{border:0}
+.step-cap{font-weight:700;margin:10px 4px 0;min-height:48px}
+/* ---------- Cup & Ink (December 2026 redesign) ----------
+   Calm grounds, ink text; chili for the main action and wrong answers, scallion for correct,
+   noodle gold for highlights. The tan-and-red sleeve no longer sits behind reading;
+   diagram vector colours above are unchanged. */
+:root{--rule2:light-dark(#d3d0cb,#4a4743);--action:light-dark(#b23a26,#c2452f);--shadow:light-dark(#1d1712,#000000)}
+::selection{color:#1d1712}
+.skip{background:var(--ink);color:var(--bg)}
+.sleeve{background:var(--bg2);color:var(--ink);border-block:0;border-bottom:1px solid var(--rule)}
+.course{background:var(--ink);color:var(--bg);border-radius:6px}
+.btn{border-width:1.5px;border-radius:8px}
+.sleeve .btn{border-color:var(--ink);color:var(--ink);background:var(--panel)}
+.btn.pri,.sleeve .btn.pri{background:var(--action);color:#fff;border-color:var(--shadow);box-shadow:3px 3px 0 var(--shadow);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+.btn.pri:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow)}
+.btn.pri:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.hero-lab{border:1.5px solid var(--rule2);border-radius:12px}
+.hall-band{background:var(--bg2);color:var(--ink);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.chips>span{background:var(--panel);border:1px solid var(--rule);border-radius:6px}
+.rc[aria-pressed=true]{color:#1d1712;border-color:#1d1712}
+.qbox,.run,.cls,.work{border:1.5px solid var(--rule2);border-radius:12px}
+.demo,.face{border-radius:12px}
+.bite,.trap,.tip,.fix,.tw,.case,.sheet div{border-radius:10px}
+.opt,.orow,.seg,.chip{border-radius:8px}
+.succ-p{background:var(--ink);color:var(--bg)}
+footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
+.cols>.stick.tall{position:static}
+/* ---------- biology diagrams ---------- */
+.dg{background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:6px}
+.dg svg{display:block;width:100%;height:auto;max-height:470px;font-family:var(--sans)}
+.dg text{fill:var(--ink);font-weight:700}
+.dg [data-p]{cursor:pointer;transition:opacity .2s}
+.dg.sel [data-p]:not(.on):not(:has(.on)){opacity:.5}
+.ctrl[hidden]{display:none}
+.dg [data-p]:focus-visible{outline:3px solid var(--broth)}
+.ex-out{min-height:92px;margin:10px 4px 0;font-size:15.5px;line-height:1.5}
+.ex-out b{display:block;font-size:17px}
+.parts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.parts .chip{min-height:36px;padding:4px 11px;font-size:14px}
+.st-bar{display:flex;align-items:center;gap:10px;margin-top:10px}
+.st-bar .sp{flex:1}
+.st-cap{min-height:104px;margin:10px 4px 0;font-size:15.5px;line-height:1.5}
+.st-cap b{display:block;font-size:17px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 10 6 6 6-6"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5 2.8 19.5h18.4Z"/><path d="M12 10v4.2M12 17.2v.1"/></symbol>
+
+</svg>
+<header class="top">
+  <div class="top-in">
+    <button class="ib menu-btn" id="menuBtn" type="button" aria-controls="rail" aria-expanded="false" aria-label="Open the topic list"><svg class="i"><use href="#i-menu"/></svg></button>
+    <a class="brand" href="../../"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABTCAYAAAAIhYADAAAfeElEQVR42u2ceZQfV3XnP/e9qt/ae0vdaknWvlmShRdsy8iglklsNhtDkFgMmUACTFiHJZlkSCKZ5JwhyWGSEA8BEkJOZiCJPOAT8IJDghrkDZDBmyyptbWWVkvqVq+/pX6/qvfu/FHdUsuWDJkBq2GmzqnTp3+1vKpv3Xfv933vfU/4/xu6davp6cZ00w3dm5wIOv34yUe/0inV+Mp64jY0FXKvHStHX1xwy7s+qzt2BPL/KmBsWyM9Pbtl06Y7k+ceP73rq106UX5JkvgbwG/wTl/a3FhoLuSy1OOEM+PlGy67+Z2P6fbt9hceQAVh61bp6cYAXAiw/p3bF9i4fpVz8Y3e6wbQqzvamrOZbIZqJWJodHzMGPmewXw3Urdz8VjTw2zZ4gX0Fw5AVQS2Sk8PpntwjcqWLe6555zc+eUlkvirXeJv9Opf5r27srOtJcxkQyqViOGxiTEx8n0j9ruCPpTPZZ5sefkdIxdqT37+AVMBpKdn2wUBU1XT/+3/uTzAXxN7fyNe1yt+XWdbi81kJgEbnxgXkV0g3w0CeShfbH6i+fo3nnlet+/G8Jw25OcVMHq2Pe9lAHTXrvDkxLMr8f5a5/wGVV0PrOlsayYMAyrVGsPjpQlBfihWdgYS7PSJPtF1y6+evhhgbN7sRUQBUVWmPtjPBYCqKnfffbfZPHu33D24Rrc8B7DDO3bkQhm43CT167z6Dap6rUFWzW5tIgwDytWIkfHyhAg/MmIeQuQhaws/6ty05eT0+2zdutVsmwJs9+40Cq9ZIz2zd0s3wEXcgcxIC7v7bsPs3UI3XuROP/34wBMPFnX09GpJ3PWJ9xtQvdZas3RWcyNhYKlENc6MlcqCPCHWPmwD2WmNebxj4zsGntvO41/4QsA1cM3ECgXooYfuC7Q5fTv+va+1h6XSfIcu9Z6lMqMA68HLnec/vD52f9Pp2tBa53S9Or/Be39NGNiFbU0NBJOAjYyXK8CTgTEPe+HhrA12zdr0juPn3Wf7dktDQwD7ebwj57/xjRPuzjsvDJTqjmDo4YGOWi1ZFBi/JKnr5Yiu9OpXqbK4IZ8ttM1u5+jRgafk0lrYNjfpW85uo498s61aG1yH9+sT5zeg/qpMGMxrbSxiraEa1RkZL1VF5GmMPGKQhzDhrrmvfPuR6ffZtevzYdPpyPTnh92FqEvqL79eOFWdmKN1t8g5twJhlXq/EtXlCgtam4phMZ9DjCGJE0bGS0T1eEiM9OYymT212H/xRQNwx46tQfcFABt4+O87JOYlSeJuQHmZen9lLhN2NjcUsMZQqdUZHS9FIvI0wmPWmp3iM4933fz2Q5MO/cduIzvuaYl8dZ7TZAmaLAe53Dm/AnSpwLy25kaKuSwYIa7HjE6UqdbqZ0TkAMheI2Y3xuyRwB8IKB7v3LSldMl84OnvfLXLucrV6vzLFL/eeb+ukM3MaizmsUao1uqMjJfrIrLbGPmetcFDicqueTe9fb+I+Bey7FOP/UOHj+LLvJNl3scrRGUV6DKvujgM7KzWxiK5bAaAej1mtFQhqsXDxshBFdlnRXaD2SNZsz+T4fis9e8YvxjX7OnZaru78fIz764iHPvmX7eKMX9ojVztEr+ykM+2NuRzGGOo1WOGx0vOGLMH+J4RuzOARzt++T/0XvCej2zPn6y5TvW1Baq6XL2sUHUrQZeosjCXzTQ1FfNkMyEo1Ooxo6UytXoybIwcFJF9CntCY/YQBAeyWjzWuukNoxcl5XdvN8yeLQwOKpt3K2zT6b3oZ26Bun27lS1b3OEHv/zRWY3hpwXP8NiEGmOexZhHBd2Ry+R3tm9867Hp153asb3B2doCYr9IVZejfrn3ukJVFynMb8hn8w35PJnQokBUixkvVagnyRlBDiP0WmueRdlrstn9OWk61vLy141c5DFFt08C1T2o8HygLrb9zC1QRLR+/0fWhxl3W8k13BzZeX+euMZ/mSKuqir9//r3y0VktWqyFlihqkvVs0DxXU2Fgi3ks4TWoqrU4pixUpV6nAyL6BExZp+IedaI7LE2OJDNZo62vGzL8At9UGbPlinK8pMC9aIDmI4YhNq9H1qmVv+bzeT+ZDRuLvvGtfPj6shq581VVtxq9b7LGtPeUMiRy2YIjMGrUo9jxstV4iQZFWP6FPaLyh6xsscY2a8SHpm36Y6hFwuoFx/A7ZutbLnb1b75obc557sKr73r0ye/9Wc3dLYWHlFpQ6r7GU06CDKNlCoV4sSNInJUVQ9asXuMlT0CvULmyJxfetupnwyobR74mQB1sS34md159+r0JdQ8adBXA7RGe97ihnPH+v1V+7s4tTD0w+FQcvUncpYDWdvU19G9+dTFXj4Farf0wHlAnT+8uvNFHwj8TCxw+/bNdjPAlru9gFbu/cDWsCFTlGr9t+qxfVnhtr94tHL/RzYaV7k7d+vnO86/drvdPAnU4OAa3XxuID8jN/mpa3HbtsrUcEx3fT6MB/esN9b/nm3K3lwZrL2xeOtn7tHtm20537nW4B/J55oW8Ev/dQRgEqgZC9bPFEBVZCqXUH/gP71cjP9NVd9tRBq81weTGNWg8NHCsdFT8t4vxNF97/+iqq7Lv+6z16puNS80gJ/Jm/kpanTot/5zc+1fP/wNCdyD6l2DevPRKJNdkXn1XZvV6j+JVt8h7/1CXL3vg7+RzQbvcsa+R3/ORV356SVpoHbf4MMmG+Rdxb8h//q7Dk8/p3zv+//YmvAHKslorhB+q1J2byy+5jP3/Dxb3/+1Baqq6I6twbZt2yg/MPIqhJceG5m7Mf/6uw73f/3zBYDRnb/TWrnvA583IkbD3A9Da75VLvMbxdd85p7DO76Ug23nVOZfRAucfDnT09Mj3d3d9PT0MDg4+LzoWPvGb/6hU72xcNvnNk39VvrqHV2ZXMNdjuy9+dd+5kvV+97/VetrUebWv7njwtF7u509e7YAF2zj5wZAVZWenh7b3d3tf4wCkjl16OnWcnZOc8ezf/kJ66OXHln2gc8EvjwfsW2zj/zjTWOzNsyaaLi817pqx2V9f7Og1Ljy+yOdr9wVunKfSnA4CIKjzrkTS5cuHbpQW1u3bjXd3d1mcHDweXL+jANQVU3KJuTsg/b19XUBlzvnFnufLMD7eer9HIU5iLSjtDiTbWoo7TNdp+7jzLrfwmXbKI7tRod7OTXrl2kwFWpSoPXgl8nnQoaXvwsTT+C8Uq1Wcc6NG2NOAIdEZJ8x5hkR2W2t7V24cOHIcxNKL/RRX+wtmJ64mQKur6+vS1Vf75z7lTiOr8uEYVMhl0VMAW8DvFic97gkxiUOdY5y6xWUJ57U/N6/c8cWvgtfGkZc1jj1UopVfUYYmftKkz/weV8/9n1fbViKicuCiLVB0BSEYVMYhqusta9RVaIoolarDfX29j5jrf2uMeYBEXksfdxUpJgRFjj9Yfr6+q5W1fc6595ULBTakjimWq/jTOAxgZd6FcYGkcEjwsnDYiaGUPUiqqgiJi4zd1FEWToZP3iGtqUNDB2oolikcz7J7OW0Sy/FzATHFv46mm8EVXBOcXXFOZWUUaJgwzAj2WyWIAioVquIyEMTExMfWbdu3S5VNTPBEkVVZd++fYtyudynkiR5U6FQMOWJcWKMk0weqYwZObFfpO8ppL8XGT4BUQlRjyr4JH0HCQyokJ3XQcdL53L8/mfId7VSmFNk9JkTuHIE1qCZIl0vX0jVt3DmdB4zdwE6eyE66zIoNoOx4BJI6qhLVMArogqmra3NjI+Pn7LWrlyyZMn4tNHLJe/Cf9/S0nLjQH+/H0+SRLNFa0cGrDz6Ncy+78HwifSlghBsCLkiPvHYfEixqxljDdFQidpQCVeOiEZjbGMDpePjuBiar1zC+P5BknINrceM7j1D2xUBE3sfwz+dQCYLje1o5yJ0/ip07nK0bS6SbxKMsZLEiIsZOTMUNzW3dJbK5b8TkTds377dApc0sMiePXtuzeVyX69Vq7Fm8oEkNTG77sc8/gBMnIEwlwInBjS1Nk0chbnNtF11Ga4ao4knbMpROTHG8FPHUaeo85iMJchnkMAQT0Ro7JHAYLMBnd0rGXz0MPWxKmKBJEGrVdQ5yOSR9g7oWorOXYHOXYa2zYVCE1qLkvbWpmB4eOR3V61a9SlVtdOD3osO4L59+x7I57K3VLz10r/Xmn/5InKiF7KF1NrUp35qerR2SqatQKYxy0TfML6WkG0v0nL5HMZ6TxOPVSkubKN5ZSfGGhRwlTrDT/UTDZaQwJBpzOHqCer82dsXuprJtBaJx6tUjg2i1QgJBDJ5aJ6Nv2wN7rpbNWjtVF+PqnGSLFu7du3JSxlUAvX++siLyOP3G/utv019UKEZvAd/4Q8rVqiPVIhOTRA2ZCksnY0EhvEDg6lFAUEhQ6V/lIlDQ4gRmlZ2Mvv6RURDZWw2oDowRunYMOoVE1pmX7+IsCFHfbRCoauR5lVzGH7yeAq4AUZOYQYOYU7sl/qbf883t7UXJ8bHXwFs7+npsUByiXygHg2saY2bO5SmdmH0NNggBfIC1neOPSqFuU3MunYRrpbgopim5R3UBicY2nWU0WcHUK8gAqpUT45TnNcC3hMNliguaKMwv4Wh7/fhE0/56AjR4ATxRIQElpbVXWQaM0SnXPosYSbdJ4Yw9SqIwc6A4Z/s27fvk8VC4fcnYu+kNGzNzn/C7N4J9QjC7DT/NynVpTVKqFPChiyZ1gLlYyOo84QNWWavX5yC5lOdpXR0mIlDQ9hsgAks9bEqxfktFOa1ku9sZPD7fVROjCHWIEYQm7blE4+IIGGQtus9lIbxV92i3PZh0VqlEoTh5UuXLj16KSmN7N279/ZsNntPVKmohBkhzCIn9mN270QOPQGjJyGJUxCtTa3BWBBBNfWHJkxtwceOWVcvwOQCykeGsbmQphWd1IZKDP6gDxGh88alhI05KidGMWFArrOR8b2nGD84iFhJgVJNrd8nafRHIN+IrlyP2/hWn21sNrVqpXflylWrpsrOLpUQG1hrn4miKLJhmPMuUVws2rkYN28FlMeQU4eQEweQ030wegopj0GtAnEN8Q6jisZ6VtoZ2bUPX3eo8+CVysHjhA0ZTL0CwNgP9xNPRCTlOhiheFkrNhciUQmCIHUfYRZyDWhjG7TPR7uWoPMvR9vnovVIA2OIlOMiopeaUAe1Wu1oEATHMpnM8iiKUqcV19IuHIToonXokqvSgFKPICoj1XGoTCCVMSiPpoAmdcQleD/Z9Sa9U+KU2HtkeeoKKl6QIEDCEDWGkjdokMG8pAHNFiHXkFpbviFlAkE2Na6knraNaBAEGGMOAfT09Bjg0gG4du3a+t69e/eFYbi8Wq2qiKQ+bNL5U6ukf0XSblxoQhtawRhUDGeRukB193S5Qi9wKD2etuNVp3Vdl3blJIa4fu48Mehk7gA4BNDd3X3pxQTgqcCY113Qj4g5P9a5Kb+k087Wn1Be1BcWhWTa/8K5D/mck51zqOqUBc4AADOZJ102C8YIzk374hcA5OxvcqlIhKmlwkLflPB6yQG0jz22u9LSqDJvgaW5JQUpiSGO0670QoDy4s1fUO/VhqHUxFSt+H6A3VP1zJdSUB161XVNoyZ3JJw1u6W2YLGyYrXo4mVoRyfk8ymnS2JIkvMBPc8if/qAnSXxxkAYomHGZ9Wb5Jkn+pFw6YrXvKZ2qbVB0VTh1YNvelVPMUk2lisVB1gKRbSzC128DF26HJ2/EG1rh2zunC+cAlT1pzu3CEkpTZgBI1CtIqdPIkcOu6anf2gru5++b8m9O16n6dFLqgkGj19zTcDjj8dGeDDMZDaqmDTJ6z1yrA85dAB2PAgNjWjHHPSyRehlC9GueSmgheLkaGXKJ8rFgTlLefXCnWEqcDiHjJxBjvQhB/Yhhw8gpwagUtYwn0caG+4DYONGw3e+c2kBnGhoUACvZr9L1eFzJC6TPWdxcYz0HUIO9p471tiENjZBLg+BTUGw9sItuWnChPeT0tjkAEJM2k0htbyoigz0w/hY6j7C1Bq12CBJGGLQtAK/o+OSy/rB4ORD2IwcqkYJYsScZRvT/ZAIZLMguXMgTIwjYyPpS05dpD9J+kouTnF0sq0wTK172nOIqolcgs82pACuXn3pAdy8/W6PQCaTP1YejSYC1cYkEDV2cjih0/jedECnrIXgp09pdLKtswELMKJGkTjxlSCfOwmw7RKUs104iKSZLjP8Z+/YLQPRqtGjE96XEqMexJIqJObcqOEFLe2nlWidasvppMKtPpcLjGsIjyy87aUrZMud9alnv6QWmIK31YiIr33rg4cz19pVmdMVTQYjascr1E9F1Efq+KqblKgEsYKYKac/jcr8u6LxNKudsnJVNAH1inpFAiEoBgRtWTKdeW1d3kRSDAbk9jvr06vBLv1IpAcDeFfx+7Hm1SZjNLe4gfySBjRWfDmhPlQjOl2lNlSD8YSknODrHpye1f6YJiKci8rPGcVNgpymV875V7WCyRqk2ZJty5LvyJGdncO0hthiAEY0LGRw40lazX/3ZgN3u5kB4NS7BfRO0QytebwqYgSXM+SWNNC8phUCQ3Smio0VV06IRmokpYSkHJNUHBo5fOLxcdr1AKwRPClrM4HBhIagYLHFAMla8q1Zcq0ZgoYQmjMgUK/G1OsuvTbWVGDIhADplK7Zqy+5Gn0OwMFnFcCI2Y/zqbQ3KSoXGrL8xh8+gHPKr928il37TvPxN1/NsdEKYcYwe1UTgRGCXJjS2tif69I+Bc1X6pjAQCaY0rioT9KaTGg5MVRm//AEQ0erPPiDo/QNjPPY3pNct6KDr/3RrZTjGsacHUoeYQZtwfSCcAlyh2tRyRkj1nvUGBGtJ3zrh8d49bUL+edHD/NX9z7DG1++lPf+RQ+zmnJcsbidr3y7l3zG0tyQ5bYbFjNRqXN6tEpDISSqO379ltU8cXCQbz/Zz1i5xu03LOH6lZ286Y8e4E/fvYGh8Yj/+Bc93HHTCr6yo5codqy/fA5bXrmSehRjJiticB4ROTL9ozMj6gO33akAWfUnVHUwtAZFNRMYBkcqDI5FXL+qk6HxiMAa7nn4ECfOlFnQ0cjTfWcYr9a5dk0XgTWMV+p8b99p/vqBZ/n0/3qCr3y7l2ODJb74zT38w45e7v/+Eb68oxcbGPYeH+VjX3iYbMZSSxzved1aRr7+XmY357lxTRdvuX0dtbpL9T/FJLUEITwOcDczqMBSZFKnvOXTZcQcNYFBFbWhpbd/DFVlyZxm9veP4pznf/zbPo4NlVh1WQsnhyt0tBR4y00r+OSvXs+7X72GB+/awsfedCVtjTkG/vGd3PayxRw8OcYf3HEtf/ruDTx5aIhCNqC5mKG3f5Qv3L8bY4TB0Sq59gaWzm3mO0/140erWCOoooEViZ1WMsWUA27evN3PrArVno1TY7BDWIOqKoHhqUNDBNYwuyVH36kJbr1hMYdPjlOPHZd1NDK3vciRUxPc/PF7eMXHv8ZXdvRCNqBUjVEUawxRLSGqO46cnuDMeMSZ8YiontBSzLKkq4mHnhlAVTlxpoQa4colszh8cpyklmCtgKgG1iCGQdqvPDOTJttPi8LdwHdATC/GpGxDhJ6n+uloyVOPPaOlGu/85VXs7hvm4MAY89sb+PPffDmJ8/QPlbnpt++hsyU/KdFDxlqMCBPVmFxo+dsH90xmsgwjpRqNhZDrV82hEsX8Q89+BoYriMDaRW187r6II6cmWDavmWotUbEGYn9S1m6ZMRzwgjOVVKQXrwRWiCt1PvYrV/G+2xyBFW66cj43rOli/eVzOD5UIgwNa979FeLEU8wF1BNPUzELwHilzkS1jgkNlSjm5EiF37/jWt6wYQlXv++fePrwGWY15Xny4BDbf/9VfO3hQwyNRRDF3Li2i0+89aUUcgFJSoUUK6jI8ZnEAc8HcDKqBd4c8HUHYJPYs371HBAhiR3/9ie3U48df/beG/ntLVcxp6XAp9+zgYGRCmfGIsYrdZbPa8ZX6ly9bDbq02SRArdcs4Db1i/iqjVdfOj2dcxtL/KJt72UM+MRi+Y08eTn3kJzIUNtpMKahW285L1zSCp14sSnndUIgplRHPA8RzKl7JYe+C9dJhk5EBgKiVNVNC3OOxtphMAKYWCo1BIKxXSq/JQyVa/UcYknlw0QI0RRAgK5XEi9llBPHA3NeXyUpIMVK0yU6jTkQ5xXksliI+c91pipgXqSb8oFUcl/KP+6v/xL3bE1kIusg3Dpgsgk+S3mwkFgIAgMiKoRwZp0iGYm/ybOU4sdhcZcOjSrJySVmOpEhBEhDC31xFGdAkmEKIoRgVwmoFqqYUwKHsbQ2JyjWk+Ip4o1JfWT04aFglPEmhnFAc/rwgKqW7ca2XRnEt37/j4JzFLqz881qEIYWE6PVvjq/c8yp7VAR0ueWc05utqKjJTq5DMWYwQjQmANiXOopsCn2qrn2SMlhiciTpwpkzjlbZtWXDy9ompc3ZHMMA74/CDSjeFOvFcOYMwrJ/vsead4VYJMyg8/9Nnvnv19VnOeT73rBj7+1w9TjmKK2ZDVC9v40O3r+J0vPsLgWEQ5ilnS1cRH3nAlH5x2bTEX8is3LqGQC3Hu/CZTDmik7nxFMuE0DijMyCgMYKzZ+4LZNiMMjVUJrOGpz72FL/3LHr5w/24ygWG0VOMP7riWx/ae4nt7T+K90ndqgo+/6SoWz2kknwlpa0oj9Y4/vZ0DJ8b4wF3fpRwlNBUyOOfP53iiGlgrLtYz+UXzz8y0BZfOn+o15Vu87ifxTNVQPGcuCRjh1EiFxHn2HhvhxJkyHS0FMqFFRPjw7S/hlVfOJxNYWhuyk1ywzrxZDbzzrdcwr70BAZ45PMyhgXFqsWNwrHq2mvV5CwBaAWFAVny4NpM44PMtcPNkjsFkD9eiigrYiwXvwbE0YLzxkw+kCbIr5k0qYcqct/wtxgjtTTnCIF0D4cvf7sUrvP7my2kpZshmgrPduKutSDlK0tUM9TkGKJKGY9UZxwEv0IVTUaESBv25GsMZI+212Ksxk5Y4rapj95EztDfl+OFn38yhgTGamvP8YPcA+WzA629YzD/27Od333INbY05Aiv81Qc3suGKeTzxo+N0tRcRgQ/cdgWf+LX12NjRkA+pRUkqW03PhHqPIugM0wEvCOA5qvfHY9VvvO+oLQbtNo5VVES9oi7t1Rp72hqy3Li6i/lzm+lqLWBbC3zz0cNUawl3ve8V/PMjh6jWEtqasiROecef/OvZdn702TfT2ZJHFeZ0NlIZLCNTAuSUkm0krWsyFslbTE1nlA548SDSvdHCd5LBf+7/bmtzeFWlyfhMa8YErVls0WIzljhJ+O8fuwnvPVGtjlfFjld408ZlrF3cTlNjlnv/6FaGJyKaC1m++NGbyASWXMaSywYs6Gzkm596PYVcQK0UYXJ2Mi0saT4k9viqw5Vj4uG6qY6PEBM+MdM44AUB7Jn8Gw/Wn4mGaozX6iCCyRhMLpXhbWNA0BRiCwGmYLH5AJc1LCwWWHZ1E5VKzE3r5oMVatWYd7127TmFOlGicp2ljUVczREdLuMjh6smuFJCMh7jSgm+kuAirxJ746Gm2aaDqZ+eORTmggB2TybapRj21uMYI9ZM+SNXSV9SB85PuIsRJBDUgIoQhAY/WXtpRHBezwKoTjFIOkXMKfg0Czd1P0kvmuy+otl8IHXkVPKK7kHuuefSVoj9JABum8z2J2IPqatXDZJ3k8sQiU3jsiDPT2UqiAPB42J/thTGX2D0rSJnBYIXuh+qGhhDzWv/ig9/uDYT8sA/dsr/tjvTSLx82bqTRJUTYZKAGMWYyZea3P1kOlOfU6A6lTcOLrJPzyfzY+5nA7VxDHHcl2q+Gy0zfc2Es2PiO+9MdNPN+8MFC5HyhFIpn6vVm9rlBeqjL7b/RE81+Vhjw8iS5fi3v/vATKiH/vdM+Q9EJNnXP/DpZtGPjj2yM7G7Hg1k37NQKadAWJNOSbD2+WCe7Yb/jt42VcTuHVSrkM3iN3Qnxbf9mpQymXev6Oz80o4dO4JNmzYlM5vGTCvclrGRg9rWlvhr1zt/zXXWHD8m0ncQOXkCOTWAnBlMS9Cq1bTgUif9mrHngH0hS51e7lavpSXFhSJ67Q0kN92iunQ5YT5v/cmTRyYtUJnxPHDag5pM5nA+lwtqlUpQq9XwXfMSFiwSUCPOCdUKMj4Gw2eQwdPI0OkU1NERZGIcqpUUmLOVrBeoSjIG8oW0Anb1Ffirr8PNX+BCMbZobTA8NPRVk8nsmlwvwf/crNoBsH///kYReY+IvMF7f11jQ0Pg4phqFJEkiScIvFgraqwRa9PQ6nw6t6NaRSolKJWQ0gRUSlCpIFOAiqDZHLS1o3PmoR2daC6vxLFrymaCWr024pWPLVu27EvwC7ByUX9//6parXaL9/41qnpdPp9vCYKAuF6nFkXEcawCHhFURDBGsBYxVtJJOcIF59uoKkkCcZ3AiG1saqZcqXyzWq1+cO3atQe2b99uZ/L6MT8OQNmxY4ft7u4+b/nigYGBjkqlch2w0Xt/g/f+8iAI2jKZdIXcJElwzuGdQ70/S5DTYa4gxmCm7VNTKOI4HvXeb122bNln0qWTZ17Q+D+2wMk1ZQzwvMV4+vr6urz3V3jvr1LVdaq6XFW7VLUJKExOCqwDdSAWkXFgHBgSkQEROZrNZo+USqWdq1ev7t26davZtm0bM2l9mItt/xvI5VbwdkMzugAAAABJRU5ErkJggg==" alt=""><span>Instant Prep</span></a>
+    <span class="crumb">Biology 30 › <b>Unit A: Nervous and endocrine systems</b></span>
+    <span class="sp"></span>
+    <button class="rc" type="button" data-recall aria-pressed="false"><span class="lbl">Recall mode</span><span class="sr">Recall mode</span><span class="sw" aria-hidden="true"></span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="site">
+<aside class="rail" id="rail" aria-label="Topics">
+  <div class="search" role="search">
+    <label class="sr" for="q">Search this unit</label>
+    <svg class="i"><use href="#i-search"/></svg>
+    <input id="q" type="search" placeholder="Search: synapse, insulin…" autocomplete="off">
+    <ul class="results" id="results" aria-live="polite"></ul>
+  </div>
+  <h2>Topics</h2>
+  <ol class="plan">
+    <li><a href="#a1" data-t="A1"><span class="n">A1</span><span>Nerve impulse</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#a2" data-t="A2"><span class="n">A2</span><span>Synapses &amp; reflexes</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#a3" data-t="A3"><span class="n">A3</span><span>Brain &amp; nervous system</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#a4" data-t="A4"><span class="n">A4</span><span>The eye</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#a5" data-t="A5"><span class="n">A5</span><span>The ear &amp; other senses</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#a6" data-t="A6"><span class="n">A6</span><span>Hormones &amp; feedback</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#a7" data-t="A7"><span class="n">A7</span><span>Glucose, calcium, water</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#a8" data-t="A8"><span class="n">A8</span><span>Stress &amp; disorders</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+  </ol>
+  <p class="plan-sep">Study hall</p>
+  <ol class="plan">
+    <li class="hall"><a href="#test" data-t="test"><span class="n">T</span><span>Practice test</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#gym" data-t="gym"><span class="n">G</span><span>Problem gym</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#sort" data-t="sort"><span class="n">S</span><span>Which hormone?</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#order" data-t="order"><span class="n">O</span><span>Across the synapse, in order</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#cards" data-t="cards"><span class="n">F</span><span>Flashcards</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#sheet" data-t="sheet"><span class="n">D</span><span>Data sheet</span><span class="st"><i class="dot"></i></span></a></li>
+  </ol>
+  <div class="legend" aria-label="Colours used in the diagrams"><span><b style="background:var(--v)"></b>Sodium, Na⁺; sensory</span><span><b style="background:var(--p)"></b>Potassium, K⁺; motor</span><span><b style="background:var(--F)"></b>Hormones</span><span><b style="background:var(--ok)"></b>Interneuron; negative feedback</span></div>
+</aside>
+<main id="main">
+<div class="sleeve" id="top">
+  <div class="sleeve-in">
+    <div>
+      <span class="course">Biology 30 · Unit A</span>
+      <h1>Nervous and endocrine systems</h1>
+      <p class="lede">Your body has two ways to send a message: fast wires and slow mail. Eight bite-sized topics, live models, an endless problem gym and a practice test that explains every answer.</p>
+      <div class="chips"><span>20–25% of the diploma exam</span><span>Nerves: fast and short</span><span>Hormones: slower and longer</span></div>
+      <div class="btns"><a class="btn pri" href="#a1">Start with topic 1</a><a class="btn" href="#test">Take the practice test</a></div>
+    </div>
+    <div class="hero-lab">
+      <div class="demo-in" data-ap></div>
+    </div>
+  </div>
+</div>
+
+<!-- A1 -->
+<section class="topic" id="a1" data-t="A1">
+  <div class="thead"><span class="n">A1</span><h2>Neurons &amp; the nerve impulse</h2><span class="meter hot" aria-label="Difficulty 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+  <p class="out">Outcome 30–A1.1k: describe the general structure and function of a neuron and myelin sheath, and explain the formation and transmission of an action potential.</p>
+  <p class="intro">A nerve impulse isn't electricity flowing down a wire. It's more like a stadium wave: each spot stands up, sits down, and sets off the next one.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="bites">
+        <div class="bite"><b>Dendrites</b><p class="cv">Receive signals and carry them <b>toward</b> the cell body.</p></div>
+        <div class="bite"><b>Cell body</b><p class="cv">Holds the nucleus.</p></div>
+        <div class="bite"><b>Axon</b><p class="cv">Carries the impulse <b>away</b> from the cell body.</p></div>
+        <div class="bite"><b>Myelin sheath</b><p class="cv">Fatty insulation made by <b>Schwann cells</b> in the PNS.</p></div>
+        <div class="bite"><b>Nodes of Ranvier</b><p class="cv">Gaps in the myelin. The impulse jumps from gap to gap, so it is much faster.</p></div>
+        <div class="bite"><b>Neurilemma</b><p class="cv">Outer layer of Schwann cells that helps damaged PNS axons regrow. CNS axons lack it.</p></div>
+      </div>
+      <div class="tw"><table><thead><tr><th>Stage</th><th>What moves</th><th>Inside voltage</th></tr></thead><tbody>
+        <tr><th scope="row">Resting (polarized)</th><td class="cv">Na⁺/K⁺ pump: <b>3 Na⁺ out, 2 K⁺ in</b>, using ATP. K⁺ leaks out.</td><td class="cv">About −70 mV</td></tr>
+        <tr><th scope="row">Depolarization</th><td class="cv">Na⁺ gates open; <b>Na⁺ rushes in</b></td><td class="cv">Rises to about +40 mV</td></tr>
+        <tr><th scope="row">Repolarization</th><td class="cv">Na⁺ gates close, K⁺ gates open; <b>K⁺ rushes out</b></td><td class="cv">Falls</td></tr>
+        <tr><th scope="row">Hyperpolarization</th><td class="cv">K⁺ gates close slowly</td><td class="cv">Dips below −70 mV</td></tr>
+        <tr><th scope="row">Refractory period</th><td class="cv">Pump restores the ions</td><td class="cv">Cannot fire again yet</td></tr>
+      </tbody></table></div>
+      <h3>Threshold and all-or-none</h3>
+      <ul><li>Below <b>threshold</b> (about −55 mV), nothing happens.</li><li>At or above it, the neuron fires <b>completely</b>, always the same size.</li><li>A stronger stimulus makes the neuron fire <b>more often</b>, and makes <b>more neurons</b> fire. It never makes a bigger impulse.</li></ul>
+      <div class="trap"><b>Watch out: all-or-none is a classic lost mark</b>A stronger pinch does <b>not</b> make a taller or faster action potential. The exam reports list this as one of the most common errors.</div>
+      <div class="fix"><b>Multiple sclerosis</b>The immune system damages myelin in the CNS. Impulses slow down or fail, causing weakness, numbness and vision problems.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Parts of a neuron</h3>
+        <div class="demo-in" data-neuron></div>
+      </div>
+      <div class="tip"><b>Use the lab at the top of the page</b>Slide the stimulus below −55 mV, then well above it. Compare the height of the spikes.</div>
+    </div>
+  </div>
+  <div class="qc" data-t="A1"></div>
+</section>
+
+<!-- A2 -->
+<section class="topic" id="a2" data-t="A2">
+  <div class="thead"><span class="n">A2</span><h2>Synapses &amp; reflexes</h2><span class="meter hot" aria-label="Difficulty 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+  <p class="out">Outcomes 30–A1.1k and A1.3k: transmission of a signal across a synapse and the main chemicals involved; the organization of neurons into reflex arcs.</p>
+  <p class="intro">Two neurons never quite touch. To cross the gap, the signal changes from electrical to chemical and back again, in about a thousandth of a second.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="tw"><table><thead><tr><th>Neurotransmitter</th><th>What it does</th></tr></thead><tbody>
+        <tr><th scope="row">Acetylcholine</th><td class="cv">Excites skeletal muscle. Broken down by <b>cholinesterase</b>.</td></tr>
+        <tr><th scope="row">Norepinephrine</th><td class="cv">Main transmitter of the sympathetic system; also alertness</td></tr>
+        <tr><th scope="row">Dopamine</th><td class="cv">Movement and reward. Low in Parkinson's disease.</td></tr>
+        <tr><th scope="row">Serotonin</th><td class="cv">Mood and sleep</td></tr>
+        <tr><th scope="row">GABA</th><td class="cv">Main <b>inhibitory</b> transmitter in the brain</td></tr>
+      </tbody></table></div>
+      <div class="bites">
+        <div class="bite"><b>Excitatory</b><p class="cv">Opens Na⁺ channels: next neuron moves toward threshold.</p></div>
+        <div class="bite"><b>Inhibitory</b><p class="cv">Opens K⁺ or Cl⁻ channels: next neuron becomes more negative and harder to fire.</p></div>
+        <div class="bite"><b>Summation</b><p class="cv">Several small signals add together to reach threshold.</p></div>
+        <div class="bite"><b>One-way street</b><p class="cv">Only the axon end has vesicles, and only the next membrane has receptors.</p></div>
+      </div>
+      <h3>What would this chemical do?</h3>
+      <div class="tw"><table><thead><tr><th>If a substance…</th><th>Then…</th></tr></thead><tbody>
+        <tr><th scope="row">blocks cholinesterase (nerve gas, some insecticides)</th><td class="cv">acetylcholine stays, muscles keep contracting</td></tr>
+        <tr><th scope="row">blocks acetylcholine receptors (curare)</th><td class="cv">muscles can't contract: paralysis</td></tr>
+        <tr><th scope="row">stops release of acetylcholine (botulinum toxin)</th><td class="cv">muscles relax</td></tr>
+        <tr><th scope="row">blocks reuptake of serotonin (many antidepressants)</th><td class="cv">serotonin acts for longer</td></tr>
+        <tr><th scope="row">blocks Na⁺ channels (local anesthetic)</th><td class="cv">no depolarization, so no pain signal</td></tr>
+      </tbody></table></div>
+      <h3>Reflex arc</h3>
+      <span class="eqb">receptor → sensory → interneuron → motor → effector</span>
+      <p>The decision is made in the <b>spinal cord</b>, so your hand moves before your brain feels pain.</p>
+      <div class="fix"><b>Sensory or motor? Look at the cell body</b>The bulletin points this out. A <b>sensory</b> neuron's cell body sits off to the side of the axon, in a swelling just outside the spinal cord (dorsal root ganglion). A <b>motor</b> neuron's cell body is at the end of the axon, inside the spinal cord.</div>
+      <div class="trap"><b>Watch out: damage and what is lost</b>Cut the sensory neuron: no feeling and no reflex, but you can still move the muscle on purpose. Cut the motor neuron: you can feel it but can't move.</div>
+    </div>
+    <div class="stick tall">
+      <div class="demo">
+        <h3>Crossing the synapse</h3>
+        <div class="demo-in" data-syn></div>
+      </div>
+      <div class="demo">
+        <h3>A withdrawal reflex</h3>
+        <div class="demo-in" data-reflex></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="A2"></div>
+</section>
+
+<!-- A3 -->
+<section class="topic" id="a3" data-t="A3">
+  <div class="thead"><span class="n">A3</span><h2>The brain &amp; nervous system map</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <p class="out">Outcome 30–A1.2k: identify the principal structures of the central and peripheral nervous systems and explain their functions in regulating the voluntary (somatic) and involuntary (autonomic) systems.</p>
+  <p class="intro">One tree with two main trunks: the central system decides, the peripheral system delivers.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="tw"><table><thead><tr><th>Division</th><th>Job</th></tr></thead><tbody>
+        <tr><th scope="row"><b>Central (CNS)</b></th><td class="cv">Brain and spinal cord</td></tr>
+        <tr><th scope="row"><b>Peripheral (PNS)</b></th><td class="cv">All other nerves</td></tr>
+        <tr><th scope="row">— Somatic</th><td class="cv">Voluntary control of skeletal muscle, plus sensory input from skin and senses</td></tr>
+        <tr><th scope="row">— Autonomic</th><td class="cv">Involuntary: organs, glands, smooth and cardiac muscle</td></tr>
+        <tr><th scope="row">—— Sympathetic</th><td class="cv">Fight or flight</td></tr>
+        <tr><th scope="row">—— Parasympathetic</th><td class="cv">Rest and digest</td></tr>
+      </tbody></table></div>
+      <div class="tw"><table><thead><tr><th>Target</th><th>Sympathetic</th><th>Parasympathetic</th></tr></thead><tbody>
+        <tr><th scope="row">Heart rate</th><td class="cv">Up</td><td class="cv">Down</td></tr>
+        <tr><th scope="row">Pupils</th><td class="cv">Dilate</td><td class="cv">Constrict</td></tr>
+        <tr><th scope="row">Bronchioles</th><td class="cv">Dilate</td><td class="cv">Constrict</td></tr>
+        <tr><th scope="row">Digestion</th><td class="cv">Slows</td><td class="cv">Speeds up</td></tr>
+        <tr><th scope="row">Liver</th><td class="cv">Releases glucose</td><td class="cv">Stores glucose</td></tr>
+        <tr><th scope="row">Bladder sphincter</th><td class="cv">Contracts</td><td class="cv">Relaxes</td></tr>
+      </tbody></table></div>
+      <div class="bites">
+        <div class="bite"><b>Cerebrum</b><p class="cv">Thinking, memory, senses and voluntary movement.</p></div>
+        <div class="bite"><b>Corpus callosum</b><p class="cv">Joins the left and right hemispheres.</p></div>
+        <div class="bite"><b>Cerebellum</b><p class="cv">Balance, coordination, smooth movement.</p></div>
+        <div class="bite"><b>Medulla oblongata</b><p class="cv">Heart rate, breathing, blood pressure, swallowing.</p></div>
+        <div class="bite"><b>Hypothalamus</b><p class="cv">Links to the endocrine system: temperature, hunger, thirst.</p></div>
+        <div class="bite"><b>Meninges and cerebrospinal fluid</b><p class="cv">Cover and cushion the brain and spinal cord.</p></div>
+      </div>
+      <div class="trap"><b>Watch out: sympathetic slows some things down</b>It speeds up what you need in an emergency (heart, breathing) and <b>slows</b> what can wait (digestion, urination).</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Map of the brain</h3>
+        <div class="demo-in" data-brain></div>
+      </div>
+      <div class="tip"><b>Crossed wires</b>The left side of the brain controls the right side of the body, and the other way round. In most people the main speech areas (Broca's and Wernicke's) are on the left.</div>
+    </div>
+  </div>
+  <div class="qc" data-t="A3"></div>
+</section>
+
+<!-- A4 -->
+<section class="topic" id="a4" data-t="A4">
+  <div class="thead"><span class="n">A4</span><h2>The eye</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <p class="out">Outcome 30–A1.4k: describe, using an example, how sensory receptors act as transducers; the structure and function of the parts of the human eye.</p>
+  <p class="intro">Your eye is a camera with a self-adjusting lens, a self-cleaning cover and a hole in the picture that your brain fills in without telling you.</p>
+  <div class="cols">
+    <div class="notes">
+      <p><b>Path of light:</b> cornea → aqueous humour → pupil → lens → vitreous humour → retina → optic nerve → occipital lobe.</p>
+      <div class="tw"><table><thead><tr><th></th><th>Rods</th><th>Cones</th></tr></thead><tbody>
+        <tr><th scope="row">Light needed</th><td class="cv">Dim</td><td class="cv">Bright</td></tr>
+        <tr><th scope="row">Colour</th><td class="cv">No</td><td class="cv">Yes: red, green and blue types</td></tr>
+        <tr><th scope="row">Detail</th><td class="cv">Poor</td><td class="cv">Sharp</td></tr>
+        <tr><th scope="row">Where</th><td class="cv">All over the retina except the fovea</td><td class="cv">Packed into the <b>fovea</b></td></tr>
+      </tbody></table></div>
+      <div class="bites">
+        <div class="bite"><b>Transducer</b><p class="cv">Changes one form of energy to another. A receptor turns a stimulus into a nerve signal.</p></div>
+        <div class="bite"><b>Rhodopsin</b><p class="cv">Pigment in rods. Light splits it; vitamin A helps rebuild it.</p></div>
+        <div class="bite"><b>Accommodation</b><p class="cv">The lens changes shape to focus.</p></div>
+        <div class="bite"><b>Near object</b><p class="cv">Ciliary muscles <b>contract</b>, ligaments slacken, lens gets <b>thicker</b>.</p></div>
+        <div class="bite"><b>Far object</b><p class="cv">Ciliary muscles <b>relax</b>, ligaments tighten, lens gets <b>flatter</b>.</p></div>
+        <div class="bite"><b>Blind spot</b><p class="cv">Where the optic nerve leaves. No rods or cones.</p></div>
+      </div>
+      <div class="tw"><table><thead><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr></thead><tbody>
+        <tr><th scope="row">Myopia (near-sighted)</th><td class="cv">Eyeball too long: image in front of the retina</td><td class="cv">Concave (diverging) lens</td></tr>
+        <tr><th scope="row">Hyperopia (far-sighted)</th><td class="cv">Eyeball too short: image behind the retina</td><td class="cv">Convex (converging) lens</td></tr>
+        <tr><th scope="row">Astigmatism</th><td class="cv">Uneven cornea or lens</td><td class="cv">Specially shaped lens</td></tr>
+        <tr><th scope="row">Cataract</th><td class="cv">Cloudy lens</td><td class="cv">Replace the lens</td></tr>
+        <tr><th scope="row">Glaucoma</th><td class="cv">Too much fluid pressure damages the optic nerve</td><td class="cv">Drops or surgery to lower pressure</td></tr>
+      </tbody></table></div>
+      <div class="trap"><b>Watch out: contracted muscle means a thick lens</b>It feels backwards. The ciliary muscle is a ring: when it contracts, the ring gets smaller and the ligaments go slack, so the lens can bulge.</div>
+    </div>
+    <div class="stick tall">
+      <div class="demo">
+        <h3>Parts of the eye</h3>
+        <div class="demo-in" data-eye></div>
+      </div>
+      <div class="demo">
+        <h3>Focus and glasses</h3>
+        <div class="demo-in" data-focus></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="A4"></div>
+</section>
+
+<!-- A5 -->
+<section class="topic" id="a5" data-t="A5">
+  <div class="thead"><span class="n">A5</span><h2>The ear &amp; other senses</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <p class="out">Outcomes 30–A1.5k and A1.6k: structure and function of the parts of the human ear, including hearing and balance; other receptors that sense the environment.</p>
+  <p class="intro">Sound arrives as a wobble in the air. Three tiny bones, a snail shell of fluid and about 16 000 hair cells turn it into music.</p>
+  <div class="cols">
+    <div class="notes">
+      <p><b>Path of sound:</b> pinna → auditory canal → tympanic membrane → malleus, incus, stapes → oval window → cochlea → hair cells → auditory nerve → temporal lobe.</p>
+      <div class="bites">
+        <div class="bite"><b>Tympanic membrane</b><p class="cv">Eardrum: vibrates with sound.</p></div>
+        <div class="bite"><b>Ossicles</b><p class="cv">Hammer, anvil and stirrup. They amplify the vibration.</p></div>
+        <div class="bite"><b>Eustachian tube</b><p class="cv">Joins middle ear to throat and evens out the pressure: your ears "pop".</p></div>
+        <div class="bite"><b>Organ of Corti</b><p class="cv">In the cochlea. Hair cells bend and send impulses.</p></div>
+        <div class="bite"><b>High and low notes</b><p class="cv">High pitch: near the oval window. Low pitch: far end of the cochlea.</p></div>
+        <div class="bite"><b>Loudness</b><p class="cv">More hair cells bend and fire more often.</p></div>
+      </div>
+      <div class="tw"><table><thead><tr><th>Balance</th><th>Part</th><th>Senses</th></tr></thead><tbody>
+        <tr><th scope="row">Static (which way is up)</th><td class="cv">Utricle and saccule, with otoliths</td><td class="cv">Head tilt and straight-line motion</td></tr>
+        <tr><th scope="row">Dynamic (spinning)</th><td class="cv">Three semicircular canals</td><td class="cv">Rotation in any direction</td></tr>
+      </tbody></table></div>
+      <div class="tw"><table><thead><tr><th>Other receptors</th><th>Detect</th></tr></thead><tbody>
+        <tr><th scope="row">Olfactory (nose)</th><td class="cv">Chemicals in air</td></tr>
+        <tr><th scope="row">Taste buds</th><td class="cv">Chemicals in saliva: sweet, sour, salty, bitter, umami</td></tr>
+        <tr><th scope="row">Skin</th><td class="cv">Touch, pressure, heat, cold, pain</td></tr>
+        <tr><th scope="row">Proprioceptors (muscles, joints)</th><td class="cv">Position of the body</td></tr>
+      </tbody></table></div>
+      <div class="bites">
+        <div class="bite"><b>Conduction deafness</b><p class="cv">Sound can't reach the cochlea: wax, infection, stiff ossicles. A hearing aid helps.</p></div>
+        <div class="bite"><b>Nerve deafness</b><p class="cv">Hair cells or nerve are damaged, often by loud noise. They don't grow back in people.</p></div>
+        <div class="bite"><b>Sensory adaptation</b><p class="cv">Receptors respond less to a constant stimulus: you stop noticing your socks.</p></div>
+      </div>
+      <div class="trap"><b>Watch out: the semicircular canals are not for hearing</b>They are part of the inner ear, but their job is <b>balance</b>.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Parts of the ear</h3>
+        <div class="demo-in" data-ear></div>
+      </div>
+      <div class="tip"><b>Two-point discrimination</b>Touch two pencil points to your fingertip, then your back. Your fingertip has far more receptors, so it can tell two points apart when they are only a few millimetres apart.</div>
+    </div>
+  </div>
+  <div class="qc" data-t="A5"></div>
+</section>
+
+<!-- A6 -->
+<section class="topic" id="a6" data-t="A6">
+  <div class="thead"><span class="n">A6</span><h2>Hormones &amp; feedback</h2><span class="meter hot" aria-label="Difficulty 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+  <p class="out">Outcomes 30–A2.1k, A2.2k and A2.4k: principal endocrine glands; hormones of the glands and their function; how the endocrine system senses the internal environment and responds by negative feedback.</p>
+  <p class="intro">A hormone goes everywhere in the blood, but only cells with the right receptor pay attention. It's a public announcement that only some people understand.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="tw"><table><thead><tr><th>Gland</th><th>Hormone</th><th>Effect</th></tr></thead><tbody>
+        <tr><th scope="row">Anterior pituitary</th><td class="cv">hGH</td><td class="cv">Growth of bone, muscle; raises use of fat</td></tr>
+        <tr><th scope="row"></th><td class="cv">TSH</td><td class="cv">Thyroid releases thyroxine</td></tr>
+        <tr><th scope="row"></th><td class="cv">ACTH</td><td class="cv">Adrenal cortex releases cortisol</td></tr>
+        <tr><th scope="row"></th><td class="cv">FSH, LH</td><td class="cv">Act on ovaries and testes</td></tr>
+        <tr><th scope="row"></th><td class="cv">PRL</td><td class="cv">Milk production</td></tr>
+        <tr><th scope="row">Posterior pituitary</th><td class="cv">ADH</td><td class="cv">Kidneys keep water</td></tr>
+        <tr><th scope="row"></th><td class="cv">Oxytocin</td><td class="cv">Uterus contracts; milk is released</td></tr>
+        <tr><th scope="row">Thyroid</th><td class="cv">Thyroxine (T₄)</td><td class="cv">Raises metabolic rate</td></tr>
+        <tr><th scope="row"></th><td class="cv">Calcitonin</td><td class="cv">Lowers blood Ca²⁺</td></tr>
+        <tr><th scope="row">Parathyroids</th><td class="cv">PTH</td><td class="cv">Raises blood Ca²⁺</td></tr>
+        <tr><th scope="row">Adrenal medulla</th><td class="cv">Epinephrine</td><td class="cv">Fight or flight</td></tr>
+        <tr><th scope="row">Adrenal cortex</th><td class="cv">Cortisol</td><td class="cv">Raises blood glucose in long-term stress</td></tr>
+        <tr><th scope="row"></th><td class="cv">Aldosterone</td><td class="cv">Kidneys keep Na⁺; water follows</td></tr>
+        <tr><th scope="row">Pancreas (islets)</th><td class="cv">Insulin</td><td class="cv">Lowers blood glucose</td></tr>
+        <tr><th scope="row"></th><td class="cv">Glucagon</td><td class="cv">Raises blood glucose</td></tr>
+      </tbody></table></div>
+      <h3>Who's in charge</h3>
+      <p>The <b>hypothalamus</b> controls the pituitary. It sends releasing and inhibiting hormones through a tiny blood vessel link to the <b>anterior</b> lobe. The <b>posterior</b> lobe makes nothing: it stores and releases ADH and oxytocin made in the hypothalamus.</p>
+      <div class="bites">
+        <div class="bite"><b>Negative feedback</b><p class="cv">The result switches off its own cause, so levels stay steady. Nearly all hormones work this way.</p></div>
+        <div class="bite"><b>Positive feedback</b><p class="cv">The result increases its cause. Rare: oxytocin in childbirth.</p></div>
+        <div class="bite"><b>Tropic hormone</b><p class="cv">A hormone whose target is another gland: TSH, ACTH, FSH, LH.</p></div>
+        <div class="bite"><b>Protein or steroid</b><p class="cv">Protein hormones bind outside the cell. Steroids (cortisol, aldosterone, sex hormones) pass through the membrane and act on genes.</p></div>
+      </div>
+      <div class="trap"><b>Watch out: if one hormone in the chain changes, follow the loop</b>A damaged thyroid makes little thyroxine. With no feedback, <b>TSH goes up</b>. If the pituitary is the problem, <b>both</b> are low.</div>
+    </div>
+    <div class="stick tall">
+      <div class="demo">
+        <h3>Where the glands are</h3>
+        <div class="demo-in" data-gland></div>
+      </div>
+      <div class="demo">
+        <h3>The thyroid loop</h3>
+        <div class="demo-in" data-loop></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="A6"></div>
+</section>
+
+<!-- A7 -->
+<section class="topic" id="a7" data-t="A7">
+  <div class="thead"><span class="n">A7</span><h2>Keeping blood steady</h2><span class="meter hot" aria-label="Difficulty 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+  <p class="out">Outcome 30–A2.3k: explain the metabolic roles hormones play in homeostasis: thyroxine to metabolism; insulin, glucagon and cortisol to blood sugar; hGH to growth; ADH to water; aldosterone to sodium; PTH and calcitonin to calcium.</p>
+  <p class="intro">Most hormone questions are really one question: something in the blood is too high or too low. Who fixes it, and how?</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="tw"><table><thead><tr><th>Problem in the blood</th><th>Hormone</th><th>What it does</th></tr></thead><tbody>
+        <tr><th scope="row">Glucose too high (after a meal)</th><td class="cv">Insulin, from beta cells</td><td class="cv">Body cells take in glucose; liver stores it as <b>glycogen</b></td></tr>
+        <tr><th scope="row">Glucose too low (between meals)</th><td class="cv">Glucagon, from alpha cells</td><td class="cv">Liver breaks down glycogen and releases glucose</td></tr>
+        <tr><th scope="row">Ca²⁺ too low</th><td class="cv">PTH</td><td class="cv">Bone releases Ca²⁺; kidneys keep it; vitamin D helps the gut absorb it</td></tr>
+        <tr><th scope="row">Ca²⁺ too high</th><td class="cv">Calcitonin</td><td class="cv">Ca²⁺ is put into bone</td></tr>
+        <tr><th scope="row">Water too low</th><td class="cv">ADH</td><td class="cv">Collecting ducts let water return</td></tr>
+        <tr><th scope="row">Na⁺ or blood pressure too low</th><td class="cv">Aldosterone</td><td class="cv">Kidneys pump back Na⁺; water follows</td></tr>
+        <tr><th scope="row">Metabolic rate too low</th><td class="cv">Thyroxine</td><td class="cv">Cells use glucose faster and make more heat</td></tr>
+      </tbody></table></div>
+      <h3>Reading a glucose graph</h3>
+      <ul><li>A healthy person peaks soon after a meal and is back near normal in about two hours.</li><li>In diabetes the peak is <b>higher</b> and comes down <b>slowly</b>.</li><li>If glucose is above what the kidneys can reabsorb, it appears in urine, and water follows it.</li></ul>
+      <div class="fix"><b>ADH and aldosterone in a new setting</b>Too salty after chips? Blood is concentrated, so <b>ADH</b> rises to dilute it. Lost a lot of blood? Volume is low but concentration is normal, so <b>aldosterone</b> rises to rebuild it (and ADH helps).</div>
+      <div class="trap"><b>Watch out: glucagon, glycogen, glucose</b>Gluca<b>gon</b> is the hormone ("when glucose is <b>gone</b>"). Gly<b>cogen</b> is the stored carbohydrate. Gluc<b>ose</b> is the sugar.</div>
+      <div class="trap"><b>Watch out: PTH raises, calcitonin lowers</b>"Calci<b>tonin</b> <b>tones</b> down calcium." In adults calcitonin has only a small effect, but you still need to know what it does.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Blood glucose after a meal</h3>
+        <div class="demo-in" data-glu></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="A7"></div>
+</section>
+
+<!-- A8 -->
+<section class="topic" id="a8" data-t="A8">
+  <div class="thead"><span class="n">A8</span><h2>Stress &amp; disorders</h2><span class="meter hot" aria-label="Difficulty 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+  <p class="out">Outcomes 30–A2.5k and A2.6k: how the nervous and endocrine systems work together, including the short-term and long-term stress response; the effects of hormone imbalances, such as diabetes mellitus, diabetes insipidus, gigantism, goitre, cretinism and Graves' disease.</p>
+  <p class="intro">A bear and a term paper use different hormones. The first lasts minutes, the second lasts weeks, and only one of them is good for you.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="tw"><table><thead><tr><th></th><th>Short-term stress</th><th>Long-term stress</th></tr></thead><tbody>
+        <tr><th scope="row">Signal from hypothalamus</th><td class="cv"><b>Nerves</b> (sympathetic) to adrenal <b>medulla</b></td><td class="cv"><b>CRH</b>, then ACTH in blood to adrenal <b>cortex</b></td></tr>
+        <tr><th scope="row">Hormones</th><td class="cv">Epinephrine and norepinephrine</td><td class="cv">Cortisol (and aldosterone)</td></tr>
+        <tr><th scope="row">Speed</th><td class="cv">Seconds</td><td class="cv">Minutes to hours</td></tr>
+        <tr><th scope="row">Effects</th><td class="cv">Heart rate, breathing and glucose up; digestion down</td><td class="cv">Protein and fat turned into glucose; inflammation and immunity down</td></tr>
+        <tr><th scope="row">Turned off by</th><td class="cv">The stress ending</td><td class="cv">Negative feedback of cortisol</td></tr>
+      </tbody></table></div>
+      <div class="trap"><b>Watch out: cortisol is not epinephrine</b>Past exam reports say students mix these up. <b>Medulla, nerves, epinephrine, fast.</b> <b>Cortex, ACTH, cortisol, slow.</b> ACTH does nothing to epinephrine.</div>
+      <div class="tw"><table><thead><tr><th>Disorder</th><th>Cause</th><th>Signs</th></tr></thead><tbody>
+        <tr><th scope="row">Diabetes mellitus, type 1</th><td class="cv">Immune system destroys beta cells: <b>no insulin</b></td><td class="cv">High glucose, glucose in urine, thirst. Needs insulin.</td></tr>
+        <tr><th scope="row">Diabetes mellitus, type 2</th><td class="cv">Cells respond poorly to insulin</td><td class="cv">Same signs, slower start. Diet, exercise, medicine.</td></tr>
+        <tr><th scope="row">Diabetes insipidus</th><td class="cv">Too little <b>ADH</b> (or kidneys ignore it)</td><td class="cv">Lots of dilute urine, <b>no</b> glucose in it</td></tr>
+        <tr><th scope="row">Gigantism / acromegaly</th><td class="cv">Too much hGH in childhood / as an adult</td><td class="cv">Very tall / thick bones of face, hands, feet</td></tr>
+        <tr><th scope="row">Pituitary dwarfism</th><td class="cv">Too little hGH in childhood</td><td class="cv">Short, normal proportions</td></tr>
+        <tr><th scope="row">Goitre</th><td class="cv">Often lack of iodine: no thyroxine, so TSH stays high</td><td class="cv">Enlarged thyroid</td></tr>
+        <tr><th scope="row">Hypothyroidism</th><td class="cv">Too little thyroxine</td><td class="cv">Tired, cold, weight gain. In babies (cretinism, now called congenital hypothyroidism): slow growth and brain development.</td></tr>
+        <tr><th scope="row">Graves' disease</th><td class="cv">Antibodies overstimulate the thyroid</td><td class="cv">Weight loss, fast heart, hot, bulging eyes</td></tr>
+        <tr><th scope="row">Addison's disease</th><td class="cv">Too little cortisol and aldosterone</td><td class="cv">Weakness, low blood pressure</td></tr>
+        <tr><th scope="row">Cushing's syndrome</th><td class="cv">Too much cortisol</td><td class="cv">High glucose, weight on the trunk, weak muscles</td></tr>
+      </tbody></table></div>
+      <div class="fix"><b>Why goitre happens</b>Without iodine there is no thyroxine to switch off TSH. TSH keeps shouting at the thyroid, which grows. Iodized salt solved this in most of Canada.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Two kinds of stress</h3>
+        <div class="demo-in" data-stress></div>
+      </div>
+      <div class="tip"><b>An important Canadian story</b>Insulin was isolated at the University of Toronto in 1921–22 by Banting, Best, Collip and Macleod. Before that, type 1 diabetes was almost always fatal.</div>
+    </div>
+  </div>
+  <div class="qc" data-t="A8"></div>
+</section>
+
+<!-- STUDY HALL -->
+<div class="hall-band" id="hall">
+  <h2>Study hall</h2>
+  <p>A practice test, an endless problem gym, a "which hormone?" sorting drill, a put-it-in-order challenge and flashcards.</p>
+</div>
+
+<section class="tool" id="test" data-t="test">
+  <h2>Practice test</h2>
+  <p>Questions drawn at random from a bank of <span id="bankn">0</span>, multiple choice and numerical response, all explained. Hormone abbreviations match the Biology 30 data sheet.</p>
+  <div class="setup" id="testSetup">
+    <span class="chipset" role="group" aria-label="Length"><button class="chip" type="button" data-len="10" aria-pressed="false">10 questions</button><button class="chip" type="button" data-len="20" aria-pressed="true">20 questions</button><button class="chip" type="button" data-len="40" aria-pressed="false">40 questions</button></span>
+    <button class="btn pri" type="button" id="testGo">Start the test</button>
+    <span class="note" id="testBest"></span>
+  </div>
+  <div class="run" id="testRun" hidden></div>
+</section>
+
+<section class="tool" id="gym" data-t="gym">
+  <h2>Problem gym</h2>
+  <p>Fresh diagnosis, feedback and pathway problems every time. Pick a type or mix them all. Numerical answers within 1.5% are accepted.</p>
+  <div class="cls" id="gymBox"></div>
+</section>
+
+<section class="tool" id="sort" data-t="sort">
+  <h2>Which hormone?</h2>
+  <p>Match each effect to the hormone that causes it.</p>
+  <div class="cls" id="sortBox"></div>
+</section>
+
+<section class="tool" id="order" data-t="order">
+  <h2>Across the synapse, in order</h2>
+  <p>Put the steps of a signal crossing a synapse in order.</p>
+  <div id="ord"></div>
+</section>
+
+<section class="tool" id="cards" data-t="cards">
+  <h2>Flashcards</h2>
+  <p>Say the answer before you flip. "Again" sends the card to the back; "Got it" removes it.</p>
+  <div id="fc"></div>
+</section>
+
+<section class="tool" id="sheet" data-t="sheet">
+  <h2>Hormones on your data sheet</h2>
+  <p>The Biology 30 data booklet gives you the abbreviations below, but not what they do. That part is up to you.</p>
+  <div class="sheet">
+    <div><b>ACTH</b><small>Adrenocorticotropic hormone: pituitary → adrenal cortex → cortisol.</small></div>
+    <div><b>ADH</b><small>Antidiuretic hormone: collecting ducts keep water.</small></div>
+    <div><b>FSH and LH</b><small>Follicle-stimulating and luteinizing hormones: see Unit B.</small></div>
+    <div><b>GnRH</b><small>Gonadotropin-releasing hormone: hypothalamus → pituitary.</small></div>
+    <div><b>hCG</b><small>Human chorionic gonadotropin: from the embryo, in Unit B.</small></div>
+    <div><b>hGH</b><small>Human growth hormone: growth of bone and muscle.</small></div>
+    <div><b>PRL</b><small>Prolactin: milk production.</small></div>
+    <div><b>PTH</b><small>Parathyroid hormone: raises blood calcium.</small></div>
+    <div><b>TSH</b><small>Thyroid-stimulating hormone: thyroid releases thyroxine.</small></div>
+    <div><b>3 Na⁺ out, 2 K⁺ in</b><small>Sodium–potassium pump. Not on the sheet.</small></div>
+  </div>
+  <h3 style="margin:26px 0 8px;font-size:19px">Notes on this first version</h3>
+  <ul class="refs">
+    <li>Voltages (−70, −55 and +40 mV) are typical textbook values. Your textbook may use −55 or −50 mV for threshold and +30 to +40 mV for the peak.</li>
+    <li>The brain, eye, ear and gland diagrams are simplified and not to scale.</li>
+    <li>The glucose curves show the usual shapes. They are not medical advice.</li>
+    <li>The program of studies uses "cretinism". Doctors now say congenital hypothyroidism.</li>
+    <li>The number of hair cells is a rounded figure for one human ear.</li>
+  </ul>
+  <h3 style="margin:26px 0 8px;font-size:19px">Sources</h3>
+  <ul class="refs">
+    <li><a href="https://open.alberta.ca/publications/3950373-updated-2014">Alberta Education: Biology 20–30 Program of Studies (2007, updated 2014)</a> (Unit A outcomes)</li>
+    <li><a href="https://www.alberta.ca/system/files/ecc-biology-30-info-bulletin.pdf">Alberta Education and Childcare: Biology 30 Information Bulletin 2026–2027</a> (exam weighting)</li>
+    <li><a href="https://open.alberta.ca/dataset/aa71608a-6b86-450f-8163-1fadea3bd051/resource/064a5cef-0890-4f31-b904-73d6efb48ed7/download/bio30-performance-standards-2018-19.pdf">Alberta Education: Biology 30 performance standards 2018–19</a> (what each outcome expects)</li>
+    <li><a href="https://education.alberta.ca/media/3272912/13-bio30-infobull-2016-17_20160829.pdf">Alberta Education: Biology 30 Information Bulletin 2016–2017</a> (common student errors)</li>
+  </ul>
+</section>
+
+<footer>
+  <p><b>Instant Prep</b> · Biology 30, Unit A (outcomes A1 and A2). Built from the public Alberta Biology 20–30 program of studies and the Biology 30 information bulletin. All questions are original. Not affiliated with or endorsed by Alberta Education.</p>
+  <p>Your progress is saved only in this browser.</p>
+</footer>
+</main>
+</div>
+<script>
+/* [topic, question, [CORRECT, wrong, wrong, wrong], explanation] or [topic, question, {n, u}, explanation]. */
+const Q = [
+/* A1 */
+["A1","What causes depolarization of an axon?",["Sodium ions rushing in","Potassium ions rushing in","Sodium ions rushing out","Potassium ions rushing out"],"Na⁺ gates open at threshold and the inside becomes positive."],
+["A1","A light touch and a hard press are applied to the same sensory neuron. Both are above threshold. The hard press causes…",["more action potentials each second","taller action potentials","faster-moving action potentials","longer-lasting action potentials"],"All-or-none: size and speed don't change. Frequency does."],
+["A1","How does myelin speed up an impulse?",["The impulse jumps from node to node","It pumps sodium along the axon","It lowers the threshold to zero","It makes the axon shorter"],"Ions cross only at the nodes of Ranvier: saltatory conduction."],
+["A1","A poison stops the sodium–potassium pump. After some time the neuron…",["can no longer fire","fires with taller peaks","fires more often than before","gains extra ATP"],"The ion gradients run down, so there is nothing to drive an impulse."],
+["A1","During the refractory period, a neuron…",["can't fire again right away","fires more easily than usual","releases twice the transmitter","is at its peak voltage"],"This also keeps the impulse moving in one direction."],
+["A1","In multiple sclerosis, which structure is damaged?",["Myelin sheath","Synaptic vesicle","Nucleus","Sodium–potassium pump"],"Impulses slow down or are lost."],
+["A1","A local anesthetic blocks sodium channels in sensory neurons. Pain is not felt because the neurons can't…",["depolarize","repolarize","make ATP","release potassium"],"With no Na⁺ entering, threshold is never reached."],
+["A1","Which ion movement brings the inside of the axon back to negative?",["K⁺ moving out","Na⁺ moving in","K⁺ moving in","Ca²⁺ moving in"],"That's repolarization."],
+["A1","The sodium–potassium pump runs 150 cycles. How many sodium ions does it move out?",{n:450,u:"ions"},"3 Na⁺ out for each cycle: 3 × 150 = 450. (2 K⁺ come in each time.)"],
+/* A2 */
+["A2","What directly causes vesicles to release neurotransmitter?",["Calcium entering the axon terminal","Sodium leaving the dendrite","Cholinesterase entering the vesicle","Potassium binding to receptors"],"Ca²⁺ makes the vesicles fuse with the membrane."],
+["A2","An insecticide blocks cholinesterase. In an insect, muscles will…",["contract without relaxing","relax without contracting","stop receiving acetylcholine","lose their receptors"],"Acetylcholine stays in the synapse and keeps stimulating."],
+["A2","An inhibitory neurotransmitter makes the next neuron…",["more negative inside","less negative inside","reach threshold faster","release more calcium"],"Hyperpolarized, so it's harder to fire."],
+["A2","Which is the correct order in a reflex arc?",["Receptor, sensory neuron, interneuron, motor neuron, effector","Receptor, motor neuron, interneuron, sensory neuron, effector","Effector, sensory neuron, interneuron, motor neuron, receptor","Receptor, sensory neuron, motor neuron, interneuron, effector"],"Sensory in, motor out."],
+["A2","Why is a reflex so fast?",["It doesn't wait for the brain to process it","It uses hormones instead of neurons","Its neurons have a much lower threshold","It has no synapses along the way"],"The spinal cord handles it. The brain is told at about the same time."],
+["A2","In a diagram, a neuron's cell body lies in a swelling off to the side of the axon, just outside the spinal cord. This is…",["a sensory neuron","a motor neuron","an interneuron","an effector"],"That swelling is the dorsal root ganglion."],
+["A2","After an injury, a person can feel a pin on the foot but can't move the foot. The likely damage is to the…",["motor neurons","sensory neurons","pain receptors","occipital lobe"],"Information gets in, but commands don't get out."],
+["A2","Parkinson's disease involves the loss of neurons that release…",["dopamine","serotonin","acetylcholine","GABA"],"Dopamine is needed for smooth, controlled movement."],
+["A2","A drug prevents serotonin from being taken back up. In the synapse, serotonin will…",["act for longer","be destroyed faster","never be released","become dopamine"],"Reuptake normally ends the signal."],
+["A2","A sensory neuron carries an impulse at 80.0 m/s along 0.960 m. How many milliseconds does it take?",{n:12,u:"ms"},"0.960 ÷ 80.0 = 0.0120 s = 12.0 ms."],
+/* A3 */
+["A3","Which part of the brain controls balance and coordination?",["Cerebellum","Cerebrum","Medulla oblongata","Hypothalamus"],"It fine-tunes movement started by the cerebrum."],
+["A3","A stroke damages the left motor cortex. Which part of the body is affected?",["The right side","The left side","Both sides equally","Only the internal organs"],"Motor pathways cross over."],
+["A3","Which is an effect of the sympathetic nervous system?",["Bronchioles dilate","Pupils constrict","Digestion speeds up","Heart rate slows"],"More air for fight or flight. The other three are parasympathetic."],
+["A3","Damage to the medulla oblongata is often fatal because it controls…",["breathing and heart rate","memory and speech","vision and hearing","balance and posture"],"These run automatically."],
+["A3","Which nerves are part of the somatic nervous system?",["Those that move your fingers","Those that slow your heart","Those that move food along the gut","Those that narrow your pupils"],"Somatic motor nerves control skeletal muscle."],
+["A3","A person can see but can't understand spoken words, though their hearing is normal. The damage is probably in the…",["temporal lobe","occipital lobe","cerebellum","medulla oblongata"],"Wernicke's area handles understanding of language."],
+["A3","An eye doctor's drops block the parasympathetic nerves to the iris. The pupil will…",["dilate","constrict","close completely","change colour"],"Parasympathetic signals normally constrict it."],
+["A3","A relaxed person has just eaten a large meal. Which change is most likely?",["More activity in the digestive tract","Dilated pupils and faster breathing","Glucose released from the liver","Less blood flow to the intestine"],"Rest and digest: parasympathetic."],
+/* A4 */
+["A4","When you look at a nearby book, your ciliary muscles…",["contract and the lens thickens","contract and the lens flattens","relax and the lens thickens","relax and the lens flattens"],"A rounder lens bends light more."],
+["A4","Where are cones most concentrated?",["Fovea","Blind spot","Cornea","Edge of the retina"],"That's why you turn your eyes to look straight at something."],
+["A4","In a dark room you see shapes but no colours because…",["only your rods are working well","only your cones are working well","your blind spot has grown larger","your lens has become cloudy"],"Cones need brighter light."],
+["A4","In myopia, the image forms…",["in front of the retina","behind the retina","on the blind spot","on the cornea"],"A concave lens spreads the light so it focuses farther back."],
+["A4","Which structure turns light into nerve impulses?",["Retina","Lens","Iris","Cornea"],"Rods and cones are transducers."],
+["A4","Lack of vitamin A first causes trouble with…",["seeing in dim light","seeing red objects","focusing on near objects","moving the eyes"],"It is needed to rebuild rhodopsin in the rods."],
+["A4","High pressure in the eye slowly damages the optic nerve. This is…",["glaucoma","a cataract","astigmatism","hyperopia"],"It happens when aqueous humour doesn't drain."],
+["A4","Which shows the correct path of light?",["Cornea, pupil, lens, retina","Pupil, cornea, lens, retina","Lens, cornea, pupil, retina","Cornea, lens, pupil, retina"],"The pupil is the opening in the iris, in front of the lens."],
+/* A5 */
+["A5","What is the job of the ossicles?",["To amplify vibrations and pass them to the oval window","To turn vibrations into impulses in the auditory nerve","To balance the air pressure on both sides of the eardrum","To sense which way the head is turning"],"They are the malleus, incus and stapes."],
+["A5","You spin around and stop, and the room seems to keep turning. This is because fluid keeps moving in the…",["semicircular canals","cochlea","Eustachian tube","auditory canal"],"The moving fluid keeps bending the hair cells."],
+["A5","Your ears pop in an airplane when air moves through the…",["Eustachian tube","auditory canal","cochlea","oval window"],"Pressure becomes equal on both sides of the eardrum."],
+["A5","Years of loud music most often cause deafness by damaging the…",["hair cells","eardrum","ossicles","pinna"],"Nerve deafness. Hair cells don't regrow in people."],
+["A5","How does the ear tell a high note from a low one?",["Different parts of the cochlea respond","Different ossicles vibrate","The eardrum changes thickness","The auditory nerve sends larger impulses"],"High notes: near the oval window. Low notes: far end."],
+["A5","You stop noticing the smell of a room after a few minutes. This is…",["sensory adaptation","summation","accommodation","a reflex arc"],"The receptors respond less to a constant stimulus."],
+["A5","Which receptors tell you where your arm is with your eyes shut?",["Proprioceptors","Photoreceptors","Olfactory receptors","Thermoreceptors"],"They are in muscles, tendons and joints."],
+["A5","An infection fills the middle ear with fluid. Hearing is reduced because the…",["ossicles can't move freely","hair cells are destroyed","auditory nerve is cut","semicircular canals are blocked"],"This is conduction deafness, and it is usually temporary."],
+/* A6 */
+["A6","Which hormones are released from the posterior pituitary?",["ADH and oxytocin","TSH and ACTH","FSH and LH","hGH and PRL"],"They are made in the hypothalamus and stored in the posterior lobe."],
+["A6","Why does a hormone in the blood affect only some cells?",["Only target cells have its receptor","It is carried only to target cells","Other cells destroy it at once","It dissolves only in target cells"],"It goes everywhere, but it needs a matching receptor."],
+["A6","Blood tests show low thyroxine and very high TSH. The problem is most likely in the…",["thyroid","pituitary","hypothalamus","adrenal cortex"],"The pituitary is shouting, but the thyroid can't answer."],
+["A6","Which is an example of positive feedback?",["Oxytocin during childbirth","Insulin after a meal","Thyroxine lowering TSH","PTH raising blood calcium"],"Stretching causes more oxytocin, which causes more stretching, until the baby is born."],
+["A6","A tumour of the pituitary makes too much ACTH. Which hormone will also be high?",["Cortisol","Epinephrine","Insulin","Thyroxine"],"ACTH targets the adrenal cortex, not the medulla."],
+["A6","Cortisol passes through the cell membrane and acts on genes. It is…",["a steroid hormone","a protein hormone","a neurotransmitter","an enzyme"],"Steroids dissolve in the lipid membrane."],
+["A6","Compared with the nervous system, the endocrine system is usually…",["slower to act and longer lasting","faster to act and longer lasting","slower to act and shorter lasting","faster to act and shorter lasting"],"Hormones travel in blood and can act for hours or days."],
+["A6","A patient takes large doses of thyroxine pills. Their TSH level will…",["fall","rise","stay the same","rise and then double"],"Negative feedback on the pituitary."],
+/* A7 */
+["A7","What does insulin do?",["Helps cells take in glucose from the blood","Breaks down glycogen into glucose","Moves glucose from cells into the blood","Turns protein into glucose in the liver"],"Blood glucose falls."],
+["A7","You skip breakfast. Which hormone keeps your blood glucose from dropping too far?",["Glucagon","Insulin","Calcitonin","ADH"],"It makes the liver break down glycogen."],
+["A7","Blood calcium drops. What happens next?",["PTH rises and bone releases calcium","Calcitonin rises and bone releases calcium","PTH falls and bone stores calcium","Calcitonin rises and the kidneys lose calcium"],"PTH also makes the kidneys keep calcium."],
+["A7","After heavy bleeding, which hormone acts on the kidneys to bring back sodium, with water following?",["Aldosterone","Calcitonin","Thyroxine","Glucagon"],"It raises blood volume and pressure."],
+["A7","You eat a bag of salty chips without a drink. Which change is most likely?",["ADH rises and urine becomes concentrated","ADH falls and urine becomes dilute","Insulin falls and urine contains glucose","Aldosterone rises and more sodium is kept"],"Concentrated blood triggers ADH. Extra sodium would lower aldosterone."],
+["A7","A person's metabolic rate is unusually low and they always feel cold. Which hormone may be too low?",["Thyroxine","Glucagon","Calcitonin","ADH"],"Thyroxine speeds up cellular respiration."],
+["A7","During surgery the parathyroid glands are removed by accident. Without treatment, the patient will have…",["low blood calcium and muscle spasms","high blood calcium and weak bones","low blood glucose and shaking","high blood sodium and swelling"],"PTH raises blood calcium. Nerves and muscles misfire without enough."],
+["A7","A person's blood glucose rises from 5.0 mmol/L to 8.2 mmol/L after a meal. What is the percentage increase?",{n:64,u:"%"},"(8.2 − 5.0) ÷ 5.0 × 100% = 64%."],
+/* A8 */
+["A8","A dog runs at you. Within a second your heart is pounding. This first response is caused by…",["sympathetic nerves and epinephrine","ACTH and cortisol","TSH and thyroxine","parasympathetic nerves and acetylcholine"],"Nerves reach the heart and adrenal medulla directly."],
+["A8","What stimulates the adrenal cortex to release cortisol?",["ACTH","Epinephrine","Sympathetic nerves","TSH"],"CRH from the hypothalamus, then ACTH from the pituitary."],
+["A8","Why might months of stress lead to more colds?",["Cortisol weakens the immune system","Epinephrine destroys red blood cells","Insulin blocks the making of antibodies","Aldosterone lowers body temperature"],"Cortisol also breaks down protein, including in muscles."],
+["A8","A patient produces litres of very dilute urine with no glucose in it. The likely condition is…",["diabetes insipidus","type 1 diabetes mellitus","type 2 diabetes mellitus","Graves' disease"],"Not enough ADH, or kidneys that don't respond to it."],
+["A8","In type 1 diabetes, the problem is that…",["beta cells have been destroyed","the liver can't store any glycogen","body cells have too many receptors","the kidneys release too much insulin"],"The immune system attacks them, so no insulin is made."],
+["A8","Weight loss, a racing heart and bulging eyes suggest too much…",["thyroxine","insulin","cortisol","hGH"],"These are signs of Graves' disease."],
+["A8","Why does a lack of iodine make the thyroid swell?",["TSH stays high and keeps stimulating it","Iodine normally shrinks thyroid cells","Thyroxine builds up inside the gland","Calcitonin attracts water into the gland"],"No thyroxine means no negative feedback."],
+["A8","An adult's hands, feet and jaw slowly grow larger. Which hormone is in excess?",["hGH","ADH","PTH","ACTH"],"Acromegaly: long bones can't lengthen in adults, but bones thicken."]
+];
+
+const FC = [["Axon","Carries the impulse away from the cell body."],["Schwann cells","Make myelin in the PNS."],["Resting potential","About −70 mV, kept by the Na⁺/K⁺ pump (3 Na⁺ out, 2 K⁺ in)."],["Depolarization","Na⁺ rushes in."],["Repolarization","K⁺ rushes out."],["All-or-none","An impulse is full size or nothing. Stronger stimulus: more often."],["Cholinesterase","Breaks down acetylcholine."],["Summation","Small signals adding up to threshold."],["Reflex arc","Receptor, sensory, interneuron, motor, effector."],["Sympathetic","Fight or flight."],["Parasympathetic","Rest and digest."],["Cerebellum","Balance and coordination."],["Medulla oblongata","Breathing, heart rate, blood pressure."],["Hypothalamus","Controls the pituitary; temperature, hunger, thirst."],["Rods and cones","Dim light, no colour; bright light, colour and detail."],["Accommodation","Lens changing shape to focus. Near: muscle contracts, lens thick."],["Myopia","Image in front of the retina. Concave lens."],["Ossicles","Malleus, incus, stapes."],["Organ of Corti","Hair cells in the cochlea that detect sound."],["Semicircular canals","Sense rotation."],["ACTH","Makes the adrenal cortex release cortisol."],["TSH","Makes the thyroid release thyroxine."],["Insulin","Lowers blood glucose."],["Glucagon","Raises blood glucose by breaking down glycogen."],["PTH","Raises blood calcium."],["Calcitonin","Lowers blood calcium."],["ADH","Kidneys keep water."],["Aldosterone","Kidneys keep sodium; water follows."],["Epinephrine","Adrenal medulla, short-term stress, triggered by nerves."],["Cortisol","Adrenal cortex, long-term stress, triggered by ACTH."],["Diabetes insipidus","Too little ADH: lots of dilute urine without glucose."],["Graves' disease","Overactive thyroid."],["Goitre","Swollen thyroid, often from lack of iodine."]];
+
+const SORT_NAMES = { ins: 'Insulin', glu: 'Glucagon', cor: 'Cortisol', epi: 'Epinephrine', thy: 'Thyroxine', adh: 'ADH' };
+const SORT = [["Makes the liver store glucose as glycogen","ins","Blood glucose drops after a meal."],["Makes the liver break down glycogen when you skip lunch","glu","It comes from alpha cells of the pancreas."],["Is released within seconds when nerves signal the adrenal medulla","epi","Short-term stress."],["Turns muscle protein into glucose during weeks of stress","cor","Long-term stress."],["Needs iodine to be made","thy","Without iodine you may get a goitre."],["Makes collecting ducts let water back into the blood","adh","Urine becomes concentrated."],["Sets the rate at which your cells use energy","thy","More thyroxine, higher metabolic rate."],["Is released in response to ACTH","cor","From the adrenal cortex."],["Is missing in type 1 diabetes mellitus","ins","Beta cells have been destroyed."],["Is missing in diabetes insipidus","adh","Nothing to do with sugar."],["Opens your airways and speeds up your heart","epi","It works alongside sympathetic nerves."],["Is stored and released by the posterior pituitary","adh","It is made in the hypothalamus."]];
+
+const STEPS = ["An impulse reaches the axon terminal","Calcium ions flow into the terminal","Vesicles fuse with the membrane","Neurotransmitter diffuses across the cleft","Neurotransmitter binds to receptors","Sodium channels open in the next neuron","Threshold is reached and a new impulse starts","An enzyme or reuptake clears the neurotransmitter"], SWAPS = [[6, 7]], STEPS_NOTE = 'An excitatory synapse. The last two overlap in time, so either order is accepted.';
+
+/* problem gym: every problem is generated, and its answer is calculated from the same numbers */
+const pick = a => a[Math.floor(Math.random() * a.length)], rint = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), mix = a => a.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+const DIS = [['very high thyroxine, low TSH', 'Graves\' disease'], ['low thyroxine, high TSH, swollen thyroid', 'goitre from lack of iodine'], ['high blood glucose, no insulin', 'type 1 diabetes mellitus'], ['high blood glucose, normal or high insulin', 'type 2 diabetes mellitus'], ['low ADH, no glucose in a large volume of urine', 'diabetes insipidus'], ['high hGH in an eight-year-old', 'gigantism'], ['high hGH in a forty-year-old', 'acromegaly'], ['low cortisol and low aldosterone', 'Addison\'s disease'], ['very high cortisol', 'Cushing\'s syndrome']];
+const RESP = [['blood glucose is too high', 'insulin'], ['blood glucose is too low', 'glucagon'], ['blood calcium is too low', 'PTH'], ['blood calcium is too high', 'calcitonin'], ['blood is too concentrated', 'ADH'], ['blood sodium and blood pressure are too low', 'aldosterone'], ['metabolic rate is too low', 'thyroxine']];
+const PART = [['is damaged, and the person loses balance', 'cerebellum'], ['is damaged, and the person can\'t see although the eyes are healthy', 'occipital lobe'], ['is damaged, and breathing stops', 'medulla oblongata'], ['is damaged, and body temperature swings up and down', 'hypothalamus'], ['is cut, and the two halves of the brain can\'t share information', 'corpus callosum'], ['is damaged, and personality and planning change', 'frontal lobe'], ['is damaged, and touch on the skin can\'t be felt', 'parietal lobe']];
+const from = (list, ask, why) => { const [a, b] = pick(list); return { q: ask(a), opts: [b, ...mix([...new Set(list.map(x => x[1]))].filter(x => x !== b)).slice(0, 3)], why: why(a, b) }; };
+const GYM = {
+  dis: ['Diagnose it', () => from(DIS, a => `Test results show ${a}. What is the most likely condition?`, (a, b) => `${a[0].toUpperCase() + a.slice(1)} fits ${b}.`)],
+  resp: ['Which hormone?', () => from(RESP, a => `In a healthy person, which hormone responds when ${a}?`, (a, b) => `${b[0].toUpperCase() + b.slice(1)} brings it back to normal: negative feedback.`)],
+  part: ['Which part of the brain?', () => from(PART, a => `Which part of the brain has been affected? It ${a}.`, (a, b) => `This is the job of the ${b}.`)],
+  loop: ['Feedback loops', () => { const [top, mid, end, gl] = pick([['TRH', 'TSH', 'thyroxine', 'thyroid'], ['CRH', 'ACTH', 'cortisol', 'adrenal cortex']]), c = pick([['The ' + gl + ' is damaged', `${mid} rises and ${end} falls`, [`${mid} falls and ${end} rises`, `${mid} and ${end} both rise`, `${mid} and ${end} both fall`], 'Less end hormone means less negative feedback.'], ['The anterior pituitary is damaged', `${mid} and ${end} both fall`, [`${mid} rises and ${end} falls`, `${mid} falls and ${end} rises`, `${mid} and ${end} both rise`], `Without ${mid}, the ${gl} isn't stimulated.`], [`A patient takes a drug identical to ${end}`, `${top} and ${mid} both fall`, [`${top} and ${mid} both rise`, `${top} falls and ${mid} rises`, `${top} rises and ${mid} falls`], 'The drug causes negative feedback on both the hypothalamus and pituitary.']]); return { q: `${c[0]}. What happens to hormone levels in the blood?`, opts: [c[1], ...c[2]], why: c[3] }; }],
+  speed: ['Impulse speed', () => { const my = Math.random() < .5, v = my ? rint(40, 120) : rint(5, 20) / 10, d = rint(20, 140) / 100, t = d / v * 1000; return { q: `An impulse travels ${d.toFixed(2)} m along ${my ? 'a myelinated' : 'an unmyelinated'} axon at ${v} m/s. How long does it take, in milliseconds?`, n: t, u: 'ms', why: `t = d ÷ v = ${d.toFixed(2)} ÷ ${v} = ${fmt(t / 1000)} s = ${fmt(t)} ms.` }; }]
+};
+
+const GUIDE = "b30a", DECK = "Nervous and endocrine systems", TOPICS = {"A1":"Nerve impulse","A2":"Synapses & reflexes","A3":"Brain & nervous system","A4":"The eye","A5":"The ear & other senses","A6":"Hormones & feedback","A7":"Glucose, calcium, water","A8":"Stress & disorders"};
+</script>
+<script>
+/* ---------- shared helpers for every simulation ---------- */
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe = document.createElement('span'); probe.style.display = 'none'; document.body.appendChild(probe);
+const COLS = {};
+function readCols() {
+  for (const k of ['ink', 'ink2', 'rule', 'bg', 'bg2', 'panel', 'v', 'p', 'F', 'E', 'ok', 'bad', 'tan', 'red', 'cup', 'broth', 'pos', 'neg', 'B', 'fld']) {
+    probe.style.color = `var(--${k})`; COLS[k] = getComputedStyle(probe).color;
+  }
+}
+readCols();
+const REDRAW = new Set();
+const recolor = () => { readCols(); REDRAW.forEach(f => f()); };
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolor);
+new MutationObserver(recolor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+function fmt(x, sig = 3) {
+  if (!isFinite(x)) return '—';
+  if (x === 0) return '0';
+  const a = Math.abs(x);
+  if (a >= 1e4 || a < 1e-2) {
+    const e = Math.floor(Math.log10(a)); const m = x / 10 ** e;
+    return `${m.toFixed(sig - 1).replace('-', '−')} × 10${String(e).replace(/-/g, '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d])}`;
+  }
+  const d = Math.max(0, sig - 1 - Math.floor(Math.log10(a)));
+  return Number(Number(x.toPrecision(sig)).toFixed(Math.min(d, 6))).toLocaleString('en-CA', { minimumFractionDigits: Math.min(d, 6), maximumFractionDigits: Math.min(d, 6) }).replace('-', '−');
+}
+function setupCanvas(cv, draw) {
+  const ctx = cv.getContext('2d');
+  const size = () => {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw(r.width, r.height);
+  };
+  const ro = new ResizeObserver(size); ro.observe(cv);
+  REDRAW.add(() => { const r = cv.getBoundingClientRect(); draw(r.width, r.height); });
+  return { ctx, redraw: () => { const r = cv.getBoundingClientRect(); draw(r.width, r.height); } };
+}
+function arrow(ctx, x1, y1, x2, y2, col, w = 3, dash) {
+  const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
+  if (L < 1) return;
+  const h = Math.min(12, L * 0.45), ux = dx / L, uy = dy / L;
+  ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round';
+  if (dash) ctx.setLineDash(dash);
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - ux * h * .8, y2 - uy * h * .8); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - ux * h - uy * h * .55, y2 - uy * h + ux * h * .55); ctx.lineTo(x2 - ux * h + uy * h * .55, y2 - uy * h - ux * h * .55); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function label(ctx, txt, x, y, col, size = 13, align = 'left', weight = 700) {
+  ctx.save(); ctx.font = `${weight} ${size}px "Atkinson Hyperlegible Next", system-ui, sans-serif`; ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = 'middle';
+  ctx.fillText(txt, x, y); ctx.restore();
+}
+function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
+const $d = id => document.getElementById(id);
+
+
+/* shared: alpha version of a computed rgb colour */
+const alpha = (col, a) => col.replace('rgb(', 'rgba(').replace(')', `, ${a})`);
+/* shared: drag helper. pick(x,y) returns a handle or null; move(h,x,y) updates it */
+function draggable(cv, pick, move, done) {
+  let h = null;
+  cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); h = pick(e.clientX - r.left, e.clientY - r.top); if (h) { cv.setPointerCapture(e.pointerId); e.preventDefault(); cv.style.cursor = 'grabbing'; } });
+  cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; if (h) move(h, x, y); else cv.style.cursor = pick(x, y) ? 'grab' : 'default'; });
+  const end = () => { if (h) { h = null; cv.style.cursor = 'default'; done && done(); } };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+}
+/* shared: format a direction from x (east) and y (north) components */
+function compass(x, y) { if (Math.abs(y) < 1e-12 && Math.abs(x) < 1e-12) return '—'; if (Math.abs(y) < 1e-9 * Math.abs(x)) return x > 0 ? 'east' : 'west'; if (Math.abs(x) < 1e-9 * Math.abs(y)) return y > 0 ? 'north' : 'south'; return `${fmt(Math.atan(Math.abs(y) / Math.abs(x)) * 180 / Math.PI, 3)}° ${y > 0 ? 'N' : 'S'} of ${x > 0 ? 'E' : 'W'}`; }
+const ctrlHTML = (id, label, min, max, step, val) => `<label class="rg"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><output id="${id}-o"></output></label>`;
+const segHTML = (name, opts, cur) => `<div class="seg" role="group" aria-label="${name}">${opts.map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`;
+function segOn(el, cb) { el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); cb(b.dataset.k); }); }
+const line = (c, x1, y1, x2, y2, col, w = 2, dash) => { c.save(); c.strokeStyle = col; c.lineWidth = w; if (dash) c.setLineDash(dash); c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); c.restore(); };
+function sliders(root, defs, cb) { const get = {}; for (const [id, f] of Object.entries(defs)) { const el = root.querySelector('#' + id), o = root.querySelector('#' + id + '-o'); get[id] = () => +el.value; el.addEventListener('input', () => { o.textContent = f(+el.value); cb(); }); o.textContent = f(+el.value); get[id].set = v => { el.value = v; o.textContent = f(+el.value); }; } return get; }
+const cells = o => Object.entries(o).map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join('');
+
+/* shared: a labelled diagram. parts = { key: [name, text] }; shapes in the svg carry data-p="key" */
+function explorer(key, { svg, parts, start, quiz = true }) {
+  const root = document.querySelector(`[data-${key}]`); if (!root) return;
+  const ks = Object.keys(parts); let ask = null, bag = [], hit = 0, seen = 0;
+  root.innerHTML = `<div class="ctrl" style="margin:0 0 10px"${quiz ? '' : ' hidden'}>${segHTML('Mode', [['look', 'Explore'], ['quiz', 'Quiz me']], 'look')}</div><div class="dg">${svg}</div><div class="parts">${ks.map(k => `<button class="chip" type="button" data-p="${k}" aria-pressed="false">${parts[k][0]}</button>`).join('')}</div><div class="ex-out" aria-live="polite"></div>`;
+  const dg = root.querySelector('.dg'), out = root.querySelector('.ex-out'), chips = root.querySelector('.parts');
+  const mark = k => { dg.classList.toggle('sel', !!k); root.querySelectorAll('[data-p]').forEach(e => { e.classList.toggle('on', e.dataset.p === k); if (e.matches('.chip')) e.setAttribute('aria-pressed', e.dataset.p === k); }); };
+  const look = k => { mark(k); out.innerHTML = `<b>${parts[k][0]}</b>${parts[k][1]}`; };
+  const next = pre => { if (!bag.length) bag = ks.filter(k => dg.querySelector(`[data-p="${k}"]`)).sort(() => Math.random() - 0.5); ask = bag.pop(); mark(null); out.innerHTML = `${pre || ''}<b>Click on the diagram: ${parts[ask][0]}</b>${seen ? `${hit} of ${seen} right so far.` : 'Part names are hidden while you play.'}`; };
+  segOn(root.querySelector('.seg'), m => { const q = m === 'quiz'; chips.hidden = q; chips.style.display = q ? 'none' : ''; dg.querySelectorAll('[data-name]').forEach(t => t.style.visibility = q ? 'hidden' : ''); if (q) { hit = seen = 0; bag = []; next(); } else { ask = null; look(start || ks[0]); } });
+  root.addEventListener('click', e => { const p = e.target.closest('[data-p]'); if (!p) return; const k = p.dataset.p; if (!ask) return look(k); seen++; if (k === ask) { hit++; next('<span style="color:var(--ok);font-weight:700">Yes. </span>'); } else { const w = ask; seen && next(`<span class="warn">That was ${parts[k][0].toLowerCase()}, not ${parts[w][0].toLowerCase()}. </span>`); } });
+  look(start || ks[0]);
+}
+/* shared: a process, one step at a time. frames = [[title, text, svg]] */
+function stepper(key, frames, loop) {
+  const root = document.querySelector(`[data-${key}]`); if (!root) return; let i = 0;
+  root.innerHTML = `<div class="dg"></div><div class="st-cap" aria-live="polite"></div><div class="st-bar"><button class="btn sm" type="button" data-b="-1">Back</button><button class="btn sm" type="button" data-b="1">Next step</button><span class="sp"></span><span class="note" style="margin:0"></span></div>`;
+  const [dg, cap, n] = ['.dg', '.st-cap', '.note'].map(s => root.querySelector(s)), [bk, fw] = root.querySelectorAll('[data-b]');
+  const show = () => { const f = frames[i]; dg.innerHTML = f[2]; cap.innerHTML = `<b>${f[0]}</b>${f[1]}`; n.textContent = `${i + 1} of ${frames.length}`; bk.disabled = !i; fw.textContent = i === frames.length - 1 ? (loop || 'Start again') : 'Next step'; };
+  root.addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (!b) return; i = (i + +b.dataset.b + frames.length) % frames.length; show(); }); show();
+}
+/* shared: a canvas model with sliders. draw(c, W, H, g, mode); read and note return text for the values */
+function lab(key, { h = 280, aria, seg, sl = {}, btn, draw, read, note }) {
+  const root = document.querySelector(`[data-${key}]`); if (!root) return; let mode = seg ? seg[2] : null;
+  root.innerHTML = `<div class="fig" style="height:${h}px"><canvas role="img" aria-label="${aria}"></canvas></div>${seg ? `<div class="ctrl">${segHTML(...seg)}</div>` : ''}<div class="ctrl">${Object.entries(sl).map(([k, s]) => ctrlHTML(key + '-' + k, ...s.slice(0, 5))).join('')}${btn ? `<button class="btn sm" type="button" data-go>${btn[0]}</button>` : ''}</div><div class="readout"></div><p class="note" aria-live="polite"></p>`;
+  const cv = root.querySelector('canvas'), g = {}, raw = sliders(root, Object.fromEntries(Object.entries(sl).map(([k, s]) => [key + '-' + k, s[5]])), () => up());
+  for (const k in sl) Object.defineProperty(g, k, { get: () => raw[key + '-' + k]() });
+  const { redraw } = setupCanvas(cv, (W, H) => { const c = cv.getContext('2d'); c.clearRect(0, 0, W, H); draw(c, W, H, g, mode); });
+  const up = () => { root.querySelector('.readout').innerHTML = read ? cells(read(g, mode)) : ''; root.querySelector('.note').textContent = note ? note(g, mode) : ''; redraw(); };
+  if (seg) segOn(root.querySelector('.seg'), k => { mode = k; up(); });
+  if (btn) root.querySelector('[data-go]').addEventListener('click', () => { btn[1](g, mode); up(); });
+  up();
+}
+/* shared: graph axes. Returns the two scale functions */
+function axes(c, W, H, { x: [x0, x1], y: [y0, y1], xt = [], yt = [], xl = '', yl = '', l = 46 }) {
+  const X = v => l + (W - l - 14) * (v - x0) / (x1 - x0), Y = v => H - 40 - (H - 66) * (v - y0) / (y1 - y0);
+  line(c, l, 18, l, H - 40, COLS.ink, 1.6); line(c, l, H - 40, W - 8, H - 40, COLS.ink, 1.6);
+  for (const t of xt) { const [v, s] = Array.isArray(t) ? t : [t, t]; label(c, String(s), X(v), H - 28, COLS.ink2, 11, 'center'); }
+  for (const t of yt) { const [v, s] = Array.isArray(t) ? t : [t, t]; label(c, String(s), l - 6, Y(v), COLS.ink2, 11, 'right'); line(c, l, Y(v), W - 10, Y(v), COLS.rule, 1); }
+  label(c, xl, W - 10, H - 10, COLS.ink2, 11.5, 'right'); label(c, yl, l + 6, 10, COLS.ink2, 11.5);
+  return { X, Y };
+}
+const curve = (c, X, Y, f, a, b, col, w = 3, n = 160, dash) => { c.save(); c.strokeStyle = col; c.lineWidth = w; if (dash) c.setLineDash(dash); c.beginPath(); for (let i = 0; i <= n; i++) { const v = a + (b - a) * i / n; c[i ? 'lineTo' : 'moveTo'](X(v), Y(f(v))); } c.stroke(); c.restore(); };
+const blob = (c, x, y, r, col) => { c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = col; c.fill(); };
+/* shared: small svg pieces */
+const vb = (w, h, s) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Diagram"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="context-stroke"/></marker></defs>${s}</svg>`;
+const tx = (x, y, s, o = '') => `<text x="${x}" y="${y}" font-size="14" text-anchor="middle" ${o}>${s}</text>`;
+const nm = (x, y, s, o = '') => tx(x, y, s, 'data-name ' + o);
+const ar = (d, col = 'ink2', o = '') => `<path d="${d}" fill="none" stroke="var(--${col})" stroke-width="3" marker-end="url(#ah)" ${o}/>`;
+const bx = (x, y, w, h, s, col = 'panel', o = '') => `<g ${o}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="var(--${col})" stroke="var(--ink)" stroke-width="2"/>${s.split('|').map((t, i, a) => tx(x + w / 2, y + h / 2 + 5 + (i - (a.length - 1) / 2) * 17, t)).join('')}</g>`;
+
+/* ---------- action potential (hero) ---------- */
+{
+  const spike = u => u < 0 ? 0 : u < .9 ? 110 * Math.sin(u / .9 * Math.PI / 2) ** 2 : u < 2.1 ? 110 - 122 * Math.sin((u - .9) / 1.2 * Math.PI / 2) ** 2 : u < 4.5 ? -12 * Math.cos((u - 2.1) / 2.4 * Math.PI / 2) : 0;
+  lab('ap', { h: 260, aria: 'Membrane voltage against time', sl: { s: ['Stimulus', -69, 0, 1, -52, v => `to ${String(v).replace('-', '−')} mV`] },
+    draw(c, W, H, g) { const { X, Y } = axes(c, W, H, { x: [0, 30], y: [-90, 50], xt: [0, 10, 20, 30], yt: [[-70, '−70'], [-55, '−55'], [0, '0'], [40, '+40']], xl: 'time (ms)', yl: 'voltage inside the axon (mV)' }), fire = g.s >= -55, T = fire ? 4.8 + 9 * (1 - (g.s + 55) / 55) : 99, f = t => { if (t < 2) return -70; if (!fire) return -70 + (g.s + 70) * Math.exp(-(((t - 4) / 1.4) ** 2)); return -70 + spike((t - 2) % T); }; line(c, X(0), Y(-55), W - 10, Y(-55), COLS.bad, 1.6, [6, 5]); label(c, 'threshold', W - 14, Y(-55) - 9, COLS.bad, 11.5, 'right'); curve(c, X, Y, f, 0, 30, COLS.v, 3, 900); },
+    read: g => { const f = g.s >= -55, T = 4.8 + 9 * (1 - (g.s + 55) / 55); return { Result: f ? 'Fires' : 'No impulse', 'Peak voltage': f ? '+40 mV' : '—', 'Impulses in 28 ms': f ? Math.ceil(28 / T) : 0 }; },
+    note: g => g.s < -55 ? 'Below threshold: a small bump that fades away.' : 'Every spike is the same height. A stronger stimulus only makes them come more often. Up is Na⁺ in; down is K⁺ out.' });
+}
+
+/* ---------- neuron (A1) ---------- */
+explorer('neuron', { start: 'ax', svg: vb(420, 220, `
+<g data-p="de"><path d="M72 92L20 40M44 64L46 30M66 104H12M72 120L22 170M46 146L44 184M96 74L90 26" stroke="var(--v)" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+<g data-p="ax"><path d="M112 106H360" stroke="var(--tan)" stroke-width="13"/></g>
+<g data-p="cb"><circle cx="92" cy="106" r="34" fill="var(--tan)" stroke="var(--ink)" stroke-width="2.5"/><circle cx="92" cy="106" r="12" fill="var(--F)"/></g>
+<g data-p="my">${[146, 214, 282].map(x => `<rect x="${x}" y="90" width="56" height="32" rx="14" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5"/><circle cx="${x + 28}" cy="96" r="4" fill="var(--F)"/>`).join('')}</g>
+<g data-p="no">${[208, 276].map(x => `<path d="M${x} 76V84M${x} 128V136" stroke="var(--red)" stroke-width="5"/><rect x="${x - 6}" y="84" width="12" height="44" fill="transparent"/>`).join('')}</g>
+<g data-p="te"><path d="M356 106L396 64M356 106L404 106M356 106L396 150" stroke="var(--tan)" stroke-width="7"/>${[[398, 62], [406, 106], [398, 152]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="var(--p)" stroke="var(--ink)" stroke-width="1.5"/>`).join('')}</g>
+${ar('M150 184H320', 'ink')}${tx(235, 206, 'direction of the impulse')}`), parts: { de: ['Dendrites', 'Branches that receive signals from other neurons or receptors.'], cb: ['Cell body', 'Nucleus and most of the cell\'s machinery.'], ax: ['Axon', 'Carries the impulse away from the cell body. Some are over a metre long.'], my: ['Myelin sheath (Schwann cells)', 'Insulation. Ions can\'t cross here, so the impulse skips ahead.'], no: ['Nodes of Ranvier', 'Gaps where ions cross and the impulse is renewed. Jumping between them is called saltatory conduction.'], te: ['Axon terminals', 'Hold vesicles of neurotransmitter.'] } });
+
+/* ---------- synapse (A2) ---------- */
+{
+  const dots = (a, col) => a.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="var(--${col})"/>`).join('');
+  const F = (ves, free, bound, extra) => vb(420, 270, `<path d="M130 0V50C80 60 80 120 110 120H310C340 120 340 60 290 50V0z" fill="var(--tan-soft)" stroke="var(--ink)" stroke-width="2.5"/><path d="M70 200H350V270H70z" fill="color-mix(in srgb,var(--ok) 18%,var(--bg))"/><path d="M70 200H350" stroke="var(--ink)" stroke-width="2.5"/>` + [130, 190, 250, 310].map(x => `<path d="M${x - 12} 196V186H${x - 5}V194H${x + 5}V186H${x + 12}V196z" fill="var(--ok)" stroke="var(--ink)"/>`).join('') + ves.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="17" fill="var(--panel)" stroke="var(--F)" stroke-width="2.5"/>` + dots([[x - 6, y - 4], [x + 6, y - 4], [x, y + 7]], 'F')).join('') + dots(free, 'F') + dots(bound.map(x => [x, 188]), 'F') + `<text x="8" y="160" font-size="12">Synaptic</text><text x="8" y="175" font-size="12">cleft</text>` + tx(210, 258, 'next neuron (or muscle)', 'font-size="13"') + extra);
+  const V = [[160, 60], [210, 50], [260, 62], [186, 88], [236, 88]];
+  stepper('syn', [['1. The impulse arrives', 'It opens Ca²⁺ channels, and calcium flows into the axon terminal.', F(V, [], [], ar('M40 60H100', 'v') + tx(44, 48, 'Ca²⁺') + ar('M210 4V28', 'red', 'stroke-width="6"'))], ['2. Vesicles release their load', 'Calcium makes the vesicles join the membrane and empty into the gap (exocytosis).', F(V.slice(0, 3), [[176, 130], [190, 138], [204, 130], [228, 134], [244, 128], [216, 142]], [], '')], ['3. Transmitter binds to receptors', 'It diffuses across and fits receptors on the next membrane.', F(V.slice(0, 3), [[176, 160], [240, 156]], [130, 190, 250, 310], '')], ['4. Channels open', 'If it is excitatory, Na⁺ flows in. If enough enters to reach threshold, the next neuron fires.', F(V.slice(0, 3), [], [130, 190, 250, 310], ar('M160 172V230', 'v') + ar('M280 172V230', 'v') + tx(182, 236, 'Na⁺') + tx(302, 236, 'Na⁺'))], ['5. Clean up', 'An enzyme such as cholinesterase breaks it down, or it is pumped back up. Without this step the signal would never stop.', F(V, [[150, 154], [290, 160]], [], ar('M330 170C370 150 370 110 336 90', 'F') + tx(376, 176, 'reuptake', 'font-size="12"'))]]);
+}
+/* ---------- reflex arc (A2) ---------- */
+{
+  const F = i => { const o = k => k <= i ? 1 : .2; return vb(420, 270, `<ellipse cx="320" cy="120" rx="86" ry="96" fill="var(--tan-soft)" stroke="var(--ink)" stroke-width="2.5"/><path d="M320 60C296 40 270 60 288 100C270 150 280 180 320 160C360 180 370 150 352 100C370 60 344 40 320 60z" fill="var(--rule2)"/>${tx(320, 236, 'spinal cord')}<g opacity="${o(0)}"><path d="M10 190Q30 172 58 190V204H10z" fill="var(--broth)"/><path d="M34 172Q24 158 34 146Q44 158 34 172" fill="var(--red)"/>${tx(40, 224, 'receptor', 'font-size="13"')}</g><g opacity="${o(1)}"><path d="M50 186C90 120 150 60 292 78" stroke="var(--v)" stroke-width="5" fill="none"/><path d="M186 82V56" stroke="var(--v)" stroke-width="5"/><circle cx="186" cy="48" r="13" fill="var(--v)"/>${tx(150, 26, 'sensory neuron', 'font-size="13"')}</g><g opacity="${o(2)}"><path d="M300 84L302 128" stroke="var(--ok)" stroke-width="5"/><circle cx="304" cy="104" r="9" fill="var(--ok)"/><text x="316" y="108" font-size="12">interneuron</text></g><g opacity="${o(3)}"><circle cx="292" cy="146" r="12" fill="var(--p)"/><path d="M284 150C200 190 150 180 112 226" stroke="var(--p)" stroke-width="5" fill="none"/>${tx(216, 206, 'motor neuron', 'font-size="13"')}</g><g opacity="${o(4)}"><ellipse cx="104" cy="244" rx="44" ry="15" fill="var(--pos)"/>${tx(180, 252, 'effector (muscle)', 'font-size="13"')}</g>`); };
+  stepper('reflex', [['Receptor', 'Pain receptors in the skin detect the hot surface.', F(0)], ['Sensory neuron', 'Carries the impulse to the spinal cord. Notice its cell body, off to the side and outside the cord.', F(1)], ['Interneuron', 'Entirely inside the CNS. It passes the signal on, and also sends word up to the brain.', F(2)], ['Motor neuron', 'Its cell body is inside the cord, at the start of the axon.', F(3)], ['Effector', 'The muscle contracts and pulls your hand away. The feeling of pain arrives a moment later.', F(4)]]);
+}
+
+/* ---------- brain (A3) ---------- */
+explorer('brain', { start: 'fr', svg: vb(420, 320, `
+<g data-p="fr"><path d="M196 36C110 26 40 80 44 150C46 176 70 186 104 180L176 160C186 120 190 80 196 36z" fill="var(--v)" stroke="var(--ink)" stroke-width="2.5"/></g>
+<g data-p="pa"><path d="M196 36C264 30 322 62 344 108L268 156L176 160C186 120 190 80 196 36z" fill="var(--E)" stroke="var(--ink)" stroke-width="2.5"/></g>
+<g data-p="oc"><path d="M344 108C366 144 366 184 344 204C316 206 284 196 268 156z" fill="var(--F)" stroke="var(--ink)" stroke-width="2.5"/></g>
+<g data-p="te"><path d="M104 180L176 160L268 156C284 196 270 214 210 218C150 224 108 214 104 180z" fill="var(--p)" stroke="var(--ink)" stroke-width="2.5"/></g>
+<g data-p="ce"><path d="M268 212C300 200 346 206 348 226C344 258 290 268 262 246C254 234 256 220 268 212z" fill="var(--ok)" stroke="var(--ink)" stroke-width="2.5"/><path d="M272 224H340M268 238H334" stroke="var(--ink)" stroke-width="1.5"/></g>
+<g data-p="hy"><ellipse cx="196" cy="186" rx="16" ry="11" fill="var(--red)" stroke="var(--panel)" stroke-width="2"/></g>
+<g data-p="me"><path d="M222 222H262C260 254 268 280 276 312H244C238 280 224 254 222 222z" fill="var(--broth)" stroke="var(--ink)" stroke-width="2.5"/></g>
+${[[112, 116, 'Frontal'], [262, 98, 'Parietal'], [316, 166, 'Occipital'], [156, 200, 'Temporal']].map(([x, y, s]) => `<text data-name x="${x}" y="${y}" font-size="14" text-anchor="middle" style="fill:var(--panel);pointer-events:none">${s}</text>`).join('')}${nm(376, 262, 'Cerebellum', 'font-size="13"')}${nm(196, 290, 'Medulla', 'font-size="13"')}`), parts: { fr: ['Frontal lobe', 'Planning, personality, voluntary movement (motor cortex) and speech (Broca\'s area).'], pa: ['Parietal lobe', 'Touch, temperature and body position (somatosensory cortex).'], oc: ['Occipital lobe', 'Vision.'], te: ['Temporal lobe', 'Hearing, memory and understanding language (Wernicke\'s area).'], ce: ['Cerebellum', 'Balance and smooth, coordinated movement. Alcohol affects it quickly.'], hy: ['Hypothalamus', 'Deep inside, shown here as if you could see through. Controls the pituitary, temperature, hunger and thirst.'], me: ['Medulla oblongata', 'Heartbeat, breathing and blood pressure. Damage here is often fatal.'] } });
+
+/* ---------- eye (A4) ---------- */
+explorer('eye', { start: 'le', svg: vb(420, 290, `
+<g data-p="sc"><circle cx="224" cy="146" r="122" fill="none" stroke="var(--cup)" stroke-width="13"/></g>
+<g data-p="ch"><path d="M150 57A112 112 0 1 1 150 235" fill="none" stroke="var(--broth)" stroke-width="7"/></g>
+<g data-p="vi"><circle cx="224" cy="146" r="99" fill="color-mix(in srgb,var(--v) 12%,var(--bg))"/></g>
+<g data-p="re"><path d="M196 45A104 104 0 1 1 196 247" fill="none" stroke="var(--E)" stroke-width="8"/></g>
+<g data-p="co"><path d="M124 82C74 108 74 184 124 210" fill="color-mix(in srgb,var(--v) 16%,var(--bg))" stroke="var(--v)" stroke-width="7"/></g>
+<g data-p="ir"><path d="M134 88V124M134 168V204" stroke="var(--F)" stroke-width="11"/></g>
+<g data-p="ci"><circle cx="152" cy="80" r="13" fill="var(--pos)"/><circle cx="152" cy="212" r="13" fill="var(--pos)"/><path d="M156 92L160 108M156 200L160 184" stroke="var(--ink)" stroke-width="3"/></g>
+<g data-p="le"><ellipse cx="162" cy="146" rx="18" ry="40" fill="var(--tan)" stroke="var(--ink)" stroke-width="2.5"/></g>
+<g data-p="fo"><circle cx="328" cy="138" r="10" fill="var(--red)"/></g>
+<g data-p="on"><path d="M326 198L406 246L394 268L308 218z" fill="var(--E)" stroke="var(--ink)" stroke-width="2"/></g>
+<g data-p="bl"><circle cx="312" cy="200" r="9" fill="var(--ink)"/></g>
+${nm(50, 112, 'Cornea', 'font-size="13"')}${nm(104, 60, 'Iris', 'font-size="13"')}${nm(196, 150, 'Lens', 'font-size="13"')}${nm(292, 142, 'Fovea', 'font-size="13"')}${nm(368, 208, 'Optic nerve', 'font-size="13"')}`), parts: { co: ['Cornea', 'Clear front window. Does most of the bending of light.'], ir: ['Iris (and pupil)', 'Coloured muscle that changes the size of the pupil, the hole in the middle.'], le: ['Lens', 'Fine focus. Changes shape.'], ci: ['Ciliary muscle and ligaments', 'Change the lens\'s shape.'], vi: ['Vitreous humour', 'Clear jelly that keeps the eye round.'], re: ['Retina', 'Layer of rods and cones.'], fo: ['Fovea centralis', 'Sharpest vision: packed with cones.'], bl: ['Blind spot', 'Where the optic nerve leaves. No receptors.'], on: ['Optic nerve', 'Carries impulses to the brain.'], ch: ['Choroid', 'Dark layer with blood vessels. Absorbs stray light.'], sc: ['Sclera', 'Tough white outer coat.'] } });
+lab('focus', { h: 230, aria: 'Light rays focusing in an eye', seg: ['Eye', [['n', 'Normal'], ['m', 'Myopia'], ['h', 'Hyperopia']], 'n'], sl: { l: ['Glasses', -3, 3, 1, 0, v => v === 0 ? 'none' : v < 0 ? 'concave ' + -v : 'convex ' + v] },
+  draw(c, W, H, g, m) { const cy = H / 2, x0 = W * .42, R = 78, ret = x0 + { n: 150, m: 180, h: 122 }[m], len = 150 - g.l * 15, fx = x0 + len, gx = x0 - 90; c.beginPath(); c.ellipse((x0 - 14 + ret) / 2, cy, (ret - x0 + 14) / 2, R, 0, 0, 7); c.fillStyle = alpha(COLS.v, .1); c.fill(); c.strokeStyle = COLS.ink; c.lineWidth = 3; c.stroke(); c.beginPath(); c.ellipse(x0, cy, 9, 34, 0, 0, 7); c.fillStyle = COLS.tan; c.fill(); c.stroke(); line(c, ret, cy - 26, ret, cy + 26, COLS.E, 7);
+    if (g.l) { c.strokeStyle = COLS.v; c.lineWidth = 3; c.beginPath(); const s = g.l * 3.5, e = 3; c.moveTo(gx - e - Math.max(0, -s), cy - 46); c.quadraticCurveTo(gx - e - (s > 0 ? s * 2 : -(-s)) , cy, gx - e - Math.max(0, -s), cy + 46); c.lineTo(gx + e + Math.max(0, -s), cy + 46); c.quadraticCurveTo(gx + e + (s > 0 ? s * 2 : -(-s)), cy, gx + e + Math.max(0, -s), cy - 46); c.closePath(); c.stroke(); }
+    for (const d of [-1, 1]) { const y0 = cy + d * 26, yl = y0 - (g.l ? d * g.l * 2 : 0); line(c, 6, y0, gx, y0, COLS.red, 2); line(c, gx, y0, x0, yl, COLS.red, 2); const ex = Math.max(fx, ret); line(c, x0, yl, ex, cy + (yl - cy) * (1 - (ex - x0) / len), COLS.red, 2); } blob(c, fx, cy, 5, COLS.red); label(c, 'retina', ret + 8, cy - 36, COLS.ink2, 12); },
+  read: (g, m) => { const d = (150 - g.l * 15) - { n: 150, m: 180, h: 122 }[m]; return { 'Image forms': Math.abs(d) < 4 ? 'On the retina: sharp' : d < 0 ? 'In front of the retina' : 'Behind the retina' }; },
+  note: (g, m) => ({ n: 'Light from far away focuses on the retina with a relaxed lens.', m: 'Eyeball too long. Try concave glasses to spread the light first.', h: 'Eyeball too short. Try convex glasses to start bending the light early.' })[m] + ' Lens strengths are just steps, not real prescriptions.' });
+
+/* ---------- ear (A5) ---------- */
+explorer('ear', { start: 'co', svg: vb(420, 280, `
+<g data-p="pi"><path d="M70 60C20 20 -4 90 22 140C30 170 28 210 60 206C84 200 78 170 92 158V122C70 116 90 80 70 60z" fill="var(--broth)" stroke="var(--ink)" stroke-width="2.5"/></g>
+<g data-p="ca"><path d="M88 126H182V154H88z" fill="var(--tan-soft)" stroke="var(--ink)" stroke-width="2"/></g>
+<g data-p="ty"><path d="M184 114L192 168" stroke="var(--red)" stroke-width="8" stroke-linecap="round"/></g>
+<g data-p="os"><path d="M192 138L212 112L232 126L242 146L262 146" fill="none" stroke="var(--ink)" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="212" cy="112" r="8" fill="var(--ink)"/></g>
+<g data-p="eu"><path d="M214 172C230 210 262 240 300 268" fill="none" stroke="var(--tan)" stroke-width="13"/></g>
+<g data-p="ov"><path d="M268 130V162" stroke="var(--F)" stroke-width="8" stroke-linecap="round"/></g>
+<g data-p="se"><path d="M282 104C262 60 300 34 312 74V104M294 104C300 50 350 44 330 100M286 112C320 84 366 92 336 116" fill="none" stroke="var(--ok)" stroke-width="8"/></g>
+<g data-p="ut"><ellipse cx="302" cy="124" rx="26" ry="15" fill="var(--E)" stroke="var(--ink)" stroke-width="2"/></g>
+<g data-p="co"><path d="M276 148H318C366 148 372 214 326 214C290 214 292 172 322 172C342 172 342 196 324 194" fill="none" stroke="var(--v)" stroke-width="13" stroke-linecap="round"/></g>
+<g data-p="ne"><path d="M350 150C372 130 390 128 414 130" fill="none" stroke="var(--E)" stroke-width="11"/></g>
+${nm(44, 236, 'Outer ear', 'font-size="13"')}${nm(196, 88, 'Middle ear', 'font-size="13"')}${nm(360, 250, 'Inner ear', 'font-size="13"')}`), parts: { pi: ['Pinna', 'Collects sound.'], ca: ['Auditory canal', 'Leads sound to the eardrum. Wax traps dirt.'], ty: ['Tympanic membrane', 'Vibrates when sound hits it.'], os: ['Ossicles', 'Malleus, incus, stapes: tiny levers that amplify the vibration.'], eu: ['Eustachian tube', 'Leads to the throat. Equalizes pressure.'], ov: ['Oval window', 'The stapes pushes on it, starting waves in the cochlea\'s fluid.'], co: ['Cochlea', 'Coiled tube with the organ of Corti. Hair cells turn waves into impulses.'], se: ['Semicircular canals', 'Three loops at right angles. Sense rotation.'], ut: ['Utricle and saccule', 'Sense gravity and straight-line motion with tiny stones (otoliths).'], ne: ['Auditory nerve', 'Carries impulses to the temporal lobe.'] } });
+
+/* ---------- glands (A6) ---------- */
+explorer('gland', { start: 'pit', svg: vb(420, 400, `<path d="M210 10C170 10 156 40 162 74C166 96 180 104 184 118C150 130 118 134 112 170L96 390H324L308 170C302 134 270 130 236 118C240 104 254 96 258 74C264 40 250 10 210 10z" fill="var(--tan-soft)" stroke="var(--rule2)" stroke-width="3"/>
+<g data-p="hyp"><ellipse cx="212" cy="50" rx="17" ry="10" fill="var(--red)" stroke="var(--ink)" stroke-width="2"/></g>
+<g data-p="pit"><circle cx="204" cy="68" r="8" fill="var(--F)" stroke="var(--ink)" stroke-width="2"/></g>
+<g data-p="thy"><path d="M196 128C182 124 180 154 196 156L206 146H214L224 156C240 154 238 124 224 128L214 138H206z" fill="var(--p)" stroke="var(--ink)" stroke-width="2"/></g>
+<g data-p="par">${[[192, 134], [192, 150], [228, 134], [228, 150]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="var(--ok)" stroke="var(--ink)"/>`).join('')}</g>
+<g data-p="kid"><path d="M168 258C148 250 146 306 168 304C178 294 172 272 168 258zM252 258C272 250 274 306 252 304C242 294 248 272 252 258z" fill="var(--rule2)" stroke="var(--ink)" stroke-width="1.5"/></g>
+<g data-p="adr"><path d="M150 256L160 240L174 254zM246 254L260 240L270 256z" fill="var(--E)" stroke="var(--ink)" stroke-width="2"/></g>
+<g data-p="pan"><path d="M182 236C200 226 232 224 250 230C252 242 214 246 184 250z" fill="var(--v)" stroke="var(--ink)" stroke-width="2"/></g>
+<g data-p="gon"><ellipse cx="184" cy="350" rx="13" ry="9" fill="var(--pos)" stroke="var(--ink)" stroke-width="2"/><ellipse cx="236" cy="350" rx="13" ry="9" fill="var(--pos)" stroke="var(--ink)" stroke-width="2"/></g>
+${[[306, 48, 'Hypothalamus'], [122, 74, 'Pituitary'], [286, 146, 'Thyroid'], [54, 250, 'Adrenals'], [362, 240, 'Pancreas'], [64, 356, 'Ovaries or testes']].map(([x, y, s]) => nm(x, y, s, 'font-size="13"')).join('')}`), parts: { hyp: ['Hypothalamus', 'Brain region that controls the pituitary. Makes ADH, oxytocin and releasing hormones.'], pit: ['Pituitary', 'Pea-sized. Anterior: hGH, TSH, ACTH, FSH, LH, PRL. Posterior: stores ADH and oxytocin.'], thy: ['Thyroid', 'Thyroxine (needs iodine) and calcitonin.'], par: ['Parathyroids', 'Four dots behind the thyroid. PTH raises blood calcium.'], adr: ['Adrenal glands', 'On top of the kidneys. Medulla (inside): epinephrine. Cortex (outside): cortisol and aldosterone.'], kid: ['Kidneys', 'Not mainly endocrine glands, but the target of ADH, aldosterone and PTH.'], pan: ['Pancreas', 'Islets of Langerhans: beta cells make insulin, alpha cells make glucagon.'], gon: ['Ovaries or testes', 'Estrogen and progesterone, or testosterone. See Unit B.'] } });
+/* ---------- thyroid loop (A6) ---------- */
+{
+  const root = document.querySelector('[data-loop]'); if (root) {
+    const K = { ok: ['Healthy', 1, 1, 1, 'Thyroxine switches off TRH and TSH, so all three stay steady.'], thy: ['Thyroid damaged', 2, 2, 0, 'Little thyroxine, so no brake: TSH climbs. The same thing happens without iodine, and the thyroid swells (goitre).'], pit: ['Pituitary damaged', 2, 0, 0, 'No TSH, so no thyroxine. Low TSH with low thyroxine points to the pituitary.'], gr: ["Graves' disease", 0, 0, 2, 'Antibodies act like TSH and push the thyroid. High thyroxine shuts TSH down.'], pill: ['Too many thyroxine pills', 0, 0, 2, 'Blood tests look like Graves\' disease, but the thyroid itself is quiet and may shrink.'] }, A = ['Low ↓', 'Normal', 'High ↑'], C = ['v', 'ok', 'red'];
+    root.innerHTML = `<div class="dg"></div><div class="ctrl">${segHTML('Situation', Object.entries(K).map(([k, v]) => [k, v[0]]), 'ok')}</div><p class="note" aria-live="polite"></p>`;
+    const up = k => { const [, a, b, t, n] = K[k], lv = (y, i) => `<text x="318" y="${y}" font-size="16" style="fill:var(--${C[i]})">${A[i]}</text>`; root.querySelector('.dg').innerHTML = vb(420, 270, bx(110, 10, 140, 40, 'Hypothalamus') + bx(110, 104, 140, 40, 'Pituitary') + bx(110, 198, 140, 40, 'Thyroid') + ar('M180 54V98', 'F') + ar('M180 148V192', 'F') + `<text x="262" y="80" font-size="14">TRH</text><text x="262" y="174" font-size="14">TSH</text><text x="262" y="262" font-size="14">T₄</text>` + lv(80, a) + lv(174, b) + lv(262, t) + ar('M180 242V262H40V124H104', 'ok', `stroke-dasharray="7 5" opacity="${t ? 1 : .2}"`) + ar('M40 124V30H104', 'ok', `stroke-dasharray="7 5" opacity="${t ? 1 : .2}"`) + tx(52, 190, 'stop', 'font-size="13"')); root.querySelector('.note').textContent = n; };
+    segOn(root.querySelector('.seg'), up); up('ok');
+  }
+}
+
+/* ---------- glucose after a meal (A7) ---------- */
+{
+  const K = { n: ['Healthy', 5, 1, 0.75, 1.1], t1: ['Type 1', 9.5, 1.7, 1.4, 4.5], t2: ['Type 2', 7.2, 1.45, 1.1, 3], ins: ['Type 1 + insulin', 5.8, 1.1, .8, 1.4] };
+  lab('glu', { h: 250, aria: 'Blood glucose over six hours', seg: ['Person', Object.entries(K).map(([k, v]) => [k, v[0]]), 'n'], sl: { m: ['Meal size', 20, 120, 5, 75, v => v + ' g carbs'] },
+    draw(c, W, H, g, m) { const { X, Y } = axes(c, W, H, { x: [0, 6], y: [2, 20], xt: [0, 1, 2, 3, 4, 5, 6], yt: [4, 8, 12, 16], xl: 'hours after eating', yl: 'blood glucose (mmol/L)' }), f = (k, t) => { const [, b, s, r, d] = K[k]; return b + s * g.m / 22 * (t < r ? Math.sin(t / r * Math.PI / 2) : Math.exp(-(((t - r) / d) ** 1.3))); }; c.fillStyle = alpha(COLS.ok, .16); c.fillRect(X(0), Y(7), X(6) - X(0), Y(4) - Y(7)); line(c, X(0), Y(10), X(6), Y(10), COLS.E, 1.5, [5, 5]); label(c, 'kidneys start to lose glucose', X(6), Y(10) - 9, COLS.E, 11, 'right'); if (m !== 'n') curve(c, X, Y, t => f('n', t), 0, 6, COLS.rule2 || COLS.ink2, 2, 160, [5, 4]); curve(c, X, Y, t => f(m, t), 0, 6, m === 'n' ? COLS.ok : COLS.red, 3.5); },
+    note: (g, m) => ({ n: 'Insulin rises within minutes. Cells and liver take up glucose, and it is near its starting level in about two hours.', t1: 'No insulin. Glucose starts high, climbs far and stays there. Extra glucose spills into the urine and pulls water with it.', t2: 'Insulin is present but cells respond poorly, so the peak is higher and the fall slower.', ins: 'Injected or pumped insulin brings the curve close to normal. Too much would cause dangerously low glucose.' })[m] + ' Curves are illustrative.' });
+}
+
+/* ---------- stress (A8) ---------- */
+lab('stress', { h: 230, aria: 'Hormone levels over time after a stress', seg: ['Stress', [['s', 'A near miss on your bike'], ['l', 'Six weeks of exams']], 's'],
+  draw(c, W, H, g, m) { const sh = m === 's', { X, Y } = axes(c, W, H, { x: [0, 10], y: [0, 1.1], xt: sh ? [[0, '0'], [5, '30 min'], [10, '60 min']] : [[0, '0'], [5, '3 weeks'], [10, '6 weeks']], xl: '', yl: 'level in blood', l: 18 }); curve(c, X, Y, t => sh ? .12 + .85 * (t < .4 ? t / .4 : Math.exp(-(t - .4) / 1.1)) : .15 + .1 * Math.max(0, Math.sin(t * 3)), 0, 10, COLS.red, 3.5, 400); curve(c, X, Y, t => sh ? .2 + .32 * Math.exp(-(((t - 4) / 2.2) ** 2)) : .22 + .62 * (1 - Math.exp(-t / 1.6)), 0, 10, COLS.F, 3.5); label(c, 'epinephrine', X(sh ? 1.4 : 3), Y(sh ? .82 : .36), COLS.red, 13); label(c, 'cortisol', X(sh ? 5.6 : 5), Y(sh ? .52 : .94), COLS.F, 13); },
+  note: (g, m) => m === 's' ? 'Nerves reach the adrenal medulla in under a second. Epinephrine spikes and fades. Cortisol follows with a smaller, slower rise.' : 'CRH and ACTH keep the adrenal cortex working. High cortisol for weeks weakens immunity and breaks down muscle protein. Curves are illustrative.' });
+</script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const icon = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const TNAME = TOPICS;
+
+/* storage (optional) */
+const KEY = 'instantprep-' + GUIDE + '-v1';
+let S = { v: {}, qc: {}, test: null, tools: {} };
+try { const r = localStorage.getItem(KEY); if (r) S = Object.assign(S, JSON.parse(r)); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+function paint() {
+  for (const a of $$('.plan a[data-t]')) {
+    const t = a.dataset.t, d = $('.dot', a), sc = $('.sc', a);
+    const done = S.qc[t] || S.tools[t];
+    d.className = 'dot' + (done ? ' d' : S.v[t] ? ' v' : '') + (S.qc[t] && S.qc[t][0] === S.qc[t][1] ? ' p' : '');
+    if (sc) sc.textContent = S.qc[t] ? `${S.qc[t][0]}/${S.qc[t][1]}` : t === 'test' && S.test != null ? `${S.test}%` : '';
+  }
+  const tb = $('#testBest'); if (tb) tb.textContent = S.test != null ? `Best so far: ${S.test}%` : '';
+}
+
+/* notes get icons */
+$$('.trap>b:first-child').forEach(b => b.insertAdjacentHTML('afterbegin', icon('warn')));
+
+/* recall mode */
+const covers = $$('.cv'); let recall = false;
+function setRecall(on) {
+  recall = on; document.body.classList.toggle('recall', on);
+  $$('[data-recall]').forEach(b => b.setAttribute('aria-pressed', on));
+  covers.forEach(c => { c.classList.remove('shown'); if (on) { c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-label', 'Covered answer. Press to uncover.'); } else { c.removeAttribute('tabindex'); c.removeAttribute('role'); c.removeAttribute('aria-label'); } });
+}
+const uncover = c => { c.classList.add('shown'); c.removeAttribute('tabindex'); c.removeAttribute('role'); c.removeAttribute('aria-label'); };
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-recall]')) return setRecall(!recall);
+  if (recall) { const c = e.target.closest('.cv:not(.shown)'); if (c) { e.preventDefault(); uncover(c); } }
+});
+document.addEventListener('keydown', e => { if (!recall) return; const c = e.target.closest && e.target.closest('.cv:not(.shown)'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); uncover(c); } });
+
+/* drawer */
+const rail = $('#rail'), scrim = $('#scrim'), mb = $('#menuBtn');
+const drawer = on => { rail.classList.toggle('open', on); scrim.classList.toggle('on', on); mb.setAttribute('aria-expanded', on); };
+mb.addEventListener('click', () => drawer(!rail.classList.contains('open')));
+scrim.addEventListener('click', () => drawer(false));
+rail.addEventListener('click', e => { if (e.target.closest('a') && matchMedia('(max-width:900px)').matches) drawer(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && rail.classList.contains('open')) { drawer(false); mb.focus(); } });
+
+/* where am I */
+const secs = $$('[data-t]').filter(x => x.matches('section'));
+const io = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting) {
+    const t = e.target.dataset.t;
+    if (!S.v[t]) { S.v[t] = 1; save(); paint(); }
+    $$('.plan a').forEach(a => a.setAttribute('aria-current', a.dataset.t === t));
+  }
+}, { rootMargin: '-40% 0px -55% 0px' });
+secs.forEach(s => io.observe(s));
+
+/* worked examples, one step at a time */
+for (const w of $$('.work')) {
+  const steps = $$('ol li', w); let n = 0;
+  steps.forEach(li => li.hidden = true);
+  const sb = $('[data-step]', w), ab = $('[data-all]', w);
+  const show = k => { n = k; steps.forEach((li, i) => li.hidden = i >= n); w.classList.toggle('done', n >= steps.length); sb.textContent = n >= steps.length ? 'Hide steps' : n ? 'Next step' : 'Show first step'; ab.hidden = n >= steps.length; };
+  sb.addEventListener('click', () => { show(n >= steps.length ? 0 : n + 1); if (n) steps[n - 1].setAttribute('tabindex', '-1'), steps[n - 1].focus({ preventScroll: true }); });
+  ab.addEventListener('click', () => show(steps.length));
+  show(0);
+}
+
+/* search */
+const idx = [];
+let k = 0;
+for (const s of secs) {
+  const h = $('h2', s); if (!h) continue;
+  const tag = TOPICS[s.dataset.t] ? `Topic ${s.dataset.t}` : 'Study hall';
+  idx.push({ t: h.textContent, s: tag, id: s.id, b: s.textContent });
+  for (const el of $$('.bite, .work, .trap, .tip, .fix, tbody tr', s)) {
+    const title = $('b, h4, th', el); if (!title) continue;
+    if (!el.id) el.id = 'x' + (++k);
+    idx.push({ t: title.textContent.replace(/^Worked/, '').trim(), s: `${tag} · ${h.textContent}`, id: el.id, b: el.textContent });
+  }
+}
+const qi = $('#q'), res = $('#results');
+qi.addEventListener('input', () => {
+  const q = qi.value.trim().toLowerCase();
+  if (q.length < 2) { res.innerHTML = ''; return; }
+  const hits = idx.map(x => ({ x, s: x.t.toLowerCase().includes(q) ? 2 : x.b.toLowerCase().includes(q) ? 1 : 0 })).filter(o => o.s).sort((a, b) => b.s - a.s).slice(0, 8);
+  res.innerHTML = hits.length ? hits.map(({ x }) => `<li><a href="#${x.id}" data-j="${x.id}">${esc(x.t)}<small>${esc(x.s)}</small></a></li>`).join('') : `<li class="none">Nothing found for "${esc(qi.value.trim())}".</li>`;
+});
+res.addEventListener('click', e => { const a = e.target.closest('[data-j]'); if (!a) return; const t = document.getElementById(a.dataset.j); if (t) setTimeout(() => { t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); }, 350); });
+
+/* question rendering shared by quick checks and the test */
+const isNR = q => !Array.isArray(q[2]);
+function qHTML(q, i) {
+  if (isNR(q)) return `<div class="q" data-i="${i}"><p class="qq" id="qq${i}-${uid}">${esc(q[1])}</p><form class="nr" data-nr><label class="sr" for="nr${i}-${uid}">Your answer</label><input id="nr${i}-${uid}" inputmode="decimal" autocomplete="off" placeholder="e.g. 4.32 or 4.32e3"><span class="u">${esc(q[2].u)}</span><button class="btn sm" type="submit">Check</button></form></div>`;
+  return `<div class="q" data-i="${i}"><p class="qq" id="qq${i}-${uid}">${esc(q[1])}</p><div class="opts" role="group" aria-labelledby="qq${i}-${uid}">${shuffle([0, 1, 2, 3]).map((o, n) => `<button class="opt" type="button" data-o="${o}"><span class="k">${'ABCD'[n]}</span><span>${esc(q[2][o])}</span><span class="mk"></span></button>`).join('')}</div></div>`;
+}
+let uid = 0;
+const parseNum = s => { s = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/[×x*]10\^?/i, 'e').replace(/−/g, '-'); return s === '' ? NaN : Number(s); };
+/* significant digits the student typed: 13 -> 2, 0.0114 -> 3, 1.1e-2 -> 2 */
+const sigFigs = s => { const m = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/−/g, '-').split(/[eE]|[×x*]10/)[0].replace(/^[-+]/, ''); const d = m.replace('.', '').replace(/^0+/, ''); return m.includes('.') ? d.length : d.replace(/0+$/, '').length || 1; };
+/* "to the nearest tenth" and similar: how many decimal places the question asks for, or null */
+const places = q => { const m = /nearest (whole|tenth|hundredth|thousandth)/i.exec(q[1]); return m ? { whole: 0, tenth: 1, hundredth: 2, thousandth: 3 }[m[1].toLowerCase()] : null; };
+const roundTo = (x, d) => Math.round(x * 10 ** d + (x >= 0 ? 1e-9 : -1e-9)) / 10 ** d;
+const ansText = q => { const d = places(q); return (d == null ? fmt(q[2].n, 3) : roundTo(q[2].n, d).toFixed(d).replace('-', '−')) + (q[2].u ? ' ' + q[2].u : ''); };
+function grade(box, q, ans) {
+  let ok;
+  if (isNR(q)) {
+    const x = parseNum(ans), sf = sigFigs(ans), n = q[2].n, d = places(q);
+    ok = isFinite(x) && (d != null
+      ? Math.abs(roundTo(x, d) - roundTo(n, d)) < 10 ** -d / 2
+      : Math.abs(x - n) <= Math.max(Math.abs(n) * 0.01, 1e-9) || (sf >= 2 && Math.abs(Number(n.toPrecision(sf)) - x) <= Math.abs(x) * 1e-9));
+    const f = $('form', box); f.classList.add(ok ? 'ok' : 'no'); $$('input,button', f).forEach(el => el.disabled = true);
+    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : `Not quite. The answer is ${esc(ansText(q))}.`}</b> ${esc(q[3])}</p>`);
+  } else {
+    ok = ans === 0;
+    $$('.opt', box).forEach(b => { b.disabled = true; const o = +b.dataset.o; if (o === 0) { b.classList.add('ok'); $('.mk', b).innerHTML = icon('check'); } else if (o === ans) { b.classList.add('no'); $('.mk', b).innerHTML = icon('x'); } else b.classList.add('dim'); });
+    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(q[3])}</p>`);
+  }
+  return ok;
+}
+function answerFrom(e, box) {
+  const b = e.target.closest('.opt'); if (b && !b.disabled) return +b.dataset.o;
+  return null;
+}
+
+/* quick checks */
+for (const host of $$('.qc')) {
+  const t = host.dataset.t, pool = Q.filter(q => q[0] === t);
+  const draw = () => {
+    uid++;
+    const mc = shuffle(pool.filter(q => !isNR(q))).slice(0, 3), nr = shuffle(pool.filter(isNR)).slice(0, 1);
+    const set = shuffle(mc.concat(nr)); let n = 0, right = 0;
+    host.innerHTML = `<div class="qbox"><div class="qhead"><h3>Quick check</h3><span>${set.length} questions from a pool of ${pool.length}</span></div>${set.map(qHTML).join('')}<div class="qfoot" aria-live="polite">Answer all ${set.length} to see your score.</div></div>`;
+    const done = () => {
+      if (++n < set.length) return;
+      const prev = S.qc[t]; if (!prev || right / set.length >= prev[0] / prev[1]) S.qc[t] = [right, set.length]; save(); paint();
+      $('.qfoot', host).innerHTML = `<span>You got ${right} of ${set.length}.</span><span>${right === set.length ? 'All right. On to the next topic.' : 'Reread the cards above with Recall mode on, then try a new set.'}</span><button class="btn sm" type="button" data-again>Try a new set</button>`;
+    };
+    host.onclick = e => {
+      if (e.target.closest('[data-again]')) { draw(); $('.opt, input', host).focus(); return; }
+      const o = answerFrom(e); if (o == null) return;
+      const box = e.target.closest('.q'); if (grade(box, set[+box.dataset.i], o)) right++; done();
+    };
+    host.onsubmit = e => { e.preventDefault(); const box = e.target.closest('.q'); const inp = $('input', box); if (inp.disabled || !inp.value.trim()) return; if (grade(box, set[+box.dataset.i], inp.value)) right++; done(); };
+  };
+  draw();
+}
+
+/* practice test */
+{
+  const setup = $('#testSetup'), run = $('#testRun'); let len = 20, T = null;
+  $('#bankn').textContent = Q.length;
+  setup.addEventListener('click', e => { const c = e.target.closest('[data-len]'); if (c) { len = +c.dataset.len; $$('[data-len]', setup).forEach(x => x.setAttribute('aria-pressed', x === c)); } });
+  const start = (list, full) => { T = { list, i: 0, ans: [], full }; run.hidden = false; show(); run.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  $('#testGo').addEventListener('click', () => {
+    const nr = shuffle(Q.filter(isNR)), mc = shuffle(Q.filter(q => !isNR(q)));
+    /* about 28% numerical response, but never fewer questions than chosen when a bank has few NR items */
+    const nNR = Math.min(nr.length, Math.round(len * 0.28)), list = nr.slice(0, nNR).concat(mc.slice(0, len - nNR));
+    start(shuffle(list), true);
+  });
+  function show() {
+    uid++;
+    const q = T.list[T.i];
+    run.innerHTML = `<div class="ebar"><span>Question ${T.i + 1} of ${T.list.length}</span><span>Topic ${q[0]} · ${TNAME[q[0]]}</span><span class="sp"></span><span>${isNR(q) ? 'Numerical response' : 'Multiple choice'}</span></div><div class="prog"><span style="width:${T.i / T.list.length * 100}%"></span></div>${qHTML(q, 0).replace('class="q"', 'class="q tq"')}<div class="qfoot" id="tnav"></div>`;
+    const f = $('.opt, input', run); if (f) f.focus({ preventScroll: true });
+  }
+  const after = ok => {
+    T.ans[T.i] = ok;
+    $('#tnav', run).innerHTML = `<button class="btn pri" type="button" data-next>${T.i === T.list.length - 1 ? 'See my results' : 'Next question'} ${icon('arrow')}</button>`;
+    $('[data-next]', run).focus({ preventScroll: true });
+  };
+  run.addEventListener('click', e => {
+    if (e.target.closest('[data-next]')) { if (++T.i < T.list.length) show(); else results(); return; }
+    if (e.target.closest('[data-retry]')) return start(shuffle(T.missed), false);
+    if (e.target.closest('[data-new]')) return $('#testGo').click();
+    const o = answerFrom(e); if (o == null || T.ans[T.i] != null) return;
+    T.pick = o; after(grade($('.q', run), T.list[T.i], o));
+  });
+  run.addEventListener('submit', e => { e.preventDefault(); const inp = $('input', run); if (inp.disabled || !inp.value.trim()) return; T.pick = inp.value; after(grade($('.q', run), T.list[T.i], inp.value)); });
+  function results() {
+    const n = T.list.length, r = T.ans.filter(Boolean).length, pct = Math.round(r / n * 100);
+    if (T.full) S.test = Math.max(S.test || 0, pct); S.tools.test = 1; save(); paint();
+    const by = {}; T.list.forEach((q, i) => { by[q[0]] = by[q[0]] || [0, 0]; by[q[0]][1]++; if (T.ans[i]) by[q[0]][0]++; });
+    const miss = T.list.filter((q, i) => !T.ans[i]); T.missed = miss;
+    run.innerHTML = `<div class="big">${r}<small> / ${n}</small></div><p style="font-weight:700;margin:10px 0 4px">${T.full ? '' : 'Retry of missed questions (doesn\'t change your best score). '}${pct}%. ${pct >= 80 ? 'Strong. Review any misses and you are ready.' : pct >= 60 ? 'Getting there. Revisit the weakest topic below, then retry your misses.' : 'Go back to the topics with the shortest bars, use Recall mode, then try again.'}</p>
+      <div class="bars">${Object.keys(by).sort().map(t => `<div><span>${t} · ${TNAME[t]}</span><span class="tr"><span style="width:${by[t][0] / by[t][1] * 100}%"></span></span><b>${by[t][0]}/${by[t][1]}</b></div>`).join('')}</div>
+      <div class="btns">${miss.length ? '<button class="btn pri" type="button" data-retry>Retry the ones I missed</button>' : ''}<button class="btn" type="button" data-new>New test</button></div>
+      ${miss.length ? `<h3 style="margin:22px 0 10px;font-size:19px">Review (${miss.length})</h3><ol class="miss">${miss.map(q => `<li><p class="mq">${esc(q[1])}</p><p class="rt">${icon('check')} ${isNR(q) ? esc(ansText(q)) : esc(q[2][0])}</p><p>${esc(q[3])}</p></li>`).join('')}</ol>` : ''}`;
+    run.scrollIntoView({ block: 'start' });
+  }
+}
+
+/* flashcards */
+{
+  const host = $('#fc'); let q = shuffle(FC), got = 0, flip = false;
+  function draw() {
+    if (!q.length) { S.tools.cards = 1; save(); paint(); host.innerHTML = `<div class="tip" style="max-width:760px"><b>Deck finished</b>Every card sorted into "Got it".<div class="btns" style="margin-top:10px"><button class="btn pri" type="button" data-re>Shuffle and go again</button></div></div>`; return; }
+    const c = q[0];
+    host.innerHTML = `<div class="card-wrap"><button class="card${flip ? ' flip' : ''}" type="button" aria-label="${flip ? 'Answer: ' + esc(c[1]) : 'Term: ' + esc(c[0]) + '. Press to flip.'}"><span class="face front"><span class="fg"><span>${esc(DECK)}</span><span>${q.length} left</span></span><strong>${esc(c[0])}</strong><span class="hint">Click or press Space to flip</span></span><span class="face back"><span class="fg"><span>${esc(c[0])}</span><span>${q.length} left</span></span><p>${esc(c[1])}</p></span></button></div>
+      <div class="fcbar"><button class="btn" type="button" data-ag>Again</button><button class="btn pri" type="button" data-got>Got it</button><span class="sp"></span><span class="note" style="margin:0">${got} got it · ${q.length} to go</span></div>`;
+  }
+  host.addEventListener('click', e => {
+    if (e.target.closest('[data-re]')) { q = shuffle(FC); got = 0; flip = false; draw(); return; }
+    if (e.target.closest('.card')) { flip = !flip; const c = $('.card', host); c.classList.toggle('flip', flip); c.setAttribute('aria-label', flip ? 'Answer: ' + q[0][1] : 'Term: ' + q[0][0] + '. Press to flip.'); return; }
+    if (e.target.closest('[data-got]')) { q.shift(); got++; flip = false; draw(); const c = $('.card', host); if (c) c.focus(); return; }
+    if (e.target.closest('[data-ag]')) { q.push(q.shift()); flip = false; draw(); $('.card', host).focus(); }
+  });
+  draw();
+}
+
+/* step sorter */
+if (typeof STEPS !== 'undefined' && document.getElementById('ord')) {
+  const host = $('#ord'); let order;
+  const fresh = () => { do order = shuffle(STEPS.map((_, i) => i)); while (order.every((v, i) => v === i)); draw(); };
+  const okAt = (i) => { const v = order[i]; if (v === i) return true; return SWAPS.some(([a, b]) => (i === a && v === b && order[b] === a) || (i === b && v === a && order[a] === b)); };
+  function draw(msg = '', marks = false) {
+    host.innerHTML = `<p class="msg" aria-live="polite">${msg}</p><ol class="olist">${order.map((v, i) => `<li class="orow${marks ? okAt(i) ? ' ok' : ' no' : ''}"><span class="pos">${i + 1}</span><span>${esc(STEPS[v])}</span><span class="mv"><button class="ib" type="button" data-up aria-label="Move earlier: ${esc(STEPS[v])}" ${i ? '' : 'disabled'}>${icon('up')}</button><button class="ib" type="button" data-dn aria-label="Move later: ${esc(STEPS[v])}" ${i < order.length - 1 ? '' : 'disabled'}>${icon('down')}</button></span></li>`).join('')}</ol>
+      <div class="btns"><button class="btn pri" type="button" data-chk>Check my order</button><button class="btn" type="button" data-sol>Show a correct order</button><button class="btn" type="button" data-new>Shuffle</button></div>`;
+  }
+  host.addEventListener('click', e => {
+    const row = e.target.closest('.orow'), i = row ? $$('.orow', host).indexOf(row) : -1;
+    if (e.target.closest('[data-up]') && i > 0) { [order[i - 1], order[i]] = [order[i], order[i - 1]]; draw(); $$('.orow', host)[i - 1].querySelector(i - 1 ? '[data-up]' : '[data-dn]').focus(); return; }
+    if (e.target.closest('[data-dn]') && i < order.length - 1) { [order[i + 1], order[i]] = [order[i], order[i + 1]]; draw(); $$('.orow', host)[i + 1].querySelector(i + 1 < order.length - 1 ? '[data-dn]' : '[data-up]').focus(); return; }
+    if (e.target.closest('[data-chk]')) { const n = order.filter((_, i) => okAt(i)).length; S.tools.order = 1; save(); paint(); draw(n === order.length ? 'That order works.' : `${n} of ${order.length} steps are in a working position. Red ones need to move.`, true); return; }
+    if (e.target.closest('[data-sol]')) { order = STEPS.map((_, i) => i); draw(typeof STEPS_NOTE !== 'undefined' ? STEPS_NOTE : 'One correct order.', true); return; }
+    if (e.target.closest('[data-new]')) fresh();
+  });
+  fresh();
+}
+
+window.IP = { $, $$, esc, icon, shuffle, save, paint, get S() { return S; } };
+paint();
+}
+
+</script>
+<script>
+{
+const { $, $$, esc, icon, shuffle, save, paint } = IP; const S = IP.S;
+
+/* ---------- sorting drill ---------- */
+{
+const box = $('#sortBox'), KEYS = Object.keys(SORT_NAMES);
+let deck, i, right;
+function start() { deck = shuffle(SORT); i = 0; right = 0; show(); }
+function show() {
+  if (i >= deck.length) {
+    S.tools.sort = 1; save(); paint();
+    box.innerHTML = `<div class="tip" style="max-width:760px"><b>${right} of ${deck.length} sorted correctly</b>${right === deck.length ? 'A clean sweep.' : 'Go round again and watch the ones that tripped you up.'}<div class="btns" style="margin-top:10px"><button class="btn pri" type="button" data-re>Shuffle and go again</button></div></div>`;
+    return;
+  }
+  box.innerHTML = `<p class="note" style="margin:0 2px 6px">Statement ${i + 1} of ${deck.length}</p><p class="qq">${esc(deck[i][0])}</p>
+    <div class="opts" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))">${KEYS.map((k, n) => `<button class="opt" type="button" data-k="${k}"><span class="k">${n + 1}</span><span>${SORT_NAMES[k]}</span><span class="mk"></span></button>`).join('')}</div><div class="so-out" aria-live="polite"></div>`;
+}
+box.addEventListener('click', e => {
+  if (e.target.closest('[data-re]')) { start(); $('.opt', box).focus(); return; }
+  if (e.target.closest('[data-more]')) { i++; show(); const f = $('.opt', box) || $('[data-re]', box); f && f.focus(); return; }
+  const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+  const [, ans, why] = deck[i], ok = b.dataset.k === ans; if (ok) right++;
+  $$('.opt', box).forEach(x => { x.disabled = true; if (x.dataset.k === ans) { x.classList.add('ok'); $('.mk', x).innerHTML = icon('check'); } else if (x === b) { x.classList.add('no'); $('.mk', x).innerHTML = icon('x'); } else x.classList.add('dim'); });
+  $('.so-out', box).innerHTML = `<p class="why"><b>${ok ? 'Correct.' : `It's "${SORT_NAMES[ans]}".`}</b> ${esc(why)}</p><div class="qfoot"><span>${right} of ${i + 1} right</span><button class="btn pri sm" type="button" data-more>${i + 1 < deck.length ? 'Next statement' : 'See your score'}</button></div>`;
+  $('[data-more]', box).focus({ preventScroll: true });
+});
+start();
+}
+
+/* ---------- problem gym: GYM = { key: [label, generator] }; a generator returns { q, n, u, why } or { q, opts: [correct, ...wrong], why } ---------- */
+{
+const box = $('#gymBox'); let kind = 'mix', cur, streak = 0, best = 0;
+box.innerHTML = `${segHTML('Problem type', [['mix', 'Mix'], ...Object.entries(GYM).map(([k, v]) => [k, v[0]])], 'mix')}<div class="gy-q" style="margin-top:14px"></div>`;
+const host = $('.gy-q', box);
+function next() {
+  const ks = Object.keys(GYM), k = kind === 'mix' ? ks[Math.floor(Math.random() * ks.length)] : kind;
+  cur = GYM[k][1]();
+  host.innerHTML = `<p class="qq">${esc(cur.q)}</p>` + (cur.opts
+    ? `<div class="opts">${shuffle(cur.opts.map((_, i) => i)).map((o, n) => `<button class="opt" type="button" data-o="${o}"><span class="k">${'ABCD'[n]}</span><span>${esc(cur.opts[o])}</span><span class="mk"></span></button>`).join('')}</div>`
+    : `<form class="nr"><label class="sr" for="gyIn">Your answer</label><input id="gyIn" inputmode="decimal" autocomplete="off" placeholder="e.g. 4.32 or 4.32e3"><span class="u">${esc(cur.u)}</span><button class="btn sm" type="submit">Check</button></form>`) + '<div class="gy-out" aria-live="polite"></div>';
+}
+function finish(ok) {
+  streak = ok ? streak + 1 : 0; best = Math.max(best, streak); S.tools.gym = 1; save(); paint();
+  $('.gy-out', host).innerHTML = `<p class="why"><b>${ok ? 'Correct.' : cur.opts ? 'Not quite.' : `Not quite. The answer is ${esc(fmt(cur.n) + (cur.u ? ' ' + cur.u : ''))}.`}</b> ${esc(cur.why)}</p><div class="qfoot"><span>Streak: ${streak} · best ${best}</span><button class="btn pri sm" type="button" data-more>Next problem</button></div>`;
+  $('[data-more]', host).focus({ preventScroll: true });
+}
+segOn($('.seg', box), k => { kind = k; next(); });
+host.addEventListener('click', e => {
+  if (e.target.closest('[data-more]')) { next(); const f = $('.opt, input', host); f && f.focus({ preventScroll: true }); return; }
+  const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+  $$('.opt', host).forEach(x => { x.disabled = true; if (x.dataset.o === '0') { x.classList.add('ok'); $('.mk', x).innerHTML = icon('check'); } else if (x === b) { x.classList.add('no'); $('.mk', x).innerHTML = icon('x'); } else x.classList.add('dim'); });
+  finish(b.dataset.o === '0');
+});
+host.addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target, inp = $('input', f); if (inp.disabled || !inp.value.trim()) return;
+  const x = Number(inp.value.replace(/[\s,]/g, '').replace(/[×x*]10\^?/i, 'e').replace(/−/g, '-'));
+  const ok = isFinite(x) && Math.abs(x - cur.n) <= Math.abs(cur.n) * 0.015;
+  f.classList.add(ok ? 'ok' : 'no'); $$('input,button', f).forEach(el => el.disabled = true); finish(ok);
+});
+next();
+}
+}
+</script>
+</body>
+</html>
