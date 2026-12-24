@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Factors, roots and powers · Instant Prep</title>
+<meta name="description" content="Math 10C factors, roots and powers: prime factorization, GCF and LCM, irrational numbers, mixed and entire radicals, and integral and rational exponents, with interactive models and practice questions.">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Instant Prep">
+<meta property="og:title" content="Factors, roots and powers · Instant Prep">
+<meta property="og:description" content="Math 10C factors, roots and powers: prime factorization, GCF and LCM, irrational numbers, mixed and entire radicals, and integral and rational exponents, with interactive models and practice questions.">
+<meta property="og:url" content="https://justinryblob.github.io/instant-prep/math-10c/roots-powers/">
+<meta property="og:image" content="https://justinryblob.github.io/instant-prep/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..600&display=swap">
+<style>
+/*
+VOICE: a friendly older student who is good at math: short sentences, exact numbers, warns you before the trap.
+IDEA: break a number into primes and its factors, roots and powers all become visible.
+PICTURE: one working model in the hero, then one adjustable model per topic.
+COLOUR and TYPE: logo palette plus fixed curve colours (main object red, second object blue, the answer gold); Bungee for loud lines, Atkinson Hyperlegible Next for reading.
+LAYOUT: sticky rail of topics with progress dots, topics as notes beside a sticky demo, study hall at the end.
+*/
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#161514);
+  --bg2:light-dark(#f4f4f2,#201f1d);
+  --panel:light-dark(#ffffff,#2a2826);
+  --ink:light-dark(#1d1712,#f2f1ee);
+  --ink2:light-dark(#5f5b57,#a9a59f);
+  --rule:light-dark(#e4e2de,#3a3835);
+  --tan:#f4b266; --red:light-dark(#b23a26,#c2452f); --red-d:light-dark(#b23a26,#f08a74); --broth:#ce7249; --cup:#d8d8d8;
+  --tan-soft:light-dark(#fbefdd,#2a2418);
+  --sheet:light-dark(#d4d2cd,#3b3b3b); --sheet2:light-dark(#c6c4be,#474747);
+  /* vector colours, fixed meaning in every diagram */
+  --v:light-dark(#1f5fa8,#7db4f2);
+  --p:light-dark(#b9501a,#f29a62);
+  --F:light-dark(#7a3fb0,#c49af0);
+  --E:light-dark(#8a6a00,#e6c24e);
+  --pos:light-dark(#c62f3b,#ff6b74);
+  --neg:light-dark(#1d5fd8,#72a3ff);
+  --B:light-dark(#0f766e,#5ad1c4);
+  --fld:light-dark(#4b5563,#aab3c0);
+  --ok:light-dark(#2f6b4a,#6fc293); --ok-bg:light-dark(#f1f7f2,#17291f);
+  --bad:light-dark(#b23a26,#f08a74); --bad-bg:light-dark(#fbf0ee,#2e1a17);
+  --loud:"Bungee","Arial Black",Impact,sans-serif;
+  --sans:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,"Segoe UI",Arial,sans-serif;
+  --math:"Cambria Math","STIX Two Math","Times New Roman",serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+::selection{background:var(--tan);color:#111}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--broth);outline-offset:2px}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+p{margin:0 0 12px}
+sub,sup{line-height:0}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:60;background:#111;color:#fff;padding:10px 14px}
+.skip:focus{top:12px}
+.eq{font-family:var(--math);font-style:italic;font-size:1.08em;white-space:nowrap}
+.eqb{display:block;font-family:var(--math);font-size:22px;text-align:center;padding:12px 10px;margin:12px 0;background:var(--bg2);border-radius:12px;overflow-x:auto;white-space:nowrap}
+.cv-v{color:var(--v);font-weight:700}.pos{color:var(--pos);font-weight:800}.neg{color:var(--neg);font-weight:800}.cv-p{color:var(--p);font-weight:700}.cv-F{color:var(--F);font-weight:700}.cv-E{color:var(--E);font-weight:700}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top-in{display:flex;align-items:center;gap:14px;height:62px;padding:0 18px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;flex:none}
+.brand img{width:36px;height:auto}
+.brand span{font:18px/1 var(--loud)}
+.crumb{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink2);white-space:nowrap;overflow:hidden}
+.crumb b{color:var(--ink)}
+.top .sp{flex:1}
+.menu-btn{display:none}
+.rc{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:6px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--panel);font-weight:700;font-size:15px;cursor:pointer}
+.rc .sw{width:34px;height:20px;border-radius:10px;border:2px solid currentColor;position:relative}
+.rc .sw::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:currentColor;transition:transform .25s var(--ease)}
+.rc[aria-pressed=true]{background:var(--tan);color:#111;border-color:#111}
+.rc[aria-pressed=true] .sw::after{transform:translateX(14px)}
+
+/* frame */
+.site{display:grid;grid-template-columns:280px minmax(0,1fr)}
+.rail{position:sticky;top:62px;height:calc(100vh - 62px);overflow:auto;border-right:1px solid var(--rule);background:var(--bg2);padding:18px 14px 30px;z-index:20}
+.rail h2{font:15px/1.2 var(--loud);margin:0 6px 10px}
+.search{position:relative;margin-bottom:16px}
+.search input{width:100%;height:44px;padding:0 12px 0 38px;border:2px solid var(--rule);border-radius:10px;background:var(--panel);font-size:16px}
+.search input:focus{border-color:var(--ink)}
+.search svg{position:absolute;left:11px;top:12px;color:var(--ink2)}
+.results{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
+.results a{display:block;padding:7px 10px;border-radius:8px;text-decoration:none;font-size:14.5px;line-height:1.3;background:var(--panel)}
+.results a:hover,.results a:focus-visible{background:var(--tan);color:#111}
+.results small{display:block;color:var(--ink2);font-size:12.5px}
+.results .none{font-size:14px;color:var(--ink2);padding:4px}
+.plan{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.plan a{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 8px;border-radius:10px;text-decoration:none;font-size:15px;line-height:1.25}
+.plan a:hover{background:var(--panel)}
+.plan a[aria-current=true]{background:var(--panel);box-shadow:inset 0 0 0 2px var(--ink)}
+.plan .n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font:13px/1 var(--loud)}
+.plan .hall .n{background:var(--tan);color:#111}
+.plan .st{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink2)}
+.dot.v{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 30%,transparent)}
+.dot.d{border-color:var(--ink);background:var(--ink)}
+.dot.p{border-color:var(--ok);background:var(--ok)}
+.plan-sep{margin:14px 8px 6px;font-size:13px;font-weight:700;color:var(--ink2)}
+.legend{margin:20px 6px 0;padding-top:14px;border-top:1px solid var(--rule);display:grid;gap:6px;font-size:13.5px}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend b{width:24px;height:4px;border-radius:2px;display:inline-block}
+.scrim{display:none}
+
+/* hero sleeve */
+.sleeve{background:var(--tan);color:#111;border-block:18px solid var(--red)}
+.sleeve-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,3vw,40px);align-items:center;padding:clamp(26px,3vw,40px) clamp(18px,3.4vw,48px)}
+.course{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:#111;color:#fff;font-weight:700;font-size:14px}
+.sleeve h1{font:clamp(34px,4.4vw,58px)/1.02 var(--loud);margin:14px 0 12px}
+.sleeve .lede{font-size:17.5px;max-width:52ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.chips>span{padding:6px 12px;border-radius:10px;background:rgb(255 255 255/.55);font-size:14.5px;font-weight:600}
+.chips .eq{font-size:16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:10px 18px;border:2px solid var(--ink);border-radius:12px;background:var(--panel);color:var(--ink);font-weight:750;font-size:15.5px;text-decoration:none;cursor:pointer;transition:transform .15s var(--ease),background .15s}
+.btn:hover{background:var(--bg2)}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:#111;color:#fff;border-color:#111}
+.btn.pri:hover{background:#2b2b2b}
+.sleeve .btn{border-color:#111;color:#111;background:rgb(255 255 255/.4)}
+.sleeve .btn.pri{background:#111;color:#fff}
+.btn.sm{min-height:40px;padding:7px 13px;font-size:14.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero-lab{background:var(--panel);color:var(--ink);border:2px solid #111;border-radius:18px;padding:12px}
+
+/* topics */
+.topic{padding:clamp(34px,4.5vw,64px) clamp(18px,3.4vw,48px);border-bottom:1px solid var(--rule)}
+.topic:nth-of-type(even){background:var(--bg2)}
+.topic:nth-of-type(even) .demo,.topic:nth-of-type(even) .work,.topic:nth-of-type(even) .qbox{background:var(--panel)}
+.thead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:12px}
+.thead .n{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;font:19px/1 var(--loud);flex:none}
+.thead h2{font:clamp(26px,3vw,38px)/1.05 var(--loud)}
+.meter{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--ink2);margin-left:auto}
+.meter i{width:10px;height:16px;border-radius:3px;background:var(--rule)}
+.meter i.on{background:var(--ink)}
+.meter.hot i.on{background:var(--red)}
+.out{font-size:14px;color:var(--ink2);margin:0 0 6px}
+.intro{font-size:18.5px;max-width:68ch;margin-bottom:22px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(22px,3vw,44px);align-items:start}
+@media(min-width:1000px){.cols>.stick{position:sticky;top:80px}}
+.notes h3{font-size:21px;font-weight:800;margin:24px 0 8px}
+.notes h3:first-child{margin-top:0}
+.notes ul,.notes ol{padding-left:1.25em;margin:0 0 14px}
+.notes li{margin-bottom:6px}
+.notes li::marker{color:var(--red)}
+
+/* bites: key fact cards, coverable */
+.bites{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin:8px 0 18px}
+.bite{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:13px 15px}
+.bite>b{display:block;font-weight:800;font-size:16.5px;margin-bottom:3px}
+.bite p{margin:0;font-size:15.5px;line-height:1.5}
+.trap,.tip,.fix{border-radius:14px;padding:13px 16px;margin:14px 0;font-size:16px}
+.trap{background:var(--tan-soft);border:2px solid var(--tan)}
+.tip{background:var(--panel);border:2px solid var(--rule)}
+.fix{background:light-dark(#e8f0f8,#17222c);border:2px solid light-dark(#9db8d2,#34506a)}
+.trap>b:first-child,.tip>b:first-child,.fix>b:first-child{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:4px}
+.trap>b:first-child svg{color:var(--red-d)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;background:var(--panel);border-radius:12px;overflow:hidden}
+th,td{padding:9px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+thead th{background:var(--bg2);font-weight:800;font-size:14.5px}
+tbody tr:last-child>*{border-bottom:0}
+.tw{overflow-x:auto;margin:10px 0 16px;border:2px solid var(--rule);border-radius:14px}
+
+/* demos */
+.demo{background:var(--bg2);border:2px solid var(--rule);border-radius:18px;padding:12px}
+.demo h3{font-size:18px;font-weight:800;margin:2px 4px 10px}
+.fig{position:relative;border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--rule)}
+.fig canvas{display:block;width:100%;height:100%;touch-action:none}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:10px}
+.rg{display:grid;grid-template-columns:7.6em minmax(0,1fr) 6.6em;align-items:center;gap:8px;width:100%;font-size:14.5px}
+.rg output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--broth);height:28px;margin:0}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;border-right:1px solid var(--rule);background:transparent;min-height:40px;padding:6px 12px;font-size:14.5px;font-weight:650;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:#111;color:#fff}
+:root[data-theme=dark] .seg button[aria-pressed=true]{background:var(--tan);color:#111}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .seg button[aria-pressed=true]{background:var(--tan);color:#111}}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;margin-top:10px}
+.readout div{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:7px 10px;font-size:13px;color:var(--ink2);line-height:1.35}
+.readout b{display:block;font-size:16.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+.note{font-size:14.5px;color:var(--ink2);margin:10px 4px 2px}
+.warn{color:var(--bad);font-weight:700}
+
+/* worked examples */
+.work{background:var(--bg2);border:2px solid var(--ink);border-radius:16px;padding:16px 18px 18px;margin:18px 0}
+.work h4{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;margin-bottom:6px}
+.work h4 span{font:12.5px/1 var(--loud);background:var(--tan);color:#111;padding:6px 9px;border-radius:8px}
+.work .prob{font-size:16.5px;margin-bottom:10px}
+.work ol{margin:0 0 10px;padding-left:1.35em}
+.work li{margin-bottom:6px;font-size:16px}
+.work li[hidden]{display:none}
+.work li::marker{font-weight:800}
+.work .ans{display:none;background:var(--panel);border:2px solid var(--ok);border-radius:10px;padding:9px 12px;font-weight:750}
+.work.done .ans{display:block}
+.work .wb{display:flex;gap:8px;flex-wrap:wrap}
+
+/* recall */
+.recall .cv:not(.shown){color:transparent;background:var(--sheet);border-radius:6px;cursor:pointer;user-select:none;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.recall .cv:not(.shown) *{color:transparent!important;border-color:transparent!important}
+.recall .cv:not(.shown):hover{background:var(--sheet2)}
+.cv.shown{animation:unc .5s var(--ease)}
+@keyframes unc{from{background:color-mix(in srgb,var(--tan) 70%,transparent)}to{background:transparent}}
+
+/* quick check + test */
+.qbox{background:var(--bg2);border:2px solid var(--ink);border-radius:18px;padding:18px 20px 20px;margin-top:22px;max-width:860px}
+.qhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px}
+.qhead h3{font:20px/1.2 var(--loud)}
+.qhead span{font-size:14px;color:var(--ink2)}
+.q{padding-top:14px;margin-top:14px;border-top:1px solid var(--rule)}
+.qhead+.q{border-top:0;margin-top:4px}
+.qq{font-weight:750;font-size:17px;line-height:1.45;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:30px minmax(0,1fr) 22px;align-items:center;gap:10px;width:100%;min-height:48px;padding:9px 12px;border:2px solid var(--rule);border-radius:12px;background:var(--panel);text-align:left;font-size:16px;line-height:1.4;cursor:pointer;transition:border-color .15s,background .15s}
+.opt .k{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--bg2);font-weight:800;font-size:13.5px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.ok .k{background:var(--ok);color:var(--panel)}
+.opt.no{border-color:var(--bad);background:var(--bad-bg)}
+.opt.no .k{background:var(--bad);color:var(--panel)}
+.opt.dim{opacity:.55}
+.opt .mk svg{width:20px;height:20px}
+.opt.ok .mk{color:var(--ok)}.opt.no .mk{color:var(--bad)}
+.nr{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nr input{width:11em;height:48px;padding:0 12px;border:2px solid var(--rule);border-radius:12px;background:var(--panel);font-size:17px;font-variant-numeric:tabular-nums}
+.nr input:focus{border-color:var(--ink)}
+.nr .u{font-weight:700}
+.nr.ok input{border-color:var(--ok);background:var(--ok-bg)}
+.nr.no input{border-color:var(--bad);background:var(--bad-bg)}
+.why{margin:12px 0 0;padding:11px 14px;border-radius:10px;background:var(--panel);border:1px solid var(--rule);font-size:15.5px}
+.qfoot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);font-weight:700}
+
+/* study hall */
+.hall-band{background:var(--tan);color:#111;border-top:18px solid var(--red);padding:clamp(30px,4vw,52px) clamp(18px,3.4vw,48px)}
+.hall-band h2{font:clamp(30px,3.6vw,46px)/1.04 var(--loud)}
+.hall-band p{max-width:62ch;font-size:18px;margin:10px 0 0}
+.tool{padding:clamp(30px,4vw,52px) clamp(18px,3.4vw,48px);border-bottom:1px solid var(--rule)}
+.tool:nth-of-type(even){background:var(--bg2)}
+.tool>h2{font:clamp(24px,2.6vw,32px)/1.1 var(--loud);margin-bottom:8px}
+.tool>p{max-width:68ch;color:var(--ink2)}
+.setup{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0}
+.run{max-width:860px;background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:20px 22px 22px}
+.ebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-weight:650;font-size:14.5px;color:var(--ink2);margin-bottom:8px}
+.ebar .sp{flex:1}
+.prog{height:8px;border-radius:4px;background:var(--bg2);margin-bottom:18px;overflow:hidden}
+.prog span{display:block;height:100%;background:var(--red);transition:width .4s var(--ease)}
+.big{font:clamp(44px,6vw,72px)/1 var(--loud);font-variant-numeric:tabular-nums}
+.big small{font-size:.45em;color:var(--ink2)}
+.bars{display:grid;gap:8px;margin:12px 0 20px}
+.bars div{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 54px;gap:12px;align-items:center;font-size:14.5px}
+.bars .tr{height:14px;border-radius:7px;background:var(--bg2);overflow:hidden;border:1px solid var(--rule)}
+.bars .tr span{display:block;height:100%;background:var(--red)}
+.bars b{text-align:right;font-variant-numeric:tabular-nums}
+.miss{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.miss li{background:var(--bg2);border-radius:12px;padding:12px 14px}
+.miss p{margin:0 0 5px;font-size:15.5px}
+.miss .mq{font-weight:750}
+.miss .yo{color:var(--bad);font-weight:700}.miss .rt{color:var(--ok);font-weight:700}
+.chipset{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:6px 13px;border:2px solid var(--rule);border-radius:999px;background:var(--panel);font-weight:650;font-size:14.5px;cursor:pointer}
+.chip[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:var(--tan);color:#111;border-color:var(--tan)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true]{background:var(--tan);color:#111;border-color:var(--tan)}}
+/* flashcards */
+.card-wrap{perspective:1400px;max-width:760px;margin-top:14px}
+.card{position:relative;display:block;width:100%;height:280px;border:0;padding:0;background:none;cursor:pointer;color:var(--ink);transform-style:preserve-3d;transition:transform .55s var(--ease)}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:26px 30px;border-radius:18px;border:2px solid var(--ink);background:var(--panel);text-align:left}
+.face .fg{position:absolute;top:14px;left:30px;right:30px;display:flex;justify-content:space-between;font-size:13.5px;color:var(--ink2)}
+.face strong{font:clamp(26px,3.4vw,40px)/1.08 var(--loud)}
+.face.back{transform:rotateY(180deg);background:var(--tan-soft)}
+.face.back p{margin:0;font-size:clamp(18px,1.9vw,22px);line-height:1.5}
+.face .hint{position:absolute;bottom:14px;left:30px;font-size:13px;color:var(--ink2)}
+.fcbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;max-width:760px}
+.fcbar .sp{flex:1}
+/* classifier */
+.cls{max-width:860px;background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:18px 20px 20px}
+.cls table{margin:6px 0 12px}
+.cls td,.cls th{font-variant-numeric:tabular-nums}
+/* order steps */
+.olist{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:6px;max-width:860px}
+.orow{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:52px;padding:6px 8px 6px 10px;background:var(--panel);border:2px solid var(--rule);border-radius:12px;font-size:15.5px;line-height:1.35}
+.orow .pos{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--bg2);font-weight:800;font-size:13.5px}
+.orow.ok{border-color:var(--ok);background:var(--ok-bg)}
+.orow.no{border-color:var(--bad);background:var(--bad-bg)}
+.mv{display:flex;gap:4px}
+.ib{display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--rule);border-radius:10px;background:var(--bg2);cursor:pointer}
+.ib:hover{border-color:var(--ink)}
+.ib:disabled{opacity:.35;cursor:default}
+.msg{font-weight:700;min-height:26px;margin:6px 0}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;max-width:1000px}
+.sheet div{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:12px 14px}
+.sheet .eq{font-size:21px}
+.sheet small{display:block;color:var(--ink2);font-size:14px;margin-top:4px}
+.refs{max-width:860px;font-size:15px}
+.refs li{margin-bottom:4px}
+footer{background:#111;color:#d8d8d8;padding:30px clamp(18px,3.4vw,48px) 40px;font-size:14.5px}
+footer p{margin:0 0 6px;max-width:80ch}
+.flash{animation:fl 1.6s var(--ease)}
+@keyframes fl{0%,30%{box-shadow:0 0 0 4px var(--broth)}100%{box-shadow:0 0 0 12px transparent}}
+
+@media (max-width:1100px){
+  .sleeve-in{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:1000px){
+  .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:900px){
+  .site{grid-template-columns:minmax(0,1fr)}
+  .menu-btn{display:grid}
+  .crumb{display:none}
+  .rail{position:fixed;top:0;left:0;bottom:0;height:100vh;width:min(320px,86vw);transform:translateX(-102%);transition:transform .35s var(--ease);box-shadow:0 0 40px rgb(0 0 0/.3);z-index:50}
+  .rail.open{transform:none}
+  .scrim{display:block;position:fixed;inset:0;background:rgb(0 0 0/.4);z-index:45;opacity:0;pointer-events:none;transition:opacity .3s}
+  .scrim.on{opacity:1;pointer-events:auto}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .top-in{padding:0 10px;gap:8px}
+  .brand span{display:none}
+  .rc{padding:6px 9px}
+  .rc .lbl{display:none}
+  .rg{grid-template-columns:6.2em minmax(0,1fr) 5.6em;font-size:13.5px}
+  .meter{margin-left:0;width:100%}
+  .bars div{grid-template-columns:minmax(0,1fr) 54px}
+  .bars .tr{grid-column:1/-1;grid-row:2}
+  .card{height:320px}
+  .face{padding:24px 20px}
+  .face .fg,.face .hint{left:20px;right:20px}
+  .eqb{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .card.flip{transform:none}.card .back{transform:none;opacity:0}.card.flip .back{opacity:1}.card.flip .front{opacity:0}
+}
+
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:14.5px;font-weight:600}
+.chk input{width:20px;height:20px;accent-color:var(--broth)}
+.demo-in .fig{margin-bottom:0}
+.hero-lab .fig{border:0}
+.step-cap{font-weight:700;margin:10px 4px 0;min-height:48px}
+/* math typesetting */
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-family:var(--math);font-style:normal;line-height:1.1;margin:0 .12em}
+.fr>i{font-style:normal;padding:0 .2em}
+.fr>i:first-child{border-bottom:1.5px solid currentColor}
+.rt{border-top:1.5px solid currentColor;padding:0 .08em;margin-left:.02em}
+.m{font-family:var(--math);white-space:nowrap}
+.ex-tab td,.ex-tab th{text-align:center}
+.cast{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:300px;margin:8px 0 14px}
+.cast div{border:1.5px solid var(--rule2,var(--rule));border-radius:10px;padding:10px;text-align:center;font-size:15px}
+.cast b{display:block;font:20px/1.1 var(--loud)}
+.eqline{margin:10px 4px 4px;font-size:19px;min-height:1.4em}
+ol.steps{margin:8px 0 16px;padding-left:22px;display:grid;gap:6px;font-size:16px;line-height:1.5}
+.gm-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:760px){.gm-grid{grid-template-columns:1fr}}
+#spBox .opts{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.cols>*{min-width:0}
+/* this unit: sub/superscripts stay readable, long formulas may wrap, card fronts need lower case for maths */
+sup,sub{font-size:.72em}
+sup sub{font-size:.8em}
+.bite .m,td .m,.sheet .eq{white-space:normal}
+#fc .face strong{font-family:var(--sans);font-weight:800;line-height:1.2}
+.miss .rt{border-top:0}
+.btn[hidden]{display:none}
+.work.done .ans{margin-bottom:12px}
+.readout div:has(sup){padding-top:9px}
+
+
+/* ---------- Cup & Ink (December 2026 redesign) ----------
+   Calm grounds, ink text; chili for the main action and wrong answers, scallion for correct,
+   noodle gold for highlights. The tan-and-red sleeve no longer sits behind reading;
+   diagram vector colours above are unchanged. */
+:root{--rule2:light-dark(#d3d0cb,#4a4743);--action:light-dark(#b23a26,#c2452f);--shadow:light-dark(#1d1712,#000000)}
+::selection{color:#1d1712}
+.skip{background:var(--ink);color:var(--bg)}
+.sleeve{background:var(--bg2);color:var(--ink);border-block:0;border-bottom:1px solid var(--rule)}
+.course{background:var(--ink);color:var(--bg);border-radius:6px}
+.btn{border-width:1.5px;border-radius:8px}
+.sleeve .btn{border-color:var(--ink);color:var(--ink);background:var(--panel)}
+.btn.pri,.sleeve .btn.pri{background:var(--action);color:#fff;border-color:var(--shadow);box-shadow:3px 3px 0 var(--shadow);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+.btn.pri:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow)}
+.btn.pri:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.hero-lab{border:1.5px solid var(--rule2);border-radius:12px}
+.hall-band{background:var(--bg2);color:var(--ink);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.chips>span{background:var(--panel);border:1px solid var(--rule);border-radius:6px}
+.rc[aria-pressed=true]{color:#1d1712;border-color:#1d1712}
+.qbox,.run,.cls,.work{border:1.5px solid var(--rule2);border-radius:12px}
+.demo,.face{border-radius:12px}
+.bite,.trap,.tip,.fix,.tw,.case,.sheet div{border-radius:10px}
+.opt,.orow,.seg,.chip{border-radius:8px}
+.succ-p{background:var(--ink);color:var(--bg)}
+footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 10 6 6 6-6"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5 2.8 19.5h18.4Z"/><path d="M12 10v4.2M12 17.2v.1"/></symbol>
+
+</svg>
+<header class="top">
+  <div class="top-in">
+    <button class="ib menu-btn" id="menuBtn" type="button" aria-controls="rail" aria-expanded="false" aria-label="Open the topic list"><svg class="i"><use href="#i-menu"/></svg></button>
+    <a class="brand" href="../../"><img src="data:image/png;base64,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" alt=""><span>Instant Prep</span></a>
+    <span class="crumb">Math 10C › <b>Roots and powers</b></span>
+    <span class="sp"></span>
+    <button class="rc" type="button" data-recall aria-pressed="false"><span class="lbl">Recall mode</span><span class="sr">Recall mode</span><span class="sw" aria-hidden="true"></span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="site">
+<aside class="rail" id="rail" aria-label="Topics">
+  <div class="search" role="search">
+    <label class="sr" for="q">Search this unit</label>
+    <svg class="i"><use href="#i-search"/></svg>
+    <input id="q" type="search" placeholder="Search: cube root, LCM…" autocomplete="off">
+    <ul class="results" id="results" aria-live="polite"></ul>
+  </div>
+  <h2>Topics</h2>
+  <ol class="plan">
+    <li><a href="#n1" data-t="N1"><span class="n">N1</span><span>Primes, GCF and LCM</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#n2" data-t="N2"><span class="n">N2</span><span>Squares, cubes and roots</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#n3" data-t="N3"><span class="n">N3</span><span>Irrational numbers</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#n4" data-t="N4"><span class="n">N4</span><span>Mixed and entire radicals</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#n5" data-t="N5"><span class="n">N5</span><span>Integral exponents</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#n6" data-t="N6"><span class="n">N6</span><span>Rational exponents</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+  </ol>
+  <p class="plan-sep">Study hall</p>
+  <ol class="plan">
+    <li class="hall"><a href="#test" data-t="test"><span class="n">T</span><span>Practice test</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#sprint" data-t="sprint"><span class="n">S</span><span>Powers sprint</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#cards" data-t="cards"><span class="n">F</span><span>Flashcards</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#sheet" data-t="sheet"><span class="n">D</span><span>Formulas to know</span><span class="st"><i class="dot"></i></span></a></li>
+  </ol>
+  <div class="legend" aria-label="Colours used in the diagrams"><span><b style="background:var(--red)"></b>Main number or curve</span><span><b style="background:var(--v)"></b>Second number</span><span><b style="background:var(--E)"></b>Shared part or answer</span><span><b style="background:var(--ink2)"></b>Guide lines</span></div>
+</aside>
+<main id="main">
+<div class="sleeve" id="top">
+  <div class="sleeve-in">
+    <div>
+      <span class="course">Math 10C · Factors, roots and powers</span>
+      <h1>Break it into primes</h1>
+      <p class="lede">Prime factors, perfect squares and cubes, irrational numbers, radicals and exponent laws. They look like five topics, but they share one tool: <b>write the number as a product of primes</b> and read off the answer.</p>
+      <div class="chips"><span>Algebra and Number outcomes 1–3</span><span>6 topics</span><span>Move the sliders →</span></div>
+      <div class="btns"><a class="btn pri" href="#n1">Start with topic 1</a><a class="btn" href="#test">Take the practice test</a></div>
+    </div>
+    <div class="hero-lab">
+      <div class="lab" data-hero></div>
+    </div>
+  </div>
+</div>
+
+<!-- N1 -->
+<section class="topic" id="n1" data-t="N1">
+  <div class="thead"><span class="n">N1</span><h2>Primes, GCF and LCM</h2><span class="meter" aria-label="Difficulty 1 of 5"><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
+  <p class="out">Outcome 1 (in part): prime factors, greatest common factor and least common multiple.</p>
+  <p class="intro">Every whole number bigger than 1 is prime or is a product of primes in exactly one way. That list of primes is the number's fingerprint.</p>
+  <div class="cols">
+    <div class="notes">
+      <h3>Prime factorization</h3>
+      <p>Divide by the smallest prime that works, again and again, until you reach 1. <span class="m">360 = 2³ × 3² × 5</span>.</p>
+      <div class="bites">
+        <div class="bite"><b>Prime</b><p class="cv">Exactly two factors: 1 and itself. 2 is the only even prime.</p></div>
+        <div class="bite"><b>0 and 1</b><p class="cv">Neither has prime factors. 1 has only one factor, and 0 is divisible by every prime, so its list would never end.</p></div>
+        <div class="bite"><b>GCF</b><p class="cv">Primes both numbers <b>share</b>, each with the <b>smaller</b> exponent.</p></div>
+        <div class="bite"><b>LCM</b><p class="cv"><b>Every</b> prime that appears, each with the <b>larger</b> exponent.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>GCF and LCM of 72 and 60</h4>
+        <p class="prob">Find both from the prime factorizations.</p>
+        <ol>
+          <li>72 = 2³ × 3² and 60 = 2² × 3 × 5.</li>
+          <li>GCF: shared primes, smaller exponents: 2² × 3 = 12.</li>
+          <li>LCM: all primes, larger exponents: 2³ × 3² × 5 = 360.</li>
+          <li>Check: 12 × 360 = 4320 = 72 × 60.</li>
+        </ol>
+        <div class="ans">GCF 12, LCM 360</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="tw"><table><thead><tr><th>The question sounds like…</th><th>You need</th></tr></thead><tbody>
+        <tr><th scope="row">Largest equal groups, biggest square tile, cut with nothing left</th><td class="cv">GCF</td></tr>
+        <tr><th scope="row">When will they line up again, smallest shared length</th><td class="cv">LCM</td></tr>
+      </tbody></table></div>
+      <div class="trap"><b>Watch out: GCF is small, LCM is big</b>The GCF can never be bigger than the smaller number. The LCM can never be smaller than the bigger number.</div>
+    </div>
+    <div class="stick">
+      <div class="demo"><h3>Prime overlap</h3><div data-venn></div></div>
+    </div>
+  </div>
+  <div class="qc" data-t="N1"></div>
+</section>
+
+<!-- N2 -->
+<section class="topic" id="n2" data-t="N2">
+  <div class="thead"><span class="n">N2</span><h2>Squares, cubes and roots</h2><span class="meter" aria-label="Difficulty 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+  <p class="out">Outcome 1 (in part): perfect squares, perfect cubes, square roots and cube roots.</p>
+  <p class="intro">A perfect square is the area of a square with a whole-number side. A perfect cube is the volume of a cube with a whole-number edge.</p>
+  <div class="cols">
+    <div class="notes">
+      <h3>Spot them from the primes</h3>
+      <div class="bites">
+        <div class="bite"><b>Perfect square</b><p class="cv">Every prime exponent is <b>even</b>. <span class="m">144 = 2<sup>4</sup> × 3²</span>.</p></div>
+        <div class="bite"><b>Perfect cube</b><p class="cv">Every prime exponent is a <b>multiple of 3</b>. <span class="m">216 = 2³ × 3³</span>.</p></div>
+        <div class="bite"><b>Square root</b><p class="cv">Halve every exponent.</p></div>
+        <div class="bite"><b>Cube root</b><p class="cv">Divide every exponent by 3.</p></div>
+      </div>
+      <div class="tw"><table><thead><tr><th>n</th><th>n²</th><th>n³</th></tr></thead><tbody>
+        <tr><th scope="row">2</th><td class="cv">4</td><td class="cv">8</td></tr>
+        <tr><th scope="row">3</th><td class="cv">9</td><td class="cv">27</td></tr>
+        <tr><th scope="row">4</th><td class="cv">16</td><td class="cv">64</td></tr>
+        <tr><th scope="row">5</th><td class="cv">25</td><td class="cv">125</td></tr>
+        <tr><th scope="row">6</th><td class="cv">36</td><td class="cv">216</td></tr>
+        <tr><th scope="row">7</th><td class="cv">49</td><td class="cv">343</td></tr>
+        <tr><th scope="row">8</th><td class="cv">64</td><td class="cv">512</td></tr>
+        <tr><th scope="row">9</th><td class="cv">81</td><td class="cv">729</td></tr>
+        <tr><th scope="row">10</th><td class="cv">100</td><td class="cv">1000</td></tr>
+      </tbody></table></div>
+      <div class="work">
+        <h4><span>Worked</span>Cube root without a calculator</h4>
+        <p class="prob">Find <span class="m">∛1728</span>.</p>
+        <ol>
+          <li>1728 = 2<sup>6</sup> × 3³.</li>
+          <li>Both exponents are multiples of 3, so it is a perfect cube.</li>
+          <li>Divide the exponents by 3: 2² × 3 = 12.</li>
+        </ol>
+        <div class="ans">12</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Make it a square</h4>
+        <p class="prob">What is the smallest whole number you can multiply 60 by to get a perfect square?</p>
+        <ol>
+          <li>60 = 2² × 3 × 5.</li>
+          <li>3 and 5 have odd exponents, so each needs one more.</li>
+          <li>Multiply by 3 × 5 = 15. Check: 60 × 15 = 900 = 30².</li>
+        </ol>
+        <div class="ans">15</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: a cube root is not dividing by 3</b><span class="m">∛27 = 3</span> because 3 × 3 × 3 = 27. It is not 27 ÷ 3.</div>
+    </div>
+    <div class="stick">
+      <div class="demo"><h3>Squares and cubes</h3><div data-sq></div></div>
+    </div>
+  </div>
+  <div class="qc" data-t="N2"></div>
+</section>
+
+<!-- N3 -->
+<section class="topic" id="n3" data-t="N3">
+  <div class="thead"><span class="n">N3</span><h2>Irrational numbers</h2><span class="meter" aria-label="Difficulty 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+  <p class="out">Outcome 2 (in part): sort, approximate and order rational and irrational numbers.</p>
+  <p class="intro">A <b>rational</b> number can be written as a fraction of integers. An <b>irrational</b> number cannot: its decimal goes on forever and never settles into a repeating block.</p>
+  <div class="cols">
+    <div class="notes">
+      <h3>The families of real numbers</h3>
+      <div class="tw"><table><thead><tr><th>Set</th><th>What is in it</th></tr></thead><tbody>
+        <tr><th scope="row">Natural, N</th><td class="cv">1, 2, 3, …</td></tr>
+        <tr><th scope="row">Whole, W</th><td class="cv">0, 1, 2, 3, …</td></tr>
+        <tr><th scope="row">Integers, I</th><td class="cv">… −2, −1, 0, 1, 2, …</td></tr>
+        <tr><th scope="row">Rational, Q</th><td class="cv">Fractions of integers: 3/4, −5, 0.2, 0.333…</td></tr>
+        <tr><th scope="row">Irrational, Q̄</th><td class="cv">√2, ∛5, π</td></tr>
+      </tbody></table></div>
+      <p>Natural numbers sit inside whole numbers, which sit inside the integers, which sit inside the rationals. The irrationals are completely separate. Together they make the <b>real numbers</b>.</p>
+      <div class="work">
+        <h4><span>Worked</span>Estimate √30 to one decimal place</h4>
+        <p class="prob">Do it without the root key.</p>
+        <ol>
+          <li>25 &lt; 30 &lt; 36, so √30 is between 5 and 6.</li>
+          <li>30 is close to the middle. Try 5.5: 5.5² = 30.25, a little too big.</li>
+          <li>Try 5.4: 5.4² = 29.16. 30 is closer to 30.25.</li>
+        </ol>
+        <div class="ans">About 5.5</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: a root sign does not mean irrational</b>√49 = 7 and √0.25 = 0.5 are rational. Try to simplify before you decide.</div>
+      <div class="tip"><b>22/7 is not π</b>22/7 and 3.14 are rational numbers that are close to π. π itself is irrational.</div>
+    </div>
+    <div class="stick">
+      <div class="demo"><h3>Trap the root</h3><div data-line></div></div>
+    </div>
+  </div>
+  <div class="qc" data-t="N3"></div>
+</section>
+
+<!-- N4 -->
+<section class="topic" id="n4" data-t="N4">
+  <div class="thead"><span class="n">N4</span><h2>Mixed and entire radicals</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <p class="out">Outcome 2 (in part): convert between mixed and entire radicals with numerical radicands, and explain the index.</p>
+  <p class="intro">In <span class="m">∛54</span> the small 3 is the <b>index</b> and 54 is the <b>radicand</b>. If part of the radicand is a perfect power, its root can come outside.</p>
+  <div class="cols">
+    <div class="notes">
+      <h3>Entire to mixed</h3>
+      <p class="m" style="font-size:21px;margin:4px 0 12px;white-space:normal">√(ab) = √a × √b, so √72 = √36 × √2 = 6√2</p>
+      <ol class="steps"><li><b>Look</b> for the largest perfect square (or cube) that divides the radicand.</li><li><b>Split</b> the root into two factors.</li><li><b>Take</b> the root of the perfect part.</li></ol>
+      <div class="work">
+        <h4><span>Worked</span>A cube root</h4>
+        <p class="prob">Write <span class="m">∛54</span> as a mixed radical.</p>
+        <ol>
+          <li>Index 3, so look for perfect cubes: 8, 27, 64, …</li>
+          <li>54 = 27 × 2.</li>
+          <li>∛27 × ∛2 = 3∛2.</li>
+        </ol>
+        <div class="ans">3∛2</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <h3>Mixed to entire</h3>
+      <p>Going back in, raise the outside number to the power of the <b>index</b> first: <span class="m">5√3 = √(5² × 3) = √75</span> and <span class="m">2∛5 = ∛(2³ × 5) = ∛40</span>.</p>
+      <div class="trap"><b>Watch out: roots do not split over addition</b>√(9 + 16) = √25 = 5, but √9 + √16 = 7. Only multiplication and division split.</div>
+      <div class="tip"><b>Ordering radicals</b>Turn each one into an entire radical with the same index, then compare radicands. 3√5 = √45 is bigger than 2√11 = √44.</div>
+    </div>
+    <div class="stick">
+      <div class="demo"><h3>Split the radicand</h3><div data-mixr></div></div>
+    </div>
+  </div>
+  <div class="qc" data-t="N4"></div>
+</section>
+
+<!-- N5 -->
+<section class="topic" id="n5" data-t="N5">
+  <div class="thead"><span class="n">N5</span><h2>Integral exponents</h2><span class="meter" aria-label="Difficulty 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+  <p class="out">Outcome 3 (in part): powers with integral exponents and the exponent laws.</p>
+  <p class="intro">Each time the exponent goes down by 1 you divide by the base. Keep going past 1 and you meet zero and negative exponents.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="tw"><table><thead><tr><th>Law</th><th>Example</th></tr></thead><tbody>
+        <tr><th scope="row"><span class="m">a<sup>m</sup> · a<sup>n</sup> = a<sup>m + n</sup></span></th><td class="cv"><span class="m">x³ · x<sup>5</sup> = x<sup>8</sup></span></td></tr>
+        <tr><th scope="row"><span class="m">a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m − n</sup></span></th><td class="cv"><span class="m">x² ÷ x<sup>6</sup> = x<sup>−4</sup></span></td></tr>
+        <tr><th scope="row"><span class="m">(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup></span></th><td class="cv"><span class="m">(x³)² = x<sup>6</sup></span></td></tr>
+        <tr><th scope="row"><span class="m">(ab)<sup>m</sup> = a<sup>m</sup>b<sup>m</sup></span></th><td class="cv"><span class="m">(2x)³ = 8x³</span></td></tr>
+        <tr><th scope="row"><span class="m">(<span class="fr"><i>a</i><span class="sr"> over </span><i>b</i></span>)<sup>m</sup> = <span class="fr"><i>a<sup>m</sup></i><span class="sr"> over </span><i>b<sup>m</sup></i></span></span>, b not 0</th><td class="cv"><span class="m">(<span class="fr"><i>x</i><span class="sr"> over </span><i>3</i></span>)² = <span class="fr"><i>x²</i><span class="sr"> over </span><i>9</i></span></span></td></tr>
+        <tr><th scope="row"><span class="m">a<sup>0</sup> = 1</span>, a not 0</th><td class="cv"><span class="m">7<sup>0</sup> = 1</span></td></tr>
+        <tr><th scope="row"><span class="m">a<sup>−n</sup> = <span class="fr"><i>1</i><span class="sr"> over </span><i>a<sup>n</sup></i></span></span>, a not 0</th><td class="cv"><span class="m">2<sup>−3</sup> = <span class="fr"><i>1</i><span class="sr"> over </span><i>8</i></span></span></td></tr>
+      </tbody></table></div>
+      <div class="work">
+        <h4><span>Worked</span>Simplify with positive exponents</h4>
+        <p class="prob">Simplify <span class="m"><span class="fr"><i>(2x³y<sup>−1</sup>)²</i><span class="sr"> over </span><i>8x<sup>−2</sup></i></span></span>.</p>
+        <ol>
+          <li>Square everything on top: 4x<sup>6</sup>y<sup>−2</sup>.</li>
+          <li>Divide the numbers: 4 ÷ 8 = 1/2.</li>
+          <li>Subtract exponents of x: 6 − (−2) = 8.</li>
+          <li>Move y<sup>−2</sup> to the bottom.</li>
+        </ol>
+        <div class="ans"><span class="m"><span class="fr"><i>x<sup>8</sup></i><span class="sr"> over </span><i>2y²</i></span></span></div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: a negative exponent is not a negative number</b>2<sup>−3</sup> is 1/8, which is positive. The minus sign means "reciprocal".</div>
+      <div class="tip"><b>Flip the fraction</b><span class="m">(<span class="fr"><i>2</i><span class="sr"> over </span><i>3</i></span>)<sup>−2</sup> = (<span class="fr"><i>3</i><span class="sr"> over </span><i>2</i></span>)² = <span class="fr"><i>9</i><span class="sr"> over </span><i>4</i></span></span></div>
+    </div>
+    <div class="stick">
+      <div class="demo"><h3>Down the ladder</h3><div data-lad></div></div>
+    </div>
+  </div>
+  <div class="qc" data-t="N5"></div>
+</section>
+
+<!-- N6 -->
+<section class="topic" id="n6" data-t="N6">
+  <div class="thead"><span class="n">N6</span><h2>Rational exponents</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <p class="out">Outcome 3 (in part): powers with rational exponents, and converting between powers and radicals.</p>
+  <p class="intro">If <span class="m">x<sup>1/2</sup> · x<sup>1/2</sup> = x</span>, then <span class="m">x<sup>1/2</sup></span> must be <span class="m">√x</span>. The denominator of an exponent is a root.</p>
+  <div class="cols">
+    <div class="notes">
+      <p class="m" style="font-size:21px;margin:4px 0 12px;white-space:normal">x<sup>m/n</sup> = (ⁿ√x)<sup>m</sup> = ⁿ√(x<sup>m</sup>)</p>
+      <div class="bites">
+        <div class="bite"><b>Denominator</b><p class="cv">The <b>index</b> of the root.</p></div>
+        <div class="bite"><b>Numerator</b><p class="cv">The <b>power</b>.</p></div>
+        <div class="bite"><b>Best order</b><p class="cv">Root first, then power. The numbers stay small.</p></div>
+        <div class="bite"><b>Negative</b><p class="cv">Take the reciprocal.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Evaluate</h4>
+        <p class="prob">Find <span class="m">27<sup>−2/3</sup></span> without a calculator.</p>
+        <ol>
+          <li>The minus sign: 1 ÷ 27<sup>2/3</sup>.</li>
+          <li>Denominator 3: ∛27 = 3.</li>
+          <li>Numerator 2: 3² = 9.</li>
+        </ol>
+        <div class="ans">1/9</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>One power</h4>
+        <p class="prob">Write <span class="m"><span class="fr"><i>x² · √x</i><span class="sr"> over </span><i>x<sup>1/3</sup></i></span></span> as a single power of x.</p>
+        <ol>
+          <li>√x = x<sup>1/2</sup>.</li>
+          <li>Top: 2 + 1/2 = 5/2.</li>
+          <li>Subtract: 5/2 − 1/3 = 15/6 − 2/6 = 13/6.</li>
+        </ol>
+        <div class="ans"><span class="m">x<sup>13/6</sup></span></div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: which number is the root?</b>8<sup>2/3</sup> means the <b>cube</b> root, squared: 2² = 4. It is not √8 cubed.</div>
+      <div class="tip"><b>Decimal exponents</b>Change them to fractions. <span class="m">16<sup>0.75</sup> = 16<sup>3/4</sup> = 2³ = 8</span>.</div>
+    </div>
+    <div class="stick">
+      <div class="demo"><h3>Powers between powers</h3><div data-rexp></div></div>
+    </div>
+  </div>
+  <div class="qc" data-t="N6"></div>
+</section>
+
+<div class="hall-band" id="hall">
+  <h2>Study hall</h2>
+  <p>Now make it automatic: a practice test, powers sprint, flashcards and the formulas in one place.</p>
+</div>
+
+<section class="tool" id="test" data-t="test">
+  <h2>Practice test</h2>
+  <p>Questions are drawn at random from a bank of <span id="bankn">0</span>, all original, in multiple choice and numerical response. Your teacher sets the real exam, because Math 10C has no provincial diploma, so the mix of question types may differ. For numerical response, round as the question says. Every answer is explained.</p>
+  <div class="setup" id="testSetup">
+    <span class="chipset" role="group" aria-label="Length"><button class="chip" type="button" data-len="10" aria-pressed="false">10 questions</button><button class="chip" type="button" data-len="20" aria-pressed="true">20 questions</button><button class="chip" type="button" data-len="40" aria-pressed="false">40 questions</button></span>
+    <button class="btn pri" type="button" id="testGo">Start the test</button>
+    <span class="note" id="testBest"></span>
+  </div>
+  <div class="run" id="testRun" hidden></div>
+</section>
+
+<section class="tool" id="sprint" data-t="sprint">
+  <h2>Powers sprint</h2>
+  <p>Exact values with no calculator: roots, exponents and radicals. Your best streak is kept for this visit.</p>
+  <div class="cls" id="spBox"></div>
+</section>
+
+<section class="tool" id="cards" data-t="cards">
+  <h2>Flashcards</h2>
+  <p>Say the answer before you flip. "Again" sends the card to the back of the pile; "Got it" removes it.</p>
+  <div id="fc"></div>
+</section>
+
+<section class="tool" id="sheet" data-t="sheet">
+  <h2>Formulas to know</h2>
+  <p>What your teacher gives you on a test can differ, so check which of these you have to memorize.</p>
+  <div class="sheet">
+    <div><span class="eq">a<sup>m</sup> · a<sup>n</sup> = a<sup>m + n</sup></span><small>Same base, multiply: add exponents.</small></div>
+    <div><span class="eq">a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m − n</sup></span><small>Same base, divide: subtract exponents.</small></div>
+    <div><span class="eq">(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup></span><small>Power of a power: multiply.</small></div>
+    <div><span class="eq">a<sup>−n</sup> = <span class="fr"><i>1</i><span class="sr"> over </span><i>a<sup>n</sup></i></span></span><small>Negative exponent: reciprocal.</small></div>
+    <div><span class="eq">a<sup>m/n</sup> = (ⁿ√a)<sup>m</sup></span><small>Denominator is the root.</small></div>
+    <div><span class="eq">√(ab) = √a · √b</span><small>For a and b at least 0. Not true for a + b.</small></div>
+    <div><span class="eq">GCF × LCM = a × b</span><small>For any two natural numbers. A good check.</small></div>
+  </div>
+  <h3 style="margin:30px 0 8px;font-size:19px" id="sources">Sources</h3>
+  <p class="note" style="margin:0 0 8px">Built from the public Alberta outcomes. No teacher materials, textbooks or exam questions were used, and every question is original. Alberta lists outcomes, not units, so the way topics are grouped here is our choice. Your class may group or order them differently.</p>
+  <ul class="refs">
+    <li><a href="https://education.alberta.ca/media/1626371/math10to12_ind.pdf">Alberta Education: Mathematics Grades 10–12 Program of Studies with Achievement Indicators</a> (the outcomes and what each one asks you to do)</li>
+    <li><a href="https://education.alberta.ca/media/3653317/00-alberta_math_k-12_scope_sequence-2017.pdf">Alberta Education: Mathematics K–12 scope and sequence, 2017</a> (where each Math 10C concept fits)</li>
+    <li><a href="https://curriculum.learnalberta.ca/">LearnAlberta</a> (where the current official programs of study are published)</li>
+  </ul>
+</section>
+
+<footer>
+  <p><b>Instant Prep</b> · Math 10C, Algebra and Number outcomes 1–3. Built from public Alberta Education documents. Every question is original. Not affiliated with or endorsed by Alberta Education.</p>
+  <p>Your progress is saved only in this browser.</p>
+</footer>
+</main>
+</div>
+<script>
+/* [topic, question, [CORRECT, wrong, wrong, wrong], explanation] or [topic, question, {n, u}, explanation] for numerical response.
+   Every question is original. ^{…} and _{…} are shown as superscripts and subscripts (see the last script). */
+const Q = [
+/* N1 primes, gcf and lcm */
+["N1","What is the prime factorization of 84?",["2² × 3 × 7","2 × 6 × 7","4 × 3 × 7","2 × 3 × 14"],"Every factor must be prime. 4, 6 and 14 are not."],
+["N1","What is the greatest common factor of 48 and 180?",{n:12,u:""},"48 = 2⁴ × 3 and 180 = 2² × 3² × 5, so the GCF is 2² × 3 = 12."],
+["N1","What is the least common multiple of 12 and 18?",{n:36,u:""},"12 = 2² × 3 and 18 = 2 × 3², so the LCM is 2² × 3² = 36."],
+["N1","Why does 1 have no prime factors?",["No prime number divides 1","1 is prime itself","1 is not a whole number","Its prime factor is 0"],"The smallest prime is 2, and 2 is already bigger than 1."],
+["N1","Two lights flash every 14 s and every 20 s. They flash together now. In how many seconds do they next flash together?",{n:140,u:""},"LCM: 2² × 5 × 7 = 140."],
+["N1","A 90 cm by 126 cm sheet is cut into identical squares with nothing left over. What is the largest possible side?",["18 cm","6 cm","9 cm","630 cm"],"GCF: 90 = 2 × 3² × 5 and 126 = 2 × 3² × 7 share 2 × 3² = 18."],
+["N1","If a = 2³ × 5 and b = 2 × 5² × 7, what is the LCM of a and b?",["2³ × 5² × 7","2 × 5","2⁴ × 5³ × 7","2³ × 5 × 7"],"Take each prime with its larger exponent."],
+
+/* N2 squares, cubes and roots */
+["N2","Which number is both a perfect square and a perfect cube?",["64","36","27","100"],"64 = 8² = 4³."],
+["N2","What is ∛512?",{n:8,u:""},"512 = 2⁹, so its cube root is 2³ = 8."],
+["N2","A number is 2⁴ × 3² × 5². What is its square root?",{n:60,u:""},"Halve the exponents: 2² × 3 × 5 = 60."],
+["N2","How can you tell from its prime factorization that a number is a perfect cube?",["Every exponent is a multiple of 3","Every exponent is 3","One of the primes is 3","Every exponent is even"],"2⁶ × 5³ is a perfect cube too, so the exponents do not have to equal 3."],
+["N2","What is the smallest whole number you can multiply 72 by to get a perfect cube?",{n:3,u:""},"72 = 2³ × 3² needs one more 3: 72 × 3 = 216 = 6³."],
+["N2","A cube has volume 343 cm³. What is its surface area?",["294 cm²","49 cm²","196 cm²","686 cm²"],"The edge is 7 cm, so each face is 49 cm² and there are 6 faces."],
+["N2","Between which two whole numbers is ∛100?",["4 and 5","3 and 4","9 and 11","33 and 34"],"4³ = 64 and 5³ = 125."],
+
+/* N3 irrational numbers */
+["N3","Which number is irrational?",["√12","√(4/9)","0.121212…","∛8"],"12 is not a perfect square. The others are 2/3, 12/99 and 2."],
+["N3","Which sets does −7 belong to?",["Integers, rationals and reals","Whole numbers, integers and reals","Integers and irrationals","Natural numbers and integers"],"It is negative, so it is not whole or natural. −7 = −7/1 is rational."],
+["N3","Estimate √55 to the nearest tenth.",{n:7.4162,u:""},"7.4² = 54.76 and 7.5² = 56.25, and 55 is closer to 54.76."],
+["N3","Which list is in order from least to greatest?",["∛30, √10, π + 1, √20","√10, ∛30, √20, π + 1","∛30, π + 1, √10, √20","√20, √10, ∛30, π + 1"],"About 3.11, 3.16, 4.14 and 4.47."],
+["N3","Which statement is true?",["Every integer is rational","Every rational number is an integer","Every square root is irrational","π is rational because it is close to 22/7"],"Any integer n can be written n/1."],
+["N3","The decimal 0.101001000100001… has a pattern but never repeats a block. What kind of number is it?",["Irrational","Rational","An integer","Not a real number"],"A pattern is not enough. A rational decimal must end or repeat the same block."],
+["N3","How many of these are rational: √16, √8, 0.75, π, −2/3?",{n:3,u:""},"√16 = 4, 0.75 and −2/3 are rational."],
+
+/* N4 mixed and entire radicals */
+["N4","What is √75 as a mixed radical?",["5√3","3√5","25√3","15√5"],"75 = 25 × 3, and √25 = 5."],
+["N4","What is 4√3 as an entire radical?",["√48","√12","√144","√36"],"4² × 3 = 48. Forgetting to square the 4 gives √12."],
+["N4","Written as a mixed radical, ∛250 = 5∛k. What is k?",{n:2,u:""},"250 = 125 × 2."],
+["N4","Which radical is equal to 3∛2?",["∛54","∛6","∛18","√18"],"Going under a cube root, 3 becomes 3³ = 27, and 27 × 2 = 54."],
+["N4","In ⁴√81, what is the index?",["4","81","3","1/4"],"The small number tells you which root. The radicand is 81, and the value is 3."],
+["N4","In simplest form, √200 = k√2. What is k?",{n:10,u:""},"200 = 100 × 2."],
+["N4","Which number is the greatest?",["5√2","3√5","4√3","2√11"],"As entire radicals: √50, √45, √48 and √44."],
+["N4","Which statement is false?",["√(9 + 16) = √9 + √16","√(9 × 16) = √9 × √16","√(16/9) = √16/√9","√16 = 4"],"√25 = 5, but 3 + 4 = 7. Roots do not split over addition."],
+
+/* N5 integral exponents */
+["N5","Evaluate 2⁻⁴. Give a decimal to the nearest thousandth.",{n:0.0625,u:""},"1/2⁴ = 1/16 = 0.0625, which rounds to 0.063."],
+["N5","Simplify x^{5} · x^{−2}.",["x³","x^{−10}","x^{7}","x^{−3}"],"Add the exponents: 5 + (−2) = 3."],
+["N5","Simplify (3x²)³.",["27x^{6}","9x^{6}","27x^{5}","3x^{6}"],"The power applies to the 3 as well: 3³ = 27."],
+["N5","What is (2/5)^{−2}?",["25/4","4/25","−4/25","−4/10"],"Flip the fraction, then square: (5/2)² = 25/4."],
+["N5","Simplify (12a³b^{−2}) ÷ (4a^{−1}b).",["3a^{4}/b³","3a²/b","3a^{4}/b","8a^{4}/b³"],"12 ÷ 4 = 3, a^{3 − (−1)} = a^{4} and b^{−2 − 1} = b^{−3}."],
+["N5","What is the value of 5^{0} + 5^{−1}?",{n:1.2,u:""},"1 + 1/5 = 1.2."],
+["N5","A student writes (x³)^{4} = x^{7}. What is the mistake?",["The exponents were added instead of multiplied","The exponents were multiplied instead of added","The base should be multiplied by 4","There is no mistake"],"A power of a power multiplies: x^{12}."],
+
+/* N6 rational exponents */
+["N6","Evaluate 64^{2/3}.",{n:16,u:""},"∛64 = 4, and 4² = 16."],
+["N6","Evaluate 25^{−1/2}. Give a decimal.",{n:0.2,u:""},"1/√25 = 1/5."],
+["N6","Which is ⁵√(x²) written as a power?",["x^{2/5}","x^{5/2}","x^{10}","x^{−5/2}"],"The index goes in the denominator."],
+["N6","Evaluate 81^{0.75}.",{n:27,u:""},"0.75 = 3/4. ⁴√81 = 3 and 3³ = 27."],
+["N6","Simplify x^{1/2} · x^{1/3}.",["x^{5/6}","x^{1/6}","x^{2/5}","x^{1/5}"],"Add the exponents: 3/6 + 2/6 = 5/6."],
+["N6","What is (−8)^{1/3}?",["−2","2","−8/3","Not a real number"],"(−2)³ = −8. Odd roots of negative numbers are real."],
+["N6","Simplify (16x^{8})^{3/4}, where x > 0.",["8x^{6}","12x^{6}","8x^{8}","64x^{6}"],"⁴√16 = 2 and 2³ = 8. Then 8 × 3/4 = 6."],
+["N6","Which expression is not equal to 9^{3/2}?",["(∛9)²","(√9)³","√(9³)","27"],"The 2 in the denominator means square root. (∛9)² is 9^{2/3}."]
+];
+
+const FC = [
+["Prime number","Exactly two factors: 1 and itself."],
+["GCF from primes","Shared primes, smaller exponents."],
+["LCM from primes","Every prime, larger exponents."],
+["Perfect square: exponents","All even."],
+["Perfect cube: exponents","All multiples of 3."],
+["First five perfect cubes","1, 8, 27, 64, 125"],
+["Rational number","Can be written as a fraction of integers. Its decimal ends or repeats."],
+["Irrational number","Its decimal never ends and never repeats."],
+["Is √49 irrational?","No, it is 7."],
+["Index","The small number that says which root."],
+["Radicand","The number under the root sign."],
+["√72 as a mixed radical","6√2"],
+["2∛5 as an entire radical","∛40"],
+["a^{0}","1, for a not 0"],
+["a^{−n}","1/a^{n}"],
+["(a^{m})^{n}","a^{mn}"],
+["a^{m} · a^{n}","a^{m + n}"],
+["x^{1/n}","The nth root of x."],
+["x^{m/n}","The nth root of x, to the power m."],
+["8^{2/3}","4"],
+["(2/3)^{−1}","3/2"]
+];
+
+const GUIDE = "m10num", DECK = "Factors, roots and powers", TOPICS = {"N1": "Primes, GCF and LCM", "N2": "Squares, cubes and roots", "N3": "Irrational numbers", "N4": "Mixed and entire radicals", "N5": "Integral exponents", "N6": "Rational exponents"};
+</script>
+<script>
+/* ---------- shared helpers for every simulation ---------- */
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe = document.createElement('span'); probe.style.display = 'none'; document.body.appendChild(probe);
+const COLS = {};
+function readCols() {
+  for (const k of ['ink', 'ink2', 'rule', 'bg', 'bg2', 'panel', 'v', 'p', 'F', 'E', 'ok', 'bad', 'tan', 'red', 'cup', 'broth', 'pos', 'neg', 'B', 'fld']) {
+    probe.style.color = `var(--${k})`; COLS[k] = getComputedStyle(probe).color;
+  }
+}
+readCols();
+const REDRAW = new Set();
+const recolor = () => { readCols(); REDRAW.forEach(f => f()); };
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolor);
+new MutationObserver(recolor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+function fmt(x, sig = 3) {
+  if (!isFinite(x)) return '—';
+  if (x === 0) return '0';
+  const a = Math.abs(x);
+  if (a >= 1e4 || a < 1e-2) {
+    const e = Math.floor(Math.log10(a)); const m = x / 10 ** e;
+    return `${m.toFixed(sig - 1).replace('-', '−')} × 10${String(e).replace(/-/g, '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d])}`;
+  }
+  const d = Math.max(0, sig - 1 - Math.floor(Math.log10(a)));
+  return Number(Number(x.toPrecision(sig)).toFixed(Math.min(d, 6))).toLocaleString('en-CA', { minimumFractionDigits: Math.min(d, 6), maximumFractionDigits: Math.min(d, 6) }).replace('-', '−');
+}
+function setupCanvas(cv, draw) {
+  const ctx = cv.getContext('2d');
+  const size = () => {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw(r.width, r.height);
+  };
+  const ro = new ResizeObserver(size); ro.observe(cv);
+  REDRAW.add(() => { const r = cv.getBoundingClientRect(); draw(r.width, r.height); });
+  return { ctx, redraw: () => { const r = cv.getBoundingClientRect(); draw(r.width, r.height); } };
+}
+function arrow(ctx, x1, y1, x2, y2, col, w = 3, dash) {
+  const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
+  if (L < 1) return;
+  const h = Math.min(12, L * 0.45), ux = dx / L, uy = dy / L;
+  ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round';
+  if (dash) ctx.setLineDash(dash);
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - ux * h * .8, y2 - uy * h * .8); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - ux * h - uy * h * .55, y2 - uy * h + ux * h * .55); ctx.lineTo(x2 - ux * h + uy * h * .55, y2 - uy * h - ux * h * .55); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function label(ctx, txt, x, y, col, size = 13, align = 'left', weight = 700) {
+  ctx.save(); ctx.font = `${weight} ${size}px "Atkinson Hyperlegible Next", system-ui, sans-serif`; ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = 'middle';
+  ctx.fillText(txt, x, y); ctx.restore();
+}
+function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
+const $d = id => document.getElementById(id);
+
+
+/* shared: alpha version of a computed rgb colour */
+const alpha = (col, a) => col.replace('rgb(', 'rgba(').replace(')', `, ${a})`);
+/* shared: drag helper. pick(x,y) returns a handle or null; move(h,x,y) updates it */
+function draggable(cv, pick, move, done) {
+  let h = null;
+  cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); h = pick(e.clientX - r.left, e.clientY - r.top); if (h) { cv.setPointerCapture(e.pointerId); e.preventDefault(); cv.style.cursor = 'grabbing'; } });
+  cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; if (h) move(h, x, y); else cv.style.cursor = pick(x, y) ? 'grab' : 'default'; });
+  const end = () => { if (h) { h = null; cv.style.cursor = 'default'; done && done(); } };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+}
+
+const ctrlHTML = (id, label, min, max, step, val) => `<label class="rg"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><output id="${id}-o"></output></label>`;
+const segHTML = (name, opts, cur) => `<div class="seg" role="group" aria-label="${name}">${opts.map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`;
+function segOn(el, cb) { el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); cb(b.dataset.k); }); }
+const TAU = Math.PI * 2;
+const nf = (x, d = 3) => (Math.abs(x) < 5e-10 ? 0 : x).toFixed(d).replace('-', '−');
+/* a number without trailing zeros, at most d decimals */
+const sn = (x, d = 3) => String(+(+x).toFixed(d)).replace('-', '−');
+function axes(c, ox, oy, x0, x1, y0, y1, col) { c.strokeStyle = col; c.lineWidth = 1.3; c.beginPath(); c.moveTo(x0, oy); c.lineTo(x1, oy); c.moveTo(ox, y0); c.lineTo(ox, y1); c.stroke(); }
+function dot(c, x, y, col, r = 6, ring) { c.beginPath(); c.arc(x, y, r, 0, TAU); c.fillStyle = col; c.fill(); if (ring) { c.strokeStyle = ring; c.lineWidth = 2; c.stroke(); } }
+function dash(c, x1, y1, x2, y2, col, w = 1.5) { c.save(); c.setLineDash([5, 5]); c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); c.restore(); }
+/* a grid with integer labels; returns the two scales */
+function grid(c, W, H, x0, x1, y0, y1, sx = 1, sy = 1, lx = 2, ly = 2) {
+  const X = x => 8 + (x - x0) / (x1 - x0) * (W - 16), Y = y => H - 8 - (y - y0) / (y1 - y0) * (H - 16);
+  c.strokeStyle = alpha(COLS.rule, .7); c.lineWidth = 1; c.beginPath();
+  for (let x = Math.ceil(x0 / sx) * sx; x <= x1 + 1e-9; x += sx) { c.moveTo(X(x), 8); c.lineTo(X(x), H - 8); }
+  for (let y = Math.ceil(y0 / sy) * sy; y <= y1 + 1e-9; y += sy) { c.moveTo(8, Y(y)); c.lineTo(W - 8, Y(y)); }
+  c.stroke(); axes(c, X(0), Y(0), 8, W - 8, 8, H - 8, COLS.ink2);
+  for (let x = Math.ceil(x0 / lx) * lx; x < x1 - 1e-9; x += lx) if (Math.abs(x) > 1e-9 && x > x0) label(c, sn(x), X(x), Math.min(H - 10, Y(0) + 12), COLS.ink2, 11.5, 'center', 600);
+  for (let y = Math.ceil(y0 / ly) * ly; y < y1 - 1e-9; y += ly) if (Math.abs(y) > 1e-9 && y > y0) label(c, sn(y), X(0) - 5, Y(y), COLS.ink2, 11.5, 'right', 600);
+  return { X, Y };
+}
+/* draw y = f(x), clipped to the figure; f may return NaN */
+function curve(c, f, X, Y, x0, x1, H, col, w = 3, dashed) {
+  c.save(); c.beginPath(); c.rect(0, 4, 1e4, H - 8); c.clip(); c.strokeStyle = col; c.lineWidth = w; c.lineJoin = 'round'; if (dashed) c.setLineDash([3, 4]);
+  c.beginPath(); let on = false; for (let i = 0; i <= 900; i++) { const x = x0 + (x1 - x0) * i / 900, y = f(x); if (!isFinite(y)) { on = false; continue; } const yy = Math.max(-3000, Math.min(3000, Y(y))); on ? c.lineTo(X(x), yy) : c.moveTo(X(x), yy); on = true; } c.stroke(); c.restore();
+}
+/* ---------- lab(): one adjustable model from a short description ----------
+   o.seg      [name, [[key, text], …], start]       buttons; the choice is p.mode
+   o.sliders  [[key, label, min, max, step, start, unit], …]   values are p[key]
+   o.draw(c, W, H, p)   o.eq(p) → html   o.read(p) → [[label, value], …]   o.fix(p, set) keeps sliders in range */
+function lab(sel, o) {
+  const root = document.querySelector(sel); if (!root) return;
+  const id = 'lb' + sel.replace(/\W/g, ''), p = { mode: o.seg ? o.seg[2] : null }, sl = o.sliders || [];
+  root.innerHTML = `${o.seg ? `<div class="ctrl" style="margin:0 0 10px">${segHTML(...o.seg)}</div>` : ''}<div class="fig" style="height:${o.h || 280}px"><canvas role="img" aria-label="${o.aria}"></canvas></div>
+    ${o.eq ? '<p class="eqline" aria-live="polite"></p>' : ''}<div class="ctrl">${sl.map(s => ctrlHTML(id + s[0], ...s.slice(1, 6))).join('')}</div>${o.read ? '<div class="readout"></div>' : ''}${o.note ? `<p class="note">${o.note}</p>` : ''}`;
+  const cv = root.querySelector('canvas'), inp = s => root.querySelector('#' + id + s[0]);
+  const read = () => sl.forEach(s => { p[s[0]] = +inp(s).value; });
+  const set = (k, v) => { const s = sl.find(z => z[0] === k); inp(s).value = v; p[k] = +inp(s).value; };
+  read(); if (o.fix) o.fix(p, set);
+  const { redraw } = setupCanvas(cv, (W, H) => { const c = cv.getContext('2d'); c.clearRect(0, 0, W, H); o.draw(c, W, H, p); });
+  function out() {
+    read(); if (o.fix) o.fix(p, set);
+    sl.forEach(s => { root.querySelector('#' + id + s[0] + '-o').textContent = sn(p[s[0]]) + (s[6] || ''); });
+    if (o.eq) root.querySelector('.eqline').innerHTML = `<span class="m" style="white-space:normal">${o.eq(p)}</span>`;
+    if (o.read) root.querySelector('.readout').innerHTML = o.read(p).map(([a, b]) => `<div>${a}<b>${b}</b></div>`).join('');
+    redraw();
+  }
+  if (o.seg) segOn(root.querySelector('.seg'), k => { p.mode = k; out(); });
+  sl.forEach(s => inp(s).addEventListener('input', out)); out();
+}
+/* a filled polygon from a list of points */
+function poly(c, pts, fill, stroke, w = 2) { c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath(); if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.lineWidth = w; c.lineJoin = 'round'; c.stroke(); } }
+/* signed text for building equations: " + 3", " − 2" or "" */
+const plus = (k, t = '') => k === 0 ? '' : ` ${k > 0 ? '+' : '−'} ${t && Math.abs(k) === 1 ? '' : sn(Math.abs(k))}${t}`;
+const lead = (k, t) => k === 1 ? t : k === -1 ? '−' + t : sn(k) + t;
+
+/* ---------- the models in this guide ---------- */
+const PR = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97];
+const fac = n => { const r = {}; for (const q of PR) while (n % q === 0) { r[q] = (r[q] || 0) + 1; n /= q; } if (n > 1) r[n] = 1; return r; };
+const facHTML = n => n === 1 ? '1 (no prime factors)' : Object.entries(fac(n)).map(([q, e]) => q + (e > 1 ? `<sup>${e}</sup>` : '')).join(' × ');
+const gcf = (a, b) => b ? gcf(b, a % b) : a;
+const venn = (c, W, H, a, b) => { const A = fac(a), B = fac(b), L = [], M = [], R = []; new Set([...Object.keys(A), ...Object.keys(B)]).forEach(q => { const x = A[q] || 0, y = B[q] || 0, m = Math.min(x, y); for (let i = 0; i < m; i++) M.push(q); for (let i = m; i < x; i++) L.push(q); for (let i = m; i < y; i++) R.push(q); });
+  const r = Math.min(H / 2 - 26, W * .25), y = H / 2 + 8, x1 = W / 2 - r * .58, x2 = W / 2 + r * .58; c.lineWidth = 2.6; [[x1, COLS.red], [x2, COLS.v]].forEach(([x, col]) => { c.strokeStyle = col; c.fillStyle = alpha(col, .14); c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.stroke(); });
+  const put = (l, x, col) => l.forEach((q, i) => { const cols = l.length > 3 ? 2 : 1, row = Math.floor(i / cols), rows = Math.ceil(l.length / cols); label(c, q, x + (cols === 2 ? (i % 2 ? 13 : -13) : 0), y + (row - (rows - 1) / 2) * 24, col, 18, 'center', 800); });
+  put(L, x1 - r * .5, COLS.red); put(M, W / 2, COLS.E); put(R, x2 + r * .5, COLS.v); label(c, String(a), x1 - r * .6, 14, COLS.red, 16, 'center', 800); label(c, String(b), x2 + r * .6, 14, COLS.v, 16, 'center', 800); };
+const vRead = p => { const g = gcf(p.a, p.b); return [[p.a + ' =', facHTML(p.a)], [p.b + ' =', facHTML(p.b)], ['GCF (the overlap)', g], ['LCM (everything)', p.a * p.b / g]]; };
+lab('[data-hero]', { aria: 'Two circles holding the prime factors of two numbers, with shared primes in the overlap', h: 260, sliders: [['a', 'First number', 2, 100, 1, 36], ['b', 'Second number', 2, 100, 1, 60]], draw: (c, W, H, p) => venn(c, W, H, p.a, p.b), read: vRead });
+lab('[data-venn]', { aria: 'Two circles holding the prime factors of two numbers', h: 250, sliders: [['a', 'First number', 2, 150, 1, 72], ['b', 'Second number', 2, 150, 1, 60]], draw: (c, W, H, p) => venn(c, W, H, p.a, p.b), read: vRead, note: 'Multiply the overlap for the GCF. Multiply everything you can see, once each, for the LCM.' });
+lab('[data-sq]', { aria: 'A square of unit tiles or a cube of unit blocks', h: 270, seg: ['Shape', [['s', 'Square'], ['c', 'Cube']], 's'], sliders: [['n', 'Side n', 1, 10, 1, 6]],
+  draw(c, W, H, p) { const n = p.n; c.lineWidth = 1.4; if (p.mode === 's') { const u = Math.min(W, H) * .84 / n, x = (W - n * u) / 2, y = (H - n * u) / 2; c.fillStyle = alpha(COLS.red, .16); c.fillRect(x, y, n * u, n * u); c.strokeStyle = COLS.red; for (let i = 0; i <= n; i++) { c.beginPath(); c.moveTo(x + i * u, y); c.lineTo(x + i * u, y + n * u); c.moveTo(x, y + i * u); c.lineTo(x + n * u, y + i * u); c.stroke(); } }
+    else { const u = Math.min(W / 1.8, H / 2.1) / n, X = W / 2, Y = H / 2, q = (i, j, k) => [X + (i - j) * u * .866, Y + (i + j) * u * .5 - k * u]; const f = (g, col) => { for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) poly(c, g(i, j), alpha(col, .18), col, 1.1); }; f((i, j) => [q(i, j, n), q(i + 1, j, n), q(i + 1, j + 1, n), q(i, j + 1, n)].map(([a, b]) => [a, b]), COLS.E); f((i, j) => [q(n, i, j), q(n, i + 1, j), q(n, i + 1, j + 1), q(n, i, j + 1)], COLS.red); f((i, j) => [q(i, n, j), q(i + 1, n, j), q(i + 1, n, j + 1), q(i, n, j + 1)], COLS.v); } },
+  read(p) { const v = p.mode === 's' ? p.n ** 2 : p.n ** 3; return [[p.mode === 's' ? 'n²' : 'n³', v], ['Primes', facHTML(v)], ['Root', (p.mode === 's' ? '√' : '∛') + v + ' = ' + p.n]]; } });
+lab('[data-line]', { aria: 'A number line showing a root trapped between two whole numbers', h: 150, seg: ['Root', [['2', '√N'], ['3', '∛N']], '2'], sliders: [['n', 'N', 2, 120, 1, 30]],
+  draw(c, W, H, p) { const k = +p.mode, v = p.n ** (1 / k), a = Math.floor(v + 1e-9), X = x => 26 + (x - a) * (W - 52), y = H / 2 + 10; c.strokeStyle = COLS.ink; c.lineWidth = 2; c.beginPath(); c.moveTo(10, y); c.lineTo(W - 10, y); c.stroke(); for (let i = 0; i <= 10; i++) { const h = i % 10 === 0 ? 14 : i === 5 ? 10 : 6; c.beginPath(); c.moveTo(X(a + i / 10), y - h); c.lineTo(X(a + i / 10), y + h); c.stroke(); } [a, a + 1].forEach(m => { label(c, String(m), X(m), y + 28, COLS.v, 15, 'center', 800); label(c, (k === 2 ? '√' : '∛') + m ** k, X(m), y - 28, COLS.red, 14, 'center', 800); }); dot(c, X(v), y, COLS.E, 8, COLS.panel); },
+  read(p) { const k = +p.mode, v = p.n ** (1 / k), r = Math.round(v), w = r ** k === p.n, a = Math.floor(v + 1e-9); return [['Trapped between', w ? 'it is exactly ' + r : a + ' and ' + (a + 1)], ['Value', w ? String(r) : '≈ ' + nf(v, 4)], ['Kind', w ? 'rational' : 'irrational']]; } });
+lab('[data-mixr]', { aria: 'A bar split into the largest perfect power and what is left', h: 150, seg: ['Index', [['2', 'Square root'], ['3', 'Cube root']], '2'], sliders: [['n', 'Radicand', 2, 300, 1, 72]],
+  fix(p) { const k = +p.mode; p.o = 1; for (let i = 2; i ** k <= p.n; i++) if (p.n % i ** k === 0) p.o = i; p.k = k; },
+  draw(c, W, H, p) { const s = p.k === 2 ? '√' : '∛', f = p.o ** p.k, r = p.n / f, w = W - 40, x = 20, y = 34; c.lineWidth = 2; const a = f === 1 ? .2 : r === 1 ? .8 : .55; [[x, w * a, COLS.red, s + f], [x + w * a, w * (1 - a), COLS.v, s + r]].forEach(([X, ww, col, t]) => { c.fillStyle = alpha(col, .18); c.strokeStyle = col; c.fillRect(X, y, ww, 44); c.strokeRect(X, y, ww, 44); label(c, t, X + ww / 2, y + 23, COLS.ink, 17, 'center', 800); }); label(c, f === 1 ? 'no perfect power' : 'comes out as ' + p.o, x + w * a / 2, y + 62, COLS.red, 13, 'center'); label(c, r === 1 ? 'nothing stays' : 'stays inside', x + w * a + w * (1 - a) / 2, y + 62, COLS.v, 13, 'center'); label(c, s + p.n, W / 2, 16, COLS.ink, 15, 'center'); },
+  eq(p) { const s = p.k === 2 ? '√' : '∛', f = p.o ** p.k, r = p.n / f; return p.o === 1 ? `${s}${p.n} is already in simplest form` : `${s}${p.n} = ${s}${f} × ${s}${r} = ${p.o}${r === 1 ? '' : s + r}`; } });
+lab('[data-lad]', { aria: 'A ladder of powers, dividing by the base at every step down', h: 270, seg: ['Base', [['2', 'Base 2'], ['3', 'Base 3'], ['10', 'Base 10']], '2'], sliders: [['n', 'Exponent', -4, 4, 1, -3]],
+  draw(c, W, H, p) { const b = +p.mode, u = (H - 20) / 9; for (let e = 4; e >= -4; e--) { const y = 10 + (4 - e + .5) * u, on = e === p.n; if (on) { c.fillStyle = alpha(COLS.tan, .5); c.fillRect(12, y - u / 2 + 1, W - 24, u - 2); } const t = '⁻'.repeat(e < 0 ? 1 : 0) + '⁰¹²³⁴'[Math.abs(e)]; label(c, b + t, W * .3, y, COLS.red, on ? 19 : 15, 'center', 800); label(c, '=', W * .47, y, COLS.ink2, 14, 'center'); label(c, e >= 0 ? String(b ** e) : '1/' + b ** -e, W * .66, y, COLS.v, on ? 19 : 15, 'center', 800); if (e > -4) label(c, '÷ ' + b, W * .88, y + u / 2, COLS.ink2, 11.5, 'center', 600); } },
+  read: p => [['Value', p.n >= 0 ? (+p.mode) ** p.n : '1/' + (+p.mode) ** -p.n], ['Decimal', sn((+p.mode) ** p.n, 5)]] });
+lab('[data-rexp]', { aria: 'A curve of powers of 16 with a point at a fractional exponent', h: 270, seg: ['Base', [['16', 'Base 16'], ['64', 'Base 64']], '16'], sliders: [['m', 'Numerator m', -2, 4, 1, 3], ['n', 'Denominator n', 1, 6, 1, 4]],
+  fix(p, set) { const ok = p.mode === '16' ? [1, 2, 4] : [1, 2, 3, 6]; if (!ok.includes(p.n)) set('n', ok.reduce((a, b) => Math.abs(b - p.n) < Math.abs(a - p.n) ? b : a)); },
+  draw(c, W, H, p) { const b = +p.mode, e = p.m / p.n, x0 = Math.min(-.6, e - .4), x1 = Math.max(1.3, e + .3), top = Math.max(b * 1.2, b ** e * 1.25), { X, Y } = grid(c, W, H, x0, x1, -top * .08, top, .5, top, .5, top * 9); curve(c, x => b ** x, X, Y, x0, x1, H, COLS.red); dash(c, X(e), Y(0), X(e), Y(b ** e), COLS.E, 2); dot(c, X(e), Y(b ** e), COLS.E, 7, COLS.panel); },
+  eq(p) { const b = p.mode, r = Math.round((+b) ** (1 / p.n)), a = Math.abs(p.m), v = r ** a; return `${b}<sup>${sn(p.m)}/${p.n}</sup> = ${p.m < 0 ? '1 ÷ ' : ''}${r}<sup>${a}</sup> = ${p.m < 0 && v !== 1 ? '1/' + v : v}`; },
+  note: 'First take the root given by the denominator, then the power. The denominators here are the ones that give whole-number roots.' });
+</script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const icon = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const TNAME = TOPICS;
+
+/* storage (optional) */
+const KEY = 'instantprep-' + GUIDE + '-v1';
+let S = { v: {}, qc: {}, test: null, tools: {} };
+try { const r = localStorage.getItem(KEY); if (r) S = Object.assign(S, JSON.parse(r)); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+function paint() {
+  for (const a of $$('.plan a[data-t]')) {
+    const t = a.dataset.t, d = $('.dot', a), sc = $('.sc', a);
+    const done = S.qc[t] || S.tools[t];
+    d.className = 'dot' + (done ? ' d' : S.v[t] ? ' v' : '') + (S.qc[t] && S.qc[t][0] === S.qc[t][1] ? ' p' : '');
+    if (sc) sc.textContent = S.qc[t] ? `${S.qc[t][0]}/${S.qc[t][1]}` : t === 'test' && S.test != null ? `${S.test}%` : '';
+  }
+  const tb = $('#testBest'); if (tb) tb.textContent = S.test != null ? `Best so far: ${S.test}%` : '';
+}
+
+/* notes get icons */
+$$('.trap>b:first-child').forEach(b => b.insertAdjacentHTML('afterbegin', icon('warn')));
+
+/* recall mode */
+const covers = $$('.cv'); let recall = false;
+function setRecall(on) {
+  recall = on; document.body.classList.toggle('recall', on);
+  $$('[data-recall]').forEach(b => b.setAttribute('aria-pressed', on));
+  covers.forEach(c => { c.classList.remove('shown'); if (on) { c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-label', 'Covered answer. Press to uncover.'); } else { c.removeAttribute('tabindex'); c.removeAttribute('role'); c.removeAttribute('aria-label'); } });
+}
+const uncover = c => { c.classList.add('shown'); c.removeAttribute('tabindex'); c.removeAttribute('role'); c.removeAttribute('aria-label'); };
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-recall]')) return setRecall(!recall);
+  if (recall) { const c = e.target.closest('.cv:not(.shown)'); if (c) { e.preventDefault(); uncover(c); } }
+});
+document.addEventListener('keydown', e => { if (!recall) return; const c = e.target.closest && e.target.closest('.cv:not(.shown)'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); uncover(c); } });
+
+/* drawer */
+const rail = $('#rail'), scrim = $('#scrim'), mb = $('#menuBtn');
+const drawer = on => { rail.classList.toggle('open', on); scrim.classList.toggle('on', on); mb.setAttribute('aria-expanded', on); };
+mb.addEventListener('click', () => drawer(!rail.classList.contains('open')));
+scrim.addEventListener('click', () => drawer(false));
+rail.addEventListener('click', e => { if (e.target.closest('a') && matchMedia('(max-width:900px)').matches) drawer(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && rail.classList.contains('open')) { drawer(false); mb.focus(); } });
+
+/* where am I */
+const secs = $$('[data-t]').filter(x => x.matches('section'));
+const io = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting) {
+    const t = e.target.dataset.t;
+    if (!S.v[t]) { S.v[t] = 1; save(); paint(); }
+    $$('.plan a').forEach(a => a.setAttribute('aria-current', a.dataset.t === t));
+  }
+}, { rootMargin: '-40% 0px -55% 0px' });
+secs.forEach(s => io.observe(s));
+
+/* worked examples, one step at a time */
+for (const w of $$('.work')) {
+  const steps = $$('ol li', w); let n = 0;
+  steps.forEach(li => li.hidden = true);
+  const sb = $('[data-step]', w), ab = $('[data-all]', w);
+  const show = k => { n = k; steps.forEach((li, i) => li.hidden = i >= n); w.classList.toggle('done', n >= steps.length); sb.textContent = n >= steps.length ? 'Hide steps' : n ? 'Next step' : 'Show first step'; ab.hidden = n >= steps.length; };
+  sb.addEventListener('click', () => { show(n >= steps.length ? 0 : n + 1); if (n) steps[n - 1].setAttribute('tabindex', '-1'), steps[n - 1].focus({ preventScroll: true }); });
+  ab.addEventListener('click', () => show(steps.length));
+  show(0);
+}
+
+/* search */
+const idx = [];
+let k = 0;
+for (const s of secs) {
+  const h = $('h2', s); if (!h) continue;
+  const tag = TOPICS[s.dataset.t] ? `Topic ${s.dataset.t}` : 'Study hall';
+  idx.push({ t: h.textContent, s: tag, id: s.id, b: s.textContent });
+  for (const el of $$('.bite, .work, .trap, .tip, .fix, tbody tr', s)) {
+    const title = $('b, h4, th', el); if (!title) continue;
+    if (!el.id) el.id = 'x' + (++k);
+    idx.push({ t: title.textContent.replace(/^Worked/, '').trim(), s: `${tag} · ${h.textContent}`, id: el.id, b: el.textContent });
+  }
+}
+const qi = $('#q'), res = $('#results');
+qi.addEventListener('input', () => {
+  const q = qi.value.trim().toLowerCase();
+  if (q.length < 2) { res.innerHTML = ''; return; }
+  const hits = idx.map(x => ({ x, s: x.t.toLowerCase().includes(q) ? 2 : x.b.toLowerCase().includes(q) ? 1 : 0 })).filter(o => o.s).sort((a, b) => b.s - a.s).slice(0, 8);
+  res.innerHTML = hits.length ? hits.map(({ x }) => `<li><a href="#${x.id}" data-j="${x.id}">${esc(x.t)}<small>${esc(x.s)}</small></a></li>`).join('') : `<li class="none">Nothing found for "${esc(qi.value.trim())}".</li>`;
+});
+res.addEventListener('click', e => { const a = e.target.closest('[data-j]'); if (!a) return; const t = document.getElementById(a.dataset.j); if (t) setTimeout(() => { t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); }, 350); });
+
+/* question rendering shared by quick checks and the test */
+const isNR = q => !Array.isArray(q[2]);
+function qHTML(q, i) {
+  if (isNR(q)) return `<div class="q" data-i="${i}"><p class="qq" id="qq${i}-${uid}">${esc(q[1])}</p><form class="nr" data-nr><label class="sr" for="nr${i}-${uid}">Your answer</label><input id="nr${i}-${uid}" inputmode="decimal" autocomplete="off" placeholder="e.g. 4.32 or 4.32e3"><span class="u">${esc(q[2].u)}</span><button class="btn sm" type="submit">Check</button></form></div>`;
+  return `<div class="q" data-i="${i}"><p class="qq" id="qq${i}-${uid}">${esc(q[1])}</p><div class="opts" role="group" aria-labelledby="qq${i}-${uid}">${shuffle([0, 1, 2, 3]).map((o, n) => `<button class="opt" type="button" data-o="${o}"><span class="k">${'ABCD'[n]}</span><span>${esc(q[2][o])}</span><span class="mk"></span></button>`).join('')}</div></div>`;
+}
+let uid = 0;
+const parseNum = s => { s = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/[×x*]10\^?/i, 'e').replace(/−/g, '-'); return s === '' ? NaN : Number(s); };
+/* significant digits the student typed: 13 -> 2, 0.0114 -> 3, 1.1e-2 -> 2 */
+const sigFigs = s => { const m = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/−/g, '-').split(/[eE]|[×x*]10/)[0].replace(/^[-+]/, ''); const d = m.replace('.', '').replace(/^0+/, ''); return m.includes('.') ? d.length : d.replace(/0+$/, '').length || 1; };
+/* "to the nearest tenth" and similar: how many decimal places the question asks for, or null */
+const places = q => { const m = /nearest (whole|tenth|hundredth|thousandth)/i.exec(q[1]); return m ? { whole: 0, tenth: 1, hundredth: 2, thousandth: 3 }[m[1].toLowerCase()] : null; };
+const roundTo = (x, d) => Math.round(x * 10 ** d + (x >= 0 ? 1e-9 : -1e-9)) / 10 ** d;
+const ansText = q => { const d = places(q); return (d == null ? fmt(q[2].n, 3) : roundTo(q[2].n, d).toFixed(d).replace('-', '−')) + (q[2].u ? ' ' + q[2].u : ''); };
+function grade(box, q, ans) {
+  let ok;
+  if (isNR(q)) {
+    const x = parseNum(ans), sf = sigFigs(ans), n = q[2].n, d = places(q);
+    ok = isFinite(x) && (d != null
+      ? Math.abs(roundTo(x, d) - roundTo(n, d)) < 10 ** -d / 2
+      : Math.abs(x - n) <= Math.max(Math.abs(n) * 0.01, 1e-9) || (sf >= 2 && Math.abs(Number(n.toPrecision(sf)) - x) <= Math.abs(x) * 1e-9));
+    const f = $('form', box); f.classList.add(ok ? 'ok' : 'no'); $$('input,button', f).forEach(el => el.disabled = true);
+    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : `Not quite. The answer is ${esc(ansText(q))}.`}</b> ${esc(q[3])}</p>`);
+  } else {
+    ok = ans === 0;
+    $$('.opt', box).forEach(b => { b.disabled = true; const o = +b.dataset.o; if (o === 0) { b.classList.add('ok'); $('.mk', b).innerHTML = icon('check'); } else if (o === ans) { b.classList.add('no'); $('.mk', b).innerHTML = icon('x'); } else b.classList.add('dim'); });
+    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(q[3])}</p>`);
+  }
+  return ok;
+}
+function answerFrom(e, box) {
+  const b = e.target.closest('.opt'); if (b && !b.disabled) return +b.dataset.o;
+  return null;
+}
+
+/* quick checks */
+for (const host of $$('.qc')) {
+  const t = host.dataset.t, pool = Q.filter(q => q[0] === t);
+  const draw = () => {
+    uid++;
+    const mc = shuffle(pool.filter(q => !isNR(q))).slice(0, 3), nr = shuffle(pool.filter(isNR)).slice(0, 1);
+    const set = shuffle(mc.concat(nr)); let n = 0, right = 0;
+    host.innerHTML = `<div class="qbox"><div class="qhead"><h3>Quick check</h3><span>${set.length} questions from a pool of ${pool.length}</span></div>${set.map(qHTML).join('')}<div class="qfoot" aria-live="polite">Answer all ${set.length} to see your score.</div></div>`;
+    const done = () => {
+      if (++n < set.length) return;
+      const prev = S.qc[t]; if (!prev || right / set.length >= prev[0] / prev[1]) S.qc[t] = [right, set.length]; save(); paint();
+      $('.qfoot', host).innerHTML = `<span>You got ${right} of ${set.length}.</span><span>${right === set.length ? 'All right. On to the next topic.' : 'Reread the cards above with Recall mode on, then try a new set.'}</span><button class="btn sm" type="button" data-again>Try a new set</button>`;
+    };
+    host.onclick = e => {
+      if (e.target.closest('[data-again]')) { draw(); $('.opt, input', host).focus(); return; }
+      const o = answerFrom(e); if (o == null) return;
+      const box = e.target.closest('.q'); if (grade(box, set[+box.dataset.i], o)) right++; done();
+    };
+    host.onsubmit = e => { e.preventDefault(); const box = e.target.closest('.q'); const inp = $('input', box); if (inp.disabled || !inp.value.trim()) return; if (grade(box, set[+box.dataset.i], inp.value)) right++; done(); };
+  };
+  draw();
+}
+
+/* practice test */
+{
+  const setup = $('#testSetup'), run = $('#testRun'); let len = 20, T = null;
+  $('#bankn').textContent = Q.length;
+  setup.addEventListener('click', e => { const c = e.target.closest('[data-len]'); if (c) { len = +c.dataset.len; $$('[data-len]', setup).forEach(x => x.setAttribute('aria-pressed', x === c)); } });
+  const start = (list, full) => { T = { list, i: 0, ans: [], full }; run.hidden = false; show(); run.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  $('#testGo').addEventListener('click', () => {
+    const nr = shuffle(Q.filter(isNR)), mc = shuffle(Q.filter(q => !isNR(q)));
+    /* about 28% numerical response, but never fewer questions than chosen when a bank has few NR items */
+    const nNR = Math.min(nr.length, Math.round(len * 0.28)), list = nr.slice(0, nNR).concat(mc.slice(0, len - nNR));
+    start(shuffle(list), true);
+  });
+  function show() {
+    uid++;
+    const q = T.list[T.i];
+    run.innerHTML = `<div class="ebar"><span>Question ${T.i + 1} of ${T.list.length}</span><span>Topic ${q[0]} · ${TNAME[q[0]]}</span><span class="sp"></span><span>${isNR(q) ? 'Numerical response' : 'Multiple choice'}</span></div><div class="prog"><span style="width:${T.i / T.list.length * 100}%"></span></div>${qHTML(q, 0).replace('class="q"', 'class="q tq"')}<div class="qfoot" id="tnav"></div>`;
+    const f = $('.opt, input', run); if (f) f.focus({ preventScroll: true });
+  }
+  const after = ok => {
+    T.ans[T.i] = ok;
+    $('#tnav', run).innerHTML = `<button class="btn pri" type="button" data-next>${T.i === T.list.length - 1 ? 'See my results' : 'Next question'} ${icon('arrow')}</button>`;
+    $('[data-next]', run).focus({ preventScroll: true });
+  };
+  run.addEventListener('click', e => {
+    if (e.target.closest('[data-next]')) { if (++T.i < T.list.length) show(); else results(); return; }
+    if (e.target.closest('[data-retry]')) return start(shuffle(T.missed), false);
+    if (e.target.closest('[data-new]')) return $('#testGo').click();
+    const o = answerFrom(e); if (o == null || T.ans[T.i] != null) return;
+    T.pick = o; after(grade($('.q', run), T.list[T.i], o));
+  });
+  run.addEventListener('submit', e => { e.preventDefault(); const inp = $('input', run); if (inp.disabled || !inp.value.trim()) return; T.pick = inp.value; after(grade($('.q', run), T.list[T.i], inp.value)); });
+  function results() {
+    const n = T.list.length, r = T.ans.filter(Boolean).length, pct = Math.round(r / n * 100);
+    if (T.full) S.test = Math.max(S.test || 0, pct); S.tools.test = 1; save(); paint();
+    const by = {}; T.list.forEach((q, i) => { by[q[0]] = by[q[0]] || [0, 0]; by[q[0]][1]++; if (T.ans[i]) by[q[0]][0]++; });
+    const miss = T.list.filter((q, i) => !T.ans[i]); T.missed = miss;
+    run.innerHTML = `<div class="big">${r}<small> / ${n}</small></div><p style="font-weight:700;margin:10px 0 4px">${T.full ? '' : 'Retry of missed questions (doesn\'t change your best score). '}${pct}%. ${pct >= 80 ? 'Strong. Review any misses and you are ready.' : pct >= 60 ? 'Getting there. Revisit the weakest topic below, then retry your misses.' : 'Go back to the topics with the shortest bars, use Recall mode, then try again.'}</p>
+      <div class="bars">${Object.keys(by).sort().map(t => `<div><span>${t} · ${TNAME[t]}</span><span class="tr"><span style="width:${by[t][0] / by[t][1] * 100}%"></span></span><b>${by[t][0]}/${by[t][1]}</b></div>`).join('')}</div>
+      <div class="btns">${miss.length ? '<button class="btn pri" type="button" data-retry>Retry the ones I missed</button>' : ''}<button class="btn" type="button" data-new>New test</button></div>
+      ${miss.length ? `<h3 style="margin:22px 0 10px;font-size:19px">Review (${miss.length})</h3><ol class="miss">${miss.map(q => `<li><p class="mq">${esc(q[1])}</p><p class="rt">${icon('check')} ${isNR(q) ? esc(ansText(q)) : esc(q[2][0])}</p><p>${esc(q[3])}</p></li>`).join('')}</ol>` : ''}`;
+    run.scrollIntoView({ block: 'start' });
+  }
+}
+
+/* flashcards */
+{
+  const host = $('#fc'); let q = shuffle(FC), got = 0, flip = false;
+  function draw() {
+    if (!q.length) { S.tools.cards = 1; save(); paint(); host.innerHTML = `<div class="tip" style="max-width:760px"><b>Deck finished</b>Every card sorted into "Got it".<div class="btns" style="margin-top:10px"><button class="btn pri" type="button" data-re>Shuffle and go again</button></div></div>`; return; }
+    const c = q[0];
+    host.innerHTML = `<div class="card-wrap"><button class="card${flip ? ' flip' : ''}" type="button" aria-label="${flip ? 'Answer: ' + esc(c[1]) : 'Term: ' + esc(c[0]) + '. Press to flip.'}"><span class="face front"><span class="fg"><span>${esc(DECK)}</span><span>${q.length} left</span></span><strong>${esc(c[0])}</strong><span class="hint">Click or press Space to flip</span></span><span class="face back"><span class="fg"><span>${esc(c[0])}</span><span>${q.length} left</span></span><p>${esc(c[1])}</p></span></button></div>
+      <div class="fcbar"><button class="btn" type="button" data-ag>Again</button><button class="btn pri" type="button" data-got>Got it</button><span class="sp"></span><span class="note" style="margin:0">${got} got it · ${q.length} to go</span></div>`;
+  }
+  host.addEventListener('click', e => {
+    if (e.target.closest('[data-re]')) { q = shuffle(FC); got = 0; flip = false; draw(); return; }
+    if (e.target.closest('.card')) { flip = !flip; const c = $('.card', host); c.classList.toggle('flip', flip); c.setAttribute('aria-label', flip ? 'Answer: ' + q[0][1] : 'Term: ' + q[0][0] + '. Press to flip.'); return; }
+    if (e.target.closest('[data-got]')) { q.shift(); got++; flip = false; draw(); const c = $('.card', host); if (c) c.focus(); return; }
+    if (e.target.closest('[data-ag]')) { q.push(q.shift()); flip = false; draw(); $('.card', host).focus(); }
+  });
+  draw();
+}
+
+/* step sorter */
+if (typeof STEPS !== 'undefined' && document.getElementById('ord')) {
+  const host = $('#ord'); let order;
+  const fresh = () => { do order = shuffle(STEPS.map((_, i) => i)); while (order.every((v, i) => v === i)); draw(); };
+  const okAt = (i) => { const v = order[i]; if (v === i) return true; return SWAPS.some(([a, b]) => (i === a && v === b && order[b] === a) || (i === b && v === a && order[a] === b)); };
+  function draw(msg = '', marks = false) {
+    host.innerHTML = `<p class="msg" aria-live="polite">${msg}</p><ol class="olist">${order.map((v, i) => `<li class="orow${marks ? okAt(i) ? ' ok' : ' no' : ''}"><span class="pos">${i + 1}</span><span>${esc(STEPS[v])}</span><span class="mv"><button class="ib" type="button" data-up aria-label="Move earlier: ${esc(STEPS[v])}" ${i ? '' : 'disabled'}>${icon('up')}</button><button class="ib" type="button" data-dn aria-label="Move later: ${esc(STEPS[v])}" ${i < order.length - 1 ? '' : 'disabled'}>${icon('down')}</button></span></li>`).join('')}</ol>
+      <div class="btns"><button class="btn pri" type="button" data-chk>Check my order</button><button class="btn" type="button" data-sol>Show a correct order</button><button class="btn" type="button" data-new>Shuffle</button></div>`;
+  }
+  host.addEventListener('click', e => {
+    const row = e.target.closest('.orow'), i = row ? $$('.orow', host).indexOf(row) : -1;
+    if (e.target.closest('[data-up]') && i > 0) { [order[i - 1], order[i]] = [order[i], order[i - 1]]; draw(); $$('.orow', host)[i - 1].querySelector(i - 1 ? '[data-up]' : '[data-dn]').focus(); return; }
+    if (e.target.closest('[data-dn]') && i < order.length - 1) { [order[i + 1], order[i]] = [order[i], order[i + 1]]; draw(); $$('.orow', host)[i + 1].querySelector(i + 1 < order.length - 1 ? '[data-dn]' : '[data-up]').focus(); return; }
+    if (e.target.closest('[data-chk]')) { const n = order.filter((_, i) => okAt(i)).length; S.tools.order = 1; save(); paint(); draw(n === order.length ? 'That order works.' : `${n} of ${order.length} steps are in a working position. Red ones need to move.`, true); return; }
+    if (e.target.closest('[data-sol]')) { order = STEPS.map((_, i) => i); draw(typeof STEPS_NOTE !== 'undefined' ? STEPS_NOTE : 'One correct order.', true); return; }
+    if (e.target.closest('[data-new]')) fresh();
+  });
+  fresh();
+}
+
+window.IP = { $, $$, esc, icon, shuffle, save, paint, get S() { return S; } };
+paint();
+}
+
+</script>
+<script>
+/* Study hall: the sprint drill */
+{
+const { $, $$, esc, icon, shuffle, save, paint } = IP; const S = IP.S;
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const neg = x => String(x).replace(/-/g, '−');
+const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
+const fr = (n, d) => { const k = gcd(n, d) || 1, s = n * d < 0 ? '−' : ''; n = Math.abs(n / k); d = Math.abs(d / k); return s + n + (d === 1 ? '' : '/' + d); };
+/* k·t with signs: term(3,'x') → 3x, term(−1,'x') → −x; tail(−2,'x') → " − 2x" */
+const term = (k, t = '') => k === 0 ? '0' : t && Math.abs(k) === 1 ? (k < 0 ? '−' : '') + t : neg(k) + t;
+const tail = (k, t = '') => k === 0 ? '' : ` ${k < 0 ? '−' : '+'} ${t && Math.abs(k) === 1 ? '' : Math.abs(k)}${t}`;
+function drill(make) {
+  const sp = $('#spBox'); if (!sp) return;
+  let cur, n = 0, right = 0, streak = 0, best = 0;
+  const next = () => {
+    let c; do c = pick(make)(); while (cur && c.q === cur.q); cur = c;
+    const opts = new Set([c.a]); for (const w of shuffle(c.w)) if (opts.size < 4) opts.add(w);
+    sp.innerHTML = `<p class="qq" style="font-size:21px">${esc(c.q)}</p><div class="opts">${shuffle([...opts]).map((o, i) => `<button class="opt" type="button" data-k="${esc(o)}"><span class="k">${i + 1}</span><span class="m" style="white-space:normal">${esc(o)}</span><span class="mk"></span></button>`).join('')}</div><div class="sp-out"></div>`;
+  };
+  sp.addEventListener('click', e => {
+    if (e.target.closest('[data-more]')) { next(); $('.opt', sp).focus(); return; }
+    const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+    const ok = b.dataset.k === cur.a; n++; if (ok) { right++; streak++; best = Math.max(best, streak); } else streak = 0;
+    $$('.opt', sp).forEach(x => { x.disabled = true; if (x.dataset.k === cur.a) { x.classList.add('ok'); $('.mk', x).innerHTML = icon('check'); } else if (x === b) { x.classList.add('no'); $('.mk', x).innerHTML = icon('x'); } else x.classList.add('dim'); });
+    $('.sp-out', sp).innerHTML = `<p class="why" role="status"><b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(cur.why)}</p><div class="qfoot"><span>${right} of ${n} · streak ${streak} · best ${best}</span><button class="btn pri sm" type="button" data-more>Next</button></div>`;
+    if (n >= 10) { S.tools.sprint = 1; save(); paint(); }
+    $('[data-more]', sp).focus({ preventScroll: true });
+  });
+  next();
+}
+
+/* each maker returns { q: question, a: answer, w: tempting wrong answers, why } */
+drill([
+() => { const n = ri(4, 15); return { q: `√${n * n}`, a: String(n), w: [String(n + 1), String(n - 1), String(n + 2), String(n * n / 2)], why: `${n}² = ${n * n}.` }; },
+  () => { const n = ri(2, 10); return { q: `∛${n ** 3}`, a: String(n), w: [String(n + 1), String(n - 1), String(n + 2), String(n * n)], why: `${n}³ = ${n ** 3}.` }; },
+  () => { const b = pick([2, 3, 4, 5]), e = b < 4 ? ri(2, 4) : 2; return { q: `${b}^{−${e}}`, a: '1/' + b ** e, w: ['−' + b ** e, String(b ** e), '−' + b * e, '1/' + (b * e + (b === 2 && e === 2 ? 2 : 0))], why: `The minus sign means reciprocal: 1/${b}^{${e}}.` }; },
+  () => { const [r, n] = pick([[2, 3], [3, 3], [2, 4], [3, 4], [2, 5], [4, 3], [5, 3]]), m = pick([2, 3].filter(z => z !== n)), v = r ** m, b = r ** n; return { q: `${b}^{${m}/${n}}`, a: String(v), w: [String(r * m + (r * m === v ? 1 : 0)), String(b * m), String(r), String(v * r), String(v + 1)], why: `Root ${n} of ${b} is ${r}, and ${r}^{${m}} = ${v}.` }; },
+  () => { const o = ri(2, 9), i = pick([2, 3, 5, 6, 7]); return { q: `Simplify √${o * o * i}`, a: `${o}√${i}`, w: [`${i}√${o}`, `${o * o}√${i}`, `${o}√${i + 1}`, `${o + 1}√${i}`], why: `${o * o * i} = ${o * o} × ${i}.` }; },
+  () => { const o = ri(2, 6), i = pick([2, 3, 5, 7]); return { q: `${o}√${i} as an entire radical`, a: '√' + o * o * i, w: ['√' + (o * i), '√' + (o * i * i + (i === o ? 1 : 0)), '√' + (o * o + i), '√' + (o * o * i + i)], why: `${o}² × ${i} = ${o * o * i}.` }; },
+  () => { const a = ri(-4, 6), b = ri(2, 6); return { q: `x^{${neg(a)}} · x^{${b}}`, a: `x^{${neg(a + b)}}`, w: [`x^{${neg(a * b)}}`, `x^{${neg(a - b)}}`, `x^{${neg(a + b + 1)}}`, `x^{${neg(a + b - 1)}}`], why: `Add the exponents: ${neg(a)} + ${b} = ${neg(a + b)}.` }; },
+  () => { const [a, b] = pick([[12, 18], [24, 36], [20, 30], [16, 40], [45, 60], [28, 42], [27, 36]]), g = gcd(a, b); return { q: `GCF of ${a} and ${b}`, a: String(g), w: [String(a * b / g), String(g / (g % 2 ? 3 : 2)), String(g * 2), String(g + 1), '1'], why: `${a} = ${g} × ${a / g} and ${b} = ${g} × ${b / g}, and nothing more is shared.` }; }
+]);
+}
+
+/* Superscripts and subscripts. The shared quiz engine escapes question text, so exponents and bases
+   are written ^{…} and _{…} in the question bank and turned into <sup> and <sub> here, after rendering. */
+{
+  const MARK = /([\^_])\{((?:[^{}]|_\{[^{}]*\})*)\}/;
+  const spoken = s => { while (MARK.test(s)) s = s.replace(MARK, (_, k, t) => k === '^' ? ` to the power ${t}` : ` base ${t}`); return s; };
+  function typeset(node) {
+    const w = document.createTreeWalker(node, NodeFilter.SHOW_TEXT), list = [];
+    while (w.nextNode()) if (MARK.test(w.currentNode.data)) list.push(w.currentNode);
+    for (let t of list) for (let m; (m = MARK.exec(t.data));) {
+      const rest = t.splitText(m.index), after = rest.splitText(m[0].length), el = document.createElement(m[1] === '^' ? 'sup' : 'sub');
+      el.textContent = m[2]; rest.replaceWith(el); if (MARK.test(m[2])) typeset(el); t = after;
+    }
+    for (const el of node.querySelectorAll('[aria-label*="{"]')) el.setAttribute('aria-label', spoken(el.getAttribute('aria-label')));
+  }
+  const hosts = [...document.querySelectorAll('.qc, #testRun, #spBox, #fc')];
+  const mo = new MutationObserver(() => hosts.forEach(typeset));
+  hosts.forEach(h => { typeset(h); mo.observe(h, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-label'] }); });
+}
+</script>
+</body>
+</html>

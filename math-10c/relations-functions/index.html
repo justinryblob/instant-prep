@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relations and functions · Instant Prep</title>
+<meta name="description" content="Math 10C relations and functions: interpreting and sketching graphs, domain and range, deciding whether a relation is a function, and function notation, with interactive models and practice questions.">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Instant Prep">
+<meta property="og:title" content="Relations and functions · Instant Prep">
+<meta property="og:description" content="Math 10C relations and functions: interpreting and sketching graphs, domain and range, deciding whether a relation is a function, and function notation, with interactive models and practice questions.">
+<meta property="og:url" content="https://justinryblob.github.io/instant-prep/math-10c/relations-functions/">
+<meta property="og:image" content="https://justinryblob.github.io/instant-prep/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..600&display=swap">
+<style>
+/*
+VOICE: a friendly older student who is good at math: short sentences, exact numbers, warns you before the trap.
+IDEA: a function is a machine: each input gives exactly one output.
+PICTURE: one working model in the hero, then one adjustable model per topic.
+COLOUR and TYPE: logo palette plus fixed curve colours (main object red, second object blue, the answer gold); Bungee for loud lines, Atkinson Hyperlegible Next for reading.
+LAYOUT: sticky rail of topics with progress dots, topics as notes beside a sticky demo, study hall at the end.
+*/
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#161514);
+  --bg2:light-dark(#f4f4f2,#201f1d);
+  --panel:light-dark(#ffffff,#2a2826);
+  --ink:light-dark(#1d1712,#f2f1ee);
+  --ink2:light-dark(#5f5b57,#a9a59f);
+  --rule:light-dark(#e4e2de,#3a3835);
+  --tan:#f4b266; --red:light-dark(#b23a26,#c2452f); --red-d:light-dark(#b23a26,#f08a74); --broth:#ce7249; --cup:#d8d8d8;
+  --tan-soft:light-dark(#fbefdd,#2a2418);
+  --sheet:light-dark(#d4d2cd,#3b3b3b); --sheet2:light-dark(#c6c4be,#474747);
+  /* vector colours, fixed meaning in every diagram */
+  --v:light-dark(#1f5fa8,#7db4f2);
+  --p:light-dark(#b9501a,#f29a62);
+  --F:light-dark(#7a3fb0,#c49af0);
+  --E:light-dark(#8a6a00,#e6c24e);
+  --pos:light-dark(#c62f3b,#ff6b74);
+  --neg:light-dark(#1d5fd8,#72a3ff);
+  --B:light-dark(#0f766e,#5ad1c4);
+  --fld:light-dark(#4b5563,#aab3c0);
+  --ok:light-dark(#2f6b4a,#6fc293); --ok-bg:light-dark(#f1f7f2,#17291f);
+  --bad:light-dark(#b23a26,#f08a74); --bad-bg:light-dark(#fbf0ee,#2e1a17);
+  --loud:"Bungee","Arial Black",Impact,sans-serif;
+  --sans:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,"Segoe UI",Arial,sans-serif;
+  --math:"Cambria Math","STIX Two Math","Times New Roman",serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+::selection{background:var(--tan);color:#111}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--broth);outline-offset:2px}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+p{margin:0 0 12px}
+sub,sup{line-height:0}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:60;background:#111;color:#fff;padding:10px 14px}
+.skip:focus{top:12px}
+.eq{font-family:var(--math);font-style:italic;font-size:1.08em;white-space:nowrap}
+.eqb{display:block;font-family:var(--math);font-size:22px;text-align:center;padding:12px 10px;margin:12px 0;background:var(--bg2);border-radius:12px;overflow-x:auto;white-space:nowrap}
+.cv-v{color:var(--v);font-weight:700}.pos{color:var(--pos);font-weight:800}.neg{color:var(--neg);font-weight:800}.cv-p{color:var(--p);font-weight:700}.cv-F{color:var(--F);font-weight:700}.cv-E{color:var(--E);font-weight:700}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top-in{display:flex;align-items:center;gap:14px;height:62px;padding:0 18px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;flex:none}
+.brand img{width:36px;height:auto}
+.brand span{font:18px/1 var(--loud)}
+.crumb{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink2);white-space:nowrap;overflow:hidden}
+.crumb b{color:var(--ink)}
+.top .sp{flex:1}
+.menu-btn{display:none}
+.rc{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:6px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--panel);font-weight:700;font-size:15px;cursor:pointer}
+.rc .sw{width:34px;height:20px;border-radius:10px;border:2px solid currentColor;position:relative}
+.rc .sw::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:currentColor;transition:transform .25s var(--ease)}
+.rc[aria-pressed=true]{background:var(--tan);color:#111;border-color:#111}
+.rc[aria-pressed=true] .sw::after{transform:translateX(14px)}
+
+/* frame */
+.site{display:grid;grid-template-columns:280px minmax(0,1fr)}
+.rail{position:sticky;top:62px;height:calc(100vh - 62px);overflow:auto;border-right:1px solid var(--rule);background:var(--bg2);padding:18px 14px 30px;z-index:20}
+.rail h2{font:15px/1.2 var(--loud);margin:0 6px 10px}
+.search{position:relative;margin-bottom:16px}
+.search input{width:100%;height:44px;padding:0 12px 0 38px;border:2px solid var(--rule);border-radius:10px;background:var(--panel);font-size:16px}
+.search input:focus{border-color:var(--ink)}
+.search svg{position:absolute;left:11px;top:12px;color:var(--ink2)}
+.results{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
+.results a{display:block;padding:7px 10px;border-radius:8px;text-decoration:none;font-size:14.5px;line-height:1.3;background:var(--panel)}
+.results a:hover,.results a:focus-visible{background:var(--tan);color:#111}
+.results small{display:block;color:var(--ink2);font-size:12.5px}
+.results .none{font-size:14px;color:var(--ink2);padding:4px}
+.plan{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.plan a{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 8px;border-radius:10px;text-decoration:none;font-size:15px;line-height:1.25}
+.plan a:hover{background:var(--panel)}
+.plan a[aria-current=true]{background:var(--panel);box-shadow:inset 0 0 0 2px var(--ink)}
+.plan .n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font:13px/1 var(--loud)}
+.plan .hall .n{background:var(--tan);color:#111}
+.plan .st{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink2)}
+.dot.v{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 30%,transparent)}
+.dot.d{border-color:var(--ink);background:var(--ink)}
+.dot.p{border-color:var(--ok);background:var(--ok)}
+.plan-sep{margin:14px 8px 6px;font-size:13px;font-weight:700;color:var(--ink2)}
+.legend{margin:20px 6px 0;padding-top:14px;border-top:1px solid var(--rule);display:grid;gap:6px;font-size:13.5px}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend b{width:24px;height:4px;border-radius:2px;display:inline-block}
+.scrim{display:none}
+
+/* hero sleeve */
+.sleeve{background:var(--tan);color:#111;border-block:18px solid var(--red)}
+.sleeve-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,3vw,40px);align-items:center;padding:clamp(26px,3vw,40px) clamp(18px,3.4vw,48px)}
+.course{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:#111;color:#fff;font-weight:700;font-size:14px}
+.sleeve h1{font:clamp(34px,4.4vw,58px)/1.02 var(--loud);margin:14px 0 12px}
+.sleeve .lede{font-size:17.5px;max-width:52ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.chips>span{padding:6px 12px;border-radius:10px;background:rgb(255 255 255/.55);font-size:14.5px;font-weight:600}
+.chips .eq{font-size:16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:10px 18px;border:2px solid var(--ink);border-radius:12px;background:var(--panel);color:var(--ink);font-weight:750;font-size:15.5px;text-decoration:none;cursor:pointer;transition:transform .15s var(--ease),background .15s}
+.btn:hover{background:var(--bg2)}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:#111;color:#fff;border-color:#111}
+.btn.pri:hover{background:#2b2b2b}
+.sleeve .btn{border-color:#111;color:#111;background:rgb(255 255 255/.4)}
+.sleeve .btn.pri{background:#111;color:#fff}
+.btn.sm{min-height:40px;padding:7px 13px;font-size:14.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero-lab{background:var(--panel);color:var(--ink);border:2px solid #111;border-radius:18px;padding:12px}
+
+/* topics */
+.topic{padding:clamp(34px,4.5vw,64px) clamp(18px,3.4vw,48px);border-bottom:1px solid var(--rule)}
+.topic:nth-of-type(even){background:var(--bg2)}
+.topic:nth-of-type(even) .demo,.topic:nth-of-type(even) .work,.topic:nth-of-type(even) .qbox{background:var(--panel)}
+.thead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:12px}
+.thead .n{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;font:19px/1 var(--loud);flex:none}
+.thead h2{font:clamp(26px,3vw,38px)/1.05 var(--loud)}
+.meter{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--ink2);margin-left:auto}
+.meter i{width:10px;height:16px;border-radius:3px;background:var(--rule)}
+.meter i.on{background:var(--ink)}
+.meter.hot i.on{background:var(--red)}
+.out{font-size:14px;color:var(--ink2);margin:0 0 6px}
+.intro{font-size:18.5px;max-width:68ch;margin-bottom:22px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(22px,3vw,44px);align-items:start}
+@media(min-width:1000px){.cols>.stick{position:sticky;top:80px}}
+.notes h3{font-size:21px;font-weight:800;margin:24px 0 8px}
+.notes h3:first-child{margin-top:0}
+.notes ul,.notes ol{padding-left:1.25em;margin:0 0 14px}
+.notes li{margin-bottom:6px}
+.notes li::marker{color:var(--red)}
+
+/* bites: key fact cards, coverable */
+.bites{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin:8px 0 18px}
+.bite{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:13px 15px}
+.bite>b{display:block;font-weight:800;font-size:16.5px;margin-bottom:3px}
+.bite p{margin:0;font-size:15.5px;line-height:1.5}
+.trap,.tip,.fix{border-radius:14px;padding:13px 16px;margin:14px 0;font-size:16px}
+.trap{background:var(--tan-soft);border:2px solid var(--tan)}
+.tip{background:var(--panel);border:2px solid var(--rule)}
+.fix{background:light-dark(#e8f0f8,#17222c);border:2px solid light-dark(#9db8d2,#34506a)}
+.trap>b:first-child,.tip>b:first-child,.fix>b:first-child{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:4px}
+.trap>b:first-child svg{color:var(--red-d)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;background:var(--panel);border-radius:12px;overflow:hidden}
+th,td{padding:9px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+thead th{background:var(--bg2);font-weight:800;font-size:14.5px}
+tbody tr:last-child>*{border-bottom:0}
+.tw{overflow-x:auto;margin:10px 0 16px;border:2px solid var(--rule);border-radius:14px}
+
+/* demos */
+.demo{background:var(--bg2);border:2px solid var(--rule);border-radius:18px;padding:12px}
+.demo h3{font-size:18px;font-weight:800;margin:2px 4px 10px}
+.fig{position:relative;border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--rule)}
+.fig canvas{display:block;width:100%;height:100%;touch-action:none}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:10px}
+.rg{display:grid;grid-template-columns:7.6em minmax(0,1fr) 6.6em;align-items:center;gap:8px;width:100%;font-size:14.5px}
+.rg output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--broth);height:28px;margin:0}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;border-right:1px solid var(--rule);background:transparent;min-height:40px;padding:6px 12px;font-size:14.5px;font-weight:650;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:#111;color:#fff}
+:root[data-theme=dark] .seg button[aria-pressed=true]{background:var(--tan);color:#111}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .seg button[aria-pressed=true]{background:var(--tan);color:#111}}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;margin-top:10px}
+.readout div{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:7px 10px;font-size:13px;color:var(--ink2);line-height:1.35}
+.readout b{display:block;font-size:16.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+.note{font-size:14.5px;color:var(--ink2);margin:10px 4px 2px}
+.warn{color:var(--bad);font-weight:700}
+
+/* worked examples */
+.work{background:var(--bg2);border:2px solid var(--ink);border-radius:16px;padding:16px 18px 18px;margin:18px 0}
+.work h4{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;margin-bottom:6px}
+.work h4 span{font:12.5px/1 var(--loud);background:var(--tan);color:#111;padding:6px 9px;border-radius:8px}
+.work .prob{font-size:16.5px;margin-bottom:10px}
+.work ol{margin:0 0 10px;padding-left:1.35em}
+.work li{margin-bottom:6px;font-size:16px}
+.work li[hidden]{display:none}
+.work li::marker{font-weight:800}
+.work .ans{display:none;background:var(--panel);border:2px solid var(--ok);border-radius:10px;padding:9px 12px;font-weight:750}
+.work.done .ans{display:block}
+.work .wb{display:flex;gap:8px;flex-wrap:wrap}
+
+/* recall */
+.recall .cv:not(.shown){color:transparent;background:var(--sheet);border-radius:6px;cursor:pointer;user-select:none;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.recall .cv:not(.shown) *{color:transparent!important;border-color:transparent!important}
+.recall .cv:not(.shown):hover{background:var(--sheet2)}
+.cv.shown{animation:unc .5s var(--ease)}
+@keyframes unc{from{background:color-mix(in srgb,var(--tan) 70%,transparent)}to{background:transparent}}
+
+/* quick check + test */
+.qbox{background:var(--bg2);border:2px solid var(--ink);border-radius:18px;padding:18px 20px 20px;margin-top:22px;max-width:860px}
+.qhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px}
+.qhead h3{font:20px/1.2 var(--loud)}
+.qhead span{font-size:14px;color:var(--ink2)}
+.q{padding-top:14px;margin-top:14px;border-top:1px solid var(--rule)}
+.qhead+.q{border-top:0;margin-top:4px}
+.qq{font-weight:750;font-size:17px;line-height:1.45;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:30px minmax(0,1fr) 22px;align-items:center;gap:10px;width:100%;min-height:48px;padding:9px 12px;border:2px solid var(--rule);border-radius:12px;background:var(--panel);text-align:left;font-size:16px;line-height:1.4;cursor:pointer;transition:border-color .15s,background .15s}
+.opt .k{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--bg2);font-weight:800;font-size:13.5px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.ok .k{background:var(--ok);color:var(--panel)}
+.opt.no{border-color:var(--bad);background:var(--bad-bg)}
+.opt.no .k{background:var(--bad);color:var(--panel)}
+.opt.dim{opacity:.55}
+.opt .mk svg{width:20px;height:20px}
+.opt.ok .mk{color:var(--ok)}.opt.no .mk{color:var(--bad)}
+.nr{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nr input{width:11em;height:48px;padding:0 12px;border:2px solid var(--rule);border-radius:12px;background:var(--panel);font-size:17px;font-variant-numeric:tabular-nums}
+.nr input:focus{border-color:var(--ink)}
+.nr .u{font-weight:700}
+.nr.ok input{border-color:var(--ok);background:var(--ok-bg)}
+.nr.no input{border-color:var(--bad);background:var(--bad-bg)}
+.why{margin:12px 0 0;padding:11px 14px;border-radius:10px;background:var(--panel);border:1px solid var(--rule);font-size:15.5px}
+.qfoot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);font-weight:700}
+
+/* study hall */
+.hall-band{background:var(--tan);color:#111;border-top:18px solid var(--red);padding:clamp(30px,4vw,52px) clamp(18px,3.4vw,48px)}
+.hall-band h2{font:clamp(30px,3.6vw,46px)/1.04 var(--loud)}
+.hall-band p{max-width:62ch;font-size:18px;margin:10px 0 0}
+.tool{padding:clamp(30px,4vw,52px) clamp(18px,3.4vw,48px);border-bottom:1px solid var(--rule)}
+.tool:nth-of-type(even){background:var(--bg2)}
+.tool>h2{font:clamp(24px,2.6vw,32px)/1.1 var(--loud);margin-bottom:8px}
+.tool>p{max-width:68ch;color:var(--ink2)}
+.setup{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0}
+.run{max-width:860px;background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:20px 22px 22px}
+.ebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-weight:650;font-size:14.5px;color:var(--ink2);margin-bottom:8px}
+.ebar .sp{flex:1}
+.prog{height:8px;border-radius:4px;background:var(--bg2);margin-bottom:18px;overflow:hidden}
+.prog span{display:block;height:100%;background:var(--red);transition:width .4s var(--ease)}
+.big{font:clamp(44px,6vw,72px)/1 var(--loud);font-variant-numeric:tabular-nums}
+.big small{font-size:.45em;color:var(--ink2)}
+.bars{display:grid;gap:8px;margin:12px 0 20px}
+.bars div{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 54px;gap:12px;align-items:center;font-size:14.5px}
+.bars .tr{height:14px;border-radius:7px;background:var(--bg2);overflow:hidden;border:1px solid var(--rule)}
+.bars .tr span{display:block;height:100%;background:var(--red)}
+.bars b{text-align:right;font-variant-numeric:tabular-nums}
+.miss{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.miss li{background:var(--bg2);border-radius:12px;padding:12px 14px}
+.miss p{margin:0 0 5px;font-size:15.5px}
+.miss .mq{font-weight:750}
+.miss .yo{color:var(--bad);font-weight:700}.miss .rt{color:var(--ok);font-weight:700}
+.chipset{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:6px 13px;border:2px solid var(--rule);border-radius:999px;background:var(--panel);font-weight:650;font-size:14.5px;cursor:pointer}
+.chip[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:var(--tan);color:#111;border-color:var(--tan)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true]{background:var(--tan);color:#111;border-color:var(--tan)}}
+/* flashcards */
+.card-wrap{perspective:1400px;max-width:760px;margin-top:14px}
+.card{position:relative;display:block;width:100%;height:280px;border:0;padding:0;background:none;cursor:pointer;color:var(--ink);transform-style:preserve-3d;transition:transform .55s var(--ease)}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:26px 30px;border-radius:18px;border:2px solid var(--ink);background:var(--panel);text-align:left}
+.face .fg{position:absolute;top:14px;left:30px;right:30px;display:flex;justify-content:space-between;font-size:13.5px;color:var(--ink2)}
+.face strong{font:clamp(26px,3.4vw,40px)/1.08 var(--loud)}
+.face.back{transform:rotateY(180deg);background:var(--tan-soft)}
+.face.back p{margin:0;font-size:clamp(18px,1.9vw,22px);line-height:1.5}
+.face .hint{position:absolute;bottom:14px;left:30px;font-size:13px;color:var(--ink2)}
+.fcbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;max-width:760px}
+.fcbar .sp{flex:1}
+/* classifier */
+.cls{max-width:860px;background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:18px 20px 20px}
+.cls table{margin:6px 0 12px}
+.cls td,.cls th{font-variant-numeric:tabular-nums}
+/* order steps */
+.olist{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:6px;max-width:860px}
+.orow{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:52px;padding:6px 8px 6px 10px;background:var(--panel);border:2px solid var(--rule);border-radius:12px;font-size:15.5px;line-height:1.35}
+.orow .pos{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--bg2);font-weight:800;font-size:13.5px}
+.orow.ok{border-color:var(--ok);background:var(--ok-bg)}
+.orow.no{border-color:var(--bad);background:var(--bad-bg)}
+.mv{display:flex;gap:4px}
+.ib{display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--rule);border-radius:10px;background:var(--bg2);cursor:pointer}
+.ib:hover{border-color:var(--ink)}
+.ib:disabled{opacity:.35;cursor:default}
+.msg{font-weight:700;min-height:26px;margin:6px 0}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;max-width:1000px}
+.sheet div{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:12px 14px}
+.sheet .eq{font-size:21px}
+.sheet small{display:block;color:var(--ink2);font-size:14px;margin-top:4px}
+.refs{max-width:860px;font-size:15px}
+.refs li{margin-bottom:4px}
+footer{background:#111;color:#d8d8d8;padding:30px clamp(18px,3.4vw,48px) 40px;font-size:14.5px}
+footer p{margin:0 0 6px;max-width:80ch}
+.flash{animation:fl 1.6s var(--ease)}
+@keyframes fl{0%,30%{box-shadow:0 0 0 4px var(--broth)}100%{box-shadow:0 0 0 12px transparent}}
+
+@media (max-width:1100px){
+  .sleeve-in{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:1000px){
+  .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:900px){
+  .site{grid-template-columns:minmax(0,1fr)}
+  .menu-btn{display:grid}
+  .crumb{display:none}
+  .rail{position:fixed;top:0;left:0;bottom:0;height:100vh;width:min(320px,86vw);transform:translateX(-102%);transition:transform .35s var(--ease);box-shadow:0 0 40px rgb(0 0 0/.3);z-index:50}
+  .rail.open{transform:none}
+  .scrim{display:block;position:fixed;inset:0;background:rgb(0 0 0/.4);z-index:45;opacity:0;pointer-events:none;transition:opacity .3s}
+  .scrim.on{opacity:1;pointer-events:auto}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .top-in{padding:0 10px;gap:8px}
+  .brand span{display:none}
+  .rc{padding:6px 9px}
+  .rc .lbl{display:none}
+  .rg{grid-template-columns:6.2em minmax(0,1fr) 5.6em;font-size:13.5px}
+  .meter{margin-left:0;width:100%}
+  .bars div{grid-template-columns:minmax(0,1fr) 54px}
+  .bars .tr{grid-column:1/-1;grid-row:2}
+  .card{height:320px}
+  .face{padding:24px 20px}
+  .face .fg,.face .hint{left:20px;right:20px}
+  .eqb{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .card.flip{transform:none}.card .back{transform:none;opacity:0}.card.flip .back{opacity:1}.card.flip .front{opacity:0}
+}
+
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:14.5px;font-weight:600}
+.chk input{width:20px;height:20px;accent-color:var(--broth)}
+.demo-in .fig{margin-bottom:0}
+.hero-lab .fig{border:0}
+.step-cap{font-weight:700;margin:10px 4px 0;min-height:48px}
+/* math typesetting */
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-family:var(--math);font-style:normal;line-height:1.1;margin:0 .12em}
+.fr>i{font-style:normal;padding:0 .2em}
+.fr>i:first-child{border-bottom:1.5px solid currentColor}
+.rt{border-top:1.5px solid currentColor;padding:0 .08em;margin-left:.02em}
+.m{font-family:var(--math);white-space:nowrap}
+.ex-tab td,.ex-tab th{text-align:center}
+.cast{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:300px;margin:8px 0 14px}
+.cast div{border:1.5px solid var(--rule2,var(--rule));border-radius:10px;padding:10px;text-align:center;font-size:15px}
+.cast b{display:block;font:20px/1.1 var(--loud)}
+.eqline{margin:10px 4px 4px;font-size:19px;min-height:1.4em}
+ol.steps{margin:8px 0 16px;padding-left:22px;display:grid;gap:6px;font-size:16px;line-height:1.5}
+.gm-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:760px){.gm-grid{grid-template-columns:1fr}}
+#spBox .opts{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.cols>*{min-width:0}
+/* this unit: sub/superscripts stay readable, long formulas may wrap, card fronts need lower case for maths */
+sup,sub{font-size:.72em}
+sup sub{font-size:.8em}
+.bite .m,td .m,.sheet .eq{white-space:normal}
+#fc .face strong{font-family:var(--sans);font-weight:800;line-height:1.2}
+.miss .rt{border-top:0}
+.btn[hidden]{display:none}
+.work.done .ans{margin-bottom:12px}
+.readout div:has(sup){padding-top:9px}
+
+
+/* ---------- Cup & Ink (December 2026 redesign) ----------
+   Calm grounds, ink text; chili for the main action and wrong answers, scallion for correct,
+   noodle gold for highlights. The tan-and-red sleeve no longer sits behind reading;
+   diagram vector colours above are unchanged. */
+:root{--rule2:light-dark(#d3d0cb,#4a4743);--action:light-dark(#b23a26,#c2452f);--shadow:light-dark(#1d1712,#000000)}
+::selection{color:#1d1712}
+.skip{background:var(--ink);color:var(--bg)}
+.sleeve{background:var(--bg2);color:var(--ink);border-block:0;border-bottom:1px solid var(--rule)}
+.course{background:var(--ink);color:var(--bg);border-radius:6px}
+.btn{border-width:1.5px;border-radius:8px}
+.sleeve .btn{border-color:var(--ink);color:var(--ink);background:var(--panel)}
+.btn.pri,.sleeve .btn.pri{background:var(--action);color:#fff;border-color:var(--shadow);box-shadow:3px 3px 0 var(--shadow);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+.btn.pri:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow)}
+.btn.pri:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.hero-lab{border:1.5px solid var(--rule2);border-radius:12px}
+.hall-band{background:var(--bg2);color:var(--ink);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.chips>span{background:var(--panel);border:1px solid var(--rule);border-radius:6px}
+.rc[aria-pressed=true]{color:#1d1712;border-color:#1d1712}
+.qbox,.run,.cls,.work{border:1.5px solid var(--rule2);border-radius:12px}
+.demo,.face{border-radius:12px}
+.bite,.trap,.tip,.fix,.tw,.case,.sheet div{border-radius:10px}
+.opt,.orow,.seg,.chip{border-radius:8px}
+.succ-p{background:var(--ink);color:var(--bg)}
+footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 10 6 6 6-6"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5 2.8 19.5h18.4Z"/><path d="M12 10v4.2M12 17.2v.1"/></symbol>
+
+</svg>
+<header class="top">
+  <div class="top-in">
+    <button class="ib menu-btn" id="menuBtn" type="button" aria-controls="rail" aria-expanded="false" aria-label="Open the topic list"><svg class="i"><use href="#i-menu"/></svg></button>
+    <a class="brand" href="../../"><img src="data:image/png;base64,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" alt=""><span>Instant Prep</span></a>
+    <span class="crumb">Math 10C › <b>Relations and functions</b></span>
+    <span class="sp"></span>
+    <button class="rc" type="button" data-recall aria-pressed="false"><span class="lbl">Recall mode</span><span class="sr">Recall mode</span><span class="sw" aria-hidden="true"></span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="site">
+<aside class="rail" id="rail" aria-label="Topics">
+  <div class="search" role="search">
+    <label class="sr" for="q">Search this unit</label>
+    <svg class="i"><use href="#i-search"/></svg>
+    <input id="q" type="search" placeholder="Search: vertical line, domain…" autocomplete="off">
+    <ul class="results" id="results" aria-live="polite"></ul>
+  </div>
+  <h2>Topics</h2>
+  <ol class="plan">
+    <li><a href="#r1" data-t="R1"><span class="n">R1</span><span>Graphs tell stories</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#r2" data-t="R2"><span class="n">R2</span><span>Domain and range</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#r3" data-t="R3"><span class="n">R3</span><span>Is it a function?</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#r4" data-t="R4"><span class="n">R4</span><span>Function notation</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#r5" data-t="R5"><span class="n">R5</span><span>Working backwards</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+  </ol>
+  <p class="plan-sep">Study hall</p>
+  <ol class="plan">
+    <li class="hall"><a href="#test" data-t="test"><span class="n">T</span><span>Practice test</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#sprint" data-t="sprint"><span class="n">S</span><span>Function sprint</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#cards" data-t="cards"><span class="n">F</span><span>Flashcards</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#sheet" data-t="sheet"><span class="n">D</span><span>Formulas to know</span><span class="st"><i class="dot"></i></span></a></li>
+  </ol>
+  <div class="legend" aria-label="Colours used in the diagrams"><span><b style="background:var(--red)"></b>The relation</span><span><b style="background:var(--v)"></b>Domain or input</span><span><b style="background:var(--E)"></b>Range, output or answer</span><span><b style="background:var(--ink2)"></b>Guide lines</span></div>
+</aside>
+<main id="main">
+<div class="sleeve" id="top">
+  <div class="sleeve-in">
+    <div>
+      <span class="course">Math 10C · Relations and functions</span>
+      <h1>One input, one output</h1>
+      <p class="lede">Read the story in a graph, list what goes in and what comes out, and decide which relations earn the name <b>function</b>. The test is always the same: <b>does every input have exactly one output?</b></p>
+      <div class="chips"><span>Relations and Functions outcomes 1, 2 and 8</span><span>5 topics</span><span>Move the sliders →</span></div>
+      <div class="btns"><a class="btn pri" href="#r1">Start with topic 1</a><a class="btn" href="#test">Take the practice test</a></div>
+    </div>
+    <div class="hero-lab">
+      <div class="lab" data-hero></div>
+    </div>
+  </div>
+</div>
+
+<!-- R1 -->
+<section class="topic" id="r1" data-t="R1">
+  <div class="thead"><span class="n">R1</span><h2>Graphs tell stories</h2><span class="meter" aria-label="Difficulty 1 of 5"><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
+  <p class="out">Outcome 1 (in part): interpret and explain the relationships among data, graphs and situations.</p>
+  <p class="intro">Read a graph from left to right, like a sentence. Ask one question at each piece: is it going up, going down, or staying the same, and how fast?</p>
+  <div class="cols">
+    <div class="notes">
+      <h3>What each piece means</h3>
+      <div class="tw"><table><thead><tr><th>Piece of the graph</th><th>Distance from home against time</th></tr></thead><tbody>
+        <tr><th scope="row">Rising line</th><td class="cv">Moving away at a steady speed</td></tr>
+        <tr><th scope="row">Steeper line</th><td class="cv">Moving faster</td></tr>
+        <tr><th scope="row">Flat line</th><td class="cv">Stopped: time passes, distance does not change</td></tr>
+        <tr><th scope="row">Falling line</th><td class="cv">Coming back</td></tr>
+        <tr><th scope="row">Curve getting steeper</th><td class="cv">Speeding up</td></tr>
+      </tbody></table></div>
+      <h3>Connect the dots?</h3>
+      <div class="bites">
+        <div class="bite"><b>Continuous</b><p class="cv">Join the points if every value in between makes sense: time, distance, temperature.</p></div>
+        <div class="bite"><b>Discrete</b><p class="cv">Leave the points separate if in-between values make no sense: tickets, people, cars.</p></div>
+        <div class="bite"><b>Independent variable</b><p class="cv">The input, on the horizontal axis.</p></div>
+        <div class="bite"><b>Dependent variable</b><p class="cv">The output, on the vertical axis. It depends on the input.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Read the walk</h4>
+        <p class="prob">A graph of distance from home rises from 0 to 600 m in 5 min, stays flat for 3 min, then falls to 0 in 4 min. Describe it and find both speeds.</p>
+        <ol>
+          <li>Going out: 600 ÷ 5 = 120 m/min.</li>
+          <li>Flat: stopped for 3 min, 600 m from home.</li>
+          <li>Coming back: 600 ÷ 4 = 150 m/min, so faster than on the way out.</li>
+        </ol>
+        <div class="ans">Out at 120 m/min, a 3 min stop, back at 150 m/min</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: a graph is not a picture</b>A distance graph that goes up and down does not show a hill. The height of the line is distance from home, not altitude.</div>
+    </div>
+    <div class="stick">
+      <div class="demo"><h3>Write the walk</h3><div data-walk></div></div>
+    </div>
+  </div>
+  <div class="qc" data-t="R1"></div>
+</section>
+
+<!-- R2 -->
+<section class="topic" id="r2" data-t="R2">
+  <div class="thead"><span class="n">R2</span><h2>Domain and range</h2><span class="meter" aria-label="Difficulty 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+  <p class="out">Outcome 1 (in part): determine and express the domain and range of a relation or graph.</p>
+  <p class="intro">The <b>domain</b> is every input that is used (x-values). The <b>range</b> is every output you get (y-values).</p>
+  <div class="cols">
+    <div class="notes">
+      <h3>Ways to write them</h3>
+      <div class="tw"><table><thead><tr><th>Relation</th><th>How to write its domain</th></tr></thead><tbody>
+        <tr><th scope="row">A list of points</th><td class="cv">A set: {1, 3, 5}</td></tr>
+        <tr><th scope="row">A continuous piece</th><td class="cv">Set notation: {x | −2 ≤ x &lt; 5, x ∈ R}</td></tr>
+        <tr><th scope="row">The same piece</th><td class="cv">Interval notation: [−2, 5)</td></tr>
+        <tr><th scope="row">No limits</th><td class="cv">{x | x ∈ R} or (−∞, ∞)</td></tr>
+      </tbody></table></div>
+      <div class="bites">
+        <div class="bite"><b>Solid dot</b><p class="cv">The point is included: ≤ or a square bracket.</p></div>
+        <div class="bite"><b>Open dot</b><p class="cv">The point is not included: &lt; or a round bracket.</p></div>
+        <div class="bite"><b>Arrow</b><p class="cv">The graph keeps going that way.</p></div>
+        <div class="bite"><b>Infinity</b><p class="cv">Always a round bracket.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>From a graph</h4>
+        <p class="prob">A graph starts at a solid dot (−3, 2), falls to its lowest point (0, −1), then rises to an open dot (4, 5). Find the domain and range.</p>
+        <ol>
+          <li>Left to right: from −3 (included) to 4 (not included).</li>
+          <li>Bottom to top: the lowest value is −1 (included). The highest would be 5, but that dot is open.</li>
+        </ol>
+        <div class="ans">Domain [−3, 4) and range [−1, 5)</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: ends are not always extremes</b>For the range, look for the highest and lowest points <b>anywhere</b> on the graph, not only at the ends.</div>
+      <div class="tip"><b>Squash it</b>Imagine squashing the graph flat onto the x-axis. The shadow is the domain. Squash it onto the y-axis for the range.</div>
+    </div>
+    <div class="stick">
+      <div class="demo"><h3>Shadows on the axes</h3><div data-dr></div></div>
+    </div>
+  </div>
+  <div class="qc" data-t="R2"></div>
+</section>
+
+<!-- R3 -->
+<section class="topic" id="r3" data-t="R3">
+  <div class="thead"><span class="n">R3</span><h2>Is it a function?</h2><span class="meter" aria-label="Difficulty 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+  <p class="out">Outcome 2: demonstrate an understanding of relations and functions.</p>
+  <p class="intro">Any set of ordered pairs is a <b>relation</b>. It is a <b>function</b> only if no input has two different outputs.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="tw"><table><thead><tr><th>Given as</th><th>Test</th></tr></thead><tbody>
+        <tr><th scope="row">Ordered pairs or a table</th><td class="cv">Look for a repeated x with different y-values.</td></tr>
+        <tr><th scope="row">Arrow diagram</th><td class="cv">No input may have two arrows leaving it.</td></tr>
+        <tr><th scope="row">Graph</th><td class="cv">Vertical line test: no vertical line may hit it twice.</td></tr>
+        <tr><th scope="row">Situation</th><td class="cv">Could one input give two different answers?</td></tr>
+      </tbody></table></div>
+      <div class="work">
+        <h4><span>Worked</span>Two lists</h4>
+        <p class="prob">Which is a function? A = {(1, 4), (2, 4), (3, 5)} and B = {(1, 4), (1, 5), (2, 6)}.</p>
+        <ol>
+          <li>A: the inputs 1, 2 and 3 are each used once. The output 4 repeats, and that is allowed.</li>
+          <li>B: the input 1 gives both 4 and 5.</li>
+        </ol>
+        <div class="ans">A is a function. B is not.</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: repeated outputs are fine</b>Two people can have the same birthday. The problem is one person having two birthdays.</div>
+      <div class="tip"><b>Why a vertical line?</b>Every point on a vertical line has the same x. If it hits the graph twice, one input has two outputs.</div>
+    </div>
+    <div class="stick">
+      <div class="demo"><h3>Vertical line test</h3><div data-vlt></div></div>
+    </div>
+  </div>
+  <div class="qc" data-t="R3"></div>
+</section>
+
+<!-- R4 -->
+<section class="topic" id="r4" data-t="R4">
+  <div class="thead"><span class="n">R4</span><h2>Function notation</h2><span class="meter" aria-label="Difficulty 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+  <p class="out">Outcome 8 (in part): represent a linear function using function notation and find outputs from inputs.</p>
+  <p class="intro"><span class="m">f(x) = 3x − 5</span> names the machine f, calls the input x and says what happens to it. <span class="m">f(4)</span> means: put 4 in.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="bites">
+        <div class="bite"><b>Read it</b><p class="cv">f(x) is "f of x". It is <b>not</b> f times x.</p></div>
+        <div class="bite"><b>f(4) = 7</b><p class="cv">Input 4, output 7. The point (4, 7) is on the graph.</p></div>
+        <div class="bite"><b>y or f(x)</b><p class="cv"><span class="m">y = 3x − 5</span> and <span class="m">f(x) = 3x − 5</span> say the same thing.</p></div>
+        <div class="bite"><b>Good letters</b><p class="cv">C(n) for cost of n items, d(t) for distance at time t.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Input to output</h4>
+        <p class="prob">For <span class="m">f(x) = −2x + 9</span>, find f(−3).</p>
+        <ol>
+          <li>Put −3 in brackets where x was: −2(−3) + 9.</li>
+          <li>6 + 9.</li>
+        </ol>
+        <div class="ans">15</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>An expression as input</h4>
+        <p class="prob">For <span class="m">g(x) = 4x − 1</span>, find g(a + 2).</p>
+        <ol>
+          <li>Replace x with the whole expression: 4(a + 2) − 1.</li>
+          <li>4a + 8 − 1.</li>
+        </ol>
+        <div class="ans">4a + 7</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: use brackets</b>Without them, −2 × −3 easily turns into −2 − 3. Put every input in brackets.</div>
+    </div>
+    <div class="stick">
+      <div class="demo"><h3>The function machine</h3><div data-mach></div></div>
+    </div>
+  </div>
+  <div class="qc" data-t="R4"></div>
+</section>
+
+<!-- R5 -->
+<section class="topic" id="r5" data-t="R5">
+  <div class="thead"><span class="n">R5</span><h2>From output back to input</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <p class="out">Outcome 8 (in part): find the input for a given output, and sketch the graph of a linear function.</p>
+  <p class="intro"><span class="m">f(4)</span> asks for an output. <span class="m">f(x) = 4</span> gives you the output and asks for the <b>input</b>. Mixing these up is the most common mistake in this unit.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="tw"><table><thead><tr><th>You see</th><th>Where the number goes</th><th>You do</th></tr></thead><tbody>
+        <tr><th scope="row">f(10)</th><td class="cv">Replaces x</td><td class="cv">Substitute</td></tr>
+        <tr><th scope="row">f(x) = 10</th><td class="cv">Replaces f(x)</td><td class="cv">Solve an equation</td></tr>
+      </tbody></table></div>
+      <div class="work">
+        <h4><span>Worked</span>Find the input</h4>
+        <p class="prob">For <span class="m">f(x) = 3x − 5</span>, find x when f(x) = 16.</p>
+        <ol>
+          <li>Replace f(x) with 16: 16 = 3x − 5.</li>
+          <li>Add 5: 21 = 3x.</li>
+          <li>Divide by 3.</li>
+        </ol>
+        <div class="ans">x = 7</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>In context</h4>
+        <p class="prob">A taxi costs C(d) = 2.5d + 4 dollars for d kilometres. What does C(d) = 29 ask, and what is the answer?</p>
+        <ol>
+          <li>29 is an output, so it is a cost. We want the distance.</li>
+          <li>29 = 2.5d + 4, so 25 = 2.5d.</li>
+        </ol>
+        <div class="ans">A $29 ride is 10 km long</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <h3>Sketching from notation</h3>
+      <p>Work out two points, such as f(0) and f(2), plot them and draw the line. A third point is a good check.</p>
+      <div class="trap"><b>Watch out: answer with a sentence</b>In a word problem, say what the number means: 10 km, not just 10.</div>
+    </div>
+    <div class="stick">
+      <div class="demo"><h3>Read it both ways</h3><div data-both></div></div>
+    </div>
+  </div>
+  <div class="qc" data-t="R5"></div>
+</section>
+
+<div class="hall-band" id="hall">
+  <h2>Study hall</h2>
+  <p>Now make it automatic: a practice test, function sprint, flashcards and the formulas in one place.</p>
+</div>
+
+<section class="tool" id="test" data-t="test">
+  <h2>Practice test</h2>
+  <p>Questions are drawn at random from a bank of <span id="bankn">0</span>, all original, in multiple choice and numerical response. Your teacher sets the real exam, because Math 10C has no provincial diploma, so the mix of question types may differ. For numerical response, round as the question says. Every answer is explained.</p>
+  <div class="setup" id="testSetup">
+    <span class="chipset" role="group" aria-label="Length"><button class="chip" type="button" data-len="10" aria-pressed="false">10 questions</button><button class="chip" type="button" data-len="20" aria-pressed="true">20 questions</button><button class="chip" type="button" data-len="40" aria-pressed="false">40 questions</button></span>
+    <button class="btn pri" type="button" id="testGo">Start the test</button>
+    <span class="note" id="testBest"></span>
+  </div>
+  <div class="run" id="testRun" hidden></div>
+</section>
+
+<section class="tool" id="sprint" data-t="sprint">
+  <h2>Function sprint</h2>
+  <p>Inputs, outputs and "is it a function?", in your head. Your best streak is kept for this visit.</p>
+  <div class="cls" id="spBox"></div>
+</section>
+
+<section class="tool" id="cards" data-t="cards">
+  <h2>Flashcards</h2>
+  <p>Say the answer before you flip. "Again" sends the card to the back of the pile; "Got it" removes it.</p>
+  <div id="fc"></div>
+</section>
+
+<section class="tool" id="sheet" data-t="sheet">
+  <h2>Formulas to know</h2>
+  <p>What your teacher gives you on a test can differ, so check which of these you have to memorize.</p>
+  <div class="sheet">
+    <div><span class="eq">f(x) = output for input x</span><small>The point (x, f(x)) is on the graph.</small></div>
+    <div><span class="eq">{x | a ≤ x &lt; b, x ∈ R}</span><small>Set notation: all real x from a, up to but not including b.</small></div>
+    <div><span class="eq">[a, b)</span><small>The same set in interval notation.</small></div>
+    <div><span class="eq">f(k)</span><small>Substitute k for x.</small></div>
+    <div><span class="eq">f(x) = k</span><small>Set the rule equal to k and solve.</small></div>
+    <div><span class="eq">speed = <span class="fr"><i>change in distance</i><span class="sr"> over </span><i>change in time</i></span></span><small>The steepness of a distance-time graph.</small></div>
+  </div>
+  <h3 style="margin:30px 0 8px;font-size:19px" id="sources">Sources</h3>
+  <p class="note" style="margin:0 0 8px">Built from the public Alberta outcomes. No teacher materials, textbooks or exam questions were used, and every question is original. Alberta lists outcomes, not units, so the way topics are grouped here is our choice. Your class may group or order them differently.</p>
+  <ul class="refs">
+    <li><a href="https://education.alberta.ca/media/1626371/math10to12_ind.pdf">Alberta Education: Mathematics Grades 10–12 Program of Studies with Achievement Indicators</a> (the outcomes and what each one asks you to do)</li>
+    <li><a href="https://education.alberta.ca/media/3653317/00-alberta_math_k-12_scope_sequence-2017.pdf">Alberta Education: Mathematics K–12 scope and sequence, 2017</a> (where each Math 10C concept fits)</li>
+    <li><a href="https://curriculum.learnalberta.ca/">LearnAlberta</a> (where the current official programs of study are published)</li>
+  </ul>
+</section>
+
+<footer>
+  <p><b>Instant Prep</b> · Math 10C, Relations and Functions outcomes 1, 2 and 8. Built from public Alberta Education documents. Every question is original. Not affiliated with or endorsed by Alberta Education.</p>
+  <p>Your progress is saved only in this browser.</p>
+</footer>
+</main>
+</div>
+<script>
+/* [topic, question, [CORRECT, wrong, wrong, wrong], explanation] or [topic, question, {n, u}, explanation] for numerical response.
+   Every question is original. ^{…} and _{…} are shown as superscripts and subscripts (see the last script). */
+const Q = [
+/* R1 graphs tell stories */
+["R1","A plant is 3 cm tall and grows at a steady rate. Which describes its graph of height against time?",["A rising line that starts at 3","A rising line that starts at 0","A flat line at 3","A curve that gets steeper"],"Steady growth is a straight line, and the starting height is 3."],
+["R1","A graph shows distance from home against time. What does a flat section mean?",["The person has stopped moving away or closer","The person is walking on flat ground","The person is moving at a steady speed","The person is at home"],"Time passes, but distance from home does not change."],
+["R1","A graph of distance from home rises from 0 to 900 m in 6 min. What is the speed, in m/min?",{n:150,u:""},"900 ÷ 6 = 150."],
+["R1","Which situation should be drawn as separate points, not a joined line?",["Cost against number of concert tickets","Temperature against time of day","Distance against time for a car","Height of a plant against its age"],"You cannot buy 2.5 tickets."],
+["R1","A bathtub fills at a steady rate, sits full for a while, then drains. Which describes the graph of depth against time?",["Rises, flat, falls","Rises, falls, flat","Flat, rises, falls","Falls, flat, rises"],"Filling raises the depth, a full tub keeps it constant and draining lowers it."],
+["R1","The amount you pay for gas depends on the number of litres. Which is the independent variable?",["The number of litres","The amount you pay","The price per litre","The size of the car"],"You choose the litres, and the cost depends on them."],
+["R1","On a distance against time graph, line A is steeper than line B. What does that tell you?",["A is moving faster","A started earlier","A travelled for longer","A is going uphill"],"Steepness is distance divided by time, which is speed."],
+["R1","A graph shows distance from home rising to 800 m, then falling to 200 m. What is the total distance walked, in metres, to the nearest whole number?",{n:1400,u:""},"800 m out, then 800 − 200 = 600 m back."],
+
+/* R2 domain and range */
+["R2","What is the domain of {(2, 5), (4, 1), (6, 5)}?",["{2, 4, 6}","{1, 5}","{1, 2, 4, 5, 6}","2 ≤ x ≤ 6"],"The domain is the set of first coordinates. Nothing between them is included."],
+["R2","What is the range of {(2, 5), (4, 1), (6, 5)}?",["{1, 5}","{5, 1, 5, 2}","{2, 4, 6}","1 ≤ y ≤ 5"],"List each output once."],
+["R2","A segment goes from a solid dot at (−1, 3) to an open dot at (4, 8). What is its domain?",["−1 ≤ x < 4","−1 < x ≤ 4","3 ≤ x < 8","−1 ≤ x ≤ 4"],"A solid dot is included and an open dot is not. 3 and 8 belong to the range."],
+["R2","Which interval means the same as x > −2?",["(−2, ∞)","[−2, ∞)","(−∞, −2)","(−2, ∞]"],"−2 is not included, and infinity always gets a round bracket."],
+["R2","A graph opens upward with lowest point (3, −4) and arrows on both ends. What is its range?",["y ≥ −4","y ≥ 3","y ≤ −4","All real numbers"],"The outputs start at −4 and go up forever."],
+["R2","A ball is thrown from 2 m, rises to 7 m and lands after 2.4 s. What is the range of its height?",["0 ≤ h ≤ 7","2 ≤ h ≤ 7","0 ≤ h ≤ 2.4","0 ≤ h ≤ 2"],"The highest point is 7 and it ends on the ground at 0. 2.4 s belongs to the domain."],
+["R2","How many whole numbers are in the domain −2 ≤ x < 3?",{n:3,u:""},"0, 1 and 2 are the whole numbers. −2 and −1 are negative, and 3 is not included."],
+
+/* R3 is it a function? */
+["R3","An arrow diagram has two arrows leaving the input 4 and going to different outputs. What do you know?",["The relation is not a function","The relation is a function","The range has only one value","The domain has two values"],"One input has two outputs, and that breaks the rule."],
+["R3","Which set is a function?",["{(1, 2), (2, 2), (3, 2)}","{(1, 2), (1, 3), (1, 4)}","{(5, 1), (6, 2), (5, 3)}","{(0, 0), (0, 1)}"],"Each input is used once. Repeated outputs are fine."],
+["R3","What does the vertical line test check?",["Whether one input has more than one output","Whether one output has more than one input","Whether the graph is a straight line","Whether the graph crosses the y-axis"],"All the points on a vertical line share the same x."],
+["R3","Which graph is not a function?",["A circle","A line that slopes down","A horizontal line","A parabola that opens upward"],"A vertical line through a circle hits it twice."],
+["R3","For which value of k is {(3, 1), (5, 2), (k, 7)} NOT a function?",["3","1","2","7"],"If k = 3, the input 3 would give both 1 and 7."],
+["R3","Which relation is a function?",["Each student is matched to their height today","Each height is matched to a student with that height","Each month is matched to a student born in it","Each parent is matched to a child of theirs"],"A student has one height, but many students can share a height, a month or a parent."],
+["R3","Is every function a relation?",["Yes, a function is a special kind of relation","No, they are completely different","Only if it is linear","Only if its graph is a curve"],"Every function is a set of ordered pairs. It just follows one extra rule."],
+["R3","How many of these are functions: a vertical line, a horizontal line, y = x², a circle?",{n:2,u:""},"The horizontal line and y = x² pass the test."],
+
+/* R4 function notation */
+["R4","If f(x) = 5x − 3, what is f(4)?",{n:17,u:""},"5(4) − 3 = 17."],
+["R4","If g(x) = −3x + 2, what is g(−5)?",{n:17,u:""},"−3(−5) + 2 = 15 + 2."],
+["R4","f(2) = 9 tells you that which point is on the graph of f?",["(2, 9)","(9, 2)","(2, 0)","(0, 9)"],"The input is x and the output is y."],
+["R4","If h(x) = 2x + 1, what is h(a − 3)?",["2a − 5","2a − 2","2a − 3","2a + 4"],"2(a − 3) + 1 = 2a − 6 + 1."],
+["R4","Write 4x − 2y = 10 in function notation.",["f(x) = 2x − 5","f(x) = −2x + 5","f(x) = 2x + 5","f(x) = 4x − 10"],"−2y = −4x + 10, so y = 2x − 5."],
+["R4","C(n) = 12n + 30 is the cost in dollars of a party for n guests. What does C(20) mean?",["The cost for 20 guests","The number of guests for $20","20 times the cost","The cost per guest"],"20 is in the input position, so it is a number of guests."],
+["R4","If f(x) = 6 − x, what is f(2) + f(3)?",{n:7,u:""},"4 + 3 = 7."],
+["R4","Which statement about f(x) is false?",["It means f multiplied by x","It is the output when the input is x","It can be replaced by y","It names the function f"],"The brackets show the input. They do not mean multiply here."],
+
+/* R5 working backwards */
+["R5","If f(x) = 4x + 7 and f(x) = 31, what is x?",{n:6,u:""},"31 = 4x + 7, so 24 = 4x."],
+["R5","If f(x) = 2x − 6, which question asks you to solve an equation?",["Find x when f(x) = 10","Find f(10)","Find f(0)","Find f(−3)"],"Only there is the output given and the input missing."],
+["R5","If g(x) = −x + 8, for which x is g(x) = −2?",{n:10,u:""},"−2 = −x + 8, so x = 10."],
+["R5","A candle is H(t) = 20 − 1.5t centimetres tall after t hours. After how many hours is it 11 cm tall?",{n:6,u:""},"11 = 20 − 1.5t, so 1.5t = 9."],
+["R5","A candle is H(t) = 20 − 1.5t centimetres tall after t hours. What does H(4) = 14 mean?",["After 4 hours the candle is 14 cm tall","After 14 hours the candle is 4 cm tall","The candle shrinks 14 cm in 4 hours","The candle lasts 4 hours"],"The input 4 is time and the output 14 is height."],
+["R5","The graph of a linear function f passes through (0, 3) and (4, 11). What is x if f(x) = 11?",["4","11","3","0"],"Find 11 on the y-axis and read back to x = 4."],
+["R5","If f(x) = 3x + k and f(2) = 10, what is k?",{n:4,u:""},"6 + k = 10."],
+["R5","A phone plan costs P(g) = 8g + 25 dollars for g gigabytes. You have $65. How many gigabytes can you use, at most?",["5 GB","545 GB","8 GB","11 GB"],"65 = 8g + 25 gives g = 5. P(65) = 545 answers a different question."],
+["R5","To sketch f(x) = −2x + 6, which two points could you plot?",["(0, 6) and (3, 0)","(6, 0) and (0, 3)","(0, −2) and (6, 0)","(0, 6) and (−3, 0)"],"f(0) = 6 and f(3) = 0."],
+["R5","If f(x) = 2x + 1 and g(x) = x + 9, for which x is f(x) = g(x)?",{n:8,u:""},"2x + 1 = x + 9, so x = 8."]
+];
+
+const FC = [
+["Relation","Any set of ordered pairs."],
+["Function","A relation where every input has exactly one output."],
+["Domain","All the inputs (x-values)."],
+["Range","All the outputs (y-values)."],
+["Vertical line test","If a vertical line hits the graph twice, it is not a function."],
+["Can outputs repeat in a function?","Yes."],
+["Independent variable","The input, on the horizontal axis."],
+["Dependent variable","The output, on the vertical axis."],
+["Continuous data","Join the points. In-between values make sense."],
+["Discrete data","Leave the points separate."],
+["Solid dot","Included."],
+["Open dot","Not included."],
+["[−2, 5)","−2 ≤ x < 5"],
+["f(3) = 8","Input 3, output 8. The point (3, 8)."],
+["f(x) = 8","The output is 8. Solve for x."],
+["Is f(x) multiplication?","No. It is the output of f for the input x."],
+["Flat part of a distance-time graph","Stopped."],
+["Steeper on a distance-time graph","Faster."],
+["Domain of a line with arrows","All real numbers."],
+["f(a + 2) for f(x) = 4x − 1","4a + 7"]
+];
+
+const GUIDE = "m10rel", DECK = "Relations and functions", TOPICS = {"R1": "Graphs tell stories", "R2": "Domain and range", "R3": "Is it a function?", "R4": "Function notation", "R5": "Working backwards"};
+</script>
+<script>
+/* ---------- shared helpers for every simulation ---------- */
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe = document.createElement('span'); probe.style.display = 'none'; document.body.appendChild(probe);
+const COLS = {};
+function readCols() {
+  for (const k of ['ink', 'ink2', 'rule', 'bg', 'bg2', 'panel', 'v', 'p', 'F', 'E', 'ok', 'bad', 'tan', 'red', 'cup', 'broth', 'pos', 'neg', 'B', 'fld']) {
+    probe.style.color = `var(--${k})`; COLS[k] = getComputedStyle(probe).color;
+  }
+}
+readCols();
+const REDRAW = new Set();
+const recolor = () => { readCols(); REDRAW.forEach(f => f()); };
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolor);
+new MutationObserver(recolor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+function fmt(x, sig = 3) {
+  if (!isFinite(x)) return '—';
+  if (x === 0) return '0';
+  const a = Math.abs(x);
+  if (a >= 1e4 || a < 1e-2) {
+    const e = Math.floor(Math.log10(a)); const m = x / 10 ** e;
+    return `${m.toFixed(sig - 1).replace('-', '−')} × 10${String(e).replace(/-/g, '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d])}`;
+  }
+  const d = Math.max(0, sig - 1 - Math.floor(Math.log10(a)));
+  return Number(Number(x.toPrecision(sig)).toFixed(Math.min(d, 6))).toLocaleString('en-CA', { minimumFractionDigits: Math.min(d, 6), maximumFractionDigits: Math.min(d, 6) }).replace('-', '−');
+}
+function setupCanvas(cv, draw) {
+  const ctx = cv.getContext('2d');
+  const size = () => {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw(r.width, r.height);
+  };
+  const ro = new ResizeObserver(size); ro.observe(cv);
+  REDRAW.add(() => { const r = cv.getBoundingClientRect(); draw(r.width, r.height); });
+  return { ctx, redraw: () => { const r = cv.getBoundingClientRect(); draw(r.width, r.height); } };
+}
+function arrow(ctx, x1, y1, x2, y2, col, w = 3, dash) {
+  const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
+  if (L < 1) return;
+  const h = Math.min(12, L * 0.45), ux = dx / L, uy = dy / L;
+  ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round';
+  if (dash) ctx.setLineDash(dash);
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - ux * h * .8, y2 - uy * h * .8); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - ux * h - uy * h * .55, y2 - uy * h + ux * h * .55); ctx.lineTo(x2 - ux * h + uy * h * .55, y2 - uy * h - ux * h * .55); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function label(ctx, txt, x, y, col, size = 13, align = 'left', weight = 700) {
+  ctx.save(); ctx.font = `${weight} ${size}px "Atkinson Hyperlegible Next", system-ui, sans-serif`; ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = 'middle';
+  ctx.fillText(txt, x, y); ctx.restore();
+}
+function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
+const $d = id => document.getElementById(id);
+
+
+/* shared: alpha version of a computed rgb colour */
+const alpha = (col, a) => col.replace('rgb(', 'rgba(').replace(')', `, ${a})`);
+/* shared: drag helper. pick(x,y) returns a handle or null; move(h,x,y) updates it */
+function draggable(cv, pick, move, done) {
+  let h = null;
+  cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); h = pick(e.clientX - r.left, e.clientY - r.top); if (h) { cv.setPointerCapture(e.pointerId); e.preventDefault(); cv.style.cursor = 'grabbing'; } });
+  cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; if (h) move(h, x, y); else cv.style.cursor = pick(x, y) ? 'grab' : 'default'; });
+  const end = () => { if (h) { h = null; cv.style.cursor = 'default'; done && done(); } };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+}
+
+const ctrlHTML = (id, label, min, max, step, val) => `<label class="rg"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><output id="${id}-o"></output></label>`;
+const segHTML = (name, opts, cur) => `<div class="seg" role="group" aria-label="${name}">${opts.map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`;
+function segOn(el, cb) { el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); cb(b.dataset.k); }); }
+const TAU = Math.PI * 2;
+const nf = (x, d = 3) => (Math.abs(x) < 5e-10 ? 0 : x).toFixed(d).replace('-', '−');
+/* a number without trailing zeros, at most d decimals */
+const sn = (x, d = 3) => String(+(+x).toFixed(d)).replace('-', '−');
+function axes(c, ox, oy, x0, x1, y0, y1, col) { c.strokeStyle = col; c.lineWidth = 1.3; c.beginPath(); c.moveTo(x0, oy); c.lineTo(x1, oy); c.moveTo(ox, y0); c.lineTo(ox, y1); c.stroke(); }
+function dot(c, x, y, col, r = 6, ring) { c.beginPath(); c.arc(x, y, r, 0, TAU); c.fillStyle = col; c.fill(); if (ring) { c.strokeStyle = ring; c.lineWidth = 2; c.stroke(); } }
+function dash(c, x1, y1, x2, y2, col, w = 1.5) { c.save(); c.setLineDash([5, 5]); c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); c.restore(); }
+/* a grid with integer labels; returns the two scales */
+function grid(c, W, H, x0, x1, y0, y1, sx = 1, sy = 1, lx = 2, ly = 2) {
+  const X = x => 8 + (x - x0) / (x1 - x0) * (W - 16), Y = y => H - 8 - (y - y0) / (y1 - y0) * (H - 16);
+  c.strokeStyle = alpha(COLS.rule, .7); c.lineWidth = 1; c.beginPath();
+  for (let x = Math.ceil(x0 / sx) * sx; x <= x1 + 1e-9; x += sx) { c.moveTo(X(x), 8); c.lineTo(X(x), H - 8); }
+  for (let y = Math.ceil(y0 / sy) * sy; y <= y1 + 1e-9; y += sy) { c.moveTo(8, Y(y)); c.lineTo(W - 8, Y(y)); }
+  c.stroke(); axes(c, X(0), Y(0), 8, W - 8, 8, H - 8, COLS.ink2);
+  for (let x = Math.ceil(x0 / lx) * lx; x < x1 - 1e-9; x += lx) if (Math.abs(x) > 1e-9 && x > x0) label(c, sn(x), X(x), Math.min(H - 10, Y(0) + 12), COLS.ink2, 11.5, 'center', 600);
+  for (let y = Math.ceil(y0 / ly) * ly; y < y1 - 1e-9; y += ly) if (Math.abs(y) > 1e-9 && y > y0) label(c, sn(y), X(0) - 5, Y(y), COLS.ink2, 11.5, 'right', 600);
+  return { X, Y };
+}
+/* draw y = f(x), clipped to the figure; f may return NaN */
+function curve(c, f, X, Y, x0, x1, H, col, w = 3, dashed) {
+  c.save(); c.beginPath(); c.rect(0, 4, 1e4, H - 8); c.clip(); c.strokeStyle = col; c.lineWidth = w; c.lineJoin = 'round'; if (dashed) c.setLineDash([3, 4]);
+  c.beginPath(); let on = false; for (let i = 0; i <= 900; i++) { const x = x0 + (x1 - x0) * i / 900, y = f(x); if (!isFinite(y)) { on = false; continue; } const yy = Math.max(-3000, Math.min(3000, Y(y))); on ? c.lineTo(X(x), yy) : c.moveTo(X(x), yy); on = true; } c.stroke(); c.restore();
+}
+/* ---------- lab(): one adjustable model from a short description ----------
+   o.seg      [name, [[key, text], …], start]       buttons; the choice is p.mode
+   o.sliders  [[key, label, min, max, step, start, unit], …]   values are p[key]
+   o.draw(c, W, H, p)   o.eq(p) → html   o.read(p) → [[label, value], …]   o.fix(p, set) keeps sliders in range */
+function lab(sel, o) {
+  const root = document.querySelector(sel); if (!root) return;
+  const id = 'lb' + sel.replace(/\W/g, ''), p = { mode: o.seg ? o.seg[2] : null }, sl = o.sliders || [];
+  root.innerHTML = `${o.seg ? `<div class="ctrl" style="margin:0 0 10px">${segHTML(...o.seg)}</div>` : ''}<div class="fig" style="height:${o.h || 280}px"><canvas role="img" aria-label="${o.aria}"></canvas></div>
+    ${o.eq ? '<p class="eqline" aria-live="polite"></p>' : ''}<div class="ctrl">${sl.map(s => ctrlHTML(id + s[0], ...s.slice(1, 6))).join('')}</div>${o.read ? '<div class="readout"></div>' : ''}${o.note ? `<p class="note">${o.note}</p>` : ''}`;
+  const cv = root.querySelector('canvas'), inp = s => root.querySelector('#' + id + s[0]);
+  const read = () => sl.forEach(s => { p[s[0]] = +inp(s).value; });
+  const set = (k, v) => { const s = sl.find(z => z[0] === k); inp(s).value = v; p[k] = +inp(s).value; };
+  read(); if (o.fix) o.fix(p, set);
+  const { redraw } = setupCanvas(cv, (W, H) => { const c = cv.getContext('2d'); c.clearRect(0, 0, W, H); o.draw(c, W, H, p); });
+  function out() {
+    read(); if (o.fix) o.fix(p, set);
+    sl.forEach(s => { root.querySelector('#' + id + s[0] + '-o').textContent = sn(p[s[0]]) + (s[6] || ''); });
+    if (o.eq) root.querySelector('.eqline').innerHTML = `<span class="m" style="white-space:normal">${o.eq(p)}</span>`;
+    if (o.read) root.querySelector('.readout').innerHTML = o.read(p).map(([a, b]) => `<div>${a}<b>${b}</b></div>`).join('');
+    redraw();
+  }
+  if (o.seg) segOn(root.querySelector('.seg'), k => { p.mode = k; out(); });
+  sl.forEach(s => inp(s).addEventListener('input', out)); out();
+}
+/* a filled polygon from a list of points */
+function poly(c, pts, fill, stroke, w = 2) { c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath(); if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.lineWidth = w; c.lineJoin = 'round'; c.stroke(); } }
+/* signed text for building equations: " + 3", " − 2" or "" */
+const plus = (k, t = '') => k === 0 ? '' : ` ${k > 0 ? '+' : '−'} ${t && Math.abs(k) === 1 ? '' : sn(Math.abs(k))}${t}`;
+const lead = (k, t) => k === 1 ? t : k === -1 ? '−' + t : sn(k) + t;
+
+/* ---------- the models in this guide ---------- */
+lab('[data-hero]', { aria: 'A function machine drawn as a graph with input and output arrows', h: 300, seg: ['Rule', [['a', 'f(x) = 2x − 3'], ['b', 'f(x) = −x + 4']], 'a'], sliders: [['x', 'Input x', -3, 5, .5, 4]],
+  draw(c, W, H, p) { const f = p.mode === 'a' ? x => 2 * x - 3 : x => 4 - x, { X, Y } = grid(c, W, H, -6, 8, -9, 9, 1, 1, 2, 2); curve(c, f, X, Y, -6, 8, H, COLS.red); const y = f(p.x); arrow(c, X(p.x), Y(0), X(p.x), Y(y), COLS.v, 3); arrow(c, X(p.x), Y(y), X(0), Y(y), COLS.E, 3); dot(c, X(p.x), Y(y), COLS.red, 7, COLS.panel); },
+  eq: p => p.mode === 'a' ? `f(${sn(p.x)}) = 2(${sn(p.x)}) − 3 = ${sn(2 * p.x - 3)}` : `f(${sn(p.x)}) = −(${sn(p.x)}) + 4 = ${sn(4 - p.x)}`, read: p => [['Input', sn(p.x)], ['Output', sn(p.mode === 'a' ? 2 * p.x - 3 : 4 - p.x)]] });
+lab('[data-walk]', { aria: 'A distance from home against time graph with three parts', h: 270, sliders: [['a', 'Out for', 1, 8, 1, 5, ' min'], ['d', 'Distance', 100, 800, 50, 600, ' m'], ['s', 'Stop for', 0, 6, 1, 3, ' min'], ['b', 'Back in', 1, 8, 1, 4, ' min']],
+  draw(c, W, H, p) { const { X, Y } = grid(c, W, H, -2, 23, -90, 900, 1, 100, 5, 200), P = [[0, 0], [p.a, p.d], [p.a + p.s, p.d], [p.a + p.s + p.b, 0]]; [COLS.red, COLS.E, COLS.v].forEach((col, i) => { c.strokeStyle = col; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(X(P[i][0]), Y(P[i][1])); c.lineTo(X(P[i + 1][0]), Y(P[i + 1][1])); c.stroke(); }); label(c, 'distance (m)', X(0) + 6, 16, COLS.ink2, 12); label(c, 'time (min)', W - 14, Y(0) - 12, COLS.ink2, 12, 'right'); },
+  read: p => [['Out', sn(p.d / p.a, 1) + ' m/min'], ['Stop', p.s ? p.s + ' min, flat' : 'none'], ['Back', sn(p.d / p.b, 1) + ' m/min'], ['Faster part', p.a === p.b ? 'same speed' : p.a < p.b ? 'out' : 'back']] });
+lab('[data-dr]', { aria: 'A curve with its shadow on the x-axis and on the y-axis', h: 290, seg: ['Right end', [['o', 'Open dot'], ['s', 'Solid dot'], ['r', 'Arrow']], 'o'], sliders: [['a', 'Left end x', -5, -1, 1, -3], ['b', 'Right end x', 1, 5, 1, 4], ['k', 'Lowest y', -4, 2, 1, -1]],
+  fix(p) { p.f = x => p.k + x * x / 4; p.top = p.mode === 'r' ? Infinity : Math.max(p.f(p.a), p.f(p.b)); p.inc = p.mode === 's' || p.f(p.a) >= p.f(p.b); },
+  draw(c, W, H, p) { const { X, Y } = grid(c, W, H, -7, 8, -5, 9), e = p.mode === 'r' ? 8 : p.b; const sh = (x1, y1, x2, y2, col) => { c.strokeStyle = alpha(col, .55); c.lineWidth = 9; c.lineCap = 'butt'; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); }; sh(X(p.a), Y(0), X(Math.min(e, 8)), Y(0), COLS.v); sh(X(0), Y(p.k), X(0), Y(Math.min(p.top, 9)), COLS.E); curve(c, p.f, X, Y, p.a, e, H, COLS.red, 3.4); dot(c, X(p.a), Y(p.f(p.a)), COLS.red, 6); if (p.mode !== 'r') dot(c, X(p.b), Y(p.f(p.b)), p.mode === 'o' ? COLS.panel : COLS.red, 6, COLS.red); },
+  read(p) { const r = p.mode === 'r'; return [['Domain', r ? `[${sn(p.a)}, ∞)` : `[${sn(p.a)}, ${p.b}${p.mode === 's' ? ']' : ')'}`], ['Range', r ? `[${sn(p.k)}, ∞)` : `[${sn(p.k)}, ${sn(p.top, 2)}${p.inc ? ']' : ')'}`]]; } });
+{ const G = { a: { t: 'y = x²/2 − 3', y: x => [x * x / 2 - 3], ok: 1 }, b: { t: 'Circle', y: x => Math.abs(x) <= 4 ? [Math.sqrt(16 - x * x), -Math.sqrt(16 - x * x)] : [], ok: 0 }, c: { t: 'Sideways parabola', y: x => x >= -3 ? [Math.sqrt(x + 3) * 1.5, -Math.sqrt(x + 3) * 1.5] : [], ok: 0 }, d: { t: 'Line', y: x => [x / 2 + 1], ok: 1 } };
+lab('[data-vlt]', { aria: 'A graph with a movable vertical line', h: 280, seg: ['Graph', Object.entries(G).map(([k, g]) => [k, g.t]), 'b'], sliders: [['x', 'Line at x', -5, 5, .5, 1]],
+  draw(c, W, H, p) { const g = G[p.mode], { X, Y } = grid(c, W, H, -7, 7, -6, 6); [0, 1].forEach(i => curve(c, x => { const v = g.y(x)[i]; return v === undefined ? NaN : v; }, X, Y, -7, 7, H, COLS.red, 3.2)); c.strokeStyle = COLS.v; c.lineWidth = 2.4; c.beginPath(); c.moveTo(X(p.x), 8); c.lineTo(X(p.x), H - 8); c.stroke(); g.y(p.x).forEach(y => { if (Math.abs(y) < 6) dot(c, X(p.x), Y(y), COLS.E, 7, COLS.panel); }); },
+  read(p) { const n = new Set(G[p.mode].y(p.x).map(v => v.toFixed(6).replace('-0.000000', '0.000000'))).size; return [['Hits at this x', n], ['Verdict', G[p.mode].ok ? 'function: never more than 1' : 'not a function: some line hits twice']]; } }); }
+lab('[data-mach]', { aria: 'A machine that multiplies the input by m and adds b', h: 150, sliders: [['m', 'Multiply by', -5, 5, 1, -2], ['b', 'Then add', -9, 9, 1, 9], ['x', 'Input', -6, 6, 1, -3]],
+  draw(c, W, H, p) { const y = H / 2, w = W / 5.2, B = (x, t, col) => { c.fillStyle = alpha(col, .18); c.strokeStyle = col; c.lineWidth = 2; rrect(c, x - w * .42, y - 26, w * .84, 52, 8); c.fill(); c.stroke(); label(c, t, x, y + 1, COLS.ink, 16, 'center', 800); }, x = [W * .1, W * .36, W * .64, W * .9]; B(x[0], sn(p.x), COLS.v); B(x[1], '× ' + sn(p.m), COLS.red); B(x[2], (p.b < 0 ? '− ' : '+ ') + Math.abs(p.b), COLS.red); B(x[3], sn(p.m * p.x + p.b), COLS.E); [0, 1, 2].forEach(i => arrow(c, x[i] + w * .46, y, x[i + 1] - w * .46, y, COLS.ink2, 2)); label(c, 'input', x[0], y - 42, COLS.v, 12.5, 'center'); label(c, 'output', x[3], y - 42, COLS.E, 12.5, 'center'); },
+  eq: p => `f(x) = ${p.m ? lead(p.m, 'x') + plus(p.b) : sn(p.b)}, and f(${sn(p.x)}) = ${sn(p.m)}(${sn(p.x)})${plus(p.b)} = ${sn(p.m * p.x + p.b)}` });
+lab('[data-both]', { aria: 'The graph of f(x) = 3x − 5 read from input to output or from output to input', h: 290, seg: ['Question', [['f', 'f(k): output?'], ['b', 'f(x) = k: input?']], 'f'], sliders: [['k', 'Number k', -5, 7, 1, 4]],
+  draw(c, W, H, p) { const f = x => 3 * x - 5, { X, Y } = grid(c, W, H, -4, 8, -20, 18, 1, 2, 2, 4); curve(c, f, X, Y, -4, 8, H, COLS.red); const x = p.mode === 'f' ? p.k : (p.k + 5) / 3, y = f(x); if (p.mode === 'f') { arrow(c, X(x), Y(0), X(x), Y(y), COLS.v, 3); arrow(c, X(x), Y(y), X(0), Y(y), COLS.E, 3); } else { arrow(c, X(0), Y(y), X(x), Y(y), COLS.E, 3); arrow(c, X(x), Y(y), X(x), Y(0), COLS.v, 3); } dot(c, X(x), Y(y), COLS.red, 7, COLS.panel); },
+  eq: p => p.mode === 'f' ? `f(${sn(p.k)}) = 3(${sn(p.k)}) − 5 = ${sn(3 * p.k - 5)}` : `${sn(p.k)} = 3x − 5, so x = ${(p.k + 5) % 3 === 0 ? sn((p.k + 5) / 3) : sn(p.k + 5) + '/3'}` });
+</script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const icon = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const TNAME = TOPICS;
+
+/* storage (optional) */
+const KEY = 'instantprep-' + GUIDE + '-v1';
+let S = { v: {}, qc: {}, test: null, tools: {} };
+try { const r = localStorage.getItem(KEY); if (r) S = Object.assign(S, JSON.parse(r)); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+function paint() {
+  for (const a of $$('.plan a[data-t]')) {
+    const t = a.dataset.t, d = $('.dot', a), sc = $('.sc', a);
+    const done = S.qc[t] || S.tools[t];
+    d.className = 'dot' + (done ? ' d' : S.v[t] ? ' v' : '') + (S.qc[t] && S.qc[t][0] === S.qc[t][1] ? ' p' : '');
+    if (sc) sc.textContent = S.qc[t] ? `${S.qc[t][0]}/${S.qc[t][1]}` : t === 'test' && S.test != null ? `${S.test}%` : '';
+  }
+  const tb = $('#testBest'); if (tb) tb.textContent = S.test != null ? `Best so far: ${S.test}%` : '';
+}
+
+/* notes get icons */
+$$('.trap>b:first-child').forEach(b => b.insertAdjacentHTML('afterbegin', icon('warn')));
+
+/* recall mode */
+const covers = $$('.cv'); let recall = false;
+function setRecall(on) {
+  recall = on; document.body.classList.toggle('recall', on);
+  $$('[data-recall]').forEach(b => b.setAttribute('aria-pressed', on));
+  covers.forEach(c => { c.classList.remove('shown'); if (on) { c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-label', 'Covered answer. Press to uncover.'); } else { c.removeAttribute('tabindex'); c.removeAttribute('role'); c.removeAttribute('aria-label'); } });
+}
+const uncover = c => { c.classList.add('shown'); c.removeAttribute('tabindex'); c.removeAttribute('role'); c.removeAttribute('aria-label'); };
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-recall]')) return setRecall(!recall);
+  if (recall) { const c = e.target.closest('.cv:not(.shown)'); if (c) { e.preventDefault(); uncover(c); } }
+});
+document.addEventListener('keydown', e => { if (!recall) return; const c = e.target.closest && e.target.closest('.cv:not(.shown)'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); uncover(c); } });
+
+/* drawer */
+const rail = $('#rail'), scrim = $('#scrim'), mb = $('#menuBtn');
+const drawer = on => { rail.classList.toggle('open', on); scrim.classList.toggle('on', on); mb.setAttribute('aria-expanded', on); };
+mb.addEventListener('click', () => drawer(!rail.classList.contains('open')));
+scrim.addEventListener('click', () => drawer(false));
+rail.addEventListener('click', e => { if (e.target.closest('a') && matchMedia('(max-width:900px)').matches) drawer(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && rail.classList.contains('open')) { drawer(false); mb.focus(); } });
+
+/* where am I */
+const secs = $$('[data-t]').filter(x => x.matches('section'));
+const io = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting) {
+    const t = e.target.dataset.t;
+    if (!S.v[t]) { S.v[t] = 1; save(); paint(); }
+    $$('.plan a').forEach(a => a.setAttribute('aria-current', a.dataset.t === t));
+  }
+}, { rootMargin: '-40% 0px -55% 0px' });
+secs.forEach(s => io.observe(s));
+
+/* worked examples, one step at a time */
+for (const w of $$('.work')) {
+  const steps = $$('ol li', w); let n = 0;
+  steps.forEach(li => li.hidden = true);
+  const sb = $('[data-step]', w), ab = $('[data-all]', w);
+  const show = k => { n = k; steps.forEach((li, i) => li.hidden = i >= n); w.classList.toggle('done', n >= steps.length); sb.textContent = n >= steps.length ? 'Hide steps' : n ? 'Next step' : 'Show first step'; ab.hidden = n >= steps.length; };
+  sb.addEventListener('click', () => { show(n >= steps.length ? 0 : n + 1); if (n) steps[n - 1].setAttribute('tabindex', '-1'), steps[n - 1].focus({ preventScroll: true }); });
+  ab.addEventListener('click', () => show(steps.length));
+  show(0);
+}
+
+/* search */
+const idx = [];
+let k = 0;
+for (const s of secs) {
+  const h = $('h2', s); if (!h) continue;
+  const tag = TOPICS[s.dataset.t] ? `Topic ${s.dataset.t}` : 'Study hall';
+  idx.push({ t: h.textContent, s: tag, id: s.id, b: s.textContent });
+  for (const el of $$('.bite, .work, .trap, .tip, .fix, tbody tr', s)) {
+    const title = $('b, h4, th', el); if (!title) continue;
+    if (!el.id) el.id = 'x' + (++k);
+    idx.push({ t: title.textContent.replace(/^Worked/, '').trim(), s: `${tag} · ${h.textContent}`, id: el.id, b: el.textContent });
+  }
+}
+const qi = $('#q'), res = $('#results');
+qi.addEventListener('input', () => {
+  const q = qi.value.trim().toLowerCase();
+  if (q.length < 2) { res.innerHTML = ''; return; }
+  const hits = idx.map(x => ({ x, s: x.t.toLowerCase().includes(q) ? 2 : x.b.toLowerCase().includes(q) ? 1 : 0 })).filter(o => o.s).sort((a, b) => b.s - a.s).slice(0, 8);
+  res.innerHTML = hits.length ? hits.map(({ x }) => `<li><a href="#${x.id}" data-j="${x.id}">${esc(x.t)}<small>${esc(x.s)}</small></a></li>`).join('') : `<li class="none">Nothing found for "${esc(qi.value.trim())}".</li>`;
+});
+res.addEventListener('click', e => { const a = e.target.closest('[data-j]'); if (!a) return; const t = document.getElementById(a.dataset.j); if (t) setTimeout(() => { t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); }, 350); });
+
+/* question rendering shared by quick checks and the test */
+const isNR = q => !Array.isArray(q[2]);
+function qHTML(q, i) {
+  if (isNR(q)) return `<div class="q" data-i="${i}"><p class="qq" id="qq${i}-${uid}">${esc(q[1])}</p><form class="nr" data-nr><label class="sr" for="nr${i}-${uid}">Your answer</label><input id="nr${i}-${uid}" inputmode="decimal" autocomplete="off" placeholder="e.g. 4.32 or 4.32e3"><span class="u">${esc(q[2].u)}</span><button class="btn sm" type="submit">Check</button></form></div>`;
+  return `<div class="q" data-i="${i}"><p class="qq" id="qq${i}-${uid}">${esc(q[1])}</p><div class="opts" role="group" aria-labelledby="qq${i}-${uid}">${shuffle([0, 1, 2, 3]).map((o, n) => `<button class="opt" type="button" data-o="${o}"><span class="k">${'ABCD'[n]}</span><span>${esc(q[2][o])}</span><span class="mk"></span></button>`).join('')}</div></div>`;
+}
+let uid = 0;
+const parseNum = s => { s = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/[×x*]10\^?/i, 'e').replace(/−/g, '-'); return s === '' ? NaN : Number(s); };
+/* significant digits the student typed: 13 -> 2, 0.0114 -> 3, 1.1e-2 -> 2 */
+const sigFigs = s => { const m = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/−/g, '-').split(/[eE]|[×x*]10/)[0].replace(/^[-+]/, ''); const d = m.replace('.', '').replace(/^0+/, ''); return m.includes('.') ? d.length : d.replace(/0+$/, '').length || 1; };
+/* "to the nearest tenth" and similar: how many decimal places the question asks for, or null */
+const places = q => { const m = /nearest (whole|tenth|hundredth|thousandth)/i.exec(q[1]); return m ? { whole: 0, tenth: 1, hundredth: 2, thousandth: 3 }[m[1].toLowerCase()] : null; };
+const roundTo = (x, d) => Math.round(x * 10 ** d + (x >= 0 ? 1e-9 : -1e-9)) / 10 ** d;
+const ansText = q => { const d = places(q); return (d == null ? fmt(q[2].n, 3) : roundTo(q[2].n, d).toFixed(d).replace('-', '−')) + (q[2].u ? ' ' + q[2].u : ''); };
+function grade(box, q, ans) {
+  let ok;
+  if (isNR(q)) {
+    const x = parseNum(ans), sf = sigFigs(ans), n = q[2].n, d = places(q);
+    ok = isFinite(x) && (d != null
+      ? Math.abs(roundTo(x, d) - roundTo(n, d)) < 10 ** -d / 2
+      : Math.abs(x - n) <= Math.max(Math.abs(n) * 0.01, 1e-9) || (sf >= 2 && Math.abs(Number(n.toPrecision(sf)) - x) <= Math.abs(x) * 1e-9));
+    const f = $('form', box); f.classList.add(ok ? 'ok' : 'no'); $$('input,button', f).forEach(el => el.disabled = true);
+    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : `Not quite. The answer is ${esc(ansText(q))}.`}</b> ${esc(q[3])}</p>`);
+  } else {
+    ok = ans === 0;
+    $$('.opt', box).forEach(b => { b.disabled = true; const o = +b.dataset.o; if (o === 0) { b.classList.add('ok'); $('.mk', b).innerHTML = icon('check'); } else if (o === ans) { b.classList.add('no'); $('.mk', b).innerHTML = icon('x'); } else b.classList.add('dim'); });
+    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(q[3])}</p>`);
+  }
+  return ok;
+}
+function answerFrom(e, box) {
+  const b = e.target.closest('.opt'); if (b && !b.disabled) return +b.dataset.o;
+  return null;
+}
+
+/* quick checks */
+for (const host of $$('.qc')) {
+  const t = host.dataset.t, pool = Q.filter(q => q[0] === t);
+  const draw = () => {
+    uid++;
+    const mc = shuffle(pool.filter(q => !isNR(q))).slice(0, 3), nr = shuffle(pool.filter(isNR)).slice(0, 1);
+    const set = shuffle(mc.concat(nr)); let n = 0, right = 0;
+    host.innerHTML = `<div class="qbox"><div class="qhead"><h3>Quick check</h3><span>${set.length} questions from a pool of ${pool.length}</span></div>${set.map(qHTML).join('')}<div class="qfoot" aria-live="polite">Answer all ${set.length} to see your score.</div></div>`;
+    const done = () => {
+      if (++n < set.length) return;
+      const prev = S.qc[t]; if (!prev || right / set.length >= prev[0] / prev[1]) S.qc[t] = [right, set.length]; save(); paint();
+      $('.qfoot', host).innerHTML = `<span>You got ${right} of ${set.length}.</span><span>${right === set.length ? 'All right. On to the next topic.' : 'Reread the cards above with Recall mode on, then try a new set.'}</span><button class="btn sm" type="button" data-again>Try a new set</button>`;
+    };
+    host.onclick = e => {
+      if (e.target.closest('[data-again]')) { draw(); $('.opt, input', host).focus(); return; }
+      const o = answerFrom(e); if (o == null) return;
+      const box = e.target.closest('.q'); if (grade(box, set[+box.dataset.i], o)) right++; done();
+    };
+    host.onsubmit = e => { e.preventDefault(); const box = e.target.closest('.q'); const inp = $('input', box); if (inp.disabled || !inp.value.trim()) return; if (grade(box, set[+box.dataset.i], inp.value)) right++; done(); };
+  };
+  draw();
+}
+
+/* practice test */
+{
+  const setup = $('#testSetup'), run = $('#testRun'); let len = 20, T = null;
+  $('#bankn').textContent = Q.length;
+  setup.addEventListener('click', e => { const c = e.target.closest('[data-len]'); if (c) { len = +c.dataset.len; $$('[data-len]', setup).forEach(x => x.setAttribute('aria-pressed', x === c)); } });
+  const start = (list, full) => { T = { list, i: 0, ans: [], full }; run.hidden = false; show(); run.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  $('#testGo').addEventListener('click', () => {
+    const nr = shuffle(Q.filter(isNR)), mc = shuffle(Q.filter(q => !isNR(q)));
+    /* about 28% numerical response, but never fewer questions than chosen when a bank has few NR items */
+    const nNR = Math.min(nr.length, Math.round(len * 0.28)), list = nr.slice(0, nNR).concat(mc.slice(0, len - nNR));
+    start(shuffle(list), true);
+  });
+  function show() {
+    uid++;
+    const q = T.list[T.i];
+    run.innerHTML = `<div class="ebar"><span>Question ${T.i + 1} of ${T.list.length}</span><span>Topic ${q[0]} · ${TNAME[q[0]]}</span><span class="sp"></span><span>${isNR(q) ? 'Numerical response' : 'Multiple choice'}</span></div><div class="prog"><span style="width:${T.i / T.list.length * 100}%"></span></div>${qHTML(q, 0).replace('class="q"', 'class="q tq"')}<div class="qfoot" id="tnav"></div>`;
+    const f = $('.opt, input', run); if (f) f.focus({ preventScroll: true });
+  }
+  const after = ok => {
+    T.ans[T.i] = ok;
+    $('#tnav', run).innerHTML = `<button class="btn pri" type="button" data-next>${T.i === T.list.length - 1 ? 'See my results' : 'Next question'} ${icon('arrow')}</button>`;
+    $('[data-next]', run).focus({ preventScroll: true });
+  };
+  run.addEventListener('click', e => {
+    if (e.target.closest('[data-next]')) { if (++T.i < T.list.length) show(); else results(); return; }
+    if (e.target.closest('[data-retry]')) return start(shuffle(T.missed), false);
+    if (e.target.closest('[data-new]')) return $('#testGo').click();
+    const o = answerFrom(e); if (o == null || T.ans[T.i] != null) return;
+    T.pick = o; after(grade($('.q', run), T.list[T.i], o));
+  });
+  run.addEventListener('submit', e => { e.preventDefault(); const inp = $('input', run); if (inp.disabled || !inp.value.trim()) return; T.pick = inp.value; after(grade($('.q', run), T.list[T.i], inp.value)); });
+  function results() {
+    const n = T.list.length, r = T.ans.filter(Boolean).length, pct = Math.round(r / n * 100);
+    if (T.full) S.test = Math.max(S.test || 0, pct); S.tools.test = 1; save(); paint();
+    const by = {}; T.list.forEach((q, i) => { by[q[0]] = by[q[0]] || [0, 0]; by[q[0]][1]++; if (T.ans[i]) by[q[0]][0]++; });
+    const miss = T.list.filter((q, i) => !T.ans[i]); T.missed = miss;
+    run.innerHTML = `<div class="big">${r}<small> / ${n}</small></div><p style="font-weight:700;margin:10px 0 4px">${T.full ? '' : 'Retry of missed questions (doesn\'t change your best score). '}${pct}%. ${pct >= 80 ? 'Strong. Review any misses and you are ready.' : pct >= 60 ? 'Getting there. Revisit the weakest topic below, then retry your misses.' : 'Go back to the topics with the shortest bars, use Recall mode, then try again.'}</p>
+      <div class="bars">${Object.keys(by).sort().map(t => `<div><span>${t} · ${TNAME[t]}</span><span class="tr"><span style="width:${by[t][0] / by[t][1] * 100}%"></span></span><b>${by[t][0]}/${by[t][1]}</b></div>`).join('')}</div>
+      <div class="btns">${miss.length ? '<button class="btn pri" type="button" data-retry>Retry the ones I missed</button>' : ''}<button class="btn" type="button" data-new>New test</button></div>
+      ${miss.length ? `<h3 style="margin:22px 0 10px;font-size:19px">Review (${miss.length})</h3><ol class="miss">${miss.map(q => `<li><p class="mq">${esc(q[1])}</p><p class="rt">${icon('check')} ${isNR(q) ? esc(ansText(q)) : esc(q[2][0])}</p><p>${esc(q[3])}</p></li>`).join('')}</ol>` : ''}`;
+    run.scrollIntoView({ block: 'start' });
+  }
+}
+
+/* flashcards */
+{
+  const host = $('#fc'); let q = shuffle(FC), got = 0, flip = false;
+  function draw() {
+    if (!q.length) { S.tools.cards = 1; save(); paint(); host.innerHTML = `<div class="tip" style="max-width:760px"><b>Deck finished</b>Every card sorted into "Got it".<div class="btns" style="margin-top:10px"><button class="btn pri" type="button" data-re>Shuffle and go again</button></div></div>`; return; }
+    const c = q[0];
+    host.innerHTML = `<div class="card-wrap"><button class="card${flip ? ' flip' : ''}" type="button" aria-label="${flip ? 'Answer: ' + esc(c[1]) : 'Term: ' + esc(c[0]) + '. Press to flip.'}"><span class="face front"><span class="fg"><span>${esc(DECK)}</span><span>${q.length} left</span></span><strong>${esc(c[0])}</strong><span class="hint">Click or press Space to flip</span></span><span class="face back"><span class="fg"><span>${esc(c[0])}</span><span>${q.length} left</span></span><p>${esc(c[1])}</p></span></button></div>
+      <div class="fcbar"><button class="btn" type="button" data-ag>Again</button><button class="btn pri" type="button" data-got>Got it</button><span class="sp"></span><span class="note" style="margin:0">${got} got it · ${q.length} to go</span></div>`;
+  }
+  host.addEventListener('click', e => {
+    if (e.target.closest('[data-re]')) { q = shuffle(FC); got = 0; flip = false; draw(); return; }
+    if (e.target.closest('.card')) { flip = !flip; const c = $('.card', host); c.classList.toggle('flip', flip); c.setAttribute('aria-label', flip ? 'Answer: ' + q[0][1] : 'Term: ' + q[0][0] + '. Press to flip.'); return; }
+    if (e.target.closest('[data-got]')) { q.shift(); got++; flip = false; draw(); const c = $('.card', host); if (c) c.focus(); return; }
+    if (e.target.closest('[data-ag]')) { q.push(q.shift()); flip = false; draw(); $('.card', host).focus(); }
+  });
+  draw();
+}
+
+/* step sorter */
+if (typeof STEPS !== 'undefined' && document.getElementById('ord')) {
+  const host = $('#ord'); let order;
+  const fresh = () => { do order = shuffle(STEPS.map((_, i) => i)); while (order.every((v, i) => v === i)); draw(); };
+  const okAt = (i) => { const v = order[i]; if (v === i) return true; return SWAPS.some(([a, b]) => (i === a && v === b && order[b] === a) || (i === b && v === a && order[a] === b)); };
+  function draw(msg = '', marks = false) {
+    host.innerHTML = `<p class="msg" aria-live="polite">${msg}</p><ol class="olist">${order.map((v, i) => `<li class="orow${marks ? okAt(i) ? ' ok' : ' no' : ''}"><span class="pos">${i + 1}</span><span>${esc(STEPS[v])}</span><span class="mv"><button class="ib" type="button" data-up aria-label="Move earlier: ${esc(STEPS[v])}" ${i ? '' : 'disabled'}>${icon('up')}</button><button class="ib" type="button" data-dn aria-label="Move later: ${esc(STEPS[v])}" ${i < order.length - 1 ? '' : 'disabled'}>${icon('down')}</button></span></li>`).join('')}</ol>
+      <div class="btns"><button class="btn pri" type="button" data-chk>Check my order</button><button class="btn" type="button" data-sol>Show a correct order</button><button class="btn" type="button" data-new>Shuffle</button></div>`;
+  }
+  host.addEventListener('click', e => {
+    const row = e.target.closest('.orow'), i = row ? $$('.orow', host).indexOf(row) : -1;
+    if (e.target.closest('[data-up]') && i > 0) { [order[i - 1], order[i]] = [order[i], order[i - 1]]; draw(); $$('.orow', host)[i - 1].querySelector(i - 1 ? '[data-up]' : '[data-dn]').focus(); return; }
+    if (e.target.closest('[data-dn]') && i < order.length - 1) { [order[i + 1], order[i]] = [order[i], order[i + 1]]; draw(); $$('.orow', host)[i + 1].querySelector(i + 1 < order.length - 1 ? '[data-dn]' : '[data-up]').focus(); return; }
+    if (e.target.closest('[data-chk]')) { const n = order.filter((_, i) => okAt(i)).length; S.tools.order = 1; save(); paint(); draw(n === order.length ? 'That order works.' : `${n} of ${order.length} steps are in a working position. Red ones need to move.`, true); return; }
+    if (e.target.closest('[data-sol]')) { order = STEPS.map((_, i) => i); draw(typeof STEPS_NOTE !== 'undefined' ? STEPS_NOTE : 'One correct order.', true); return; }
+    if (e.target.closest('[data-new]')) fresh();
+  });
+  fresh();
+}
+
+window.IP = { $, $$, esc, icon, shuffle, save, paint, get S() { return S; } };
+paint();
+}
+
+</script>
+<script>
+/* Study hall: the sprint drill */
+{
+const { $, $$, esc, icon, shuffle, save, paint } = IP; const S = IP.S;
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const neg = x => String(x).replace(/-/g, '−');
+const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
+const fr = (n, d) => { const k = gcd(n, d) || 1, s = n * d < 0 ? '−' : ''; n = Math.abs(n / k); d = Math.abs(d / k); return s + n + (d === 1 ? '' : '/' + d); };
+/* k·t with signs: term(3,'x') → 3x, term(−1,'x') → −x; tail(−2,'x') → " − 2x" */
+const term = (k, t = '') => k === 0 ? '0' : t && Math.abs(k) === 1 ? (k < 0 ? '−' : '') + t : neg(k) + t;
+const tail = (k, t = '') => k === 0 ? '' : ` ${k < 0 ? '−' : '+'} ${t && Math.abs(k) === 1 ? '' : Math.abs(k)}${t}`;
+function drill(make) {
+  const sp = $('#spBox'); if (!sp) return;
+  let cur, n = 0, right = 0, streak = 0, best = 0;
+  const next = () => {
+    let c; do c = pick(make)(); while (cur && c.q === cur.q); cur = c;
+    const opts = new Set([c.a]); for (const w of shuffle(c.w)) if (opts.size < 4) opts.add(w);
+    sp.innerHTML = `<p class="qq" style="font-size:21px">${esc(c.q)}</p><div class="opts">${shuffle([...opts]).map((o, i) => `<button class="opt" type="button" data-k="${esc(o)}"><span class="k">${i + 1}</span><span class="m" style="white-space:normal">${esc(o)}</span><span class="mk"></span></button>`).join('')}</div><div class="sp-out"></div>`;
+  };
+  sp.addEventListener('click', e => {
+    if (e.target.closest('[data-more]')) { next(); $('.opt', sp).focus(); return; }
+    const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+    const ok = b.dataset.k === cur.a; n++; if (ok) { right++; streak++; best = Math.max(best, streak); } else streak = 0;
+    $$('.opt', sp).forEach(x => { x.disabled = true; if (x.dataset.k === cur.a) { x.classList.add('ok'); $('.mk', x).innerHTML = icon('check'); } else if (x === b) { x.classList.add('no'); $('.mk', x).innerHTML = icon('x'); } else x.classList.add('dim'); });
+    $('.sp-out', sp).innerHTML = `<p class="why" role="status"><b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(cur.why)}</p><div class="qfoot"><span>${right} of ${n} · streak ${streak} · best ${best}</span><button class="btn pri sm" type="button" data-more>Next</button></div>`;
+    if (n >= 10) { S.tools.sprint = 1; save(); paint(); }
+    $('[data-more]', sp).focus({ preventScroll: true });
+  });
+  next();
+}
+
+/* each maker returns { q: question, a: answer, w: tempting wrong answers, why } */
+drill([
+() => { const m = pick([-4, -3, -2, 2, 3, 4, 5]), b = ri(-9, 9), x = ri(-5, 6), v = m * x + b; return { q: `f(x) = ${m < 0 ? '−' + -m : m}x${tail(b)}. What is f(${neg(x)})?`, a: neg(v), w: [neg(-m * x + b + (x ? 0 : 1)), neg(v + m), neg(m + x + b), neg(v - 2), neg(v + 1), neg(v - 5)], why: `${neg(m)}(${neg(x)})${tail(b)} = ${neg(v)}.` }; },
+  () => { const m = pick([-4, -3, -2, 2, 3, 4, 5]), b = ri(-9, 9), x = ri(-5, 8), k = m * x + b; return { q: `f(x) = ${neg(m)}x${tail(b)}. If f(x) = ${neg(k)}, what is x?`, a: neg(x), w: [neg(m * k + b), neg(-x || 3), neg(x + 1), neg(x - 1), neg(x + 2)], why: `${neg(k)} = ${neg(m)}x${tail(b)}, so ${neg(k - b)} = ${neg(m)}x.` }; },
+  () => { const a = ri(-4, 0), b = ri(1, 5), y = () => ri(-6, 6), t = pick([0, 1]), p = t ? [[a, y()], [b, y()], [b + 2, y()]] : (() => { const u = y(); return shuffle([[a, u], [a, u + ri(1, 4)], [b, y()]]); })(); return { q: `Is {${p.map(z => `(${neg(z[0])}, ${neg(z[1])})`).join(', ')}} a function?`, a: t ? 'Yes, each input has one output' : 'No, an input repeats', w: [t ? 'No, an input repeats' : 'Yes, each input has one output', 'Only if the outputs are all different', 'There is not enough information'], why: t ? 'No x-value is used twice.' : `The input ${neg(a)} has two different outputs.` }; },
+  () => { const a = ri(-6, 0), b = ri(1, 9), l = pick([0, 1]), r = pick([0, 1]), f = (l, r) => (l ? '[' : '(') + neg(a) + ', ' + b + (r ? ']' : ')'); return { q: `Write ${neg(a)} ${l ? '≤' : '<'} x ${r ? '≤' : '<'} ${b} in interval notation.`, a: f(l, r), w: [f(!l, r), f(l, !r), f(!l, !r)], why: 'Square brackets include the end, and round brackets leave it out.' }; },
+  () => { const x = ri(-6, 6), y = ri(-6, 6) || 7; const X = neg(x), Y = neg(y === x ? y + 1 : y); return { q: `f(${X}) = ${Y}. Which point is on the graph?`, a: `(${X}, ${Y})`, w: [`(${Y}, ${X})`, `(${X}, 0)`, `(0, ${Y})`, `(${neg(-x || 9)}, ${Y})`].filter(z => z !== `(${X}, ${Y})`), why: 'Input first, output second.' }; }
+]);
+}
+
+/* Superscripts and subscripts. The shared quiz engine escapes question text, so exponents and bases
+   are written ^{…} and _{…} in the question bank and turned into <sup> and <sub> here, after rendering. */
+{
+  const MARK = /([\^_])\{((?:[^{}]|_\{[^{}]*\})*)\}/;
+  const spoken = s => { while (MARK.test(s)) s = s.replace(MARK, (_, k, t) => k === '^' ? ` to the power ${t}` : ` base ${t}`); return s; };
+  function typeset(node) {
+    const w = document.createTreeWalker(node, NodeFilter.SHOW_TEXT), list = [];
+    while (w.nextNode()) if (MARK.test(w.currentNode.data)) list.push(w.currentNode);
+    for (let t of list) for (let m; (m = MARK.exec(t.data));) {
+      const rest = t.splitText(m.index), after = rest.splitText(m[0].length), el = document.createElement(m[1] === '^' ? 'sup' : 'sub');
+      el.textContent = m[2]; rest.replaceWith(el); if (MARK.test(m[2])) typeset(el); t = after;
+    }
+    for (const el of node.querySelectorAll('[aria-label*="{"]')) el.setAttribute('aria-label', spoken(el.getAttribute('aria-label')));
+  }
+  const hosts = [...document.querySelectorAll('.qc, #testRun, #spBox, #fc')];
+  const mo = new MutationObserver(() => hosts.forEach(typeset));
+  hosts.forEach(h => { typeset(h); mo.observe(h, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-label'] }); });
+}
+</script>
+</body>
+</html>
