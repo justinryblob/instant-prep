@@ -207,6 +207,12 @@ section{padding:clamp(52px,7vw,96px) 0}
 .stove{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .stove li{border:1.5px solid #46423e;border-radius:12px;padding:16px 18px;font-size:15.5px;line-height:1.45;color:#d6d3ce}
 .stove li b{display:block;color:var(--tan);margin-bottom:4px;font-size:16.5px}
+.stove li small{display:block;margin-top:8px;font-size:14px;color:#b5b0aa}
+.stove li.open{padding:0;border-color:var(--tan)}
+.stove li.open a{display:block;height:100%;padding:16px 18px;border-radius:10.5px;text-decoration:none}
+.stove li.open a:hover{background:#2f2822}
+.stove .go{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:750;color:#f2f1ee}
+.stove .go svg{width:18px;height:18px}
 
 /* about */
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:30px}
@@ -344,15 +350,15 @@ footer p{margin:8px 0 0;max-width:62ch}
 <section id="essay" class="lab-band">
   <div class="wrap lab">
     <div>
-      <span class="chip">Coming soon</span>
+      <span class="chip">First tool ready</span>
       <h2 class="sec-h">Essay Lab</h2>
-      <p class="sec-p">Humanities courses are where a lot of students get stuck, and it's usually the writing, not the facts. The Essay Lab will break a written response into steps you can practise one at a time.</p>
+      <p class="sec-p">Humanities courses are where a lot of students get stuck, and it's usually the writing, not the facts. The Essay Lab breaks a written response into steps you can practise one at a time. Start with your thesis.</p>
     </div>
-    <ul class="stove" aria-label="Planned for the Essay Lab">
-      <li><b>Thesis builder</b>Turn a prompt like "To what extent…" into a clear position you can defend.</li>
-      <li><b>Evidence sorter</b>Match examples to the argument they actually support.</li>
-      <li><b>Paragraph workout</b>Claim, evidence, explanation, link: practise each piece on its own.</li>
-      <li><b>Model answers, taken apart</b>See why a strong response scores well, line by line.</li>
+    <ul class="stove" aria-label="Essay Lab tools">
+      <li class="open"><a href="essay-lab/thesis-builder/"><b>Thesis builder</b>Turn a prompt like "To what extent…" into a clear position you can defend.<span class="go">Build a thesis <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+      <li><b>Evidence sorter</b>Match examples to the argument they actually support.<small>Coming soon</small></li>
+      <li><b>Paragraph workout</b>Claim, evidence, explanation, link: practise each piece on its own.<small>Coming soon</small></li>
+      <li><b>Model answers, taken apart</b>See why a strong response scores well, line by line.<small>Coming soon</small></li>
     </ul>
   </div>
 </section>
@@ -438,6 +444,7 @@ $('#readyList').innerHTML = M.flatMap(s => s.c.flatMap(c => c.u.filter(Array.isA
 /* ---------- search ---------- */
 const idx = [];
 M.forEach((s, si) => s.c.forEach(c => c.u.forEach(u => idx.push({ t: Array.isArray(u) ? u[0] : u, sub: `${c.n} · ${Array.isArray(u) ? 'Ready' : 'Coming soon'}`, si, href: Array.isArray(u) ? u[1] : null }))));
+idx.push({ t: 'Thesis builder', sub: 'Essay Lab · Ready', si: 0, href: 'essay-lab/thesis-builder/' });
 const q = $('#q'), hits = $('#hits');
 const close = () => hits.classList.remove('on');
 q.addEventListener('input', () => {

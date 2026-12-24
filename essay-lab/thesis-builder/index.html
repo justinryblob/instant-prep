@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thesis Builder · Essay Lab · Instant Prep</title>
+<meta name="description" content="Turn a &quot;To what extent&quot; prompt into a clear thesis you can defend, one step at a time. Free, no sign-up, built for Alberta Social Studies.">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Instant Prep">
+<meta property="og:title" content="Thesis Builder · Instant Prep Essay Lab">
+<meta property="og:description" content="Turn a &quot;To what extent&quot; prompt into a clear thesis you can defend, one step at a time. Free, no sign-up.">
+<meta property="og:url" content="https://justinryblob.github.io/instant-prep/essay-lab/thesis-builder/">
+<meta property="og:image" content="https://justinryblob.github.io/instant-prep/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..600&display=swap">
+<style>
+/* Cup & Ink, the same roles as the homepage. In the thesis itself, gold marks the position,
+   green marks the reasons and grey marks the other side, in every place the thesis appears. */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#161514);
+  --bg2:light-dark(#f4f4f2,#201f1d);
+  --panel:light-dark(#ffffff,#2a2826);
+  --ink:light-dark(#1d1712,#f2f1ee);
+  --ink2:light-dark(#5f5b57,#a9a59f);
+  --rule:light-dark(#e4e2de,#3a3835);
+  --rule2:light-dark(#d3d0cb,#4a4743);
+  --edge:light-dark(#8a8580,#8a8580);
+  --tan:#f4b266; --red:#de5246; --broth:#ce7249;
+  --action:light-dark(#b23a26,#c2452f);
+  --shadow:light-dark(#1d1712,#000000);
+  --ok:light-dark(#2f6b4a,#6fc293); --ok-bg:light-dark(#f1f7f2,#17291f); --ok-tint:light-dark(#e3efe6,#17291f);
+  --bad:light-dark(#b23a26,#f08a74); --bad-bg:light-dark(#fbf0ee,#2e1a17);
+  --gold-tint:light-dark(#fce7c8,#3a2c17); --gold-ink:light-dark(#7a4a10,#f4b266);
+  --loud:"Bungee","Arial Black",Impact,sans-serif;
+  --sans:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,"Segoe UI",Arial,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:86px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);overflow-x:clip}
+::selection{background:var(--tan);color:#1d1712}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--broth);outline-offset:2px}
+h1,h2,h3{margin:0;text-wrap:balance}
+h2:focus{outline:none}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,18px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--ink);color:var(--bg);padding:10px 14px}
+.skip:focus{top:12px}
+
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:6px solid var(--red);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.brand img{width:40px;height:auto}
+.brand span{font:20px/1 var(--loud)}
+.crumb{font-size:15px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb a{display:inline-block;padding:10px 0}
+.crumb b{color:var(--ink)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 20px;border:1.5px solid var(--ink);border-radius:8px;background:var(--panel);font-weight:750;font-size:16px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--bg2)}
+.btn.pri{background:var(--action);color:#fff;border-color:var(--shadow);box-shadow:3px 3px 0 var(--shadow);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+.btn.pri:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow)}
+.btn.pri:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.txt{min-height:44px;padding:8px 4px;border:0;background:none;font-weight:700;font-size:15.5px;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+
+.intro{padding-block:clamp(28px,4vw,48px) clamp(20px,2.4vw,28px)}
+.intro h1{font:clamp(32px,4.6vw,54px)/1.02 var(--loud)}
+.intro p{margin-top:12px;font-size:clamp(17px,1.5vw,19px);max-width:58ch}
+
+/* steps */
+.path{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.path button{display:flex;align-items:center;gap:9px;width:100%;min-height:48px;padding:6px 10px 6px 7px;border:1.5px solid var(--rule2);border-radius:8px;background:var(--panel);font-weight:700;font-size:15px;line-height:1.2;text-align:left;cursor:pointer}
+.path .n{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:7px;background:var(--bg2);font-weight:800;font-size:15px}
+.path .n svg{width:17px;height:17px}
+.path button:hover:not(:disabled){border-color:var(--ink)}
+.path button:disabled{color:var(--ink2);cursor:default}
+.path .done .n{background:var(--ok-tint);color:var(--ok)}
+.path [aria-current=step]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.path [aria-current=step] .n{background:var(--tan);color:#1d1712}
+
+.bench{padding-bottom:clamp(48px,6vw,80px)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(18px,2.4vw,32px);align-items:start}
+.cols.solo{grid-template-columns:minmax(0,800px)}
+.card{border:1.5px solid var(--rule2);border-radius:12px;background:var(--panel);padding:clamp(18px,2.4vw,30px)}
+.card h2{font-size:clamp(22px,2.2vw,27px);font-weight:800;line-height:1.2}
+.card .say{margin-top:8px;color:var(--ink2);max-width:62ch}
+.foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px}
+.err{display:flex;gap:8px;align-items:flex-start;margin-top:14px;color:var(--bad);font-weight:700;font-size:16px}
+.err svg{margin-top:3px}
+
+/* choices */
+fieldset{margin:18px 0 0;padding:0;border:0}
+legend{padding:0;margin-bottom:10px;font-weight:750}
+.picks{display:grid;gap:9px}
+.pick{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;min-height:50px;padding:12px 14px;border:1.5px solid var(--rule2);border-radius:10px;cursor:pointer;line-height:1.4}
+.pick:hover{border-color:var(--ink)}
+.pick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--action)}
+.pick:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--bg2)}
+.pick:has(input:focus-visible){outline:3px solid var(--broth);outline-offset:2px}
+.pick input:focus-visible{outline:none}
+.pick b{display:block}
+.pick small{display:block;margin-top:2px;font-size:15px;color:var(--ink2)}
+.pick.ok{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok);background:var(--ok-bg)}
+.pick.no{border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad);background:var(--bad-bg)}
+.why{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--bg2)}
+.quote{margin-top:16px;padding:14px 16px;border-radius:10px;background:var(--bg2);font-size:clamp(18px,1.7vw,20px);font-weight:700;line-height:1.4}
+.quote mark{background:var(--gold-tint);color:var(--gold-ink);border-radius:4px;padding:0 4px}
+
+/* writing */
+.fld{margin-top:18px}
+.fld label{display:block;font-weight:750}
+.fld .stem{display:block;margin-top:2px;color:var(--ink2);font-size:16px}
+.fld textarea{display:block;width:100%;margin-top:8px;padding:11px 13px;border:1.5px solid var(--edge);border-radius:8px;background:var(--panel);font-size:17px;line-height:1.5;resize:vertical;min-height:76px}
+.fld textarea::placeholder{color:var(--ink2);opacity:1}
+.fld textarea[aria-invalid=true]{border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}
+.ideas{margin-top:18px;border:1.5px solid var(--rule);border-radius:10px}
+.ideas summary{padding:12px 14px;font-weight:750;cursor:pointer}
+.ideas ul{list-style:none;margin:0;padding:0 14px 14px;display:grid;gap:12px}
+.ideas li{padding-top:12px;border-top:1px solid var(--rule);font-size:16px;line-height:1.45}
+.ideas li b,.ideas li span{display:block}
+.ideas li span{color:var(--ink2)}
+.ideas em{display:inline-block;margin-bottom:4px;padding:1px 7px;border-radius:5px;background:var(--bg2);font-style:normal;font-size:13.5px;font-weight:700}
+
+/* the thesis taking shape */
+.so-far{position:sticky;top:90px;border-radius:12px;background:var(--bg2);border:1.5px solid var(--rule);padding:clamp(18px,2vw,24px)}
+.so-far h2{font-size:18px;font-weight:800}
+.so-far .q{margin-top:6px;color:var(--ink2);font-size:15.5px;line-height:1.45}
+.line{margin-top:14px;font-size:18.5px;line-height:1.75;overflow-wrap:anywhere}
+.line span{padding:2px 5px;border-radius:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.p-pos{background:var(--gold-tint)}
+.p-why{background:var(--ok-tint)}
+.p-alt{background:light-dark(#e2e0dc,#3f3c39)}
+.line .gap{background:none;border:1.5px dashed var(--edge);color:var(--ink2);font-size:16px;padding:1px 7px}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;margin:16px 0 0;padding:0;list-style:none;font-size:14.5px;color:var(--ink2)}
+.key li{display:flex;align-items:center;gap:6px}
+.key i{width:16px;height:16px;border-radius:4px}
+
+/* finish */
+.order{display:flex;flex-wrap:wrap;gap:8px}
+.order .pick{flex:1 1 210px;align-items:center}
+.draft textarea{font-size:19px;line-height:1.6;min-height:190px;field-sizing:content}
+.count{margin-top:6px;color:var(--ink2);font-size:15px;font-variant-numeric:tabular-nums}
+.stale{margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--gold-tint)}
+.checks{margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.checks h3{font-size:17.5px;font-weight:800;margin-bottom:8px}
+.checks ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:16px;line-height:1.4}
+.auto li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:9px}
+.auto li svg{margin-top:1px}
+.auto .y svg{color:var(--ok)}
+.auto .x svg{color:var(--bad)}
+.self label{display:grid;grid-template-columns:20px minmax(0,1fr);gap:9px;cursor:pointer;padding:3px 0}
+.self input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--ok)}
+.next{margin-top:26px;padding-top:18px;border-top:1px solid var(--rule)}
+
+/* example */
+.eg{background:var(--bg2);border-top:1px solid var(--rule);padding:clamp(40px,5vw,68px) 0}
+.eg h2{font-size:clamp(24px,2.5vw,31px);font-weight:800;line-height:1.15}
+.eg .lead{margin-top:8px;color:var(--ink2);max-width:62ch}
+.eg ol{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--rule2)}
+.eg ol li{display:grid;grid-template-columns:120px minmax(0,1.3fr) minmax(0,1fr);gap:8px 28px;padding:18px 0;border-bottom:1px solid var(--rule2)}
+.eg ol b{font-size:18px}
+.eg ol .line{margin:0;font-size:18px}
+.eg ol p:last-child{color:var(--ink2);font-size:16px}
+
+footer{border-top:1px solid var(--rule);color:var(--ink2);padding:28px 0 40px;font-size:14.5px}
+footer p{max-width:76ch}
+footer p+p{margin-top:8px}
+
+@media (max-width:1040px){
+  .path button{padding:6px;flex-direction:column;gap:4px;font-size:13.5px;text-align:center;justify-content:center}
+}
+@media (max-width:860px){
+  .cols{grid-template-columns:minmax(0,1fr)}
+  .so-far{position:static}
+  .eg ol li{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .brand span{display:none}
+  .path{gap:5px;margin-bottom:16px}
+  .path button{min-height:46px;padding:5px 0}
+  .path .t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .checks{grid-template-columns:minmax(0,1fr)}
+  .foot .btn.pri{flex:1 1 auto;white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the builder</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5 2.8 19.5h18.4Z"/><path d="M12 10v4.2M12 17.2v.1"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Instant Prep home"><img src="../../assets/logo.webp" width="96" height="97" alt=""><span>Instant Prep</span></a>
+    <span class="crumb"><a href="../../#essay">Essay Lab</a> › <b>Thesis builder</b></span>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap intro">
+  <h1>Thesis builder</h1>
+  <p>Turn a "To what extent…" prompt into a clear position you can defend. You choose the side and write the reasons. The builder shows you where each piece goes.</p>
+</div>
+
+<div class="wrap bench" id="bench">
+  <noscript><p class="quote">The builder needs JavaScript turned on. The example below works without it.</p></noscript>
+  <nav aria-label="Steps"><ol class="path" id="path"></ol></nav>
+  <div class="cols" id="cols">
+    <form class="card" id="card" novalidate hidden></form>
+    <aside class="so-far" id="soFar" aria-labelledby="sfh" hidden>
+      <h2 id="sfh">Your thesis so far</h2>
+      <p class="q" id="sfq"></p>
+      <p class="line" id="sfl"></p>
+      <ul class="key" aria-label="Colours"><li><i class="p-pos"></i>Position</li><li><i class="p-why"></i>Reasons</li><li><i class="p-alt"></i>Other side</li></ul>
+    </aside>
+  </div>
+</div>
+
+<section class="eg" aria-labelledby="egh">
+  <div class="wrap">
+    <h2 id="egh">Watch one get stronger</h2>
+    <p class="lead">The same prompt three times: "To what extent should schools limit phones in class?"</p>
+    <ol>
+      <li><b>Weak</b><p class="line"><span class="p-pos">Phones in class have good and bad sides.</span></p><p>Nobody could disagree, so there is nothing to prove. It never says how far schools should go.</p></li>
+      <li><b>Better</b><p class="line"><span class="p-pos">Schools should limit phones in class to a great extent.</span></p><p>Now there's a position. A reader's next question is "why?", and the thesis doesn't say.</p></li>
+      <li><b>Strong</b><p class="line"><span class="p-alt">Although phones can be useful for research,</span> <span class="p-pos">schools should limit them in class to a great extent</span> <span class="p-why">because notifications break up attention and because the students nearby get distracted too.</span></p><p>It gives an extent, two reasons to prove, and a fair point from the other side. Each reason can become a body paragraph.</p></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Instant Prep</b> · Essay Lab. Practice prompts and history ideas come from the site's <a href="../../social-20-1/national-interest/">Social 20-1 national interest guide</a>, which lists its sources. Not affiliated with or endorsed by Alberta Education.</p>
+    <p>What you write is saved only in this browser. If your teacher teaches a different thesis format, use theirs.</p>
+  </div>
+</footer>
+
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const icon = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+
+/* ---------- prompts ----------
+   q: the prompt; key: words to highlight; ask: what it wants [right answer, trap, trap] and why
+   yes / mid / no: [label, claim]. The mid claim stops where the student draws the line; line is that question, eg a placeholder.
+   ideas: [side it supports, idea, example from the guide]. Ideas are for thinking with, so they are never pasted into the thesis. */
+const P = {
+  interest: {
+    q: 'To what extent should national interest be pursued?', key: 'To what extent',
+    ask: ['How far a country should go for its national interest, and where it should stop', 'What national interest is and which countries have one', 'Whether national interest is a good thing, yes or no'],
+    why: '"To what extent" asks how far. A definition helps you get started, but it isn\'t a position, and a plain yes or no skips the "how far" part.',
+    yes: ['To a great extent', 'national interest should be pursued to a great extent'],
+    mid: ['To a moderate extent', 'national interest should be pursued to a moderate extent, but only as long as'],
+    no: ['To a limited extent', 'national interest should be pursued to a limited extent'],
+    line: 'What has to stay true for it to be acceptable?', eg: 'it does not…',
+    ideas: [
+      ['yes', 'A government\'s first job is to protect its people.', 'Canada and its allies fought Nazi Germany from 1939.'],
+      ['yes', 'It can win a country control over its own decisions.', 'The Statute of Westminster (1931) gave Canada control of its foreign policy.'],
+      ['yes', 'It can be pursued peacefully.', 'The Nisga\'a gained self-government through a treaty, in effect in 2000.'],
+      ['no', '"Security" can be used to excuse harming innocent people.', 'Canada interned Japanese Canadians from 1942 and sold their property.'],
+      ['no', 'With no limits, it can grow into ultranationalism.', 'Nazi Germany\'s pursuit of Lebensraum, or "living space".'],
+      ['no', 'Self-interest can stop countries from acting together.', 'League of Nations members kept sanctions weak when Italy invaded Ethiopia in 1935.']]
+  },
+  versailles: {
+    q: 'Was the Treaty of Versailles a reasonable pursuit of the Allies\' national interest?', key: 'reasonable pursuit',
+    ask: ['Whether the treaty\'s terms made sense as a way to get what the Allies wanted', 'What the terms of the treaty were', 'Whether Germany was treated kindly'],
+    why: 'The word to judge is "reasonable", from the Allies\' side. Listing the terms is evidence, not a position, and kindness to Germany is a different question.',
+    yes: ['Mostly reasonable', 'the Treaty of Versailles was a mostly reasonable pursuit of the Allies\' national interest'],
+    mid: ['Reasonable only in part', 'the Treaty of Versailles was a reasonable pursuit of the Allies\' national interest only when it came to'],
+    no: ['Mostly unreasonable', 'the Treaty of Versailles was a mostly unreasonable pursuit of the Allies\' national interest'],
+    line: 'Which part of the treaty was reasonable?', eg: 'limiting…',
+    ideas: [
+      ['yes', 'The Allies had good reason to want security from Germany.', 'The treaty capped the German army at 100,000 men and demilitarized the Rhineland.'],
+      ['yes', 'Some thought it was not harsh enough.', 'France\'s Marshal Foch objected that Germany was left united and able to recover.'],
+      ['no', 'It created anger that came back to hurt the Allies.', 'Ultranationalists like Hitler exploited resentment over war guilt and reparations.'],
+      ['no', 'The Allies had no strong way to enforce the peace.', 'The League of Nations had no army, and the United States never joined.']]
+  },
+  rights: {
+    q: 'To what extent should a government limit its citizens\' rights in wartime?', key: 'To what extent',
+    ask: ['How far a government can go in limiting rights during a war, and what should stop it', 'Which rights Canadians lost during the world wars', 'Whether war is ever justified'],
+    why: 'You\'re judging how much limiting is acceptable. The rights people lost are your evidence, and whether the war itself was right is a separate debate.',
+    yes: ['To a great extent', 'a government should be able to limit its citizens\' rights in wartime to a great extent'],
+    mid: ['To a moderate extent', 'a government should limit its citizens\' rights in wartime to a moderate extent, but only when'],
+    no: ['To a limited extent', 'a government should limit its citizens\' rights in wartime only to a limited extent'],
+    line: 'When would a limit be fair?', eg: 'there is…',
+    ideas: [
+      ['yes', 'A country at war may need to act quickly.', 'The War Measures Act (1914) gave Ottawa sweeping powers.'],
+      ['yes', 'Everyone may have to share the burden.', 'By 1917 volunteers could not replace the dead and wounded, so Canada passed conscription.'],
+      ['no', 'Limits can target people for who they are.', 'Japanese Canadians were removed without charge or trial. The RCMP had found no evidence of sabotage.'],
+      ['no', 'Limits can split a country.', 'Four people were killed when soldiers fired on an anti-conscription crowd in Quebec City in 1918.'],
+      ['no', 'The harm can outlast the war.', 'Japanese Canadians could not return to the coast until 1949. The apology came in 1988.']]
+  },
+  r2p: {
+    q: 'To what extent should countries act on the Responsibility to Protect, even against another state\'s wishes?', key: 'To what extent',
+    ask: ['How far countries should go to stop atrocities when the state involved says no', 'What the Responsibility to Protect is and who created it', 'Whether genocide is wrong'],
+    why: 'The hard part is "against another state\'s wishes": protecting people against respecting sovereignty. Nearly everyone agrees genocide is wrong, so that can\'t be your argument.',
+    yes: ['To a great extent', 'countries should act on the Responsibility to Protect to a great extent, even against another state\'s wishes'],
+    mid: ['To a moderate extent', 'countries should act on the Responsibility to Protect to a moderate extent, but against another state\'s wishes only when'],
+    no: ['To a limited extent', 'countries should act on the Responsibility to Protect only to a limited extent when it goes against another state\'s wishes'],
+    line: 'When is it right to step in without permission?', eg: 'there is proof that…',
+    ideas: [
+      ['yes', 'Waiting can cost lives.', 'In Rwanda in 1994, an estimated 800,000 people were killed in about 100 days.'],
+      ['yes', 'Promises of protection mean little without action.', 'About 8,000 Bosniak men and boys were murdered at Srebrenica, a UN "safe area", in 1995.'],
+      ['no', 'Peoples fought hard for control over their own affairs.', 'In 1960 alone, 17 African countries became independent.'],
+      ['no', 'A country can claim to be helping while serving itself.', 'Imperial Japan said it was freeing Asia from Western empires while taking control of it.']]
+  },
+  appeasement: {
+    q: 'Was appeasement a rational pursuit of national interest in 1938?', key: 'rational pursuit',
+    ask: ['Whether giving in to Hitler made sense for Britain and France, given what they knew in 1938', 'What happened at the Munich Conference', 'Whether appeasement worked in the end'],
+    why: '"Rational" and "in 1938" matter. You\'re judging the choice with what leaders knew then. How it turned out is useful evidence, but it isn\'t the whole question.',
+    yes: ['Mostly rational', 'appeasement was a mostly rational pursuit of national interest in 1938'],
+    mid: ['Rational only in part', 'appeasement was a rational pursuit of national interest in 1938 only in the sense that'],
+    no: ['Mostly irrational', 'appeasement was a mostly irrational pursuit of national interest in 1938'],
+    line: 'In what way did it make sense?', eg: 'it gave…',
+    ideas: [
+      ['yes', 'Britain and France weren\'t ready to fight.', 'Supporters pointed to their unready armies.'],
+      ['yes', 'People remembered the last war.', 'The First World War had ended only 20 years earlier.'],
+      ['yes', 'Some of Germany\'s complaints seemed fair.', 'Many believed the Treaty of Versailles had been too harsh.'],
+      ['no', 'There were already warning signs.', 'Aggression in Manchuria (1931) and Ethiopia (1935) had not been stopped.'],
+      ['no', 'Giving in encouraged more demands.', 'In March 1939, Germany took the rest of Czechoslovakia.']]
+  },
+  independence: {
+    q: 'To what extent should peoples within a state be able to pursue independence?', key: 'To what extent',
+    ask: ['How far a people\'s right to seek its own state should go, and what limits it', 'Which peoples have tried to become independent', 'Whether one particular place should separate'],
+    why: 'It asks for a general rule about how far this right goes. Specific movements such as Quebec\'s are how you prove your rule, not the rule itself.',
+    yes: ['To a great extent', 'peoples within a state should be able to pursue independence to a great extent'],
+    mid: ['To a moderate extent', 'peoples within a state should be able to pursue independence to a moderate extent, but only when'],
+    no: ['To a limited extent', 'peoples within a state should be able to pursue independence only to a limited extent'],
+    line: 'What would make it fair?', eg: 'a clear majority…',
+    ideas: [
+      ['yes', 'People should have a say in who governs them.', 'After 1945, independence movements ended most European colonial rule.'],
+      ['yes', 'It can be done peacefully, by voting.', 'Quebec voted in 1980 and 1995, and Scotland voted in 2014.'],
+      ['no', 'Breaking up a state can bring violence.', 'The partition of India in 1947 displaced roughly 15 million people.'],
+      ['no', 'New borders can create new minorities.', 'New states after the First World War seldom matched where peoples actually lived.'],
+      ['no', 'A people can govern itself without leaving.', 'Nunavut (1999) and the Nisga\'a Final Agreement (2000).']]
+  },
+  canada: {
+    q: 'Should Canada have stayed out of Europe\'s affairs between the wars?', key: 'Should',
+    ask: ['Whether staying out was the right choice for Canada, and how far', 'What Canada did between 1919 and 1939', 'Whether Canada should have fought in the Second World War'],
+    why: 'It looks like yes or no, but the best answers still say how far. A list of events is evidence, and the decision to fight in 1939 came after the period you\'re judging.',
+    yes: ['Mostly yes', 'for the most part, Canada should have stayed out of Europe\'s affairs between the wars'],
+    mid: ['Only in part', 'Canada should have stayed out of Europe\'s affairs between the wars only when it came to'],
+    no: ['Mostly no', 'for the most part, Canada should not have stayed out of Europe\'s affairs between the wars'],
+    line: 'Which affairs was it right to avoid?', eg: 'disputes over…',
+    ideas: [
+      ['yes', 'The last European war had divided the country.', 'The Conscription Crisis of 1917 set many English and French Canadians against each other.'],
+      ['yes', 'Europe\'s quarrels seemed far away.', 'In 1924 Senator Raoul Dandurand said Canada lived in "a fire-proof house".'],
+      ['no', 'Aggression grew when countries didn\'t act.', 'In 1935 Ottawa backed away from Walter Riddell\'s call for oil sanctions against Italy.'],
+      ['no', 'Staying out cost lives.', 'Canada refused the MS St. Louis in 1939. Later, 254 of its passengers died in the Holocaust.'],
+      ['no', 'Canada had just earned a voice in the world.', 'It signed the Treaty of Versailles itself and was a founding member of the League.']]
+  }
+};
+const STEPS = ['Prompt', 'Unpack', 'Position', 'Reasons', 'Other side', 'Finish'];
+
+/* ---------- saved work: one set of answers per prompt, so switching prompts never loses anything ---------- */
+const KEY = 'instantprep-essay-thesis-v1';
+const BLANK = { ask: '', stance: '', line: '', claim: '', r1: '', r2: '', alt: '', order: 'alt', draft: '', built: '', self: null, max: 1 };
+let S = { step: 0, id: '', own: '', w: {} };
+try {
+  const r = JSON.parse(localStorage.getItem(KEY));
+  if (r && typeof r === 'object') S = { step: +r.step || 0, id: String(r.id || ''), own: String(r.own || ''), w: r.w && typeof r.w === 'object' ? r.w : {} };
+} catch (e) {}
+if (S.id !== 'own' && !Object.hasOwn(P, S.id)) { S.id = ''; S.step = 0; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+/* Always hands back the same object for a prompt, so a change made through one reference is seen by all of them. */
+const W = () => {
+  let w = S.w[S.id];
+  if (!w || typeof w !== 'object') w = S.w[S.id] = {};
+  for (const k in BLANK) if (typeof w[k] !== typeof BLANK[k]) w[k] = BLANK[k];
+  if (!Array.isArray(w.self)) w.self = [];
+  return w;
+};
+const own = () => S.id === 'own';
+const prompt = () => own() ? S.own.trim() : P[S.id].q;
+
+/* ---------- turning the pieces into a sentence ---------- */
+/* Lower-case a first word only when it is an everyday word, so names like Canada keep their capital. */
+const PLAIN = /^(A|An|The|It|Its|They|Their|This|That|These|Those|He|She|We|Our|You|Your|There|Some|Many|Most|All|No|Not|When|If|In|On|At|By|For|As|People|Countries|Governments?|Citizens|Nations?|States?|Leaders|Wars?|National|Every|Each|Both|One|Without|After|Before|During|Even|Limiting|Protecting|Having|Being|Security|Safety|Peace|Trade|Power|Money|Human|Innocent|Other|Others|Rights|Limits|Sometimes|Everyone|Nobody|Self-interest|Nationalism|Ultranationalism|Sovereignty|Independence)\b(?!\s+[A-Z])/;
+const tidy = (s, lead) => {
+  s = s.replace(/\s+/g, ' ').trim().replace(/[\s.,;:!…]+$/, '');
+  if (lead) s = s.replace(lead, '');
+  return s.replace(PLAIN, m => m.toLowerCase());
+};
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const BECAUSE = /^(and\s+)?because\s+(?!of\b)/i, ALTHOUGH = /^(although|even though|though|while|some (people )?(would )?(argue|say|believe)( that)?)\s+/i;
+function parts() {
+  const w = W();
+  let claim, need = '';
+  if (own()) claim = tidy(w.claim);
+  else {
+    claim = w.stance ? P[S.id][w.stance][1] : '';
+    if (w.stance === 'mid') { const l = tidy(w.line, /^(but\s+)?(only\s+)?(as long as|when)\s+/i); if (l) claim += ' ' + l; else need = 'where you draw the line'; }
+  }
+  return { claim, need, r1: tidy(w.r1, BECAUSE), r2: tidy(w.r2, BECAUSE), alt: tidy(w.alt, ALTHOUGH), altFirst: w.order !== 'pos' };
+}
+/* [text, class] pieces in reading order; class "gap" marks something not written yet */
+function pieces(x) {
+  const out = [], comma = !own() && (W().stance === 'mid' || / even against /.test(x.claim)) ? ',' : '';
+  const first = x.alt && x.altFirst;
+  if (first) out.push([`Although ${x.alt},`, 'p-alt']);
+  if (x.claim) out.push([(first ? x.claim : cap(x.claim)) + (x.need ? '' : comma), 'p-pos']); else out.push(['your position', 'gap']);
+  if (x.need) out.push([x.need, 'gap']);
+  const end = x.alt && !x.altFirst ? ',' : '.';
+  if (x.r1) out.push([`because ${x.r1}${x.r2 ? ` and because ${x.r2}` : ''}${end}`, 'p-why']); else out.push(['because…', 'gap']);
+  if (x.alt && !x.altFirst) out.push([`even though ${x.alt}.`, 'p-alt']);
+  return out;
+}
+const build = () => pieces(parts()).filter(p => p[1] !== 'gap').map(p => p[0]).join(' ');
+
+/* ---------- drawing ---------- */
+const card = $('#card'), path = $('#path'), soFar = $('#soFar'), cols = $('#cols');
+const foot = (label, extra = '') => `<div id="err" role="alert"></div><div class="foot">${S.step ? '<button class="btn" type="button" data-back>Back</button>' : ''}<button class="btn pri" type="submit">${label} ${icon('arrow')}</button>${extra}</div>`;
+const head = (t, p) => `<h2 tabindex="-1">${t}</h2>${p ? `<p class="say">${p}</p>` : ''}`;
+const area = (k, label, stem, ph, v, cls = '', rows = 2) => `<div class="fld ${cls}"><label for="f-${k}">${label}</label>${stem ? `<span class="stem" id="s-${k}">${stem}</span>` : ''}<textarea id="f-${k}" data-k="${k}" rows="${rows}" ${stem ? `aria-describedby="s-${k}"` : ''} placeholder="${esc(ph)}" ${/^(prompt|draft)$/.test(k) ? '' : 'autocapitalize="none"'}>${esc(v)}</textarea></div>`;
+const radio = (name, val, on, html, cls = '') => `<label class="pick ${cls}"><input type="radio" name="${name}" value="${val}" ${on ? 'checked' : ''}><span>${html}</span></label>`;
+
+function ideas(forAlt) {
+  if (own()) return `<details class="ideas"><summary>Stuck? Try these questions</summary><ul>${(forAlt
+    ? ['Who would disagree with you, and what would they say first?', 'What does your position cost, and who pays for it?', 'Is there an example from class that doesn\'t fit your side?']
+    : ['Who is helped or hurt, and how?', 'What happened the last time someone tried this?', 'Which big idea from the course does this connect to?']).map(t => `<li>${t}</li>`).join('')}</ul></details>`;
+  const st = W().stance, all = P[S.id].ideas, want = st === 'mid' ? null : forAlt ? (st === 'yes' ? 'no' : 'yes') : st;
+  const names = { yes: P[S.id].yes[0], no: P[S.id].no[0] };
+  const list = want ? all.filter(i => i[0] === want) : all.slice();
+  return `<details class="ideas"><summary>Stuck? See ideas from the guide</summary><ul>${list.map(i => `<li>${want ? '' : `<em>Supports "${esc(names[i[0]].toLowerCase())}"</em>`}<b>${esc(i[1])}</b><span>${esc(i[2])}</span></li>`).join('')}</ul></details>`;
+}
+const lead = q => { const m = q.match(/^\W*(to what extent|how far|should|was|were|is|are|did|does|do|can|could|would|discuss|explain|describe|why|how|what)\b/i); return m ? m[1].toLowerCase() : ''; };
+function unpackOwn() {
+  const k = lead(S.own);
+  if (/extent|far/.test(k)) return 'This prompt asks <b>how far</b>. Your answer needs a degree, such as "to a great extent" or "only when…".';
+  if (/^(should|was|were|is|are|did|does|do|can|could|would)$/.test(k)) return 'This looks like a <b>yes-or-no</b> prompt, but a strong answer still says how much: "mostly", "only in part" or "only when…".';
+  if (k) return `This prompt starts with "<b>${esc(k)}</b>", so it may want an explanation more than a side. The builder works best with prompts you can agree or disagree with. Find the idea in it that people could argue about, and take your position on that.`;
+  return 'Look for the word that asks you to <b>judge</b> something, such as "should", "justified", "reasonable" or "to what extent". That word is what your position has to answer.';
+}
+const mark = p => esc(p.q).replace(esc(p.key), m => `<mark>${m}</mark>`);
+
+const VIEW = [
+  () => `${head('Pick a prompt', 'Practise with one from Social 20-1, or bring your own.')}
+    <fieldset><legend class="sr">Prompt</legend><div class="picks">${Object.entries(P).map(([k, p]) => radio('id', k, S.id === k, esc(p.q) + (S.w[k] && S.w[k].stance ? '<small>Started</small>' : ''))).join('')}${radio('id', 'own', own(), '<b>Use my own prompt</b><small>From any course, as long as it asks you to take a side.</small>')}</div></fieldset>
+    <div id="ownBox" ${own() ? '' : 'hidden'}>${area('prompt', 'Your prompt', '', 'e.g. To what extent should globalization be embraced?', S.own)}</div>${foot('Next')}`,
+  () => {
+    if (own()) return `${head('What is it really asking?')}<p class="quote">${esc(prompt())}</p><p class="why">${unpackOwn()}</p>
+      <p class="say">Before you go on, say the question in your own words, out loud or in your head. If you can't, check it with your teacher.</p>${foot('Next')}`;
+    const p = P[S.id], w = W(), order = [[1, 0, 2], [2, 1, 0], [0, 2, 1]][Object.keys(P).indexOf(S.id) % 3];
+    return `${head('What is it really asking?', 'A good essay on the wrong question still loses marks. Choose what you have to decide.')}<p class="quote">${mark(p)}</p>
+      <fieldset><legend>To answer this prompt, I have to decide…</legend><div class="picks">${order.map(i => radio('ask', i, w.ask === String(i), esc(p.ask[i]))).join('')}</div></fieldset><div id="askWhy" aria-live="polite"></div>${foot('Next')}`;
+  },
+  () => {
+    const w = W();
+    if (own()) return `${head('Take a position', 'Choose how far you would go, then write it as one statement.')}<p class="quote">${esc(prompt())}</p>
+      <fieldset><legend>How far?</legend><div class="picks">${radio('stance', 'yes', w.stance === 'yes', '<b>To a great extent</b><small>You mostly agree, and can name the exception.</small>')}${radio('stance', 'mid', w.stance === 'mid', '<b>To a moderate extent</b><small>You agree up to a line, such as "only when…".</small>')}${radio('stance', 'no', w.stance === 'no', '<b>To a limited extent</b><small>You mostly disagree.</small>')}</div></fieldset>
+      ${area('claim', 'Your position', 'Use words from the prompt and say how far. Save the reasons for the next step.', 'e.g. globalization should be embraced to a limited extent', w.claim)}${foot('Next')}`;
+    const p = P[S.id];
+    return `${head('Take a position', 'You can argue any of these well. Pick the one you could prove.')}
+      <fieldset><legend>${esc(p.q)}</legend><div class="picks">${['yes', 'mid', 'no'].map(k => radio('stance', k, w.stance === k, `<b>${esc(p[k][0])}</b><small>${esc(cap(p[k][1]))}${k === 'mid' ? '…' : '.'}</small>`)).join('')}</div></fieldset>
+      <div id="lineBox" ${w.stance === 'mid' ? '' : 'hidden'}>${area('line', p.line, `Finish the sentence: "…${esc(p.mid[1].split(' ').slice(-5).join(' '))}…"`, p.eg, w.line)}</div>${foot('Next')}`;
+  },
+  () => { const w = W(); return `${head('Say why', 'Give the two best reasons for your position. Keep each one short: names and dates go in your paragraphs.')}
+    ${area('r1', 'First reason', 'Finish the sentence: "…because"', 'one idea, in your own words', w.r1)}
+    ${area('r2', 'Second reason <span class="stem" style="display:inline">(a good idea, but optional)</span>', '"…and because"', 'a different idea, not the same one again', w.r2)}${ideas(false)}${foot('Next')}`; },
+  () => { const w = W(); return `${head('Be fair to the other side', 'What is the best point against you? Naming it shows you\'ve thought it through, and it gives you something to answer in your essay.')}
+    ${area('alt', 'Their best point', 'Finish the sentence: "Although…"', 'something a smart person who disagrees would say', w.alt)}${ideas(true)}${foot('Put it together', w.alt.trim() ? '' : '<button class="txt" type="button" data-skip>Skip this one</button>')}`; },
+  () => {
+    const w = W(), now = build();
+    if (!w.draft.trim() || w.draft === w.built) { w.draft = w.built = now; save(); }
+    return `${head('Make it yours', 'Here are your pieces in one sentence. Read it out loud, then fix anything that sounds clunky.')}
+    <p class="quote">${esc(prompt())}</p>
+    ${parts().alt ? `<fieldset><legend>What comes first?</legend><div class="order">${radio('order', 'alt', w.order !== 'pos', 'The other side')}${radio('order', 'pos', w.order === 'pos', 'My position')}</div></fieldset>` : ''}
+    <div class="stale" id="stale" hidden>Your pieces have changed since you edited this. <button class="txt" type="button" data-rebuild>Rebuild from my pieces</button></div>
+    ${area('draft', 'Your thesis', '', '', w.draft, 'draft', 5)}<p class="count" id="count"></p>
+    <div class="checks"><div class="auto"><h3>Quick checks</h3><ul id="auto"></ul></div>
+    <div class="self"><h3>Only you can check these</h3><ul>${['Someone reasonable could disagree with it.', 'I can name a real example for each reason.', 'Every reason supports my side, not the other one.'].map((t, i) => `<li><label><input type="checkbox" data-self="${i}" ${w.self.includes(i) ? 'checked' : ''}><span>${t}</span></label></li>`).join('')}</ul></div></div>
+    <div class="foot"><button class="btn" type="button" data-back>Back</button><button class="btn pri" type="button" data-copy>Copy my thesis</button><button class="txt" type="button" data-new>Try another prompt</button></div><p class="count" id="copied" role="status"></p>
+    <div class="next"><p><b>Next:</b> find one specific example to prove each reason. ${own() ? 'Your notes are the best place to start.' : 'The <a href="../../social-20-1/national-interest/#write">national interest guide</a> can help you turn this into an outline.'}</p></div>`;
+  }
+];
+
+function checks(t) {
+  const n = (t.match(/\S+/g) || []).length;
+  const how = /\b(extent|only|mostly|partly|largely|unless|as long as|limited|for the most part|in part|to a degree)\b/i.test(t);
+  return [
+    [n > 0 && !t.includes('?'), 'It\'s a statement, not a question.', n ? 'Turn the question into a statement.' : 'Write your thesis in the box first.'],
+    [how, 'It says how far.', 'Say how far, with words like "to a limited extent", "mostly" or "only when".'],
+    [/\b(because|since|due to)\b/i.test(t), 'It gives a reason.', 'Add at least one reason. "Because" is the easiest way in.'],
+    [n > 0 && !/\b(I (think|believe|feel)|in my opinion|(this|my) (essay|paper) (will|is))\b/i.test(t), 'It gets straight to the point.', 'Cut "I think" or "this essay will". Just say it.'],
+    [n > 0 && n <= 60, 'It\'s short enough to remember.', n ? 'It\'s over 60 words. Trim the details and keep the ideas.' : 'Aim for 60 words or fewer.']
+  ].map(c => `<li class="${c[0] ? 'y' : 'x'}">${icon(c[0] ? 'check' : 'warn')}<span><span class="sr">${c[0] ? 'Done: ' : 'To fix: '}</span>${c[0] ? c[1] : c[2]}</span></li>`).join('') ;
+}
+function drawFinish() {
+  const w = W(), n = (w.draft.match(/\S+/g) || []).length;
+  $('#auto').innerHTML = checks(w.draft);
+  $('#count').textContent = `${n} ${n === 1 ? 'word' : 'words'}`;
+  $('#stale').hidden = w.draft === w.built || build() === w.built;
+}
+function drawAsk() {
+  const w = S.id && !own() ? W() : null, box = $('#askWhy'); if (!box || !w || w.ask === '') return;
+  $$('.pick', card).forEach(l => { const i = $('input', l); l.classList.toggle('ok', i.value === '0'); l.classList.toggle('no', i.checked && i.value !== '0'); });
+  box.innerHTML = `<p class="why"><b>${w.ask === '0' ? 'That\'s it.' : 'Not quite. The green one is the real question.'}</b> ${esc(P[S.id].why)}</p>`;
+}
+function drawSoFar() {
+  const show = S.step > 0 && S.step < 5;
+  soFar.hidden = !show; cols.classList.toggle('solo', !show);
+  if (!show) return;
+  $('#sfq').textContent = prompt();
+  $('#sfl').innerHTML = pieces(parts()).map(p => `<span class="${p[1]}">${esc(p[0])}</span>`).join(' ');
+}
+/* The furthest step the answers so far allow, so clearing an early answer closes the later steps again. */
+function reach() {
+  if (!S.id || (own() && !S.own.trim())) return 0;
+  const w = W(), x = parts();
+  let r = 1;
+  if (own() || w.ask !== '') r = 2;
+  if (r === 2 && x.claim && !x.need && w.stance) r = 3;
+  if (r === 3 && x.r1) r = 5;
+  return Math.min(r, w.max);
+}
+function drawPath() {
+  const r = reach();
+  path.innerHTML = STEPS.map((t, i) => `<li><button type="button" data-step="${i}" class="${i < S.step ? 'done' : ''}" ${i === S.step ? 'aria-current="step"' : ''} ${i > r && i !== S.step ? 'disabled' : ''}><span class="n">${i < S.step ? icon('check') : i + 1}</span><span class="t">${t}</span></button></li>`).join('');
+}
+function draw(move) {
+  card.innerHTML = VIEW[S.step]();
+  card.hidden = false;
+  drawPath(); drawSoFar(); drawAsk();
+  if (S.step === 5) drawFinish();
+  if (move) { $('#bench').scrollIntoView({ block: 'start' }); $('h2', card).focus({ preventScroll: true }); }
+}
+function go(i) { S.step = i; if (S.id) { const w = W(); w.max = Math.max(w.max, i); } save(); draw(true); }
+function fail(msg, el) {
+  $('#err').innerHTML = `<p class="err">${icon('warn')}<span>${msg}</span></p>`;
+  if (el) { if (el.matches('textarea')) el.setAttribute('aria-invalid', 'true'); el.focus(); }
+}
+
+/* ---------- events ---------- */
+function next() {
+  const w = S.id ? W() : null, x = w ? parts() : null, f = k => $(`[data-k=${k}]`, card), r = n => $(`input[name=${n}]`, card);
+  if (S.step === 0) {
+    if (!S.id) return fail('Pick a prompt first.', r('id'));
+    if (own() && !S.own.trim()) return fail('Type or paste your prompt first.', f('prompt'));
+  }
+  if (S.step === 1 && !own() && w.ask === '') return fail('Choose the one you think fits. A wrong guess is fine.', r('ask'));
+  if (S.step === 2) {
+    if (!w.stance) return fail('Choose how far you would go.', r('stance'));
+    if (own() && !x.claim) return fail('Write your position as one statement.', f('claim'));
+    if (x.need) return fail('Finish the sentence so your reader knows where the line is.', f('line'));
+  }
+  if (S.step === 3 && !x.r1) return fail('Write at least one reason. A few words is enough to start.', f('r1'));
+  go(S.step + 1);
+}
+card.addEventListener('submit', e => { e.preventDefault(); if (S.step < 5) next(); });
+card.addEventListener('input', e => {
+  const t = e.target, k = t.dataset.k;
+  if (k) {
+    if (k === 'prompt') S.own = t.value; else W()[k] = t.value;
+    t.removeAttribute('aria-invalid');
+    const er = $('#err'); if (er) er.innerHTML = '';
+    if (S.step === 5) drawFinish();
+    const sk = $('[data-skip]', card); if (sk) sk.hidden = !!t.value.trim();
+  } else if (t.name === 'id') {
+    S.id = t.value; $('#ownBox').hidden = !own(); $('#err').innerHTML = '';
+  } else if (t.name === 'ask') { W().ask = t.value; drawAsk(); $('#err').innerHTML = ''; }
+  else if (t.name === 'stance') {
+    W().stance = t.value; $('#err').innerHTML = '';
+    const b = $('#lineBox'); if (b) b.hidden = t.value !== 'mid';
+  } else if (t.name === 'order') {
+    const w = W(), clean = w.draft === w.built; w.order = t.value;
+    if (clean) { w.draft = w.built = build(); $('[data-k=draft]', card).value = w.draft; }
+    drawFinish();
+  } else if (t.dataset.self) {
+    const w = W(), i = +t.dataset.self; w.self = w.self.filter(v => v !== i); if (t.checked) w.self.push(i);
+  }
+  save(); drawPath(); drawSoFar();
+});
+card.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if ('back' in b.dataset) go(S.step - 1);
+  else if ('skip' in b.dataset) next();
+  else if ('new' in b.dataset) go(0);
+  else if ('rebuild' in b.dataset) { const w = W(); w.draft = w.built = build(); save(); const d = $('[data-k=draft]', card); d.value = w.draft; drawFinish(); d.focus(); }
+  else if ('copy' in b.dataset) {
+    const d = $('[data-k=draft]', card), out = $('#copied');
+    if (!d.value.trim()) { out.textContent = 'There is nothing to copy yet.'; return; }
+    let ok = false;
+    try { await navigator.clipboard.writeText(d.value.trim()); ok = true; }
+    catch (err) { d.focus(); d.select(); try { ok = document.execCommand('copy'); } catch (e2) {} }
+    out.textContent = ok ? 'Copied. Paste it at the top of your outline.' : 'Your browser blocked copying. The text is selected, so you can copy it yourself.';
+  }
+});
+path.addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) go(+b.dataset.step); });
+
+S.step = Math.max(0, Math.min(S.step, reach()));
+draw(false);
+}
+</script>
+</body>
+</html>

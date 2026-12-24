@@ -13,6 +13,12 @@ Free, interactive study guides for the Alberta curriculum. Studying made quick a
 | Math 30-1 | Trigonometry: equations and identities | `math-30-1/equations-identities/` |
 | Social Studies 20-1 | National interest (Related Issue 2) | `social-20-1/national-interest/` |
 
+## Essay Lab
+
+| Tool | Path |
+|---|---|
+| Thesis builder | `essay-lab/thesis-builder/` |
+
 Every guide is a single self-contained HTML file. The homepage loads its pictures, favicon and link-preview image from `assets/`. There is no build step and no server code.
 
 The quiz engine (the third `<script>` in each guide) is the same in every guide. If you fix something in it, make the same change in all of them.
@@ -20,7 +26,7 @@ The quiz engine (the third `<script>` in each guide) is the same in every guide.
 ## Publishing on GitHub Pages
 
 1. Create a new **public** repository on GitHub (for example `instant-prep`).
-2. Choose **Add file → Upload files** and drag in the *contents* of this folder (`index.html`, `README.md`, `404.html`, `.nojekyll` and the `assets`, `physics-30`, `math-30-1` and `social-20-1` folders). Commit.
+2. Choose **Add file → Upload files** and drag in the *contents* of this folder (`index.html`, `README.md`, `404.html`, `.nojekyll` and the `assets`, `physics-30`, `math-30-1`, `social-20-1` and `essay-lab` folders). Commit.
 3. Go to **Settings → Pages**. Under *Build and deployment*, choose **Deploy from a branch**, pick `main` and `/ (root)`, then **Save**.
 4. After a minute or two the site will be live at `https://<your-username>.github.io/instant-prep/`.
 
