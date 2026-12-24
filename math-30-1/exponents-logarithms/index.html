@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exponents and Logarithms · Instant Prep</title>
+<meta name="description" content="Math 30-1 exponents and logarithms: exponential and logarithmic graphs, the laws of logarithms, solving equations, and growth, decay and logarithmic scales, with interactive models and practice questions.">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Instant Prep">
+<meta property="og:title" content="Exponents and Logarithms · Instant Prep">
+<meta property="og:description" content="Math 30-1 exponents and logarithms: exponential and logarithmic graphs, the laws of logarithms, solving equations, and growth, decay and logarithmic scales, with interactive models and practice questions.">
+<meta property="og:url" content="https://justinryblob.github.io/instant-prep/math-30-1/exponents-logarithms/">
+<meta property="og:image" content="https://justinryblob.github.io/instant-prep/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..600&display=swap">
+<style>
+/*
+VOICE: a friendly older student who is good at math: short sentences, exact numbers, warns you before the trap.
+IDEA: a logarithm is an exponent. Every topic comes back to that one sentence, with a working model beside it.
+PICTURE: a power and its logarithm mirrored in the hero, then one adjustable model per topic.
+COLOUR and TYPE: logo palette plus fixed curve colours (powers red, logs blue, the marked point gold); Bungee for loud lines, Atkinson Hyperlegible Next for reading.
+LAYOUT: sticky floor-plan rail of topics with progress dots, topics as notes beside a sticky demo, study hall at the end.
+*/
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#161514);
+  --bg2:light-dark(#f4f4f2,#201f1d);
+  --panel:light-dark(#ffffff,#2a2826);
+  --ink:light-dark(#1d1712,#f2f1ee);
+  --ink2:light-dark(#5f5b57,#a9a59f);
+  --rule:light-dark(#e4e2de,#3a3835);
+  --tan:#f4b266; --red:light-dark(#b23a26,#c2452f); --red-d:light-dark(#b23a26,#f08a74); --broth:#ce7249; --cup:#d8d8d8;
+  --tan-soft:light-dark(#fbefdd,#2a2418);
+  --sheet:light-dark(#d4d2cd,#3b3b3b); --sheet2:light-dark(#c6c4be,#474747);
+  /* vector colours, fixed meaning in every diagram */
+  --v:light-dark(#1f5fa8,#7db4f2);
+  --p:light-dark(#b9501a,#f29a62);
+  --F:light-dark(#7a3fb0,#c49af0);
+  --E:light-dark(#8a6a00,#e6c24e);
+  --pos:light-dark(#c62f3b,#ff6b74);
+  --neg:light-dark(#1d5fd8,#72a3ff);
+  --B:light-dark(#0f766e,#5ad1c4);
+  --fld:light-dark(#4b5563,#aab3c0);
+  --ok:light-dark(#2f6b4a,#6fc293); --ok-bg:light-dark(#f1f7f2,#17291f);
+  --bad:light-dark(#b23a26,#f08a74); --bad-bg:light-dark(#fbf0ee,#2e1a17);
+  --loud:"Bungee","Arial Black",Impact,sans-serif;
+  --sans:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,"Segoe UI",Arial,sans-serif;
+  --math:"Cambria Math","STIX Two Math","Times New Roman",serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+::selection{background:var(--tan);color:#111}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--broth);outline-offset:2px}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+p{margin:0 0 12px}
+sub,sup{line-height:0}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:60;background:#111;color:#fff;padding:10px 14px}
+.skip:focus{top:12px}
+.eq{font-family:var(--math);font-style:italic;font-size:1.08em;white-space:nowrap}
+.eqb{display:block;font-family:var(--math);font-size:22px;text-align:center;padding:12px 10px;margin:12px 0;background:var(--bg2);border-radius:12px;overflow-x:auto;white-space:nowrap}
+.cv-v{color:var(--v);font-weight:700}.pos{color:var(--pos);font-weight:800}.neg{color:var(--neg);font-weight:800}.cv-p{color:var(--p);font-weight:700}.cv-F{color:var(--F);font-weight:700}.cv-E{color:var(--E);font-weight:700}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top-in{display:flex;align-items:center;gap:14px;height:62px;padding:0 18px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;flex:none}
+.brand img{width:36px;height:auto}
+.brand span{font:18px/1 var(--loud)}
+.crumb{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink2);white-space:nowrap;overflow:hidden}
+.crumb b{color:var(--ink)}
+.top .sp{flex:1}
+.menu-btn{display:none}
+.rc{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:6px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--panel);font-weight:700;font-size:15px;cursor:pointer}
+.rc .sw{width:34px;height:20px;border-radius:10px;border:2px solid currentColor;position:relative}
+.rc .sw::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:currentColor;transition:transform .25s var(--ease)}
+.rc[aria-pressed=true]{background:var(--tan);color:#111;border-color:#111}
+.rc[aria-pressed=true] .sw::after{transform:translateX(14px)}
+
+/* frame */
+.site{display:grid;grid-template-columns:280px minmax(0,1fr)}
+.rail{position:sticky;top:62px;height:calc(100vh - 62px);overflow:auto;border-right:1px solid var(--rule);background:var(--bg2);padding:18px 14px 30px;z-index:20}
+.rail h2{font:15px/1.2 var(--loud);margin:0 6px 10px}
+.search{position:relative;margin-bottom:16px}
+.search input{width:100%;height:44px;padding:0 12px 0 38px;border:2px solid var(--rule);border-radius:10px;background:var(--panel);font-size:16px}
+.search input:focus{border-color:var(--ink)}
+.search svg{position:absolute;left:11px;top:12px;color:var(--ink2)}
+.results{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
+.results a{display:block;padding:7px 10px;border-radius:8px;text-decoration:none;font-size:14.5px;line-height:1.3;background:var(--panel)}
+.results a:hover,.results a:focus-visible{background:var(--tan);color:#111}
+.results small{display:block;color:var(--ink2);font-size:12.5px}
+.results .none{font-size:14px;color:var(--ink2);padding:4px}
+.plan{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.plan a{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 8px;border-radius:10px;text-decoration:none;font-size:15px;line-height:1.25}
+.plan a:hover{background:var(--panel)}
+.plan a[aria-current=true]{background:var(--panel);box-shadow:inset 0 0 0 2px var(--ink)}
+.plan .n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font:13px/1 var(--loud)}
+.plan .hall .n{background:var(--tan);color:#111}
+.plan .st{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink2)}
+.dot.v{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 30%,transparent)}
+.dot.d{border-color:var(--ink);background:var(--ink)}
+.dot.p{border-color:var(--ok);background:var(--ok)}
+.plan-sep{margin:14px 8px 6px;font-size:13px;font-weight:700;color:var(--ink2)}
+.legend{margin:20px 6px 0;padding-top:14px;border-top:1px solid var(--rule);display:grid;gap:6px;font-size:13.5px}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend b{width:24px;height:4px;border-radius:2px;display:inline-block}
+.scrim{display:none}
+
+/* hero sleeve */
+.sleeve{background:var(--tan);color:#111;border-block:18px solid var(--red)}
+.sleeve-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,3vw,40px);align-items:center;padding:clamp(26px,3vw,40px) clamp(18px,3.4vw,48px)}
+.course{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:#111;color:#fff;font-weight:700;font-size:14px}
+.sleeve h1{font:clamp(34px,4.4vw,58px)/1.02 var(--loud);margin:14px 0 12px}
+.sleeve .lede{font-size:17.5px;max-width:52ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.chips>span{padding:6px 12px;border-radius:10px;background:rgb(255 255 255/.55);font-size:14.5px;font-weight:600}
+.chips .eq{font-size:16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:10px 18px;border:2px solid var(--ink);border-radius:12px;background:var(--panel);color:var(--ink);font-weight:750;font-size:15.5px;text-decoration:none;cursor:pointer;transition:transform .15s var(--ease),background .15s}
+.btn:hover{background:var(--bg2)}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:#111;color:#fff;border-color:#111}
+.btn.pri:hover{background:#2b2b2b}
+.sleeve .btn{border-color:#111;color:#111;background:rgb(255 255 255/.4)}
+.sleeve .btn.pri{background:#111;color:#fff}
+.btn.sm{min-height:40px;padding:7px 13px;font-size:14.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero-lab{background:var(--panel);color:var(--ink);border:2px solid #111;border-radius:18px;padding:12px}
+
+/* topics */
+.topic{padding:clamp(34px,4.5vw,64px) clamp(18px,3.4vw,48px);border-bottom:1px solid var(--rule)}
+.topic:nth-of-type(even){background:var(--bg2)}
+.topic:nth-of-type(even) .demo,.topic:nth-of-type(even) .work,.topic:nth-of-type(even) .qbox{background:var(--panel)}
+.thead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:12px}
+.thead .n{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;font:19px/1 var(--loud);flex:none}
+.thead h2{font:clamp(26px,3vw,38px)/1.05 var(--loud)}
+.meter{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--ink2);margin-left:auto}
+.meter i{width:10px;height:16px;border-radius:3px;background:var(--rule)}
+.meter i.on{background:var(--ink)}
+.meter.hot i.on{background:var(--red)}
+.out{font-size:14px;color:var(--ink2);margin:0 0 6px}
+.intro{font-size:18.5px;max-width:68ch;margin-bottom:22px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(22px,3vw,44px);align-items:start}
+@media(min-width:1000px){.cols>.stick{position:sticky;top:80px}}
+.notes h3{font-size:21px;font-weight:800;margin:24px 0 8px}
+.notes h3:first-child{margin-top:0}
+.notes ul,.notes ol{padding-left:1.25em;margin:0 0 14px}
+.notes li{margin-bottom:6px}
+.notes li::marker{color:var(--red)}
+
+/* bites: key fact cards, coverable */
+.bites{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin:8px 0 18px}
+.bite{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:13px 15px}
+.bite>b{display:block;font-weight:800;font-size:16.5px;margin-bottom:3px}
+.bite p{margin:0;font-size:15.5px;line-height:1.5}
+.trap,.tip,.fix{border-radius:14px;padding:13px 16px;margin:14px 0;font-size:16px}
+.trap{background:var(--tan-soft);border:2px solid var(--tan)}
+.tip{background:var(--panel);border:2px solid var(--rule)}
+.fix{background:light-dark(#e8f0f8,#17222c);border:2px solid light-dark(#9db8d2,#34506a)}
+.trap>b:first-child,.tip>b:first-child,.fix>b:first-child{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:4px}
+.trap>b:first-child svg{color:var(--red-d)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;background:var(--panel);border-radius:12px;overflow:hidden}
+th,td{padding:9px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+thead th{background:var(--bg2);font-weight:800;font-size:14.5px}
+tbody tr:last-child>*{border-bottom:0}
+.tw{overflow-x:auto;margin:10px 0 16px;border:2px solid var(--rule);border-radius:14px}
+
+/* demos */
+.demo{background:var(--bg2);border:2px solid var(--rule);border-radius:18px;padding:12px}
+.demo h3{font-size:18px;font-weight:800;margin:2px 4px 10px}
+.fig{position:relative;border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--rule)}
+.fig canvas{display:block;width:100%;height:100%;touch-action:none}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:10px}
+.rg{display:grid;grid-template-columns:7.6em minmax(0,1fr) 6.6em;align-items:center;gap:8px;width:100%;font-size:14.5px}
+.rg output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--broth);height:28px;margin:0}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;border-right:1px solid var(--rule);background:transparent;min-height:40px;padding:6px 12px;font-size:14.5px;font-weight:650;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:#111;color:#fff}
+:root[data-theme=dark] .seg button[aria-pressed=true]{background:var(--tan);color:#111}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .seg button[aria-pressed=true]{background:var(--tan);color:#111}}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;margin-top:10px}
+.readout div{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:7px 10px;font-size:13px;color:var(--ink2);line-height:1.35}
+.readout b{display:block;font-size:16.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+.note{font-size:14.5px;color:var(--ink2);margin:10px 4px 2px}
+.warn{color:var(--bad);font-weight:700}
+
+/* worked examples */
+.work{background:var(--bg2);border:2px solid var(--ink);border-radius:16px;padding:16px 18px 18px;margin:18px 0}
+.work h4{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;margin-bottom:6px}
+.work h4 span{font:12.5px/1 var(--loud);background:var(--tan);color:#111;padding:6px 9px;border-radius:8px}
+.work .prob{font-size:16.5px;margin-bottom:10px}
+.work ol{margin:0 0 10px;padding-left:1.35em}
+.work li{margin-bottom:6px;font-size:16px}
+.work li[hidden]{display:none}
+.work li::marker{font-weight:800}
+.work .ans{display:none;background:var(--panel);border:2px solid var(--ok);border-radius:10px;padding:9px 12px;font-weight:750}
+.work.done .ans{display:block}
+.work .wb{display:flex;gap:8px;flex-wrap:wrap}
+
+/* recall */
+.recall .cv:not(.shown){color:transparent;background:var(--sheet);border-radius:6px;cursor:pointer;user-select:none;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.recall .cv:not(.shown) *{color:transparent!important;border-color:transparent!important}
+.recall .cv:not(.shown):hover{background:var(--sheet2)}
+.cv.shown{animation:unc .5s var(--ease)}
+@keyframes unc{from{background:color-mix(in srgb,var(--tan) 70%,transparent)}to{background:transparent}}
+
+/* quick check + test */
+.qbox{background:var(--bg2);border:2px solid var(--ink);border-radius:18px;padding:18px 20px 20px;margin-top:22px;max-width:860px}
+.qhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px}
+.qhead h3{font:20px/1.2 var(--loud)}
+.qhead span{font-size:14px;color:var(--ink2)}
+.q{padding-top:14px;margin-top:14px;border-top:1px solid var(--rule)}
+.qhead+.q{border-top:0;margin-top:4px}
+.qq{font-weight:750;font-size:17px;line-height:1.45;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:30px minmax(0,1fr) 22px;align-items:center;gap:10px;width:100%;min-height:48px;padding:9px 12px;border:2px solid var(--rule);border-radius:12px;background:var(--panel);text-align:left;font-size:16px;line-height:1.4;cursor:pointer;transition:border-color .15s,background .15s}
+.opt .k{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--bg2);font-weight:800;font-size:13.5px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.ok .k{background:var(--ok);color:var(--panel)}
+.opt.no{border-color:var(--bad);background:var(--bad-bg)}
+.opt.no .k{background:var(--bad);color:var(--panel)}
+.opt.dim{opacity:.55}
+.opt .mk svg{width:20px;height:20px}
+.opt.ok .mk{color:var(--ok)}.opt.no .mk{color:var(--bad)}
+.nr{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nr input{width:11em;height:48px;padding:0 12px;border:2px solid var(--rule);border-radius:12px;background:var(--panel);font-size:17px;font-variant-numeric:tabular-nums}
+.nr input:focus{border-color:var(--ink)}
+.nr .u{font-weight:700}
+.nr.ok input{border-color:var(--ok);background:var(--ok-bg)}
+.nr.no input{border-color:var(--bad);background:var(--bad-bg)}
+.why{margin:12px 0 0;padding:11px 14px;border-radius:10px;background:var(--panel);border:1px solid var(--rule);font-size:15.5px}
+.qfoot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);font-weight:700}
+
+/* study hall */
+.hall-band{background:var(--tan);color:#111;border-top:18px solid var(--red);padding:clamp(30px,4vw,52px) clamp(18px,3.4vw,48px)}
+.hall-band h2{font:clamp(30px,3.6vw,46px)/1.04 var(--loud)}
+.hall-band p{max-width:62ch;font-size:18px;margin:10px 0 0}
+.tool{padding:clamp(30px,4vw,52px) clamp(18px,3.4vw,48px);border-bottom:1px solid var(--rule)}
+.tool:nth-of-type(even){background:var(--bg2)}
+.tool>h2{font:clamp(24px,2.6vw,32px)/1.1 var(--loud);margin-bottom:8px}
+.tool>p{max-width:68ch;color:var(--ink2)}
+.setup{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0}
+.run{max-width:860px;background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:20px 22px 22px}
+.ebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-weight:650;font-size:14.5px;color:var(--ink2);margin-bottom:8px}
+.ebar .sp{flex:1}
+.prog{height:8px;border-radius:4px;background:var(--bg2);margin-bottom:18px;overflow:hidden}
+.prog span{display:block;height:100%;background:var(--red);transition:width .4s var(--ease)}
+.big{font:clamp(44px,6vw,72px)/1 var(--loud);font-variant-numeric:tabular-nums}
+.big small{font-size:.45em;color:var(--ink2)}
+.bars{display:grid;gap:8px;margin:12px 0 20px}
+.bars div{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 54px;gap:12px;align-items:center;font-size:14.5px}
+.bars .tr{height:14px;border-radius:7px;background:var(--bg2);overflow:hidden;border:1px solid var(--rule)}
+.bars .tr span{display:block;height:100%;background:var(--red)}
+.bars b{text-align:right;font-variant-numeric:tabular-nums}
+.miss{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.miss li{background:var(--bg2);border-radius:12px;padding:12px 14px}
+.miss p{margin:0 0 5px;font-size:15.5px}
+.miss .mq{font-weight:750}
+.miss .yo{color:var(--bad);font-weight:700}.miss .rt{color:var(--ok);font-weight:700}
+.chipset{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:6px 13px;border:2px solid var(--rule);border-radius:999px;background:var(--panel);font-weight:650;font-size:14.5px;cursor:pointer}
+.chip[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:var(--tan);color:#111;border-color:var(--tan)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true]{background:var(--tan);color:#111;border-color:var(--tan)}}
+/* flashcards */
+.card-wrap{perspective:1400px;max-width:760px;margin-top:14px}
+.card{position:relative;display:block;width:100%;height:280px;border:0;padding:0;background:none;cursor:pointer;color:var(--ink);transform-style:preserve-3d;transition:transform .55s var(--ease)}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:26px 30px;border-radius:18px;border:2px solid var(--ink);background:var(--panel);text-align:left}
+.face .fg{position:absolute;top:14px;left:30px;right:30px;display:flex;justify-content:space-between;font-size:13.5px;color:var(--ink2)}
+.face strong{font:clamp(26px,3.4vw,40px)/1.08 var(--loud)}
+.face.back{transform:rotateY(180deg);background:var(--tan-soft)}
+.face.back p{margin:0;font-size:clamp(18px,1.9vw,22px);line-height:1.5}
+.face .hint{position:absolute;bottom:14px;left:30px;font-size:13px;color:var(--ink2)}
+.fcbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;max-width:760px}
+.fcbar .sp{flex:1}
+/* classifier */
+.cls{max-width:860px;background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:18px 20px 20px}
+.cls table{margin:6px 0 12px}
+.cls td,.cls th{font-variant-numeric:tabular-nums}
+/* order steps */
+.olist{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:6px;max-width:860px}
+.orow{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:52px;padding:6px 8px 6px 10px;background:var(--panel);border:2px solid var(--rule);border-radius:12px;font-size:15.5px;line-height:1.35}
+.orow .pos{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--bg2);font-weight:800;font-size:13.5px}
+.orow.ok{border-color:var(--ok);background:var(--ok-bg)}
+.orow.no{border-color:var(--bad);background:var(--bad-bg)}
+.mv{display:flex;gap:4px}
+.ib{display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--rule);border-radius:10px;background:var(--bg2);cursor:pointer}
+.ib:hover{border-color:var(--ink)}
+.ib:disabled{opacity:.35;cursor:default}
+.msg{font-weight:700;min-height:26px;margin:6px 0}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;max-width:1000px}
+.sheet div{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:12px 14px}
+.sheet .eq{font-size:21px}
+.sheet small{display:block;color:var(--ink2);font-size:14px;margin-top:4px}
+.refs{max-width:860px;font-size:15px}
+.refs li{margin-bottom:4px}
+footer{background:#111;color:#d8d8d8;padding:30px clamp(18px,3.4vw,48px) 40px;font-size:14.5px}
+footer p{margin:0 0 6px;max-width:80ch}
+.flash{animation:fl 1.6s var(--ease)}
+@keyframes fl{0%,30%{box-shadow:0 0 0 4px var(--broth)}100%{box-shadow:0 0 0 12px transparent}}
+
+@media (max-width:1100px){
+  .sleeve-in{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:1000px){
+  .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:900px){
+  .site{grid-template-columns:minmax(0,1fr)}
+  .menu-btn{display:grid}
+  .crumb{display:none}
+  .rail{position:fixed;top:0;left:0;bottom:0;height:100vh;width:min(320px,86vw);transform:translateX(-102%);transition:transform .35s var(--ease);box-shadow:0 0 40px rgb(0 0 0/.3);z-index:50}
+  .rail.open{transform:none}
+  .scrim{display:block;position:fixed;inset:0;background:rgb(0 0 0/.4);z-index:45;opacity:0;pointer-events:none;transition:opacity .3s}
+  .scrim.on{opacity:1;pointer-events:auto}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .top-in{padding:0 10px;gap:8px}
+  .brand span{display:none}
+  .rc{padding:6px 9px}
+  .rc .lbl{display:none}
+  .rg{grid-template-columns:6.2em minmax(0,1fr) 5.6em;font-size:13.5px}
+  .meter{margin-left:0;width:100%}
+  .bars div{grid-template-columns:minmax(0,1fr) 54px}
+  .bars .tr{grid-column:1/-1;grid-row:2}
+  .card{height:320px}
+  .face{padding:24px 20px}
+  .face .fg,.face .hint{left:20px;right:20px}
+  .eqb{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .card.flip{transform:none}.card .back{transform:none;opacity:0}.card.flip .back{opacity:1}.card.flip .front{opacity:0}
+}
+
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:14.5px;font-weight:600}
+.chk input{width:20px;height:20px;accent-color:var(--broth)}
+.demo-in .fig{margin-bottom:0}
+.hero-lab .fig{border:0}
+.step-cap{font-weight:700;margin:10px 4px 0;min-height:48px}
+/* math typesetting */
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-family:var(--math);font-style:normal;line-height:1.1;margin:0 .12em}
+.fr>i{font-style:normal;padding:0 .2em}
+.fr>i:first-child{border-bottom:1.5px solid currentColor}
+.rt{border-top:1.5px solid currentColor;padding:0 .08em;margin-left:.02em}
+.m{font-family:var(--math);white-space:nowrap}
+.ex-tab td,.ex-tab th{text-align:center}
+.cast{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:300px;margin:8px 0 14px}
+.cast div{border:1.5px solid var(--rule2,var(--rule));border-radius:10px;padding:10px;text-align:center;font-size:15px}
+.cast b{display:block;font:20px/1.1 var(--loud)}
+.eqline{margin:10px 4px 4px;font-size:19px;min-height:1.4em}
+ol.steps{margin:8px 0 16px;padding-left:22px;display:grid;gap:6px;font-size:16px;line-height:1.5}
+.gm-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:760px){.gm-grid{grid-template-columns:1fr}}
+#spBox .opts{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.cols>*{min-width:0}
+/* this unit: sub/superscripts stay readable, long formulas may wrap, card fronts need lower case for maths */
+sup,sub{font-size:.72em}
+sup sub{font-size:.8em}
+.bite .m,td .m,.sheet .eq{white-space:normal}
+#fc .face strong{font-family:var(--sans);font-weight:800;line-height:1.2}
+.miss .rt{border-top:0}
+.btn[hidden]{display:none}
+.work.done .ans{margin-bottom:12px}
+.readout div:has(sup){padding-top:9px}
+
+
+/* ---------- Cup & Ink (December 2026 redesign) ----------
+   Calm grounds, ink text; chili for the main action and wrong answers, scallion for correct,
+   noodle gold for highlights. The tan-and-red sleeve no longer sits behind reading;
+   diagram vector colours above are unchanged. */
+:root{--rule2:light-dark(#d3d0cb,#4a4743);--action:light-dark(#b23a26,#c2452f);--shadow:light-dark(#1d1712,#000000)}
+::selection{color:#1d1712}
+.skip{background:var(--ink);color:var(--bg)}
+.sleeve{background:var(--bg2);color:var(--ink);border-block:0;border-bottom:1px solid var(--rule)}
+.course{background:var(--ink);color:var(--bg);border-radius:6px}
+.btn{border-width:1.5px;border-radius:8px}
+.sleeve .btn{border-color:var(--ink);color:var(--ink);background:var(--panel)}
+.btn.pri,.sleeve .btn.pri{background:var(--action);color:#fff;border-color:var(--shadow);box-shadow:3px 3px 0 var(--shadow);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+.btn.pri:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow)}
+.btn.pri:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.hero-lab{border:1.5px solid var(--rule2);border-radius:12px}
+.hall-band{background:var(--bg2);color:var(--ink);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.chips>span{background:var(--panel);border:1px solid var(--rule);border-radius:6px}
+.rc[aria-pressed=true]{color:#1d1712;border-color:#1d1712}
+.qbox,.run,.cls,.work{border:1.5px solid var(--rule2);border-radius:12px}
+.demo,.face{border-radius:12px}
+.bite,.trap,.tip,.fix,.tw,.case,.sheet div{border-radius:10px}
+.opt,.orow,.seg,.chip{border-radius:8px}
+.succ-p{background:var(--ink);color:var(--bg)}
+footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 10 6 6 6-6"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5 2.8 19.5h18.4Z"/><path d="M12 10v4.2M12 17.2v.1"/></symbol>
+
+</svg>
+<header class="top">
+  <div class="top-in">
+    <button class="ib menu-btn" id="menuBtn" type="button" aria-controls="rail" aria-expanded="false" aria-label="Open the topic list"><svg class="i"><use href="#i-menu"/></svg></button>
+    <a class="brand" href="../../"><img src="data:image/png;base64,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" alt=""><span>Instant Prep</span></a>
+    <span class="crumb">Math 30-1 › <b>Exponents and logarithms</b></span>
+    <span class="sp"></span>
+    <button class="rc" type="button" data-recall aria-pressed="false"><span class="lbl">Recall mode</span><span class="sr">Recall mode</span><span class="sw" aria-hidden="true"></span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="site">
+<aside class="rail" id="rail" aria-label="Topics">
+  <div class="search" role="search">
+    <label class="sr" for="q">Search this unit</label>
+    <svg class="i"><use href="#i-search"/></svg>
+    <input id="q" type="search" placeholder="Search: asymptote, half-life…" autocomplete="off">
+    <ul class="results" id="results" aria-live="polite"></ul>
+  </div>
+  <h2>Topics</h2>
+  <ol class="plan">
+    <li><a href="#l1" data-t="L1"><span class="n">L1</span><span>Exponential graphs</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#l2" data-t="L2"><span class="n">L2</span><span>Common bases</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#l3" data-t="L3"><span class="n">L3</span><span>What a logarithm is</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#l4" data-t="L4"><span class="n">L4</span><span>The laws of logarithms</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#l5" data-t="L5"><span class="n">L5</span><span>Logarithmic graphs</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#l6" data-t="L6"><span class="n">L6</span><span>Solving with logarithms</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#l7" data-t="L7"><span class="n">L7</span><span>Growth, decay and log scales</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+  </ol>
+  <p class="plan-sep">Study hall</p>
+  <ol class="plan">
+    <li class="hall"><a href="#test" data-t="test"><span class="n">T</span><span>Practice test</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#sprint" data-t="sprint"><span class="n">S</span><span>Log sprint</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#match" data-t="match"><span class="n">G</span><span>Graph match</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#cards" data-t="cards"><span class="n">F</span><span>Flashcards</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#sheet" data-t="sheet"><span class="n">D</span><span>Formula sheet</span><span class="st"><i class="dot"></i></span></a></li>
+  </ol>
+  <div class="legend" aria-label="Colours used in every diagram"><span><b style="background:var(--red)"></b>Power (exponential)</span><span><b style="background:var(--v)"></b>Logarithm</span><span><b style="background:var(--E)"></b>The point or answer to look at</span><span><b style="background:var(--ink2)"></b>Parent graph or guide lines</span></div>
+</aside>
+<main id="main">
+<div class="sleeve" id="top">
+  <div class="sleeve-in">
+    <div>
+      <span class="course">Math 30-1 · Exponents and logarithms</span>
+      <h1>Logs undo powers</h1>
+      <p class="lede">Exponential graphs, what a logarithm really is, the log laws, solving equations, and the models behind interest, half-life and earthquakes. If you remember one thing: <b>a logarithm is an exponent</b>.</p>
+      <div class="chips"><span>Relations and Functions 7–10</span><span>7 topics, 4 outcomes</span><span>Drag the point →</span></div>
+      <div class="btns"><a class="btn pri" href="#l1">Start with topic 1</a><a class="btn" href="#test">Take the practice test</a></div>
+    </div>
+    <div class="hero-lab">
+      <div class="lab" data-mirror="hero"></div>
+    </div>
+  </div>
+</div>
+
+<!-- L1 -->
+<section class="topic" id="l1" data-t="L1">
+  <div class="thead"><span class="n">L1</span><h2>Exponential graphs</h2><span class="meter" aria-label="Difficulty 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+  <p class="out">Outcome 9 (in part): graph and analyze exponential functions.</p>
+  <p class="intro">In <span class="m">y = b<sup>x</sup></span> the variable is in the exponent. Each step of 1 to the right <b>multiplies</b> the height by <span class="m">b</span>, instead of adding to it.</p>
+  <div class="cols">
+    <div class="notes">
+      <h3>The parent graph</h3>
+      <p>The base must be positive and not 1. If <span class="m">b &gt; 1</span> the graph grows; if <span class="m">0 &lt; b &lt; 1</span> it decays.</p>
+      <div class="tw"><table><thead><tr><th>Feature</th><th>y = b<sup>x</sup></th></tr></thead><tbody>
+        <tr><th scope="row">Domain</th><td class="cv">All real numbers</td></tr>
+        <tr><th scope="row">Range</th><td class="cv">y &gt; 0: a positive base never gives 0 or a negative</td></tr>
+        <tr><th scope="row">y-intercept</th><td class="cv">(0, 1), because b<sup>0</sup> = 1</td></tr>
+        <tr><th scope="row">x-intercept</th><td class="cv">None</td></tr>
+        <tr><th scope="row">Asymptote</th><td class="cv">Horizontal, y = 0</td></tr>
+      </tbody></table></div>
+      <h3>The transformed graph</h3>
+      <p class="m" style="font-size:22px;margin:4px 0 10px">y = a · b<sup>x − c</sup> + d</p>
+      <div class="bites">
+        <div class="bite"><b>a: stretch or flip</b><p class="cv">Vertical stretch by |a|. If a is negative, the graph is reflected in the x-axis before the shift.</p></div>
+        <div class="bite"><b>c: left or right</b><p class="cv">Moves the graph c units right. <span class="m">x + 2</span> means 2 units <b>left</b>.</p></div>
+        <div class="bite"><b>d: up or down</b><p class="cv">Moves the graph and its asymptote to <span class="m">y = d</span>.</p></div>
+        <div class="bite"><b>Range</b><p class="cv"><span class="m">y &gt; d</span> if a is positive, <span class="m">y &lt; d</span> if a is negative.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Reading an equation</h4>
+        <p class="prob">For <span class="m">y = −2(3)<sup>x − 1</sup> + 6</span>, find the asymptote, range and both intercepts.</p>
+        <ol>
+          <li>The asymptote is y = d, so y = 6.</li>
+          <li>a = −2 is negative, so the graph lies below its asymptote: the range is y &lt; 6.</li>
+          <li>y-intercept, x = 0: y = −2(3)<sup>−1</sup> + 6 = −2/3 + 6 = 16/3.</li>
+          <li>x-intercept, y = 0: 2(3)<sup>x − 1</sup> = 6, so 3<sup>x − 1</sup> = 3 and x = 2.</li>
+        </ol>
+        <div class="ans">Asymptote y = 6; range y &lt; 6; intercepts (0, 16/3) and (2, 0)</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: a is not the y-intercept</b>In <span class="m">y = 3(2)<sup>x</sup> + 4</span> the y-intercept is 3 + 4 = 7, not 3. Put in <span class="m">x = 0</span> every time.</div>
+      <div class="tip"><b>Two names, one graph</b><span class="m">(1/2)<sup>x</sup></span> and <span class="m">2<sup>−x</sup></span> are the same function. That is why a decay graph is a growth graph reflected in the y-axis.</div>
+    </div>
+    <div class="stick">
+      <div class="demo"><h3>Exponential grapher</h3><div data-exp></div></div>
+    </div>
+  </div>
+  <div class="qc" data-t="L1"></div>
+</section>
+
+<!-- L2 -->
+<section class="topic" id="l2" data-t="L2">
+  <div class="thead"><span class="n">L2</span><h2>Equations with a common base</h2><span class="meter" aria-label="Difficulty 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+  <p class="out">Outcome 10 (in part): solve exponential equations whose sides can be written as powers of the same base.</p>
+  <p class="intro">If two powers of the same base are equal, their exponents are equal. So the whole job is to make the bases match.</p>
+  <div class="cols">
+    <div class="notes">
+      <h3>The three steps</h3>
+      <ol class="steps">
+        <li><b>Match</b>: write both sides as powers of one base.</li>
+        <li><b>Multiply</b>: a power of a power multiplies the exponents, <span class="m">(b<sup>m</sup>)<sup>n</sup> = b<sup>mn</sup></span>.</li>
+        <li><b>Drop the bases</b>: set the exponents equal and solve.</li>
+      </ol>
+      <div class="tw"><table><thead><tr><th>Family</th><th>Powers worth knowing</th></tr></thead><tbody>
+        <tr><th scope="row">2</th><td class="cv">4, 8, 16, 32, 64, 128 are 2², 2³, 2<sup>4</sup>, 2<sup>5</sup>, 2<sup>6</sup>, 2<sup>7</sup></td></tr>
+        <tr><th scope="row">3</th><td class="cv">9, 27, 81, 243 are 3², 3³, 3<sup>4</sup>, 3<sup>5</sup></td></tr>
+        <tr><th scope="row">5</th><td class="cv">25, 125, 625 are 5², 5³, 5<sup>4</sup></td></tr>
+        <tr><th scope="row">Fractions</th><td class="cv">1/8 = 2<sup>−3</sup>: a reciprocal is a negative exponent</td></tr>
+        <tr><th scope="row">Roots</th><td class="cv">√3 = 3<sup>1/2</sup>: a root is a fractional exponent</td></tr>
+      </tbody></table></div>
+      <div class="work">
+        <h4><span>Worked</span>Two different bases</h4>
+        <p class="prob">Solve <span class="m">9<sup>x + 1</sup> = 27<sup>x − 1</sup></span>.</p>
+        <ol>
+          <li>9 = 3² and 27 = 3³, so (3²)<sup>x + 1</sup> = (3³)<sup>x − 1</sup>.</li>
+          <li>Multiply the exponents, brackets first: 3<sup>2x + 2</sup> = 3<sup>3x − 3</sup>.</li>
+          <li>Set them equal: 2x + 2 = 3x − 3, so x = 5.</li>
+          <li>Check: 9<sup>6</sup> = 3<sup>12</sup> and 27<sup>4</sup> = 3<sup>12</sup>.</li>
+        </ol>
+        <div class="ans">x = 5</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>A fraction and a root</h4>
+        <p class="prob">Solve <span class="m">(1/4)<sup>x</sup> = 8√2</span>.</p>
+        <ol>
+          <li>Left side: 1/4 = 2<sup>−2</sup>, so (1/4)<sup>x</sup> = 2<sup>−2x</sup>.</li>
+          <li>Right side: 8√2 = 2³ · 2<sup>1/2</sup> = 2<sup>7/2</sup>.</li>
+          <li>−2x = 7/2, so x = −7/4.</li>
+        </ol>
+        <div class="ans">x = −7/4</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: deal with the number in front first</b><span class="m">3 · 2<sup>x</sup></span> is not <span class="m">6<sup>x</sup></span>. The exponent belongs only to the 2, so divide by 3 before you match bases.</div>
+    </div>
+    <div class="stick">
+      <div class="demo"><h3>Where the sides meet</h3><div data-meet></div></div>
+    </div>
+  </div>
+  <div class="qc" data-t="L2"></div>
+</section>
+
+<!-- L3 -->
+<section class="topic" id="l3" data-t="L3">
+  <div class="thead"><span class="n">L3</span><h2>What a logarithm is</h2><span class="meter" aria-label="Difficulty 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+  <p class="out">Outcome 7: demonstrate an understanding of logarithms.</p>
+  <p class="intro"><span class="m">log<sub>2</sub> 8</span> asks a question: <b>2 to what power gives 8?</b> The answer is 3. A logarithm is always an exponent.</p>
+  <div class="cols">
+    <div class="notes">
+      <h3>Two ways to say it</h3>
+      <p class="m" style="font-size:22px;margin:4px 0 8px">log<sub>b</sub> x = y &nbsp;⇔&nbsp; b<sup>y</sup> = x</p>
+      <p>The base stays the base. The log's answer is the exponent. The base must be positive and not 1, and <span class="m">x</span> (the <b>argument</b>) must be positive.</p>
+      <div class="bites">
+        <div class="bite"><b>Log of 1</b><p class="cv"><span class="m">log<sub>b</sub> 1 = 0</span>, because b<sup>0</sup> = 1.</p></div>
+        <div class="bite"><b>Log of the base</b><p class="cv"><span class="m">log<sub>b</sub> b = 1</span>, because b<sup>1</sup> = b.</p></div>
+        <div class="bite"><b>They undo each other</b><p class="cv"><span class="m">log<sub>b</sub>(b<sup>x</sup>) = x</span> and <span class="m">b<sup>log<sub>b</sub> x</sup> = x</span>.</p></div>
+        <div class="bite"><b>No base written</b><p class="cv"><span class="m">log x</span> means base 10, the <b>common logarithm</b>. It is your calculator's LOG key.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Exact value, no calculator</h4>
+        <p class="prob">Evaluate <span class="m">log<sub>8</sub> 32</span>.</p>
+        <ol>
+          <li>Call it y and rewrite as a power: 8<sup>y</sup> = 32.</li>
+          <li>Use base 2: 2<sup>3y</sup> = 2<sup>5</sup>.</li>
+          <li>3y = 5, so y = 5/3.</li>
+        </ol>
+        <div class="ans">log<sub>8</sub> 32 = 5/3</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <h3>Estimating with benchmarks</h3>
+      <p>Trap the number between two powers of the base. Since <span class="m">3² = 9</span> and <span class="m">3³ = 27</span>, <span class="m">log<sub>3</sub> 20</span> is between 2 and 3. It is closer to 3, about 2.7.</p>
+      <div class="trap"><b>Watch out: logs of zero and negatives</b><span class="m">log<sub>2</sub>(−4)</span> does not exist, because no power of 2 is negative. The <b>answer</b> to a log can be negative, though: <span class="m">log<sub>2</sub>(1/4) = −2</span>.</div>
+      <div class="fix"><b>What about ln and e?</b>Your calculator has an LN key for base <span class="m">e</span>. Natural logarithms are beyond the scope of Math 30-1, so this guide leaves them out.</div>
+    </div>
+    <div class="stick">
+      <div class="demo"><h3>Benchmark ruler</h3><div data-ruler></div></div>
+    </div>
+  </div>
+  <div class="qc" data-t="L3"></div>
+</section>
+
+<!-- L4 -->
+<section class="topic" id="l4" data-t="L4">
+  <div class="thead"><span class="n">L4</span><h2>The laws of logarithms</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <p class="out">Outcome 8: demonstrate an understanding of the product, quotient and power laws of logarithms.</p>
+  <p class="intro">Logs are exponents, so they follow the exponent laws. Multiplying powers adds exponents, so the log of a product is a <b>sum</b>.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="tw"><table><thead><tr><th>Law</th><th>In symbols (M, N &gt; 0)</th></tr></thead><tbody>
+        <tr><th scope="row">Product</th><td class="cv">log<sub>b</sub>(MN) = log<sub>b</sub> M + log<sub>b</sub> N</td></tr>
+        <tr><th scope="row">Quotient</th><td class="cv">log<sub>b</sub>(M/N) = log<sub>b</sub> M − log<sub>b</sub> N</td></tr>
+        <tr><th scope="row">Power</th><td class="cv">log<sub>b</sub>(M<sup>n</sup>) = n log<sub>b</sub> M</td></tr>
+        <tr><th scope="row">Change of base</th><td class="cv">log<sub>b</sub> c = log c ÷ log b</td></tr>
+      </tbody></table></div>
+      <h3>Where the product law comes from</h3>
+      <p>Let <span class="m">M = b<sup>p</sup></span> and <span class="m">N = b<sup>q</sup></span>. Then <span class="m">MN = b<sup>p + q</sup></span>, so <span class="m">log<sub>b</sub>(MN) = p + q</span>. And p and q are just <span class="m">log<sub>b</sub> M</span> and <span class="m">log<sub>b</sub> N</span>.</p>
+      <div class="work">
+        <h4><span>Worked</span>Several logs into one</h4>
+        <p class="prob">Write <span class="m">2 log<sub>3</sub> x + log<sub>3</sub> 5 − ½ log<sub>3</sub> y</span> as a single logarithm.</p>
+        <ol>
+          <li>Power law first, on every term: log<sub>3</sub> x² + log<sub>3</sub> 5 − log<sub>3</sub> √y.</li>
+          <li>Added logs multiply: log<sub>3</sub>(5x²) − log<sub>3</sub> √y.</li>
+          <li>Subtracted logs divide.</li>
+        </ol>
+        <div class="ans">log<sub>3</sub>(5x²/√y), with x &gt; 0 and y &gt; 0</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>An exact value</h4>
+        <p class="prob">Evaluate <span class="m">log<sub>2</sub> 20 + 2 log<sub>2</sub> 6 − log<sub>2</sub> 45</span>.</p>
+        <ol>
+          <li>Power law: 2 log<sub>2</sub> 6 = log<sub>2</sub> 36.</li>
+          <li>Combine: log<sub>2</sub>(20 × 36 ÷ 45) = log<sub>2</sub> 16.</li>
+          <li>2<sup>4</sup> = 16.</li>
+        </ol>
+        <div class="ans">4</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: there is no law for a sum inside</b><span class="m">log(x + 5)</span> does not split into <span class="m">log x + log 5</span>. That sum is <span class="m">log(5x)</span>. Also, <span class="m">log 12 ÷ log 3</span> is a change of base, not <span class="m">log(12 ÷ 3)</span>.</div>
+      <div class="tip"><b>From the bulletin</b>Many students can use one law at a time but struggle to combine several into a single logarithm. Do the power law first, then work left to right.</div>
+    </div>
+    <div class="stick">
+      <div class="demo"><h3>Adding lengths</h3><div data-laws></div></div>
+    </div>
+  </div>
+  <div class="qc" data-t="L4"></div>
+</section>
+
+<!-- L5 -->
+<section class="topic" id="l5" data-t="L5">
+  <div class="thead"><span class="n">L5</span><h2>Logarithmic graphs</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <p class="out">Outcome 9 (in part): graph and analyze logarithmic functions.</p>
+  <p class="intro"><span class="m">y = log<sub>b</sub> x</span> is the inverse of <span class="m">y = b<sup>x</sup></span>, so its graph is the exponential graph reflected in the line <span class="m">y = x</span>. Every x and y trade places.</p>
+  <div class="cols">
+    <div class="notes">
+      <h3>Everything swaps</h3>
+      <div class="tw"><table><thead><tr><th>Feature</th><th>y = b<sup>x</sup></th><th>y = log<sub>b</sub> x</th></tr></thead><tbody>
+        <tr><th scope="row">Domain</th><td class="cv">All real numbers</td><td class="cv">x &gt; 0</td></tr>
+        <tr><th scope="row">Range</th><td class="cv">y &gt; 0</td><td class="cv">All real numbers</td></tr>
+        <tr><th scope="row">Intercept</th><td class="cv">(0, 1)</td><td class="cv">(1, 0)</td></tr>
+        <tr><th scope="row">Asymptote</th><td class="cv">y = 0</td><td class="cv">x = 0</td></tr>
+        <tr><th scope="row">Second point</th><td class="cv">(1, b)</td><td class="cv">(b, 1)</td></tr>
+      </tbody></table></div>
+      <h3>The transformed graph</h3>
+      <p class="m" style="font-size:22px;margin:4px 0 10px">y = a log<sub>b</sub>(x − c) + d</p>
+      <div class="bites">
+        <div class="bite"><b>Asymptote</b><p class="cv">Vertical, <span class="m">x = c</span>. Only the horizontal shift moves it.</p></div>
+        <div class="bite"><b>Domain</b><p class="cv"><span class="m">x &gt; c</span>: the argument must be positive.</p></div>
+        <div class="bite"><b>Range</b><p class="cv">All real numbers, whatever a, c and d are.</p></div>
+        <div class="bite"><b>Two easy points</b><p class="cv"><span class="m">(c + 1, d)</span> and <span class="m">(c + b, d + a)</span>.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Analyzing a log graph</h4>
+        <p class="prob">For <span class="m">y = 2 log<sub>3</sub>(x + 9) − 2</span>, find the asymptote, domain and both intercepts.</p>
+        <ol>
+          <li>The argument is zero at x = −9, so that is the asymptote.</li>
+          <li>The argument must be positive: the domain is x &gt; −9.</li>
+          <li>y-intercept, x = 0: y = 2 log<sub>3</sub> 9 − 2 = 2(2) − 2 = 2.</li>
+          <li>x-intercept, y = 0: log<sub>3</sub>(x + 9) = 1, so x + 9 = 3 and x = −6.</li>
+        </ol>
+        <div class="ans">Asymptote x = −9; domain x &gt; −9; intercepts (0, 2) and (−6, 0)</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: there is no horizontal asymptote</b>The graph flattens out but never stops rising. <span class="m">log<sub>2</sub> x</span> passes 10 when x passes 1024, and it passes every other height too.</div>
+      <div class="tip"><b>One shift can hide as a stretch</b><span class="m">log<sub>2</sub>(8x) = log<sub>2</sub> 8 + log<sub>2</sub> x = log<sub>2</sub> x + 3</span>. A horizontal stretch of a log graph looks exactly like a vertical shift.</div>
+    </div>
+    <div class="stick">
+      <div class="demo"><h3>Logarithm grapher</h3><div data-log></div></div>
+    </div>
+  </div>
+  <div class="qc" data-t="L5"></div>
+</section>
+
+<!-- L6 -->
+<section class="topic" id="l6" data-t="L6">
+  <div class="thead"><span class="n">L6</span><h2>Solving with logarithms</h2><span class="meter" aria-label="Difficulty 5 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+  <p class="out">Outcome 10: solve exponential and logarithmic equations.</p>
+  <p class="intro">Two problems, two moves. If the unknown is stuck in an <b>exponent</b>, take the log of both sides. If it is stuck inside a <b>log</b>, combine the logs and rewrite as a power.</p>
+  <div class="cols">
+    <div class="notes">
+      <h3>Unknown in the exponent</h3>
+      <div class="work">
+        <h4><span>Worked</span>One power</h4>
+        <p class="prob">Solve <span class="m">5(3)<sup>x</sup> = 60</span>, to the nearest hundredth.</p>
+        <ol>
+          <li>Isolate the power: 3<sup>x</sup> = 12.</li>
+          <li>Take the log of both sides: x log 3 = log 12.</li>
+          <li>x = log 12 ÷ log 3 = 2.2618…</li>
+        </ol>
+        <div class="ans">x ≈ 2.26</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>The unknown on both sides</h4>
+        <p class="prob">Solve <span class="m">2<sup>x + 3</sup> = 7<sup>x</sup></span>, to the nearest hundredth.</p>
+        <ol>
+          <li>Log both sides, keeping the bracket: (x + 3) log 2 = x log 7.</li>
+          <li>Expand: x log 2 + 3 log 2 = x log 7.</li>
+          <li>Collect x: 3 log 2 = x(log 7 − log 2).</li>
+          <li>x = 3 log 2 ÷ (log 7 − log 2) = 1.6598…</li>
+        </ol>
+        <div class="ans">x ≈ 1.66</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <h3>Unknown inside a log</h3>
+      <ol class="steps">
+        <li><b>Restrict</b>: every argument must be positive. Write that down first.</li>
+        <li><b>Combine</b> into one log on a side.</li>
+        <li><b>Rewrite</b> as a power, or if both sides are single logs with the same base, set the arguments equal.</li>
+        <li><b>Check</b> each answer against step 1. Any that fail are <b>extraneous</b>.</li>
+      </ol>
+      <div class="work">
+        <h4><span>Worked</span>With an extraneous root</h4>
+        <p class="prob">Solve <span class="m">log<sub>6</sub> x + log<sub>6</sub>(x + 5) = 2</span>.</p>
+        <ol>
+          <li>Both arguments must be positive, so x &gt; 0.</li>
+          <li>Product law: log<sub>6</sub>[x(x + 5)] = 2.</li>
+          <li>Rewrite: x² + 5x = 36.</li>
+          <li>x² + 5x − 36 = (x + 9)(x − 4) = 0, so x = −9 or x = 4.</li>
+          <li>x = −9 breaks x &gt; 0, so reject it.</li>
+        </ol>
+        <div class="ans">x = 4</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: negative does not mean extraneous</b>In <span class="m">log<sub>2</sub>(5 − x) = 3</span> the solution is x = −3, and it works, because the argument is 5 − (−3) = 8. Check the <b>argument</b>, not the sign of x.</div>
+      <div class="tip"><b>From the bulletin</b>Solving logarithmic equations is named as something many students struggle with. Writing the restriction first makes the extraneous roots easy to spot.</div>
+    </div>
+    <div class="stick">
+      <div class="demo"><h3>Extraneous root detector</h3><div data-extra></div></div>
+    </div>
+  </div>
+  <div class="qc" data-t="L6"></div>
+</section>
+
+<!-- L7 -->
+<section class="topic" id="l7" data-t="L7">
+  <div class="thead"><span class="n">L7</span><h2>Growth, decay and log scales</h2><span class="meter" aria-label="Difficulty 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+  <p class="out">Outcome 10: solve problems that involve exponential and logarithmic equations.</p>
+  <p class="intro">Doubling, half-life and compound interest are one formula with different numbers in it.</p>
+  <div class="cols">
+    <div class="notes">
+      <p class="m" style="font-size:24px;margin:4px 0 6px">y = a · b<sup>t/p</sup></p>
+      <div class="tw"><table><thead><tr><th>Letter</th><th>Meaning</th><th>Half-life of 6 h, starting at 200 mg</th></tr></thead><tbody>
+        <tr><th scope="row">a</th><td class="cv">Starting amount</td><td class="cv">200</td></tr>
+        <tr><th scope="row">b</th><td class="cv">What it is multiplied by each period</td><td class="cv">1/2</td></tr>
+        <tr><th scope="row">p</th><td class="cv">How long one period takes</td><td class="cv">6</td></tr>
+        <tr><th scope="row">t</th><td class="cv">Time, in the same units as p</td><td class="cv">hours</td></tr>
+      </tbody></table></div>
+      <div class="bites">
+        <div class="bite"><b>Percent growth</b><p class="cv">Up 8% a year: <span class="m">b = 1.08</span>. Down 8% a year: <span class="m">b = 0.92</span>.</p></div>
+        <div class="bite"><b>Compound interest</b><p class="cv">Divide the yearly rate by the number of periods in a year. The exponent is years × periods in a year.</p></div>
+        <div class="bite"><b>Periods in a year</b><p class="cv">Annually 1, semi-annually 2, quarterly 4, monthly 12.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>How long until…?</h4>
+        <p class="prob">A dose of 200 mg has a half-life of 6 h. When are 50 mg left? When are 30 mg left, to the nearest tenth of an hour?</p>
+        <ol>
+          <li>50 is a quarter of 200, which is two half-lives: 12 h.</li>
+          <li>For 30 mg: 30 = 200(1/2)<sup>t/6</sup>, so 0.15 = (1/2)<sup>t/6</sup>.</li>
+          <li>Log both sides: log 0.15 = (t/6) log 0.5.</li>
+          <li>t = 6 log 0.15 ÷ log 0.5 = 16.42…</li>
+        </ol>
+        <div class="ans">12 h, and about 16.4 h</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <h3>Logarithmic scales</h3>
+      <p>These squeeze a huge range into small numbers. Each formula is given when you need it. The common question is <b>how many times as great?</b></p>
+      <div class="tw"><table><thead><tr><th>Scale</th><th>Formula</th><th>A step of 1 means</th></tr></thead><tbody>
+        <tr><th scope="row">Earthquakes</th><td>M = log(I/I<sub>0</sub>)</td><td class="cv">10 times the intensity</td></tr>
+        <tr><th scope="row">pH</th><td>pH = −log[H<sup>+</sup>]</td><td class="cv">1/10 of the hydrogen ion concentration</td></tr>
+        <tr><th scope="row">Sound</th><td>β = 10 log(I/I<sub>0</sub>)</td><td class="cv">10<sup>0.1</sup> times; a step of 10 dB is 10 times</td></tr>
+      </tbody></table></div>
+      <div class="work">
+        <h4><span>Worked</span>Comparing earthquakes</h4>
+        <p class="prob">How many times as intense is a magnitude 6.8 earthquake as a magnitude 4.5 earthquake, using <span class="m">M = log(I/I<sub>0</sub>)</span>? Answer to the nearest whole number.</p>
+        <ol>
+          <li>Rewrite each as a power: I = I<sub>0</sub> · 10<sup>M</sup>.</li>
+          <li>Divide: 10<sup>6.8</sup> ÷ 10<sup>4.5</sup> = 10<sup>2.3</sup>. I<sub>0</sub> cancels.</li>
+          <li>10<sup>2.3</sup> = 199.5…</li>
+        </ol>
+        <div class="ans">About 200 times as intense</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: subtract, don't divide</b>Magnitude 6 is not twice magnitude 3. The difference is 3, so it is 10³ = 1000 times as intense.</div>
+    </div>
+    <div class="stick">
+      <div class="demo"><h3>Growth and decay lab</h3><div data-grow></div></div>
+    </div>
+  </div>
+  <div class="qc" data-t="L7"></div>
+</section>
+
+<div class="hall-band" id="hall">
+  <h2>Study hall</h2>
+  <p>Now make it automatic: a practice test, a log sprint, a graph-matching drill, flashcards and the log part of your formula sheet.</p>
+</div>
+
+<section class="tool" id="test" data-t="test">
+  <h2>Practice test</h2>
+  <p>Questions are drawn at random from a bank of <span id="bankn">0</span>, all original, multiple choice and numerical response like the diploma's machine-scored part. The diploma also has written-response questions, which this test does not cover. For numerical response, round as the question says. Every answer is explained.</p>
+  <div class="setup" id="testSetup">
+    <span class="chipset" role="group" aria-label="Length"><button class="chip" type="button" data-len="10" aria-pressed="false">10 questions</button><button class="chip" type="button" data-len="20" aria-pressed="true">20 questions</button><button class="chip" type="button" data-len="40" aria-pressed="false">40 questions</button></span>
+    <button class="btn pri" type="button" id="testGo">Start the test</button>
+    <span class="note" id="testBest"></span>
+  </div>
+  <div class="run" id="testRun" hidden></div>
+</section>
+
+<section class="tool" id="sprint" data-t="sprint">
+  <h2>Log sprint</h2>
+  <p>Exact values with no calculator: whole numbers, fractions, roots and quick uses of the laws. Your best streak is kept for this visit.</p>
+  <div class="cls" id="spBox"></div>
+</section>
+
+<section class="tool" id="match" data-t="match">
+  <h2>Graph match</h2>
+  <p>A new exponential or logarithmic graph each time. Find the asymptote (dashed), then one clear point, then choose the equation that fits.</p>
+  <div class="cls" id="gmBox"></div>
+</section>
+
+<section class="tool" id="cards" data-t="cards">
+  <h2>Flashcards</h2>
+  <p>Say the answer before you flip. "Again" sends the card to the back of the pile; "Got it" removes it.</p>
+  <div id="fc"></div>
+</section>
+
+<section class="tool" id="sheet" data-t="sheet">
+  <h2>Your formula sheet, decoded</h2>
+  <p>The Mathematics 30-1 formula sheet gives you the log laws and the growth and decay formula. It does not tell you what a logarithm means, or how to read a graph.</p>
+  <div class="sheet">
+    <div><span class="eq">log<sub>b</sub>(MN) = log<sub>b</sub> M + log<sub>b</sub> N</span><small>On the sheet, with the quotient and power laws.</small></div>
+    <div><span class="eq">log<sub>b</sub> c = log<sub>a</sub> c ÷ log<sub>a</sub> b</span><small>On the sheet. Use a = 10 and your LOG key.</small></div>
+    <div><span class="eq">y = a · b<sup>t/p</sup></span><small>On the sheet. Growth, decay and compound interest.</small></div>
+    <div><span class="eq">y = a f[b(x − h)] + k</span><small>On the sheet. The general transformation; h and k do the jobs of c and d here.</small></div>
+    <div><span class="eq">log<sub>b</sub> x = y ⇔ b<sup>y</sup> = x</span><small>Not on the sheet. The definition behind everything.</small></div>
+    <div><span class="eq">M = log(I/I<sub>0</sub>)</span><small>Not on the sheet. Scale formulas are given in the question.</small></div>
+  </div>
+  <h3 style="margin:30px 0 8px;font-size:19px" id="sources">Sources</h3>
+  <p class="note" style="margin:0 0 8px">Built from the public outcomes, the diploma information bulletin and the published assessment standards. No teacher materials, textbooks or exam questions were used, and every question is original.</p>
+  <ul class="refs">
+    <li><a href="https://www.alberta.ca/system/files/ecc-math-30-1-info-bulletin.pdf">Alberta Education and Childcare: Mathematics 30–1 Information Bulletin 2026–2027</a> (formula sheet, commentary on students' strengths)</li>
+    <li><a href="https://education.alberta.ca/media/563816/03-math30-1-standardexemp-2015-16_20150826.pdf">Alberta Education: Mathematics 30–1 Assessment Standards and Exemplars 2015–2016</a> (outcomes 7–10 and the limits on each; an older edition)</li>
+    <li><a href="https://curriculum.learnalberta.ca/">LearnAlberta: Mathematics 10–12 program of studies</a> (where the current official outcomes are published)</li>
+  </ul>
+</section>
+
+<footer>
+  <p><b>Instant Prep</b> · Mathematics 30-1, Relations and Functions outcomes 7–10. Built from public Alberta Education documents. Every question is original. Not affiliated with or endorsed by Alberta Education.</p>
+  <p>Your progress is saved only in this browser.</p>
+</footer>
+</main>
+</div>
+<script>
+/* [topic, question, [CORRECT, wrong, wrong, wrong], explanation] or [topic, question, {n, u}, explanation] for numerical response.
+   Every question is original. ^{…} and _{…} are shown as superscripts and subscripts (see the last script). */
+const Q = [
+/* L1 exponential graphs */
+["L1","What is the range of y = 3(2)^{x} − 4?",["y > −4","y ≥ −4","y > 3","y > −1"],"The asymptote is y = −4 and a = 3 is positive, so the graph stays above −4 without touching it."],
+["L1","What is the horizontal asymptote of y = 5(2)^{x − 3} + 1?",["y = 1","y = 0","y = 5","x = 3"],"The asymptote starts at y = 0 and moves with the vertical shift, d = 1."],
+["L1","Which function shows exponential decay?",["y = 4(0.8)^{x}","y = 0.8(4)^{x}","y = 4(1.08)^{x}","y = 2(5/4)^{x}"],"Decay needs a base between 0 and 1. In 0.8(4)^{x} the 0.8 is only a vertical stretch; the base is 4."],
+["L1","Find the y-intercept of y = 6(2)^{x − 3} + 1.5, to the nearest hundredth.",{n:2.25,u:""},"At x = 0: 6(2)^{−3} + 1.5 = 0.75 + 1.5 = 2.25."],
+["L1","What is the domain of y = −2(5)^{x} + 3?",["All real numbers","x > 0","x < 3","x > 3"],"Any real number can be an exponent. The −2 and the 3 affect the range, not the domain."],
+["L1","What is the range of y = −2(5)^{x} + 3?",["y < 3","y > 3","y ≤ 3","y < −2"],"a is negative, so the graph lies below its asymptote y = 3 and never reaches it."],
+["L1","Which point is on y = b^{x} for every allowed base b?",["(0, 1)","(1, 0)","(0, 0)","(0, b)"],"b^{0} = 1 for every positive base."],
+["L1","The graph of y = 2^{x} is translated 3 units right and 2 units down. What is the new equation?",["y = 2^{x − 3} − 2","y = 2^{x + 3} − 2","y = 2^{x − 2} − 3","y = 2^{x − 3} + 2"],"Right 3 replaces x with x − 3; down 2 subtracts 2 from the whole function."],
+["L1","The graph of y = (1/3)^{x} is the graph of y = 3^{x} reflected in…",["the y-axis","the x-axis","the line y = x","the line y = 1"],"(1/3)^{x} = 3^{−x}. Replacing x with −x reflects a graph in the y-axis."],
+["L1","An exponential function y = a · b^{x} passes through (0, 5) and (2, 45). What is its equation?",["y = 5(3)^{x}","y = 5(9)^{x}","y = 3(5)^{x}","y = 5(20)^{x}"],"At x = 0, a = 5. Then 5b² = 45, so b² = 9 and b = 3."],
+["L1","How many x-intercepts does y = 2^{x} + 3 have?",["None","One","Two","Infinitely many"],"The range is y > 3, so the graph never reaches y = 0."],
+["L1","For y = 3(2)^{x − 1} − 4, find y when x = 2.5, to the nearest hundredth.",{n:4.4853,u:""},"3(2)^{1.5} − 4 = 3(2.8284…) − 4 ≈ 4.49."],
+
+/* L2 common base */
+["L2","Solve 9^{x} = 27. Give your answer as a decimal.",{n:1.5,u:""},"3^{2x} = 3^{3}, so 2x = 3 and x = 1.5."],
+["L2","Solve 4^{x + 1} = 8^{x − 1}.",["x = 5","x = −5","x = 2","x = 1/5"],"2^{2x + 2} = 2^{3x − 3}, so 2x + 2 = 3x − 3 and x = 5."],
+["L2","Solve (1/3)^{x} = 81.",["x = −4","x = 4","x = −1/4","x = 27"],"(1/3)^{x} = 3^{−x} and 81 = 3^{4}, so −x = 4."],
+["L2","Solve 25^{x − 2} = (1/5)^{x}.",["x = 4/3","x = 4","x = −4","x = 2/3"],"5^{2x − 4} = 5^{−x}, so 2x − 4 = −x, 3x = 4 and x = 4/3."],
+["L2","Solve 2^{3x} · 4^{x} = 64. Give your answer as a decimal.",{n:1.2,u:""},"2^{3x} · 2^{2x} = 2^{5x} and 64 = 2^{6}, so 5x = 6 and x = 1.2."],
+["L2","Which expression is equal to 8?",["4^{3/2}","4^{2/3}","4^{1/2}","2^{4}"],"4^{3/2} = (√4)³ = 2³ = 8."],
+["L2","If 3^{k} = √27, what is k?",["3/2","2/3","1/3","9/2"],"√27 = (3³)^{1/2} = 3^{3/2}."],
+["L2","Which equation can NOT be solved by writing both sides as powers of the same whole number?",["5^{x} = 12","4^{x} = 32","9^{x} = 1/27","8^{x} = √2"],"12 is not a rational power of 5, so that one needs logarithms. The others use base 2, base 3 and base 2."],
+["L2","What is the best first step in solving 3(2)^{x} = 48?",["Divide both sides by 3","Rewrite 3(2)^{x} as 6^{x}","Rewrite 48 as 2^{24}","Divide both sides by 2"],"The exponent belongs only to the 2. Dividing by 3 leaves 2^{x} = 16, so x = 4."],
+["L2","If b^{3/2} = 27 and b > 0, what is b?",{n:9,u:""},"Raise both sides to the power 2/3: b = 27^{2/3} = 3² = 9."],
+["L2","How many solutions does 6^{2x − 1} = 36^{x} have?",["None","One: x = 0","One: x = 1","Infinitely many"],"6^{2x − 1} = 6^{2x} needs 2x − 1 = 2x, which is never true."],
+["L2","Solve 5^{2x + 3} = 125^{x − 1}.",{n:6,u:""},"2x + 3 = 3(x − 1) = 3x − 3, so x = 6."],
+
+/* L3 what a logarithm is */
+["L3","What is the value of log_{2} 32?",["5","16","6","1/5"],"2^{5} = 32. Dividing 32 by 2 gives the 16 trap."],
+["L3","Which logarithmic equation is the same as 5³ = 125?",["log_{5} 125 = 3","log_{3} 125 = 5","log_{125} 5 = 3","log_{5} 3 = 125"],"The base stays the base, and the log equals the exponent."],
+["L3","What is the value of log_{3}(1/9)?",["−2","2","1/2","−1/2"],"3^{−2} = 1/9. The answer to a log can be negative."],
+["L3","What is the exact value of log_{4} 8?",["3/2","2","2/3","1/2"],"4^{y} = 8 means 2^{2y} = 2³, so y = 3/2."],
+["L3","If log_{7} x = 2, what is x?",["49","14","128","3.5"],"Rewrite as a power: x = 7² = 49. (128 is 2^{7}, with the base and exponent mixed up.)"],
+["L3","Without a calculator, log_{5} 100 is between which two numbers?",["2 and 3","1 and 2","3 and 4","19 and 21"],"5² = 25 and 5³ = 125, and 100 is between them."],
+["L3","What is the value of log_{6} 1?",["0","1","6","Undefined"],"6^{0} = 1, so the exponent is 0."],
+["L3","What is the value of 3^{log_{3} 7}?",["7","21","3","343"],"log_{3} 7 is the exponent that turns 3 into 7, so using it on 3 gives 7."],
+["L3","If log_{x} 64 = 3/2, what is x?",{n:16,u:""},"x^{3/2} = 64, so x = 64^{2/3} = 4² = 16."],
+["L3","Find the exact value of log_{2}(8√2). Give your answer as a decimal.",{n:3.5,u:""},"8√2 = 2³ · 2^{1/2} = 2^{3.5}."],
+["L3","Which expression is undefined?",["log_{2}(−4)","log_{2}(1/4)","log_{1/2} 4","log_{2} 1"],"No power of 2 is negative. The others equal −2, −2 and 0."],
+["L3","What is the inverse of f(x) = 5^{x}?",["f^{−1}(x) = log_{5} x","f^{−1}(x) = 5^{−x}","f^{−1}(x) = x^{5}","f^{−1}(x) = log_{x} 5"],"Swap x and y to get x = 5^{y}, then rewrite: y = log_{5} x."],
+["L3","What is the value of log 0.001?",["−3","3","0.0001","1/3"],"With no base written, the base is 10, and 10^{−3} = 0.001."],
+["L3","Which value is the greatest?",["log_{2} 30","log_{3} 30","log_{5} 100","log 900"],"Use benchmarks: log_{2} 30 is just under 5. log_{3} 30 is just over 3, and the other two are just under 3."],
+["L3","If log_{3}(log_{2} x) = 1, what is x?",["8","9","6","3"],"Work from the outside: log_{2} x = 3¹ = 3, so x = 2³ = 8."],
+
+/* L4 laws */
+["L4","What is the value of log_{6} 4 + log_{6} 9?",["2","36","log_{6} 13","6"],"log_{6}(4 × 9) = log_{6} 36 = 2. Adding logs multiplies the arguments."],
+["L4","What is the value of log_{2} 48 − log_{2} 3?",["4","16","log_{2} 45","45"],"log_{2}(48 ÷ 3) = log_{2} 16 = 4."],
+["L4","Which expression is equal to log(x²y/z)?",["2 log x + log y − log z","2 log x + log y + log z","2(log x + log y) − log z","2 log x · log y − log z"],"The exponent belongs only to x, products become sums, and the quotient becomes a difference."],
+["L4","Written as a single logarithm, 3 log_{2} x − ½ log_{2} y is…",["log_{2}(x³/√y)","log_{2}(x³√y)","log_{2}(x³ − √y)","log_{2}(6x/y)"],"Power law first: log_{2} x³ − log_{2} √y. Then subtracting divides the arguments."],
+["L4","If log 2 = a and log 3 = b, what is log 12?",["2a + b","a² + b","2ab","a + 2b"],"12 = 2² × 3, so log 12 = 2 log 2 + log 3."],
+["L4","Evaluate log_{5} 40, to the nearest hundredth.",{n:2.2920,u:""},"Change of base: log 40 ÷ log 5 ≈ 2.29. It fits the benchmarks, since 25 < 40 < 125."],
+["L4","For x > 0, which statement is NOT true?",["log_{3}(x + 9) = log_{3} x + 2","log_{3}(9x) = log_{3} x + 2","log_{3}(x/9) = log_{3} x − 2","log_{3}(x²) = 2 log_{3} x"],"No law splits the log of a sum. log_{3} x + 2 is log_{3}(9x), not log_{3}(x + 9)."],
+["L4","Which expression is equal to log_{5} 12?",["log 12 ÷ log 5","log 5 ÷ log 12","log(12 ÷ 5)","log 12 − log 5"],"Change of base puts the argument on top and the old base underneath. The last two are equal to each other, but not to log_{5} 12."],
+["L4","If log_{3} x = 4.2 and log_{3} y = 1.5, what is log_{3}(x²/(9y))?",{n:4.9,u:""},"2(4.2) − (log_{3} 9 + 1.5) = 8.4 − 2 − 1.5 = 4.9."],
+["L4","Evaluate log_{2} 12 + log_{2} 6 − 2 log_{2} 3.",{n:3,u:""},"log_{2}(12 × 6 ÷ 9) = log_{2} 8 = 3."],
+["L4","What is the value of log_{b} √(b³), where b > 0 and b ≠ 1?",["3/2","2/3","6","3b/2"],"√(b³) = b^{3/2}, and the log base b returns the exponent."],
+["L4","For x > 0, log(1000x) is equal to…",["3 + log x","3 log x","1000 log x","log 3 + log x"],"log 1000 + log x = 3 + log x."],
+
+/* L5 log graphs */
+["L5","What is the vertical asymptote of y = log_{2}(x − 3) + 1?",["x = 3","x = −3","x = 0","y = 1"],"The argument is zero at x = 3. The + 1 moves the graph up but not its vertical asymptote."],
+["L5","What is the domain of y = log_{5}(x + 4)?",["x > −4","x ≥ −4","x > 4","All real numbers"],"The argument must be positive: x + 4 > 0."],
+["L5","What is the range of y = −3 log_{2} x + 1?",["All real numbers","y < 1","y > 1","y > 0"],"A log graph takes every height. Stretching, flipping and shifting it does not change that."],
+["L5","What is the x-intercept of y = log_{3} x − 2?",["9","6","2","1/9"],"log_{3} x = 2, so x = 3² = 9."],
+["L5","Find the x-intercept of y = 2 log_{2}(x − 1) − 6.",{n:9,u:""},"log_{2}(x − 1) = 3, so x − 1 = 8 and x = 9."],
+["L5","Find the y-intercept of y = log_{3}(x + 5) + 1, to the nearest hundredth.",{n:2.46497,u:""},"At x = 0: log 5 ÷ log 3 + 1 = 1.4649… + 1 ≈ 2.46."],
+["L5","Which point is on y = log_{b} x for every base b > 1?",["(1, 0)","(0, 1)","(1, b)","(0, 0)"],"log_{b} 1 = 0. It is (0, 1) from the exponential graph, with x and y swapped."],
+["L5","The graph of y = log_{2} x is reflected in the line y = x. What is the equation of the image?",["y = 2^{x}","y = 2^{−x}","y = −log_{2} x","y = x²"],"Reflecting in y = x gives the inverse, and the inverse of a log is the power with the same base."],
+["L5","The graph of y = log_{b} x passes through (8, 1.5). What is b?",{n:4,u:""},"b^{1.5} = 8, so b = 8^{2/3} = 4."],
+["L5","The graph of y = log_{2}(8x) is the graph of y = log_{2} x translated…",["3 units up","8 units up","3 units left","8 units left"],"log_{2}(8x) = log_{2} 8 + log_{2} x = log_{2} x + 3."],
+["L5","Which statement about y = −log_{3} x is true?",["It decreases across its whole domain","Its horizontal asymptote is y = 0","Its domain is x < 0","Its range is y < 0"],"It is y = log_{3} x flipped in the x-axis. The domain is still x > 0 and the range is still all real numbers."],
+["L5","A log graph has asymptote x = −2 and passes through (0, 3). Which equation fits?",["y = log_{2}(x + 2) + 2","y = log_{2}(x − 2) + 2","y = log_{2}(x + 2) + 3","y = log_{2}(x + 3) + 2"],"The asymptote needs x + 2. Then at x = 0, log_{2} 2 + 2 = 1 + 2 = 3."],
+["L5","As x gets closer to 0 from the right, y = log_{4} x…",["decreases without bound","increases without bound","gets closer to 0","gets closer to 1"],"The y-axis is a vertical asymptote: log_{4}(1/4) = −1, log_{4}(1/64) = −3, and so on down."],
+
+/* L6 solving */
+["L6","Solve 5^{x} = 12, to the nearest hundredth.",{n:1.54396,u:""},"x = log 12 ÷ log 5 ≈ 1.54."],
+["L6","Solve 3^{x − 2} = 20, to the nearest hundredth.",{n:4.72683,u:""},"x − 2 = log 20 ÷ log 3 ≈ 2.7268, so x ≈ 4.73."],
+["L6","Solve 4(1.5)^{x} = 30, to the nearest hundredth.",{n:4.96936,u:""},"Divide by 4 first: 1.5^{x} = 7.5. Then x = log 7.5 ÷ log 1.5 ≈ 4.97."],
+["L6","Solve 5^{x − 1} = 2^{x + 2}, to the nearest hundredth.",{n:3.26941,u:""},"(x − 1) log 5 = (x + 2) log 2, so x = (2 log 2 + log 5) ÷ (log 5 − log 2) ≈ 3.27."],
+["L6","What is the exact solution of 2^{x + 1} = 3^{x}?",["x = log 2 ÷ (log 3 − log 2)","x = log 2 ÷ (log 3 + log 2)","x = (log 3 − log 2) ÷ log 2","x = log 2 ÷ log 3"],"(x + 1) log 2 = x log 3, so log 2 = x(log 3 − log 2)."],
+["L6","Solve log_{2} x + log_{2}(x − 2) = 3.",["x = 4 only","x = 4 and x = −2","x = −2 only","x = 5 only"],"x(x − 2) = 8 gives x = 4 or x = −2, but both arguments must be positive, so x > 2."],
+["L6","Solve log_{3}(x + 6) − log_{3}(x − 2) = 2.",["x = 3","x = 4","x = 6","No solution"],"(x + 6)/(x − 2) = 9, so x + 6 = 9x − 18 and x = 3. Check: log_{3} 9 − log_{3} 1 = 2."],
+["L6","Solve log_{5}(3x + 1) = 2.",["x = 8","x = 3","x = 31/3","x = 1/3"],"3x + 1 = 5² = 25, so x = 8. Writing 5 × 2 instead of 5² gives the 3 trap."],
+["L6","When must a solution of a logarithmic equation be rejected?",["When it makes an argument zero or negative","When it is a negative number itself","When it is a fraction, not a whole number","When it is smaller than the base of the log"],"Only the arguments matter. A negative x can be a perfectly good solution."],
+["L6","Solve 2 log_{5} x = log_{5} 49.",["x = 7","x = ±7","x = 24.5","x = √7"],"x² = 49, but log_{5} x needs x > 0, so −7 is extraneous."],
+["L6","Solve log_{2}(x + 3) + log_{2}(x − 3) = 4.",{n:5,u:""},"x² − 9 = 16, so x = ±5. The argument x − 3 must be positive, so only x = 5 works."],
+["L6","Solve log x + log(x + 21) = 2.",{n:4,u:""},"x² + 21x − 100 = (x + 25)(x − 4) = 0. x must be positive, so x = 4."],
+["L6","Solve log_{2}(5 − x) = 3.",["x = −3","x = 3","x = −1","No solution"],"5 − x = 8, so x = −3. The argument is 8, which is positive, so this negative solution is fine."],
+["L6","Solve log_{7}(2x − 1) = log_{7}(x + 4).",["x = 5","x = 3","x = 1","No solution"],"Same base on both sides, so 2x − 1 = x + 4 and x = 5. Both arguments are 9."],
+
+/* L7 models */
+["L7","A culture of 500 bacteria doubles every 3 h. How many are there after 10 h, to the nearest whole number?",{n:5039.684,u:""},"500(2)^{10/3} ≈ 5040."],
+["L7","A sample has a half-life of 8 days. How long does it take 80 mg to decay to 5 mg?",["32 days","128 days","16 days","75 days"],"80 → 40 → 20 → 10 → 5 is four half-lives, and 4 × 8 = 32."],
+["L7","A 200 mg dose has a half-life of 6 h. When are 30 mg left, to the nearest tenth of an hour?",{n:16.4218,u:"h"},"30 = 200(1/2)^{t/6}, so t = 6 log 0.15 ÷ log 0.5 ≈ 16.4 h."],
+["L7","$2000 is invested at 4.5% per year, compounded monthly. What is it worth after 5 years, to the nearest whole dollar?",{n:2503.59,u:"dollars"},"The monthly rate is 0.045/12 = 0.00375 for 60 months: 2000(1.00375)^{60} ≈ $2504."],
+["L7","$2000 is invested at 6% per year, compounded quarterly. Which expression gives its value after t years?",["2000(1.015)^{4t}","2000(1.06)^{4t}","2000(1.015)^{t}","2000(1.015)^{t/4}"],"6% ÷ 4 = 1.5% each quarter, and there are 4t quarters in t years."],
+["L7","At 5% per year, compounded annually, how many years does it take money to double? Answer to the nearest tenth.",{n:14.2067,u:"years"},"1.05^{t} = 2, so t = log 2 ÷ log 1.05 ≈ 14.2."],
+["L7","Earthquake magnitude is M = log(I/I_{0}). How many times as intense is a magnitude 7.1 earthquake as a magnitude 5.6 earthquake, to the nearest tenth?",{n:31.6228,u:"times"},"10^{7.1 − 5.6} = 10^{1.5} ≈ 31.6."],
+["L7","pH = −log[H^{+}]. How does the hydrogen ion concentration at pH 3 compare with that at pH 5?",["It is 100 times as great","It is 2 times as great","It is 20 times as great","It is 1/100 as great"],"10^{−3} ÷ 10^{−5} = 10². A lower pH means more hydrogen ions."],
+["L7","Loudness in decibels is β = 10 log(I/I_{0}). How many times as intense is a 90 dB sound as a 60 dB sound?",["1000","30","1.5","300"],"The difference is 30 dB, so log of the ratio is 3 and the ratio is 10³."],
+["L7","A solution has [H^{+}] = 2.5 × 10^{−4} mol/L. Using pH = −log[H^{+}], find its pH to the nearest tenth.",{n:3.60206,u:""},"−log(2.5 × 10^{−4}) ≈ 3.6."],
+["L7","A truck worth $V loses 18% of its value every year. What is it worth after t years?",["V(0.82)^{t}","V(0.18)^{t}","V(1.18)^{t}","V − 0.18t"],"Losing 18% leaves 82%, so the value is multiplied by 0.82 each year."],
+["L7","A population of 400 triples every 5 years. Which model fits, with t in years?",["y = 400(3)^{t/5}","y = 400(3)^{5t}","y = 400(5)^{t/3}","y = 3(400)^{t/5}"],"a = 400, b = 3 and p = 5. Check: at t = 5 the exponent is 1, giving 1200."],
+["L7","A sample decays from 120 g to 45 g in 10 years. What is its half-life, to the nearest tenth of a year?",{n:7.06695,u:"years"},"45 = 120(1/2)^{10/p}, so 10/p = log 0.375 ÷ log 0.5 ≈ 1.415 and p ≈ 7.1."]
+];
+
+const FC = [
+["A logarithm is…","an exponent: log_{b} x is the power of b that gives x."],
+["log_{b} x = y as a power","b^{y} = x"],
+["log_{b} 1","0"],
+["log_{b} b","1"],
+["b^{log_{b} x}","x, for x > 0"],
+["log x (no base)","Base 10, the common logarithm."],
+["Product law","log_{b}(MN) = log_{b} M + log_{b} N"],
+["Quotient law","log_{b}(M/N) = log_{b} M − log_{b} N"],
+["Power law","log_{b}(M^{n}) = n log_{b} M"],
+["Change of base","log_{b} c = log c ÷ log b"],
+["log(x + 5) splits into…","nothing. There is no law for the log of a sum."],
+["Domain and range of y = b^{x}","All real numbers; y > 0."],
+["Domain and range of y = log_{b} x","x > 0; all real numbers."],
+["Asymptote of y = a · b^{x − c} + d","y = d"],
+["Asymptote of y = a log_{b}(x − c) + d","x = c"],
+["y = b^{x} and y = log_{b} x are…","inverses: reflections of each other in y = x."],
+["Growth or decay?","b > 1 grows; 0 < b < 1 decays."],
+["(b^{m})^{n}","b^{mn}"],
+["1/8 as a power of 2","2^{−3}"],
+["√b as a power","b^{1/2}"],
+["Unknown in the exponent, bases don't match","Isolate the power, then take the log of both sides."],
+["Extraneous solution","One that makes the argument of a log zero or negative. Reject it."],
+["y = a · b^{t/p}","a start, b multiplier each period, p length of one period, t time."],
+["Down 12% a year: b = ?","0.88"],
+["$P at 6% a year, compounded monthly, t years","P(1.005)^{12t}"],
+["Magnitude 7 compared with magnitude 4","10³ = 1000 times as intense."]
+];
+
+const GUIDE = "m30log", DECK = "Exponents and logarithms", TOPICS = {"L1": "Exponential graphs", "L2": "Common bases", "L3": "What a logarithm is", "L4": "The laws of logarithms", "L5": "Logarithmic graphs", "L6": "Solving with logarithms", "L7": "Growth, decay and log scales"};
+</script>
+<script>
+/* ---------- shared helpers for every simulation ---------- */
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe = document.createElement('span'); probe.style.display = 'none'; document.body.appendChild(probe);
+const COLS = {};
+function readCols() {
+  for (const k of ['ink', 'ink2', 'rule', 'bg', 'bg2', 'panel', 'v', 'p', 'F', 'E', 'ok', 'bad', 'tan', 'red', 'cup', 'broth', 'pos', 'neg', 'B', 'fld']) {
+    probe.style.color = `var(--${k})`; COLS[k] = getComputedStyle(probe).color;
+  }
+}
+readCols();
+const REDRAW = new Set();
+const recolor = () => { readCols(); REDRAW.forEach(f => f()); };
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolor);
+new MutationObserver(recolor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+function fmt(x, sig = 3) {
+  if (!isFinite(x)) return '—';
+  if (x === 0) return '0';
+  const a = Math.abs(x);
+  if (a >= 1e4 || a < 1e-2) {
+    const e = Math.floor(Math.log10(a)); const m = x / 10 ** e;
+    return `${m.toFixed(sig - 1).replace('-', '−')} × 10${String(e).replace(/-/g, '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d])}`;
+  }
+  const d = Math.max(0, sig - 1 - Math.floor(Math.log10(a)));
+  return Number(Number(x.toPrecision(sig)).toFixed(Math.min(d, 6))).toLocaleString('en-CA', { minimumFractionDigits: Math.min(d, 6), maximumFractionDigits: Math.min(d, 6) }).replace('-', '−');
+}
+function setupCanvas(cv, draw) {
+  const ctx = cv.getContext('2d');
+  const size = () => {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw(r.width, r.height);
+  };
+  const ro = new ResizeObserver(size); ro.observe(cv);
+  REDRAW.add(() => { const r = cv.getBoundingClientRect(); draw(r.width, r.height); });
+  return { ctx, redraw: () => { const r = cv.getBoundingClientRect(); draw(r.width, r.height); } };
+}
+function arrow(ctx, x1, y1, x2, y2, col, w = 3, dash) {
+  const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
+  if (L < 1) return;
+  const h = Math.min(12, L * 0.45), ux = dx / L, uy = dy / L;
+  ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round';
+  if (dash) ctx.setLineDash(dash);
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - ux * h * .8, y2 - uy * h * .8); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - ux * h - uy * h * .55, y2 - uy * h + ux * h * .55); ctx.lineTo(x2 - ux * h + uy * h * .55, y2 - uy * h - ux * h * .55); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function label(ctx, txt, x, y, col, size = 13, align = 'left', weight = 700) {
+  ctx.save(); ctx.font = `${weight} ${size}px "Atkinson Hyperlegible Next", system-ui, sans-serif`; ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = 'middle';
+  ctx.fillText(txt, x, y); ctx.restore();
+}
+function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
+const $d = id => document.getElementById(id);
+
+
+/* shared: alpha version of a computed rgb colour */
+const alpha = (col, a) => col.replace('rgb(', 'rgba(').replace(')', `, ${a})`);
+/* shared: drag helper. pick(x,y) returns a handle or null; move(h,x,y) updates it */
+function draggable(cv, pick, move, done) {
+  let h = null;
+  cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); h = pick(e.clientX - r.left, e.clientY - r.top); if (h) { cv.setPointerCapture(e.pointerId); e.preventDefault(); cv.style.cursor = 'grabbing'; } });
+  cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; if (h) move(h, x, y); else cv.style.cursor = pick(x, y) ? 'grab' : 'default'; });
+  const end = () => { if (h) { h = null; cv.style.cursor = 'default'; done && done(); } };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+}
+
+/* Math 30-1 exponents and logarithms: interactive models */
+const ctrlHTML = (id, label, min, max, step, val) => `<label class="rg"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><output id="${id}-o"></output></label>`;
+const segHTML = (name, opts, cur) => `<div class="seg" role="group" aria-label="${name}">${opts.map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`;
+function segOn(el, cb) { el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); cb(b.dataset.k); }); }
+const TAU = Math.PI * 2;
+const nf = (x, d = 3) => (Math.abs(x) < 5e-10 ? 0 : x).toFixed(d).replace('-', '−');
+/* a number without trailing zeros, at most d decimals */
+const sn = (x, d = 3) => String(+(+x).toFixed(d)).replace('-', '−');
+const logb = (b, x) => Math.log(x) / Math.log(b);
+const baseHTML = b => b === 0.5 ? '(1/2)' : b === 1 / 3 ? '(1/3)' : String(b);
+function axes(c, ox, oy, x0, x1, y0, y1, col) { c.strokeStyle = col; c.lineWidth = 1.3; c.beginPath(); c.moveTo(x0, oy); c.lineTo(x1, oy); c.moveTo(ox, y0); c.lineTo(ox, y1); c.stroke(); }
+function dot(c, x, y, col, r = 6, ring) { c.beginPath(); c.arc(x, y, r, 0, TAU); c.fillStyle = col; c.fill(); if (ring) { c.strokeStyle = ring; c.lineWidth = 2; c.stroke(); } }
+function dash(c, x1, y1, x2, y2, col, w = 1.5) { c.save(); c.setLineDash([5, 5]); c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); c.restore(); }
+/* a grid with integer labels; returns the two scales */
+function grid(c, W, H, x0, x1, y0, y1, sx = 1, sy = 1, lx = 2, ly = 2) {
+  const X = x => 8 + (x - x0) / (x1 - x0) * (W - 16), Y = y => H - 8 - (y - y0) / (y1 - y0) * (H - 16);
+  c.strokeStyle = alpha(COLS.rule, .7); c.lineWidth = 1; c.beginPath();
+  for (let x = Math.ceil(x0 / sx) * sx; x <= x1 + 1e-9; x += sx) { c.moveTo(X(x), 8); c.lineTo(X(x), H - 8); }
+  for (let y = Math.ceil(y0 / sy) * sy; y <= y1 + 1e-9; y += sy) { c.moveTo(8, Y(y)); c.lineTo(W - 8, Y(y)); }
+  c.stroke(); axes(c, X(0), Y(0), 8, W - 8, 8, H - 8, COLS.ink2);
+  for (let x = Math.ceil(x0 / lx) * lx; x < x1 - 1e-9; x += lx) if (Math.abs(x) > 1e-9 && x > x0) label(c, sn(x), X(x), Math.min(H - 10, Y(0) + 12), COLS.ink2, 11.5, 'center', 600);
+  for (let y = Math.ceil(y0 / ly) * ly; y < y1 - 1e-9; y += ly) if (Math.abs(y) > 1e-9 && y > y0) label(c, sn(y), X(0) - 5, Y(y), COLS.ink2, 11.5, 'right', 600);
+  return { X, Y };
+}
+/* draw y = f(x), clipped to the figure; f may return NaN */
+function curve(c, f, X, Y, x0, x1, H, col, w = 3, dashed) {
+  c.save(); c.beginPath(); c.rect(0, 4, 1e4, H - 8); c.clip(); c.strokeStyle = col; c.lineWidth = w; c.lineJoin = 'round'; if (dashed) c.setLineDash([3, 4]);
+  c.beginPath(); let on = false; for (let i = 0; i <= 900; i++) { const x = x0 + (x1 - x0) * i / 900, y = f(x); if (!isFinite(y)) { on = false; continue; } const yy = Math.max(-3000, Math.min(3000, Y(y))); on ? c.lineTo(X(x), yy) : c.moveTo(X(x), yy); on = true; } c.stroke(); c.restore();
+}
+/* "x − 3", "x + 2" or "x" */
+const shiftTxt = c => c === 0 ? 'x' : `x ${c > 0 ? '−' : '+'} ${Math.abs(c)}`;
+const tailTxt = d => d ? ` ${d > 0 ? '+' : '−'} ${Math.abs(d)}` : '';
+const range = (a, d) => `y ${a > 0 ? '&gt;' : '&lt;'} ${sn(d)}`;
+
+/* ---------- hero: a power and its logarithm, mirrored in y = x ---------- */
+{
+  const root = document.querySelector('[data-mirror]'); if (root) {
+    root.innerHTML = `<div class="fig" style="height:320px"><canvas aria-label="The graph of an exponential function and its logarithm, mirrored in the line y = x, with a draggable point"></canvas></div>
+      <div class="ctrl">${segHTML('Base', [['2', 'Base 2'], ['3', 'Base 3'], ['10', 'Base 10']], '2')}${ctrlHTML('mi', 'Exponent', -4, 3, 0.25, 2)}</div>
+      <div class="readout" id="mi-r" aria-live="polite"></div>`;
+    const cv = root.querySelector('canvas'), ip = root.querySelector('#mi'); let b = 2, geo;
+    const top = 8.6, low = -4.4;
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'); c.clearRect(0, 0, W, H);
+      /* the same scale on both axes, so the mirror is a true reflection */
+      const u = (H - 16) / (top - low), half = (W - 16) / u / 2, mid = (top + low) / 2, x0 = mid - half, x1 = mid + half;
+      const { X, Y } = grid(c, W, H, x0, x1, low, top); geo = { X, x0, x1 };
+      const lo = Math.max(x0, low), hi = Math.min(x1, top); dash(c, X(lo), Y(lo), X(hi), Y(hi), COLS.ink2);
+      curve(c, x => b ** x, X, Y, x0, x1, H, COLS.red); curve(c, x => x > 0 ? logb(b, x) : NaN, X, Y, x0, x1, H, COLS.v);
+      const p = +ip.value, q = b ** p;
+      if (q <= top) { dash(c, X(p), Y(q), X(q), Y(p), COLS.E, 1.8); dot(c, X(p), Y(q), COLS.red, 8, COLS.panel); if (q <= x1) dot(c, X(q), Y(p), COLS.v, 7, COLS.panel); }
+      label(c, 'power', X(Math.max(x0, -4)) + 6, Y(0) - 14, COLS.red, 13); label(c, 'log', X(Math.min(x1, top)) - 8, Y(logb(b, Math.min(x1, top))) + 16, COLS.v, 13, 'right');
+    });
+    function out() {
+      const max = Math.floor(logb(b, top) * 4) / 4; ip.max = max; if (+ip.value > max) ip.value = max;
+      const p = +ip.value, q = b ** p, qs = Math.abs(q - +q.toFixed(3)) < 1e-9 ? sn(q) : nf(q), eq = Math.abs(q - +q.toFixed(3)) < 1e-9 ? '=' : '≈';
+      root.querySelector('#mi-o').textContent = sn(p);
+      root.querySelector('#mi-r').innerHTML = `<div>As a power<b>${b}<sup>${sn(p)}</sup> ${eq} ${qs}</b></div><div>As a logarithm<b>log<sub>${b}</sub> ${qs} ${eq} ${sn(p)}</b></div><div>The points<b>(${sn(p)}, ${qs}) and (${qs}, ${sn(p)})</b></div>`;
+      redraw();
+    }
+    draggable(cv, () => geo ? 1 : null, (h, x) => { const v = geo.x0 + (x - 8) / (geo.X(geo.x1) - 8) * (geo.x1 - geo.x0); ip.value = v; out(); });
+    segOn(root.querySelector('.seg'), k => { b = +k; out(); }); ip.addEventListener('input', out); out();
+  }
+}
+
+/* ---------- exponential grapher (L1) ---------- */
+{
+  const root = document.querySelector('[data-exp]'); if (root) {
+    root.innerHTML = `<div class="fig" style="height:290px"><canvas aria-label="Graph of a transformed exponential function with its asymptote and parent graph"></canvas></div>
+      <p class="eqline" id="ex-eq" aria-live="polite"></p>
+      <div class="ctrl">${segHTML('Base', [['0.5', 'b = 1/2'], ['2', 'b = 2'], ['3', 'b = 3']], '2')}${ctrlHTML('ea', 'a', -4, 4, 0.5, 1)}${ctrlHTML('ec', 'c', -4, 4, 1, 0)}${ctrlHTML('ed', 'd', -5, 5, 1, 0)}</div>
+      <div class="readout" id="ex-r"></div>`;
+    const cv = root.querySelector('canvas'), A = root.querySelector('#ea'), C = root.querySelector('#ec'), D = root.querySelector('#ed'); let b = 2;
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'); c.clearRect(0, 0, W, H);
+      const a = +A.value, cc = +C.value, d = +D.value, { X, Y } = grid(c, W, H, -7, 7, -9, 9);
+      curve(c, x => b ** x, X, Y, -7, 7, H, alpha(COLS.ink2, .6), 2, true);
+      dash(c, 8, Y(d), W - 8, Y(d), COLS.v, 2);
+      curve(c, x => a * b ** (x - cc) + d, X, Y, -7, 7, H, COLS.red, 3.2);
+      const y0 = a * b ** -cc + d; if (Math.abs(y0) < 9) dot(c, X(0), Y(y0), COLS.E, 6, COLS.panel);
+      label(c, `asymptote y = ${sn(d)}`, 14, 18, COLS.v, 12);
+    });
+    function out() {
+      if (+A.value === 0) A.value = 0.5;
+      const a = +A.value, cc = +C.value, d = +D.value, y0 = a * b ** -cc + d;
+      root.querySelector('#ea-o').textContent = sn(a); root.querySelector('#ec-o').textContent = sn(cc); root.querySelector('#ed-o').textContent = sn(d);
+      const as = a === 1 ? '' : a === -1 ? '−' : sn(a), pw = as && as !== '−' && b !== 0.5 ? `(${b})` : baseHTML(b);
+      root.querySelector('#ex-eq').innerHTML = `<span class="m">y = ${as}${pw}<sup>${shiftTxt(cc)}</sup>${tailTxt(d)}</span>`;
+      const xi = -d / a > 0 ? cc + logb(b, -d / a) : null;
+      root.querySelector('#ex-r').innerHTML = `<div>Range<b>${range(a, d)}</b></div><div>y-intercept<b>${sn(y0, 2)}</b></div><div>x-intercept<b>${xi === null ? 'none' : sn(xi, 2)}</b></div><div>From left to right<b>${(b > 1) === (a > 0) ? 'increasing' : 'decreasing'}</b></div>`;
+      redraw();
+    }
+    segOn(root.querySelector('.seg'), k => { b = +k; out(); }); [A, C, D].forEach(x => x.addEventListener('input', out)); out();
+  }
+}
+
+/* ---------- where the sides meet (L2) ---------- */
+{
+  const root = document.querySelector('[data-meet]'); if (root) {
+    /* l, r: the two sides as [base, exponent function, text]; common base B with exponents p and q */
+    const EQ = {
+      a: { t: '9<sup>x</sup> = 27', l: x => 9 ** x, r: () => 27, B: 3, p: x => 2 * x, q: () => 3, ps: '2x', qs: '3', x: [-1, 3], y: 45, sy: 5, ly: 10, s: 1.5 },
+      b: { t: '2<sup>x + 1</sup> = 8<sup>x − 1</sup>', l: x => 2 ** (x + 1), r: x => 8 ** (x - 1), B: 2, p: x => x + 1, q: x => 3 * x - 3, ps: 'x + 1', qs: '3x − 3', x: [-1, 3], y: 16, sy: 2, ly: 4, s: 2 },
+      c: { t: '(1/2)<sup>x</sup> = 4<sup>x − 3</sup>', l: x => .5 ** x, r: x => 4 ** (x - 3), B: 2, p: x => -x, q: x => 2 * x - 6, ps: '−x', qs: '2x − 6', x: [-1, 4], y: 2.2, sy: .25, ly: .5, s: 2 }
+    };
+    root.innerHTML = `<div class="ctrl" style="margin:0 0 10px">${segHTML('Equation', Object.entries(EQ).map(([k, e]) => [k, `<span class="m">${e.t}</span>`]), 'b')}</div><div class="fig" style="height:270px"><canvas aria-label="Graphs of the left and right sides of an exponential equation"></canvas></div>
+      <div class="ctrl">${ctrlHTML('me', 'Try x', -1, 3, 0.25, 0)}</div><div class="readout" id="me-r" aria-live="polite"></div>`;
+    const cv = root.querySelector('canvas'), ip = root.querySelector('#me'); let e = EQ.b;
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'); c.clearRect(0, 0, W, H); const x = +ip.value, [x0, x1] = e.x, { X, Y } = grid(c, W, H, x0, x1, -e.y * .08, e.y, 1, e.sy, 1, e.ly);
+      curve(c, e.l, X, Y, x0, x1, H, COLS.red); curve(c, e.r, X, Y, x0, x1, H, COLS.v); dash(c, X(x), 8, X(x), H - 8, COLS.ink2);
+      const hit = Math.abs(x - e.s) < 1e-9; if (hit) dot(c, X(x), Y(e.l(x)), COLS.E, 8, COLS.panel); else { if (e.l(x) < e.y) dot(c, X(x), Y(e.l(x)), COLS.red, 5); if (e.r(x) < e.y) dot(c, X(x), Y(e.r(x)), COLS.v, 5); }
+    });
+    function out() {
+      const x = +ip.value, hit = Math.abs(x - e.s) < 1e-9; root.querySelector('#me-o').textContent = sn(x);
+      root.querySelector('#me-r').innerHTML = `<div>Left side<b style="color:var(--red-d)">${sn(e.l(x))}</b></div><div>Right side<b style="color:var(--v)">${sn(e.r(x))}</b></div><div>Exponents, in base ${e.B}<b>${e.ps}${e.ps.includes('x') ? ` is ${sn(e.p(x))}` : ''}, ${e.qs}${e.qs.includes('x') ? ` is ${sn(e.q(x))}` : ''}</b></div><div>Do they match?<b>${hit ? `Yes: x = ${sn(x)}` : 'Not yet'}</b></div>`;
+      redraw();
+    }
+    segOn(root.querySelector('.seg'), k => { e = EQ[k]; ip.min = e.x[0]; ip.max = e.x[1]; ip.value = 0; out(); }); ip.addEventListener('input', out); out();
+  }
+}
+
+/* ---------- benchmark ruler (L3) ---------- */
+{
+  const root = document.querySelector('[data-ruler]'); if (root) {
+    root.innerHTML = `<div class="fig" style="height:190px"><canvas aria-label="A ruler with powers of the base above and exponents below"></canvas></div>
+      <div class="ctrl">${segHTML('Base', [['2', 'Base 2'], ['3', 'Base 3'], ['5', 'Base 5'], ['10', 'Base 10']], '3')}${ctrlHTML('ru', 'Number N', -2, 3, 0.01, 1.3)}</div><div class="readout" id="ru-r" aria-live="polite"></div>
+      <p class="note">The top row multiplies by the base at each mark. The bottom row, the logarithm, only adds 1.</p>`;
+    const cv = root.querySelector('canvas'), ip = root.querySelector('#ru'); let b = 3;
+    const N = () => Number((10 ** +ip.value).toPrecision(+ip.value >= 1 ? 2 : +ip.value < 0 ? 1 : 2));
+    const pw = k => k >= 0 ? (b ** k).toLocaleString('en-CA') : `1/${b ** -k}`;
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'); c.clearRect(0, 0, W, H); const v = logb(b, N()), k0 = Math.floor(v + 1e-9), a = k0 - 1.4, z = k0 + 2.4, X = k => 10 + (k - a) / (z - a) * (W - 20), y = H / 2 + 8;
+      c.fillStyle = alpha(COLS.tan, .4); c.fillRect(X(k0), y - 26, X(k0 + 1) - X(k0), 52);
+      c.strokeStyle = COLS.ink; c.lineWidth = 2; c.beginPath(); c.moveTo(6, y); c.lineTo(W - 6, y); c.stroke();
+      for (let k = Math.ceil(a); k <= z; k++) { c.beginPath(); c.moveTo(X(k), y - 10); c.lineTo(X(k), y + 10); c.stroke(); label(c, pw(k), X(k), y - 38, COLS.red, 15, 'center', 800); label(c, sn(k), X(k), y + 38, COLS.v, 15, 'center', 800); }
+      label(c, `powers of ${b}`, 10, 16, COLS.red, 12.5); label(c, 'exponent = logarithm', 10, H - 14, COLS.v, 12.5);
+      dot(c, X(v), y, COLS.E, 8, COLS.panel);
+    });
+    function out() {
+      const n = N(), v = logb(b, n), r = Math.round(v), whole = Math.abs(v - r) < 1e-9, k = Math.floor(v + 1e-9);
+      root.querySelector('#ru-o').textContent = sn(n);
+      root.querySelector('#ru-r').innerHTML = `<div>Trapped between<b>${whole ? `it is exactly ${pw(r)}` : `${pw(k)} and ${pw(k + 1)}`}</b></div><div>So the log is<b>${whole ? `exactly ${sn(r)}` : `between ${sn(k)} and ${sn(k + 1)}`}</b></div><div>Calculator<b>log<sub>${b}</sub> ${sn(n)} ${whole ? '=' : '≈'} ${whole ? sn(r) : nf(v, 2)}</b></div>`;
+      redraw();
+    }
+    segOn(root.querySelector('.seg'), k => { b = +k; out(); }); ip.addEventListener('input', out); out();
+  }
+}
+
+/* ---------- adding lengths: the log laws as a slide rule (L4) ---------- */
+{
+  const root = document.querySelector('[data-laws]'); if (root) {
+    root.innerHTML = `<div class="ctrl" style="margin:0 0 10px">${segHTML('Law', [['p', 'Product'], ['q', 'Quotient'], ['w', 'Power']], 'p')}</div><div class="fig" style="height:230px"><canvas aria-label="Bars whose lengths are base 2 logarithms, added or subtracted"></canvas></div>
+      <p class="eqline" id="lw-eq" aria-live="polite"></p><div class="ctrl">${ctrlHTML('lm', 'M', 1, 16, 1, 4)}${ctrlHTML('ln', 'N', 1, 16, 1, 8)}</div><p class="note">Each bar is as long as its base 2 logarithm, so placing bars end to end adds the logs, and the scale reads off the product.</p>`;
+    const cv = root.querySelector('canvas'), iM = root.querySelector('#lm'), iN = root.querySelector('#ln'), nl = iN.closest('.rg').querySelector('span'); let mode = 'p';
+    const L = x => logb(2, x), res = () => { const m = +iM.value, n = +iN.value; return mode === 'p' ? m * n : mode === 'q' ? m / n : m ** n; };
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'); c.clearRect(0, 0, W, H); const m = +iM.value, n = +iN.value, a = mode === 'q' ? -4.3 : -.3, z = mode === 'q' ? 4.3 : 8.3, X = v => 12 + (v - a) / (z - a) * (W - 24);
+      const yb = H - 44; c.strokeStyle = COLS.ink; c.lineWidth = 2; c.beginPath(); c.moveTo(8, yb); c.lineTo(W - 8, yb); c.stroke();
+      for (let k = Math.ceil(a); k <= z; k++) { c.strokeStyle = COLS.ink; c.beginPath(); c.moveTo(X(k), yb - 5); c.lineTo(X(k), yb + 5); c.stroke(); label(c, k < 0 ? `1/${2 ** -k}` : String(2 ** k), X(k), yb + 15, COLS.ink2, 11.5, 'center', 700); label(c, sn(k), X(k), yb + 32, COLS.v, 11.5, 'center', 700); }
+      const bar = (s, e, y, col, t) => { const x0 = X(Math.min(s, e)), w = Math.abs(X(e) - X(s)); c.fillStyle = alpha(col, .28); c.fillRect(x0, y, w, 30); c.strokeStyle = col; c.lineWidth = 2; c.strokeRect(x0, y, w, 30); if (w > 46) label(c, t, x0 + w / 2, y + 16, COLS.ink, 13, 'center', 800); };
+      const lm = L(m), ln = L(n), R = L(res());
+      if (mode === 'w') for (let i = 0; i < n; i++) bar(i * lm, (i + 1) * lm, 26, i % 2 ? COLS.v : COLS.red, `log ${m}`);
+      else { bar(0, lm, 26, COLS.red, `log ${m}`); mode === 'p' ? bar(lm, lm + ln, 26, COLS.v, `log ${n}`) : bar(lm, lm - ln, 62, COLS.v, `− log ${n}`); }
+      bar(0, R, 106, COLS.E, `log ${mode === 'q' ? `(${m}/${n})` : res()}`);
+      dash(c, X(0), 14, X(0), yb, COLS.ink2); dash(c, X(R), 60, X(R), yb, COLS.E); dot(c, X(R), yb, COLS.E, 6, COLS.panel);
+    });
+    function out() {
+      const lim = mode === 'w' ? [6, 3] : [16, 16]; iM.max = lim[0]; iN.max = lim[1]; nl.textContent = mode === 'w' ? 'Exponent n' : 'N';
+      const m = +iM.value, n = +iN.value, l = x => `log<sub>2</sub> ${x}`, v = x => { const y = L(x); return Math.abs(y - Math.round(y)) < 1e-9 ? sn(y) : nf(y, 2); }, ex = [L(m), L(n), L(res())].every(y => Math.abs(y - Math.round(y)) < 1e-9);
+      root.querySelector('#lm-o').textContent = m; root.querySelector('#ln-o').textContent = n;
+      root.querySelector('#lw-eq').innerHTML = `<span class="m" style="white-space:normal">${mode === 'p' ? `${l(m)} + ${l(n)} = ${l(m * n)}` : mode === 'q' ? `${l(m)} − ${l(n)} = ${l(`(${m}/${n})`)}` : `${n} ${l(m)} = ${l(`(${m}<sup>${n}</sup>)`)} = ${l(m ** n)}`} ${(mode === 'w' ? Math.abs(L(m) - Math.round(L(m))) < 1e-9 : ex) ? '=' : '≈'} ${v(res())}</span>`;
+      redraw();
+    }
+    segOn(root.querySelector('.seg'), k => { mode = k; const w = k === 'w'; iM.max = w ? 6 : 16; iN.max = w ? 3 : 16; if (w) { iM.value = 4; iN.value = 3; } else if (k === 'q') { iM.value = 16; iN.value = 2; } else { iM.value = 4; iN.value = 8; } out(); }); [iM, iN].forEach(x => x.addEventListener('input', out)); out();
+  }
+}
+
+/* ---------- logarithm grapher (L5) ---------- */
+{
+  const root = document.querySelector('[data-log]'); if (root) {
+    root.innerHTML = `<div class="fig" style="height:290px"><canvas aria-label="Graph of a transformed logarithmic function with its vertical asymptote and parent graph"></canvas></div>
+      <p class="eqline" id="lg-eq" aria-live="polite"></p>
+      <div class="ctrl">${segHTML('Base', [['2', 'b = 2'], ['3', 'b = 3'], ['10', 'b = 10']], '2')}${ctrlHTML('la', 'a', -4, 4, 0.5, 1)}${ctrlHTML('lc', 'c', -5, 5, 1, 0)}${ctrlHTML('ld', 'd', -4, 4, 1, 0)}<label class="chk"><input type="checkbox" id="lg-inv"> Show the parent's inverse, <span><span class="m">y = b<sup>x</sup></span></span></label></div>
+      <div class="readout" id="lg-r"></div>`;
+    const cv = root.querySelector('canvas'), A = root.querySelector('#la'), C = root.querySelector('#lc'), D = root.querySelector('#ld'), I = root.querySelector('#lg-inv'); let b = 2;
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'); c.clearRect(0, 0, W, H);
+      const a = +A.value, cc = +C.value, d = +D.value, { X, Y } = grid(c, W, H, -7, 13, -8, 8);
+      if (I.checked) curve(c, x => b ** x, X, Y, -7, 13, H, alpha(COLS.red, .75), 2.4);
+      curve(c, x => x > 0 ? logb(b, x) : NaN, X, Y, -7, 13, H, alpha(COLS.ink2, .6), 2, true);
+      dash(c, X(cc), 8, X(cc), H - 8, COLS.red, 2);
+      /* start just right of the asymptote so the steep part is drawn */
+      curve(c, x => a * logb(b, x - cc) + d, X, Y, cc + 1e-6, 13, H, COLS.v, 3.2); c.save(); c.beginPath(); c.rect(0, 4, W, H - 8); c.clip(); c.strokeStyle = COLS.v; c.lineWidth = 3.2; c.beginPath(); for (let i = 0; i <= 60; i++) { const t = 10 ** (-9 + 8.3 * i / 60), yy = Math.max(-3000, Math.min(3000, Y(a * logb(b, t) + d))); i ? c.lineTo(X(cc + t), yy) : c.moveTo(X(cc + t), yy); } c.stroke(); c.restore();
+      dot(c, X(cc + 1), Y(d), COLS.E, 6, COLS.panel); if (cc + b < 13 && Math.abs(d + a) < 8) dot(c, X(cc + b), Y(d + a), COLS.E, 6, COLS.panel);
+      label(c, `x = ${sn(cc)}`, X(cc) - 6, 18, COLS.red, 12, 'right');
+    });
+    function out() {
+      if (+A.value === 0) A.value = 0.5;
+      const a = +A.value, cc = +C.value, d = +D.value;
+      root.querySelector('#la-o').textContent = sn(a); root.querySelector('#lc-o').textContent = sn(cc); root.querySelector('#ld-o').textContent = sn(d);
+      const as = a === 1 ? '' : a === -1 ? '−' : sn(a) + ' ', arg = cc === 0 ? ' x' : `(${shiftTxt(cc)})`;
+      root.querySelector('#lg-eq').innerHTML = `<span class="m">y = ${as}log<sub>${b}</sub>${arg}${tailTxt(d)}</span>`;
+      const xi = cc + b ** (-d / a), big = Math.abs(xi) >= 1e4;
+      root.querySelector('#lg-r').innerHTML = `<div>Domain<b>x &gt; ${sn(cc)}</b></div><div>Range<b>all real numbers</b></div><div>x-intercept<b>${big ? 'about ' + fmt(xi) : sn(xi, 2)}</b></div><div>y-intercept<b>${cc < 0 ? sn(a * logb(b, -cc) + d, 2) : 'none'}</b></div>`;
+      redraw();
+    }
+    segOn(root.querySelector('.seg'), k => { b = +k; out(); }); [A, C, D, I].forEach(x => x.addEventListener('input', out)); out();
+  }
+}
+
+/* ---------- extraneous root detector (L6) ---------- */
+{
+  const root = document.querySelector('[data-extra]'); if (root) {
+    const T = (b, f, t) => ({ b, f, t });
+    const EQ = {
+      a: { t: 'log<sub>2</sub> x + log<sub>2</sub>(x − 2) = 3', args: [T(2, x => x, 'x'), T(2, x => x - 2, 'x − 2')], l: a => a[0] + a[1], r: () => 3, dom: 2, side: 1, cand: [-2, 4], alg: 'x² − 2x − 8 = 0', x: [-5, 8], y: [-3, 6] },
+      b: { t: 'log<sub>6</sub> x + log<sub>6</sub>(x + 5) = 2', args: [T(6, x => x, 'x'), T(6, x => x + 5, 'x + 5')], l: a => a[0] + a[1], r: () => 2, dom: 0, side: 1, cand: [-9, 4], alg: 'x² + 5x − 36 = 0', x: [-11, 8], y: [-2, 4] },
+      c: { t: 'log<sub>2</sub>(5 − x) = 3', args: [T(2, x => 5 - x, '5 − x')], l: a => a[0], r: () => 3, dom: 5, side: -1, cand: [-3], alg: '5 − x = 8', x: [-6, 8], y: [-3, 6] },
+      d: { t: 'log<sub>2</sub>(x − 1) = log<sub>2</sub>(2x + 3)', args: [T(2, x => x - 1, 'x − 1'), T(2, x => 2 * x + 3, '2x + 3')], l: a => a[0], r: a => a[1], dom: 1, side: 1, cand: [-4], alg: 'x − 1 = 2x + 3', x: [-6, 8], y: [-4, 6] }
+    };
+    root.innerHTML = `<div class="ctrl" style="margin:0 0 10px">${segHTML('Equation', Object.keys(EQ).map((k, i) => [k, `Equation ${i + 1}`]), 'a')}</div><p class="eqline" id="xt-eq"></p><div class="fig" style="height:250px"><canvas aria-label="Both sides of a logarithmic equation, with the values of x that are not allowed shaded"></canvas></div>
+      <div class="ctrl">${ctrlHTML('xt', 'Test x', -5, 8, 0.5, -2)}</div><div class="readout" id="xt-r" aria-live="polite"></div><p class="note" id="xt-n"></p>`;
+    const cv = root.querySelector('canvas'), ip = root.querySelector('#xt'); let e = EQ.a;
+    const vals = x => e.args.map(a => a.f(x) > 0 ? logb(a.b, a.f(x)) : NaN), ok = x => e.args.every(a => a.f(x) > 0), L = x => e.l(vals(x)), R = x => ok(x) || e.args.length === 1 || e !== EQ.d ? e.r(vals(x)) : NaN;
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'); c.clearRect(0, 0, W, H); const [x0, x1] = e.x, [y0, y1] = e.y, { X, Y } = grid(c, W, H, x0, x1, y0, y1), x = +ip.value;
+      c.fillStyle = alpha(COLS.bad, .13); e.side > 0 ? c.fillRect(8, 8, X(e.dom) - 8, H - 16) : c.fillRect(X(e.dom), 8, W - 8 - X(e.dom), H - 16);
+      label(c, 'not allowed', e.side > 0 ? 14 : W - 14, H - 18, COLS.bad, 12, e.side > 0 ? 'left' : 'right');
+      curve(c, z => ok(z) ? L(z) : NaN, X, Y, x0, x1, H, COLS.v); curve(c, R, X, Y, x0, x1, H, COLS.red);
+      e.cand.forEach(k => { const good = ok(k), col = good ? COLS.ok : COLS.bad; dash(c, X(k), 8, X(k), H - 8, col, 2); label(c, good ? '✓' : '✗', X(k) + 5, 18, col, 16); if (good) dot(c, X(k), Y(L(k)), COLS.ok, 7, COLS.panel); });
+      c.strokeStyle = COLS.ink; c.lineWidth = 1.6; c.beginPath(); c.moveTo(X(x), 8); c.lineTo(X(x), H - 8); c.stroke();
+    });
+    function out() {
+      const x = +ip.value, good = ok(x), hit = e.cand.includes(x); root.querySelector('#xt-o').textContent = sn(x);
+      root.querySelector('#xt-eq').innerHTML = `<span class="m">${e.t}</span>`;
+      root.querySelector('#xt-r').innerHTML = e.args.map(a => `<div>Argument ${a.t}<b${a.f(x) > 0 ? '' : ' style="color:var(--bad)"'}>${sn(a.f(x))} ${a.f(x) > 0 ? '✓ positive' : '✗ not allowed'}</b></div>`).join('') + `<div>Verdict<b>${hit ? (good ? 'A real solution' : 'Extraneous: reject it') : good ? 'Allowed, but the sides differ' : 'Outside the domain'}</b></div>`;
+      root.querySelector('#xt-n').textContent = `The algebra gives ${e.alg}, so the candidates are x = ${e.cand.map(k => sn(k)).join(' and x = ')}. Slide to each one to test it.`;
+      redraw();
+    }
+    segOn(root.querySelector('.seg'), k => { e = EQ[k]; ip.min = e.x[0]; ip.max = e.x[1]; ip.value = e.cand[0]; out(); }); ip.addEventListener('input', out); out();
+  }
+}
+
+/* ---------- growth and decay lab (L7) ---------- */
+{
+  const root = document.querySelector('[data-grow]'); if (root) {
+    root.innerHTML = `<div class="fig" style="height:270px"><canvas aria-label="Graph of an amount growing or decaying over time"></canvas></div><p class="eqline" id="gr-eq" aria-live="polite"></p>
+      <div class="ctrl">${segHTML('Each period it', [['0.5', 'Halves'], ['2', 'Doubles'], ['3', 'Triples']], '0.5')}${ctrlHTML('ga', 'Start a', 50, 500, 10, 200)}${ctrlHTML('gp', 'Period p (h)', 1, 12, 1, 6)}${ctrlHTML('gt', 'Time t (h)', 0, 30, 0.5, 12)}</div><div class="readout" id="gr-r" aria-live="polite"></div>`;
+    const cv = root.querySelector('canvas'), A = root.querySelector('#ga'), P = root.querySelector('#gp'), T = root.querySelector('#gt'); let b = .5;
+    const f = t => +A.value * b ** (t / +P.value), nice = v => { const e = 10 ** Math.floor(Math.log10(v)); return [1, 2, 5, 10].map(k => k * e).find(k => k >= v); };
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'); c.clearRect(0, 0, W, H); const p = +P.value, t = +T.value, tm = 5 * p, ym = Math.max(+A.value, f(tm)) * 1.08, L = 48, X = x => L + x / tm * (W - L - 12), Y = y => H - 26 - y / ym * (H - 40), st = nice(ym / 5);
+      for (let y = 0; y <= ym; y += st) { c.strokeStyle = alpha(COLS.rule, .8); c.lineWidth = 1; c.beginPath(); c.moveTo(L, Y(y)); c.lineTo(W - 12, Y(y)); c.stroke(); label(c, y.toLocaleString('en-CA'), L - 5, Y(y), COLS.ink2, 11, 'right', 600); }
+      axes(c, L, Y(0), L, W - 12, 8, Y(0), COLS.ink2);
+      for (let k = 0; k <= 5; k++) { label(c, String(k * p), X(k * p), H - 12, COLS.ink2, 11.5, 'center', 600); if (k) dash(c, X(k * p), Y(0), X(k * p), Y(f(k * p)), COLS.ink2, 1.2); }
+      curve(c, f, X, Y, 0, tm, H, COLS.red); for (let k = 0; k <= 5; k++) dot(c, X(k * p), Y(f(k * p)), COLS.red, 4.5);
+      dash(c, L, Y(f(t)), X(t), Y(f(t)), COLS.E, 1.8); dash(c, X(t), Y(0), X(t), Y(f(t)), COLS.E, 1.8); dot(c, X(t), Y(f(t)), COLS.E, 8, COLS.panel);
+    });
+    function out() {
+      const p = +P.value; T.max = 5 * p; const t = +T.value, a = +A.value, y = f(t), ys = y >= 100 ? nf(y, 0) : nf(y, 1);
+      root.querySelector('#ga-o').textContent = a; root.querySelector('#gp-o').textContent = p; root.querySelector('#gt-o').textContent = sn(t);
+      root.querySelector('#gr-eq').innerHTML = `<span class="m">y = ${a}(${b === .5 ? '1/2' : b})<sup>${p === 1 ? 't' : `t/${p}`}</sup></span>`;
+      root.querySelector('#gr-r').innerHTML = `<div>Periods, t/p<b>${sn(t / p, 2)}</b></div><div>Amount at t<b>${ys}</b></div><div>Working backwards<b>t = p · log(y/a) ÷ log b = ${sn(t)} h</b></div>`;
+      redraw();
+    }
+    segOn(root.querySelector('.seg'), k => { b = +k; out(); }); [A, P, T].forEach(x => x.addEventListener('input', out)); out();
+  }
+}
+</script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const icon = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const TNAME = TOPICS;
+
+/* storage (optional) */
+const KEY = 'instantprep-' + GUIDE + '-v1';
+let S = { v: {}, qc: {}, test: null, tools: {} };
+try { const r = localStorage.getItem(KEY); if (r) S = Object.assign(S, JSON.parse(r)); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+function paint() {
+  for (const a of $$('.plan a[data-t]')) {
+    const t = a.dataset.t, d = $('.dot', a), sc = $('.sc', a);
+    const done = S.qc[t] || S.tools[t];
+    d.className = 'dot' + (done ? ' d' : S.v[t] ? ' v' : '') + (S.qc[t] && S.qc[t][0] === S.qc[t][1] ? ' p' : '');
+    if (sc) sc.textContent = S.qc[t] ? `${S.qc[t][0]}/${S.qc[t][1]}` : t === 'test' && S.test != null ? `${S.test}%` : '';
+  }
+  const tb = $('#testBest'); if (tb) tb.textContent = S.test != null ? `Best so far: ${S.test}%` : '';
+}
+
+/* notes get icons */
+$$('.trap>b:first-child').forEach(b => b.insertAdjacentHTML('afterbegin', icon('warn')));
+
+/* recall mode */
+const covers = $$('.cv'); let recall = false;
+function setRecall(on) {
+  recall = on; document.body.classList.toggle('recall', on);
+  $$('[data-recall]').forEach(b => b.setAttribute('aria-pressed', on));
+  covers.forEach(c => { c.classList.remove('shown'); if (on) { c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-label', 'Covered answer. Press to uncover.'); } else { c.removeAttribute('tabindex'); c.removeAttribute('role'); c.removeAttribute('aria-label'); } });
+}
+const uncover = c => { c.classList.add('shown'); c.removeAttribute('tabindex'); c.removeAttribute('role'); c.removeAttribute('aria-label'); };
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-recall]')) return setRecall(!recall);
+  if (recall) { const c = e.target.closest('.cv:not(.shown)'); if (c) { e.preventDefault(); uncover(c); } }
+});
+document.addEventListener('keydown', e => { if (!recall) return; const c = e.target.closest && e.target.closest('.cv:not(.shown)'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); uncover(c); } });
+
+/* drawer */
+const rail = $('#rail'), scrim = $('#scrim'), mb = $('#menuBtn');
+const drawer = on => { rail.classList.toggle('open', on); scrim.classList.toggle('on', on); mb.setAttribute('aria-expanded', on); };
+mb.addEventListener('click', () => drawer(!rail.classList.contains('open')));
+scrim.addEventListener('click', () => drawer(false));
+rail.addEventListener('click', e => { if (e.target.closest('a') && matchMedia('(max-width:900px)').matches) drawer(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && rail.classList.contains('open')) { drawer(false); mb.focus(); } });
+
+/* where am I */
+const secs = $$('[data-t]').filter(x => x.matches('section'));
+const io = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting) {
+    const t = e.target.dataset.t;
+    if (!S.v[t]) { S.v[t] = 1; save(); paint(); }
+    $$('.plan a').forEach(a => a.setAttribute('aria-current', a.dataset.t === t));
+  }
+}, { rootMargin: '-40% 0px -55% 0px' });
+secs.forEach(s => io.observe(s));
+
+/* worked examples, one step at a time */
+for (const w of $$('.work')) {
+  const steps = $$('ol li', w); let n = 0;
+  steps.forEach(li => li.hidden = true);
+  const sb = $('[data-step]', w), ab = $('[data-all]', w);
+  const show = k => { n = k; steps.forEach((li, i) => li.hidden = i >= n); w.classList.toggle('done', n >= steps.length); sb.textContent = n >= steps.length ? 'Hide steps' : n ? 'Next step' : 'Show first step'; ab.hidden = n >= steps.length; };
+  sb.addEventListener('click', () => { show(n >= steps.length ? 0 : n + 1); if (n) steps[n - 1].setAttribute('tabindex', '-1'), steps[n - 1].focus({ preventScroll: true }); });
+  ab.addEventListener('click', () => show(steps.length));
+  show(0);
+}
+
+/* search */
+const idx = [];
+let k = 0;
+for (const s of secs) {
+  const h = $('h2', s); if (!h) continue;
+  const tag = TOPICS[s.dataset.t] ? `Topic ${s.dataset.t}` : 'Study hall';
+  idx.push({ t: h.textContent, s: tag, id: s.id, b: s.textContent });
+  for (const el of $$('.bite, .work, .trap, .tip, .fix, tbody tr', s)) {
+    const title = $('b, h4, th', el); if (!title) continue;
+    if (!el.id) el.id = 'x' + (++k);
+    idx.push({ t: title.textContent.replace(/^Worked/, '').trim(), s: `${tag} · ${h.textContent}`, id: el.id, b: el.textContent });
+  }
+}
+const qi = $('#q'), res = $('#results');
+qi.addEventListener('input', () => {
+  const q = qi.value.trim().toLowerCase();
+  if (q.length < 2) { res.innerHTML = ''; return; }
+  const hits = idx.map(x => ({ x, s: x.t.toLowerCase().includes(q) ? 2 : x.b.toLowerCase().includes(q) ? 1 : 0 })).filter(o => o.s).sort((a, b) => b.s - a.s).slice(0, 8);
+  res.innerHTML = hits.length ? hits.map(({ x }) => `<li><a href="#${x.id}" data-j="${x.id}">${esc(x.t)}<small>${esc(x.s)}</small></a></li>`).join('') : `<li class="none">Nothing found for "${esc(qi.value.trim())}".</li>`;
+});
+res.addEventListener('click', e => { const a = e.target.closest('[data-j]'); if (!a) return; const t = document.getElementById(a.dataset.j); if (t) setTimeout(() => { t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); }, 350); });
+
+/* question rendering shared by quick checks and the test */
+const isNR = q => !Array.isArray(q[2]);
+function qHTML(q, i) {
+  if (isNR(q)) return `<div class="q" data-i="${i}"><p class="qq" id="qq${i}-${uid}">${esc(q[1])}</p><form class="nr" data-nr><label class="sr" for="nr${i}-${uid}">Your answer</label><input id="nr${i}-${uid}" inputmode="decimal" autocomplete="off" placeholder="e.g. 4.32 or 4.32e3"><span class="u">${esc(q[2].u)}</span><button class="btn sm" type="submit">Check</button></form></div>`;
+  return `<div class="q" data-i="${i}"><p class="qq" id="qq${i}-${uid}">${esc(q[1])}</p><div class="opts" role="group" aria-labelledby="qq${i}-${uid}">${shuffle([0, 1, 2, 3]).map((o, n) => `<button class="opt" type="button" data-o="${o}"><span class="k">${'ABCD'[n]}</span><span>${esc(q[2][o])}</span><span class="mk"></span></button>`).join('')}</div></div>`;
+}
+let uid = 0;
+const parseNum = s => { s = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/[×x*]10\^?/i, 'e').replace(/−/g, '-'); return s === '' ? NaN : Number(s); };
+/* significant digits the student typed: 13 -> 2, 0.0114 -> 3, 1.1e-2 -> 2 */
+const sigFigs = s => { const m = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/−/g, '-').split(/[eE]|[×x*]10/)[0].replace(/^[-+]/, ''); const d = m.replace('.', '').replace(/^0+/, ''); return m.includes('.') ? d.length : d.replace(/0+$/, '').length || 1; };
+/* "to the nearest tenth" and similar: how many decimal places the question asks for, or null */
+const places = q => { const m = /nearest (whole|tenth|hundredth|thousandth)/i.exec(q[1]); return m ? { whole: 0, tenth: 1, hundredth: 2, thousandth: 3 }[m[1].toLowerCase()] : null; };
+const roundTo = (x, d) => Math.round(x * 10 ** d + (x >= 0 ? 1e-9 : -1e-9)) / 10 ** d;
+const ansText = q => { const d = places(q); return (d == null ? fmt(q[2].n, 3) : roundTo(q[2].n, d).toFixed(d).replace('-', '−')) + (q[2].u ? ' ' + q[2].u : ''); };
+function grade(box, q, ans) {
+  let ok;
+  if (isNR(q)) {
+    const x = parseNum(ans), sf = sigFigs(ans), n = q[2].n, d = places(q);
+    ok = isFinite(x) && (d != null
+      ? Math.abs(roundTo(x, d) - roundTo(n, d)) < 10 ** -d / 2
+      : Math.abs(x - n) <= Math.max(Math.abs(n) * 0.01, 1e-9) || (sf >= 2 && Math.abs(Number(n.toPrecision(sf)) - x) <= Math.abs(x) * 1e-9));
+    const f = $('form', box); f.classList.add(ok ? 'ok' : 'no'); $$('input,button', f).forEach(el => el.disabled = true);
+    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : `Not quite. The answer is ${esc(ansText(q))}.`}</b> ${esc(q[3])}</p>`);
+  } else {
+    ok = ans === 0;
+    $$('.opt', box).forEach(b => { b.disabled = true; const o = +b.dataset.o; if (o === 0) { b.classList.add('ok'); $('.mk', b).innerHTML = icon('check'); } else if (o === ans) { b.classList.add('no'); $('.mk', b).innerHTML = icon('x'); } else b.classList.add('dim'); });
+    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(q[3])}</p>`);
+  }
+  return ok;
+}
+function answerFrom(e, box) {
+  const b = e.target.closest('.opt'); if (b && !b.disabled) return +b.dataset.o;
+  return null;
+}
+
+/* quick checks */
+for (const host of $$('.qc')) {
+  const t = host.dataset.t, pool = Q.filter(q => q[0] === t);
+  const draw = () => {
+    uid++;
+    const mc = shuffle(pool.filter(q => !isNR(q))).slice(0, 3), nr = shuffle(pool.filter(isNR)).slice(0, 1);
+    const set = shuffle(mc.concat(nr)); let n = 0, right = 0;
+    host.innerHTML = `<div class="qbox"><div class="qhead"><h3>Quick check</h3><span>${set.length} questions from a pool of ${pool.length}</span></div>${set.map(qHTML).join('')}<div class="qfoot" aria-live="polite">Answer all ${set.length} to see your score.</div></div>`;
+    const done = () => {
+      if (++n < set.length) return;
+      const prev = S.qc[t]; if (!prev || right / set.length >= prev[0] / prev[1]) S.qc[t] = [right, set.length]; save(); paint();
+      $('.qfoot', host).innerHTML = `<span>You got ${right} of ${set.length}.</span><span>${right === set.length ? 'All right. On to the next topic.' : 'Reread the cards above with Recall mode on, then try a new set.'}</span><button class="btn sm" type="button" data-again>Try a new set</button>`;
+    };
+    host.onclick = e => {
+      if (e.target.closest('[data-again]')) { draw(); $('.opt, input', host).focus(); return; }
+      const o = answerFrom(e); if (o == null) return;
+      const box = e.target.closest('.q'); if (grade(box, set[+box.dataset.i], o)) right++; done();
+    };
+    host.onsubmit = e => { e.preventDefault(); const box = e.target.closest('.q'); const inp = $('input', box); if (inp.disabled || !inp.value.trim()) return; if (grade(box, set[+box.dataset.i], inp.value)) right++; done(); };
+  };
+  draw();
+}
+
+/* practice test */
+{
+  const setup = $('#testSetup'), run = $('#testRun'); let len = 20, T = null;
+  $('#bankn').textContent = Q.length;
+  setup.addEventListener('click', e => { const c = e.target.closest('[data-len]'); if (c) { len = +c.dataset.len; $$('[data-len]', setup).forEach(x => x.setAttribute('aria-pressed', x === c)); } });
+  const start = (list, full) => { T = { list, i: 0, ans: [], full }; run.hidden = false; show(); run.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  $('#testGo').addEventListener('click', () => {
+    const nr = shuffle(Q.filter(isNR)), mc = shuffle(Q.filter(q => !isNR(q)));
+    /* about 28% numerical response, but never fewer questions than chosen when a bank has few NR items */
+    const nNR = Math.min(nr.length, Math.round(len * 0.28)), list = nr.slice(0, nNR).concat(mc.slice(0, len - nNR));
+    start(shuffle(list), true);
+  });
+  function show() {
+    uid++;
+    const q = T.list[T.i];
+    run.innerHTML = `<div class="ebar"><span>Question ${T.i + 1} of ${T.list.length}</span><span>Topic ${q[0]} · ${TNAME[q[0]]}</span><span class="sp"></span><span>${isNR(q) ? 'Numerical response' : 'Multiple choice'}</span></div><div class="prog"><span style="width:${T.i / T.list.length * 100}%"></span></div>${qHTML(q, 0).replace('class="q"', 'class="q tq"')}<div class="qfoot" id="tnav"></div>`;
+    const f = $('.opt, input', run); if (f) f.focus({ preventScroll: true });
+  }
+  const after = ok => {
+    T.ans[T.i] = ok;
+    $('#tnav', run).innerHTML = `<button class="btn pri" type="button" data-next>${T.i === T.list.length - 1 ? 'See my results' : 'Next question'} ${icon('arrow')}</button>`;
+    $('[data-next]', run).focus({ preventScroll: true });
+  };
+  run.addEventListener('click', e => {
+    if (e.target.closest('[data-next]')) { if (++T.i < T.list.length) show(); else results(); return; }
+    if (e.target.closest('[data-retry]')) return start(shuffle(T.missed), false);
+    if (e.target.closest('[data-new]')) return $('#testGo').click();
+    const o = answerFrom(e); if (o == null || T.ans[T.i] != null) return;
+    T.pick = o; after(grade($('.q', run), T.list[T.i], o));
+  });
+  run.addEventListener('submit', e => { e.preventDefault(); const inp = $('input', run); if (inp.disabled || !inp.value.trim()) return; T.pick = inp.value; after(grade($('.q', run), T.list[T.i], inp.value)); });
+  function results() {
+    const n = T.list.length, r = T.ans.filter(Boolean).length, pct = Math.round(r / n * 100);
+    if (T.full) S.test = Math.max(S.test || 0, pct); S.tools.test = 1; save(); paint();
+    const by = {}; T.list.forEach((q, i) => { by[q[0]] = by[q[0]] || [0, 0]; by[q[0]][1]++; if (T.ans[i]) by[q[0]][0]++; });
+    const miss = T.list.filter((q, i) => !T.ans[i]); T.missed = miss;
+    run.innerHTML = `<div class="big">${r}<small> / ${n}</small></div><p style="font-weight:700;margin:10px 0 4px">${T.full ? '' : 'Retry of missed questions (doesn\'t change your best score). '}${pct}%. ${pct >= 80 ? 'Strong. Review any misses and you are ready.' : pct >= 60 ? 'Getting there. Revisit the weakest topic below, then retry your misses.' : 'Go back to the topics with the shortest bars, use Recall mode, then try again.'}</p>
+      <div class="bars">${Object.keys(by).sort().map(t => `<div><span>${t} · ${TNAME[t]}</span><span class="tr"><span style="width:${by[t][0] / by[t][1] * 100}%"></span></span><b>${by[t][0]}/${by[t][1]}</b></div>`).join('')}</div>
+      <div class="btns">${miss.length ? '<button class="btn pri" type="button" data-retry>Retry the ones I missed</button>' : ''}<button class="btn" type="button" data-new>New test</button></div>
+      ${miss.length ? `<h3 style="margin:22px 0 10px;font-size:19px">Review (${miss.length})</h3><ol class="miss">${miss.map(q => `<li><p class="mq">${esc(q[1])}</p><p class="rt">${icon('check')} ${isNR(q) ? esc(ansText(q)) : esc(q[2][0])}</p><p>${esc(q[3])}</p></li>`).join('')}</ol>` : ''}`;
+    run.scrollIntoView({ block: 'start' });
+  }
+}
+
+/* flashcards */
+{
+  const host = $('#fc'); let q = shuffle(FC), got = 0, flip = false;
+  function draw() {
+    if (!q.length) { S.tools.cards = 1; save(); paint(); host.innerHTML = `<div class="tip" style="max-width:760px"><b>Deck finished</b>Every card sorted into "Got it".<div class="btns" style="margin-top:10px"><button class="btn pri" type="button" data-re>Shuffle and go again</button></div></div>`; return; }
+    const c = q[0];
+    host.innerHTML = `<div class="card-wrap"><button class="card${flip ? ' flip' : ''}" type="button" aria-label="${flip ? 'Answer: ' + esc(c[1]) : 'Term: ' + esc(c[0]) + '. Press to flip.'}"><span class="face front"><span class="fg"><span>${esc(DECK)}</span><span>${q.length} left</span></span><strong>${esc(c[0])}</strong><span class="hint">Click or press Space to flip</span></span><span class="face back"><span class="fg"><span>${esc(c[0])}</span><span>${q.length} left</span></span><p>${esc(c[1])}</p></span></button></div>
+      <div class="fcbar"><button class="btn" type="button" data-ag>Again</button><button class="btn pri" type="button" data-got>Got it</button><span class="sp"></span><span class="note" style="margin:0">${got} got it · ${q.length} to go</span></div>`;
+  }
+  host.addEventListener('click', e => {
+    if (e.target.closest('[data-re]')) { q = shuffle(FC); got = 0; flip = false; draw(); return; }
+    if (e.target.closest('.card')) { flip = !flip; const c = $('.card', host); c.classList.toggle('flip', flip); c.setAttribute('aria-label', flip ? 'Answer: ' + q[0][1] : 'Term: ' + q[0][0] + '. Press to flip.'); return; }
+    if (e.target.closest('[data-got]')) { q.shift(); got++; flip = false; draw(); const c = $('.card', host); if (c) c.focus(); return; }
+    if (e.target.closest('[data-ag]')) { q.push(q.shift()); flip = false; draw(); $('.card', host).focus(); }
+  });
+  draw();
+}
+
+/* step sorter */
+if (typeof STEPS !== 'undefined' && document.getElementById('ord')) {
+  const host = $('#ord'); let order;
+  const fresh = () => { do order = shuffle(STEPS.map((_, i) => i)); while (order.every((v, i) => v === i)); draw(); };
+  const okAt = (i) => { const v = order[i]; if (v === i) return true; return SWAPS.some(([a, b]) => (i === a && v === b && order[b] === a) || (i === b && v === a && order[a] === b)); };
+  function draw(msg = '', marks = false) {
+    host.innerHTML = `<p class="msg" aria-live="polite">${msg}</p><ol class="olist">${order.map((v, i) => `<li class="orow${marks ? okAt(i) ? ' ok' : ' no' : ''}"><span class="pos">${i + 1}</span><span>${esc(STEPS[v])}</span><span class="mv"><button class="ib" type="button" data-up aria-label="Move earlier: ${esc(STEPS[v])}" ${i ? '' : 'disabled'}>${icon('up')}</button><button class="ib" type="button" data-dn aria-label="Move later: ${esc(STEPS[v])}" ${i < order.length - 1 ? '' : 'disabled'}>${icon('down')}</button></span></li>`).join('')}</ol>
+      <div class="btns"><button class="btn pri" type="button" data-chk>Check my order</button><button class="btn" type="button" data-sol>Show a correct order</button><button class="btn" type="button" data-new>Shuffle</button></div>`;
+  }
+  host.addEventListener('click', e => {
+    const row = e.target.closest('.orow'), i = row ? $$('.orow', host).indexOf(row) : -1;
+    if (e.target.closest('[data-up]') && i > 0) { [order[i - 1], order[i]] = [order[i], order[i - 1]]; draw(); $$('.orow', host)[i - 1].querySelector(i - 1 ? '[data-up]' : '[data-dn]').focus(); return; }
+    if (e.target.closest('[data-dn]') && i < order.length - 1) { [order[i + 1], order[i]] = [order[i], order[i + 1]]; draw(); $$('.orow', host)[i + 1].querySelector(i + 1 < order.length - 1 ? '[data-dn]' : '[data-up]').focus(); return; }
+    if (e.target.closest('[data-chk]')) { const n = order.filter((_, i) => okAt(i)).length; S.tools.order = 1; save(); paint(); draw(n === order.length ? 'That order works.' : `${n} of ${order.length} steps are in a working position. Red ones need to move.`, true); return; }
+    if (e.target.closest('[data-sol]')) { order = STEPS.map((_, i) => i); draw(typeof STEPS_NOTE !== 'undefined' ? STEPS_NOTE : 'One correct order.', true); return; }
+    if (e.target.closest('[data-new]')) fresh();
+  });
+  fresh();
+}
+
+window.IP = { $, $$, esc, icon, shuffle, save, paint, get S() { return S; } };
+paint();
+}
+
+</script>
+<script>
+/* Study hall: log sprint and graph match */
+{
+const { $, $$, esc, icon, shuffle, save, paint } = IP; const S = IP.S;
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const markOpts = (box, ans, b) => $$('.opt', box).forEach(x => { x.disabled = true; if (x.dataset.k === ans) { x.classList.add('ok'); $('.mk', x).innerHTML = icon('check'); } else if (x === b) { x.classList.add('no'); $('.mk', x).innerHTML = icon('x'); } else x.classList.add('dim'); });
+const optHTML = (opts) => `<div class="opts">${opts.map((o, i) => `<button class="opt" type="button" data-k="${esc(o)}"><span class="k">${i + 1}</span><span class="m">${esc(o)}</span><span class="mk"></span></button>`).join('')}</div>`;
+
+/* ---------- log sprint ---------- */
+const sp = $('#spBox');
+if (sp) {
+  const g = (a, b) => b ? g(b, a % b) : Math.abs(a);
+  const fr = (n, d) => { const k = g(n, d) || 1; n /= k; d /= k; return `${n < 0 ? '−' : ''}${Math.abs(n)}${d === 1 ? '' : '/' + d}`; };
+  const lg = b => b === 10 ? 'log' : `log_{${b}}`;
+  const MAX = { 2: 7, 3: 5, 4: 3, 5: 4, 6: 3, 7: 2, 9: 2, 10: 5 };
+  /* each maker returns { q, a, w: tempting wrong answers, why } */
+  const make = [
+    () => { const b = pick([2, 2, 3, 3, 4, 5, 6, 7, 9, 10]), k = 1 + Math.floor(Math.random() * MAX[b]), n = b ** k; return { q: `${lg(b)} ${n}`, a: fr(k, 1), w: [fr(k + 1, 1), fr(-k, 1), fr(k - 1, 1), fr(1, k + 1), fr(k + 2, 1)], why: `${b}^{${k}} = ${n}.` }; },
+    () => { const b = pick([2, 3, 4, 5, 10]), k = 1 + Math.floor(Math.random() * Math.min(4, MAX[b])), n = b ** k; return { q: `${lg(b)}(1/${n})`, a: fr(-k, 1), w: [fr(k, 1), fr(1, k + 1), fr(-k - 1, 1), fr(-1, k + 1)], why: `1/${n} = ${b}^{−${k}}. A reciprocal gives a negative exponent.` }; },
+    () => { const [r, m, n] = pick([[2, 2, 3], [2, 3, 2], [2, 2, 5], [2, 3, 4], [2, 3, 5], [2, 4, 3], [3, 2, 3], [3, 3, 2], [2, 2, 1], [2, 3, 1], [3, 2, 1], [5, 2, 1], [5, 2, 3], [3, 3, 4]]), b = r ** m, x = r ** n; return { q: `log_{${b}} ${x}`, a: fr(n, m), w: [fr(m, n), fr(-n, m), fr(n, 1), fr(n + 1, m), fr(m, 1)], why: `Both are powers of ${r}: ${b} = ${r}^{${m}} and ${x} = ${r}^{${n}}, so the answer is ${n} ÷ ${m}.` }; },
+    () => { const b = pick([2, 3, 5, 6, 7]), t = pick([2, 3]); return { q: t === 2 ? `log_{${b}} √${b}` : `log_{${b}} ∛${b}`, a: fr(1, t), w: [fr(t, 1), fr(-1, t), fr(-t, 1), fr(1, 5 - t), '1'], why: `${t === 2 ? 'A square root is the power 1/2' : 'A cube root is the power 1/3'}.` }; },
+    () => { const [b, m, n, k] = pick([[6, 4, 9, 2], [6, 2, 18, 2], [6, 3, 12, 2], [2, 8, 4, 5], [10, 4, 25, 2], [10, 2, 50, 2], [10, 8, 125, 3], [3, 6, 1.5, 2], [12, 3, 48, 2], [6, 24, 9, 3]]); return { q: `${lg(b)} ${m} + ${lg(b)} ${n}`, a: fr(k, 1), w: [String(b ** k), fr(k + 1, 1), fr(k - 1, 1), String(m + n), fr(1, k)], why: `Adding logs multiplies the arguments: ${m} × ${n} = ${b ** k} = ${b}^{${k}}.` }; },
+    () => { const [b, m, n, k] = pick([[2, 48, 3, 4], [2, 40, 5, 3], [3, 54, 2, 3], [3, 45, 5, 2], [5, 50, 2, 2], [5, 375, 3, 3], [10, 700, 7, 2], [2, 96, 3, 5], [4, 80, 5, 2]]); return { q: `${lg(b)} ${m} − ${lg(b)} ${n}`, a: fr(k, 1), w: [String(b ** k), fr(k + 1, 1), fr(k - 1, 1), String(m - n), fr(1, k)], why: `Subtracting logs divides the arguments: ${m} ÷ ${n} = ${b ** k} = ${b}^{${k}}.` }; },
+    () => { const b = pick([2, 3, 5, 7]), n = pick([4, 6, 11, 13]); return { q: `${b}^{log_{${b}} ${n}}`, a: String(n), w: [String(b), String(b * n), '1', String(n + b)], why: `The log is the exponent that turns ${b} into ${n}, so the two undo each other.` }; },
+    () => { const b = pick([2, 3, 5, 8, 10]); return { q: `${lg(b)} 1`, a: '0', w: ['1', String(b), 'undefined', '−1'], why: `${b}^{0} = 1.` }; }
+  ];
+  const W = [0, 0, 1, 1, 2, 2, 2, 3, 4, 4, 5, 5, 6, 7];
+  let cur, n = 0, right = 0, streak = 0, best = 0;
+  function next() {
+    let c; do c = make[pick(W)](); while (cur && c.q === cur.q); cur = c;
+    const opts = new Set([c.a]); for (const w of shuffle(c.w)) if (opts.size < 4) opts.add(w);
+    for (let i = 2; opts.size < 4; i++) opts.add(String(i));
+    sp.innerHTML = `<p class="qq" style="font-size:24px"><span class="m">${esc(c.q)}</span> = ?</p>${optHTML(shuffle([...opts]))}<div class="sp-out"></div>`;
+  }
+  sp.addEventListener('click', e => {
+    if (e.target.closest('[data-more]')) { next(); $('.opt', sp).focus(); return; }
+    const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+    const ok = b.dataset.k === cur.a; n++; if (ok) { right++; streak++; best = Math.max(best, streak); } else streak = 0;
+    markOpts(sp, cur.a, b);
+    $('.sp-out', sp).innerHTML = `<p class="why"><b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(cur.why)}</p><div class="qfoot"><span>${right} of ${n} · streak ${streak} · best ${best}</span><button class="btn pri sm" type="button" data-more>Next</button></div>`;
+    if (n >= 10) { S.tools.sprint = 1; save(); paint(); }
+    $('[data-more]', sp).focus({ preventScroll: true });
+  });
+  next();
+}
+
+/* ---------- graph match ---------- */
+const gm = $('#gmBox');
+if (gm) {
+  const eqStr = p => {
+    const s = p.a < 0 ? '−' : '', tail = tailTxt(p.d);
+    if (p.f === 'exp') return `y = ${s}${p.b === 0.5 ? '(1/2)' : p.b}^{${shiftTxt(p.c)}}${tail}`;
+    return `y = ${s}log_{${p.b}}${p.c ? `(${shiftTxt(p.c)})` : ' x'}${tail}`;
+  };
+  const yAt = (p, x) => p.f === 'exp' ? p.a * p.b ** (x - p.c) + p.d : x > p.c ? p.a * logb(p.b, x - p.c) + p.d : NaN;
+  const same = (p, q) => { for (let i = 0; i < 40; i++) { const x = -6 + i * 0.37, u = yAt(p, x), v = yAt(q, x); if (isNaN(u) !== isNaN(v) || Math.abs(u - v) > 1e-6) return false; } return true; };
+  let p, opts;
+  gm.innerHTML = `<div class="gm-grid"><div class="fig" style="height:280px"><canvas aria-label="An exponential or logarithmic graph to identify"></canvas></div><div class="gm-q"></div></div>`;
+  const cv = $('canvas', gm);
+  const { redraw } = setupCanvas(cv, (W, H) => {
+    const c = cv.getContext('2d'); c.clearRect(0, 0, W, H); if (!p) return;
+    const { X, Y } = grid(c, W, H, -7, 7, -7, 7);
+    p.f === 'exp' ? dash(c, 8, Y(p.d), W - 8, Y(p.d), COLS.ink2, 2) : dash(c, X(p.c), 8, X(p.c), H - 8, COLS.ink2, 2);
+    if (p.f === 'exp') curve(c, x => yAt(p, x), X, Y, -7, 7, H, COLS.red, 3.2);
+    else { c.save(); c.beginPath(); c.rect(8, 4, W - 16, H - 8); c.clip(); c.strokeStyle = COLS.v; c.lineWidth = 3.2; c.beginPath(); for (let i = 0; i <= 500; i++) { const t = 10 ** (-7 + 8.2 * i / 500), yy = Y(yAt(p, p.c + t)); i ? c.lineTo(X(p.c + t), yy) : c.moveTo(X(p.c + t), yy); } c.stroke(); c.restore(); }
+    const pt = p.f === 'exp' ? [p.c, p.d + p.a] : [p.c + 1, p.d]; dot(c, X(pt[0]), Y(pt[1]), COLS.E, 6, COLS.panel);
+  });
+  let n = 0, right = 0;
+  function next() {
+    const f = pick(['exp', 'log']);
+    p = { f, a: pick([1, 1, -1]), b: f === 'exp' ? pick([2, 3, 0.5]) : pick([2, 3]), c: pick([-3, -2, -1, 0, 1, 2]), d: pick([-3, -2, -1, 0, 1, 2, 3]) };
+    const muts = [q => ({ ...q, a: -q.a }), q => ({ ...q, b: q.b === 2 ? 3 : 2 }), q => ({ ...q, c: -q.c || 2 }), q => ({ ...q, d: -q.d || 2 }), q => ({ ...q, c: q.c + 1 }), q => ({ ...q, d: q.d + (q.d > 0 ? -1 : 1) })];
+    opts = [p]; for (const m of shuffle(muts)) { if (opts.length >= 4) break; const q = m(p); if (!opts.some(o => same(o, q))) opts.push(q); }
+    opts = shuffle(opts);
+    $('.gm-q', gm).innerHTML = `<p class="qq">Which equation matches the graph?</p><div class="opts" style="grid-template-columns:1fr">${opts.map((o, i) => `<button class="opt" type="button" data-k="${i}"><span class="k">${i + 1}</span><span class="m">${esc(eqStr(o))}</span><span class="mk"></span></button>`).join('')}</div><div class="gm-out"></div>`;
+    redraw();
+  }
+  gm.addEventListener('click', e => {
+    if (e.target.closest('[data-more]')) { next(); $('.opt', gm).focus(); return; }
+    const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+    const ans = String(opts.indexOf(p)), ok = b.dataset.k === ans; n++; if (ok) right++;
+    markOpts(gm, ans, b);
+    const why = p.f === 'exp'
+      ? `The horizontal asymptote y = ${sn(p.d)} gives d. The marked point (${sn(p.c)}, ${sn(p.d + p.a)}) is where the exponent is 0, so c = ${sn(p.c)}. One step right, the distance from the asymptote is multiplied by ${p.b === 0.5 ? '1/2' : p.b}, the base${p.a < 0 ? '. The graph is below its asymptote, so a is negative' : ''}.`
+      : `The vertical asymptote x = ${sn(p.c)} gives c. The marked point (${sn(p.c + 1)}, ${sn(p.d)}) is where the argument is 1, so d = ${sn(p.d)}. The graph ${p.a > 0 ? 'rises' : 'falls'} by 1 when the argument reaches ${p.b}, the base.`;
+    $('.gm-out', gm).innerHTML = `<p class="why"><b>${ok ? 'Correct.' : 'Not quite.'}</b> ${why}</p><div class="qfoot"><span>${right} of ${n} right</span><button class="btn pri sm" type="button" data-more>Next graph</button></div>`;
+    if (n >= 5) { S.tools.match = 1; save(); paint(); }
+    $('[data-more]', gm).focus({ preventScroll: true });
+  });
+  next();
+}
+}
+
+/* Superscripts and subscripts. The shared quiz engine escapes question text, so exponents and bases
+   are written ^{…} and _{…} in the question bank and turned into <sup> and <sub> here, after rendering. */
+{
+  const MARK = /([\^_])\{((?:[^{}]|_\{[^{}]*\})*)\}/;
+  const spoken = s => { while (MARK.test(s)) s = s.replace(MARK, (_, k, t) => k === '^' ? ` to the power ${t}` : ` base ${t}`); return s; };
+  function typeset(node) {
+    const w = document.createTreeWalker(node, NodeFilter.SHOW_TEXT), list = [];
+    while (w.nextNode()) if (MARK.test(w.currentNode.data)) list.push(w.currentNode);
+    for (let t of list) for (let m; (m = MARK.exec(t.data));) {
+      const rest = t.splitText(m.index), after = rest.splitText(m[0].length), el = document.createElement(m[1] === '^' ? 'sup' : 'sub');
+      el.textContent = m[2]; rest.replaceWith(el); if (MARK.test(m[2])) typeset(el); t = after;
+    }
+    for (const el of node.querySelectorAll('[aria-label*="{"]')) el.setAttribute('aria-label', spoken(el.getAttribute('aria-label')));
+  }
+  const hosts = [...document.querySelectorAll('.qc, #testRun, #spBox, #gmBox, #fc')];
+  const mo = new MutationObserver(() => hosts.forEach(typeset));
+  hosts.forEach(h => { typeset(h); mo.observe(h, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-label'] }); });
+}
+</script>
+</body>
+</html>
