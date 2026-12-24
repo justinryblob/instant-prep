@@ -18,6 +18,10 @@ Free, interactive study guides for the Alberta curriculum. Studying made quick a
 | ELA 30-1 | Critical/analytical response | `ela-30-1/critical-analytical-response/` |
 | ELA 30-1 | Reading comprehension | `ela-30-1/reading-comprehension/` |
 | ELA 30-1 | Timed writing practice | `ela-30-1/timed-writing/` |
+| Science 10 | Energy and matter in chemical change | `science-10/chemical-change/` |
+| Science 10 | Energy flow in technological systems | `science-10/energy-flow/` |
+| Science 10 | Cycling of matter in living systems | `science-10/cells-and-plants/` |
+| Science 10 | Energy flow in global systems | `science-10/climate-and-biomes/` |
 | Biology 20 | Energy and matter in the biosphere | `biology-20/biosphere/` |
 | Biology 20 | Ecosystems and population change | `biology-20/ecosystems/` |
 | Biology 20 | Photosynthesis and cellular respiration | `biology-20/photosynthesis-respiration/` |
