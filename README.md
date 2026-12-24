@@ -6,15 +6,47 @@ Free, interactive study guides for the Alberta curriculum. Studying made quick a
 
 | Course | Unit | Path |
 |---|---|---|
+| ELA 10-1 | Reading closely | `ela-10-1/reading-closely/` |
+| ELA 10-1 | Personal response to texts | `ela-10-1/personal-response/` |
+| ELA 10-1 | Critical/analytical response | `ela-10-1/critical-analytical-response/` |
+| ELA 10-1 | Visuals and poetry | `ela-10-1/visuals-and-poetry/` |
+| ELA 20-1 | Literary devices that matter | `ela-20-1/literary-devices/` |
+| ELA 20-1 | Personal response to texts | `ela-20-1/personal-response/` |
+| ELA 20-1 | Critical/analytical response | `ela-20-1/critical-analytical-response/` |
+| ELA 20-1 | Shakespeare and drama | `ela-20-1/shakespeare-and-drama/` |
+| ELA 30-1 | Personal response to texts | `ela-30-1/personal-response/` |
+| ELA 30-1 | Critical/analytical response | `ela-30-1/critical-analytical-response/` |
+| ELA 30-1 | Reading comprehension | `ela-30-1/reading-comprehension/` |
+| ELA 30-1 | Timed writing practice | `ela-30-1/timed-writing/` |
+| Biology 20 | Energy and matter in the biosphere | `biology-20/biosphere/` |
+| Biology 20 | Ecosystems and population change | `biology-20/ecosystems/` |
+| Biology 20 | Photosynthesis and cellular respiration | `biology-20/photosynthesis-respiration/` |
+| Biology 20 | Human systems | `biology-20/human-systems/` |
 | Physics 30 | Momentum and impulse | `physics-30/momentum/` |
 | Physics 30 | Electric forces and fields | `physics-30/electrostatics/` |
 | Physics 30 | Magnetism, electric motors and generators | `physics-30/magnetism/` |
 | Physics 30 | Electromagnetic radiation | `physics-30/electromagnetic-radiation/` |
 | Physics 30 | Atomic physics | `physics-30/atomic-physics/` |
+| Math 20-1 | Sequences and series | `math-20-1/sequences-series/` |
+| Math 20-1 | Trigonometry | `math-20-1/trigonometry/` |
+| Math 20-1 | Quadratic functions and equations | `math-20-1/quadratics/` |
+| Math 20-1 | Radical and rational expressions | `math-20-1/radical-rational/` |
+| Math 20-1 | Absolute value and reciprocal functions | `math-20-1/absolute-reciprocal/` |
+| Math 20-1 | Systems of equations and inequalities | `math-20-1/systems-inequalities/` |
+| Math 30-1 | Transformations of functions | `math-30-1/transformations/` |
 | Math 30-1 | Trigonometry: unit circle and graphs | `math-30-1/unit-circle/` |
 | Math 30-1 | Trigonometry: equations and identities | `math-30-1/equations-identities/` |
 | Math 30-1 | Exponents and logarithms | `math-30-1/exponents-logarithms/` |
+| Math 30-1 | Polynomial, radical and rational functions | `math-30-1/polynomial-radical-rational/` |
+| Math 30-1 | Permutations and combinations | `math-30-1/permutations-combinations/` |
+| Social Studies 20-1 | Nation and identity (Related Issue 1) | `social-20-1/nation-and-identity/` |
 | Social Studies 20-1 | National interest (Related Issue 2) | `social-20-1/national-interest/` |
+| Social Studies 30-1 | Ideology and identity (Related Issue 1) | `social-30-1/ideology-identity/` |
+| Social Studies 30-1 | Resistance to liberalism (Related Issue 2) | `social-30-1/resistance-to-liberalism/` |
+| Social Studies 30-1 | Is liberalism viable? (Related Issue 3) | `social-30-1/viability-of-liberalism/` |
+| Social Studies 30-1 | Citizenship and ideology (Related Issue 4) | `social-30-1/citizenship-ideology/` |
+| Social Studies 20-1 | Internationalism (Related Issue 3) | `social-20-1/internationalism/` |
+| Social Studies 20-1 | Canadian identity (Related Issue 4) | `social-20-1/canadian-identity/` |
 
 ## Essay Lab
 

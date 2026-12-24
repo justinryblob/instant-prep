@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transformations of Functions · Instant Prep</title>
+<meta name="description" content="Math 30-1 transformations: operations and composition of functions, translations, stretches, reflections, combined transformations and inverses, with interactive models and practice questions.">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Instant Prep">
+<meta property="og:title" content="Transformations of Functions · Instant Prep">
+<meta property="og:description" content="Math 30-1 transformations: operations and composition of functions, translations, stretches, reflections, combined transformations and inverses, with interactive models and practice questions.">
+<meta property="og:url" content="https://justinryblob.github.io/instant-prep/math-30-1/transformations/">
+<meta property="og:image" content="https://justinryblob.github.io/instant-prep/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..600&display=swap">
+<style>
+/*
+VOICE: a friendly older student who is good at math: short sentences, exact numbers, warns you before the trap.
+IDEA: one shape, moved around. The same four-point graph is slid, stretched, flipped and mirrored in every topic, so only the transformation changes.
+PICTURE: a transformer with four sliders in the hero, then one adjustable model per topic.
+COLOUR and TYPE: logo palette plus fixed colours (original graph blue, image red, points that matter gold); Bungee for loud lines, Atkinson Hyperlegible Next for reading.
+LAYOUT: sticky floor-plan rail of topics with progress dots, topics as notes beside a sticky demo, study hall at the end.
+*/
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#161514);
+  --bg2:light-dark(#f4f4f2,#201f1d);
+  --panel:light-dark(#ffffff,#2a2826);
+  --ink:light-dark(#1d1712,#f2f1ee);
+  --ink2:light-dark(#5f5b57,#a9a59f);
+  --rule:light-dark(#e4e2de,#3a3835);
+  --tan:#f4b266; --red:light-dark(#b23a26,#c2452f); --red-d:light-dark(#b23a26,#f08a74); --broth:#ce7249; --cup:#d8d8d8;
+  --tan-soft:light-dark(#fbefdd,#2a2418);
+  --sheet:light-dark(#d4d2cd,#3b3b3b); --sheet2:light-dark(#c6c4be,#474747);
+  /* vector colours, fixed meaning in every diagram */
+  --v:light-dark(#1f5fa8,#7db4f2);
+  --p:light-dark(#b9501a,#f29a62);
+  --F:light-dark(#7a3fb0,#c49af0);
+  --E:light-dark(#8a6a00,#e6c24e);
+  --pos:light-dark(#c62f3b,#ff6b74);
+  --neg:light-dark(#1d5fd8,#72a3ff);
+  --B:light-dark(#0f766e,#5ad1c4);
+  --fld:light-dark(#4b5563,#aab3c0);
+  --ok:light-dark(#2f6b4a,#6fc293); --ok-bg:light-dark(#f1f7f2,#17291f);
+  --bad:light-dark(#b23a26,#f08a74); --bad-bg:light-dark(#fbf0ee,#2e1a17);
+  --loud:"Bungee","Arial Black",Impact,sans-serif;
+  --sans:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,"Segoe UI",Arial,sans-serif;
+  --math:"Cambria Math","STIX Two Math","Times New Roman",serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+::selection{background:var(--tan);color:#111}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--broth);outline-offset:2px}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+p{margin:0 0 12px}
+sub,sup{line-height:0}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:60;background:#111;color:#fff;padding:10px 14px}
+.skip:focus{top:12px}
+.eq{font-family:var(--math);font-style:italic;font-size:1.08em;white-space:nowrap}
+.eqb{display:block;font-family:var(--math);font-size:22px;text-align:center;padding:12px 10px;margin:12px 0;background:var(--bg2);border-radius:12px;overflow-x:auto;white-space:nowrap}
+.cv-v{color:var(--v);font-weight:700}.pos{color:var(--pos);font-weight:800}.neg{color:var(--neg);font-weight:800}.cv-p{color:var(--p);font-weight:700}.cv-F{color:var(--F);font-weight:700}.cv-E{color:var(--E);font-weight:700}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top-in{display:flex;align-items:center;gap:14px;height:62px;padding:0 18px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;flex:none}
+.brand img{width:36px;height:auto}
+.brand span{font:18px/1 var(--loud)}
+.crumb{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink2);white-space:nowrap;overflow:hidden}
+.crumb b{color:var(--ink)}
+.top .sp{flex:1}
+.menu-btn{display:none}
+.rc{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:6px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--panel);font-weight:700;font-size:15px;cursor:pointer}
+.rc .sw{width:34px;height:20px;border-radius:10px;border:2px solid currentColor;position:relative}
+.rc .sw::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:currentColor;transition:transform .25s var(--ease)}
+.rc[aria-pressed=true]{background:var(--tan);color:#111;border-color:#111}
+.rc[aria-pressed=true] .sw::after{transform:translateX(14px)}
+
+/* frame */
+.site{display:grid;grid-template-columns:280px minmax(0,1fr)}
+.rail{position:sticky;top:62px;height:calc(100vh - 62px);overflow:auto;border-right:1px solid var(--rule);background:var(--bg2);padding:18px 14px 30px;z-index:20}
+.rail h2{font:15px/1.2 var(--loud);margin:0 6px 10px}
+.search{position:relative;margin-bottom:16px}
+.search input{width:100%;height:44px;padding:0 12px 0 38px;border:2px solid var(--rule);border-radius:10px;background:var(--panel);font-size:16px}
+.search input:focus{border-color:var(--ink)}
+.search svg{position:absolute;left:11px;top:12px;color:var(--ink2)}
+.results{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
+.results a{display:block;padding:7px 10px;border-radius:8px;text-decoration:none;font-size:14.5px;line-height:1.3;background:var(--panel)}
+.results a:hover,.results a:focus-visible{background:var(--tan);color:#111}
+.results small{display:block;color:var(--ink2);font-size:12.5px}
+.results .none{font-size:14px;color:var(--ink2);padding:4px}
+.plan{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.plan a{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 8px;border-radius:10px;text-decoration:none;font-size:15px;line-height:1.25}
+.plan a:hover{background:var(--panel)}
+.plan a[aria-current=true]{background:var(--panel);box-shadow:inset 0 0 0 2px var(--ink)}
+.plan .n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font:13px/1 var(--loud)}
+.plan .hall .n{background:var(--tan);color:#111}
+.plan .st{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink2)}
+.dot.v{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 30%,transparent)}
+.dot.d{border-color:var(--ink);background:var(--ink)}
+.dot.p{border-color:var(--ok);background:var(--ok)}
+.plan-sep{margin:14px 8px 6px;font-size:13px;font-weight:700;color:var(--ink2)}
+.legend{margin:20px 6px 0;padding-top:14px;border-top:1px solid var(--rule);display:grid;gap:6px;font-size:13.5px}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend b{width:24px;height:4px;border-radius:2px;display:inline-block}
+.scrim{display:none}
+
+/* hero sleeve */
+.sleeve{background:var(--tan);color:#111;border-block:18px solid var(--red)}
+.sleeve-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,3vw,40px);align-items:center;padding:clamp(26px,3vw,40px) clamp(18px,3.4vw,48px)}
+.course{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:#111;color:#fff;font-weight:700;font-size:14px}
+.sleeve h1{font:clamp(34px,4.4vw,58px)/1.02 var(--loud);margin:14px 0 12px}
+.sleeve .lede{font-size:17.5px;max-width:52ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.chips>span{padding:6px 12px;border-radius:10px;background:rgb(255 255 255/.55);font-size:14.5px;font-weight:600}
+.chips .eq{font-size:16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:10px 18px;border:2px solid var(--ink);border-radius:12px;background:var(--panel);color:var(--ink);font-weight:750;font-size:15.5px;text-decoration:none;cursor:pointer;transition:transform .15s var(--ease),background .15s}
+.btn:hover{background:var(--bg2)}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:#111;color:#fff;border-color:#111}
+.btn.pri:hover{background:#2b2b2b}
+.sleeve .btn{border-color:#111;color:#111;background:rgb(255 255 255/.4)}
+.sleeve .btn.pri{background:#111;color:#fff}
+.btn.sm{min-height:40px;padding:7px 13px;font-size:14.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero-lab{background:var(--panel);color:var(--ink);border:2px solid #111;border-radius:18px;padding:12px}
+
+/* topics */
+.topic{padding:clamp(34px,4.5vw,64px) clamp(18px,3.4vw,48px);border-bottom:1px solid var(--rule)}
+.topic:nth-of-type(even){background:var(--bg2)}
+.topic:nth-of-type(even) .demo,.topic:nth-of-type(even) .work,.topic:nth-of-type(even) .qbox{background:var(--panel)}
+.thead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:12px}
+.thead .n{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;font:19px/1 var(--loud);flex:none}
+.thead h2{font:clamp(26px,3vw,38px)/1.05 var(--loud)}
+.meter{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--ink2);margin-left:auto}
+.meter i{width:10px;height:16px;border-radius:3px;background:var(--rule)}
+.meter i.on{background:var(--ink)}
+.meter.hot i.on{background:var(--red)}
+.out{font-size:14px;color:var(--ink2);margin:0 0 6px}
+.intro{font-size:18.5px;max-width:68ch;margin-bottom:22px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(22px,3vw,44px);align-items:start}
+@media(min-width:1000px){.cols>.stick{position:sticky;top:80px}}
+.notes h3{font-size:21px;font-weight:800;margin:24px 0 8px}
+.notes h3:first-child{margin-top:0}
+.notes ul,.notes ol{padding-left:1.25em;margin:0 0 14px}
+.notes li{margin-bottom:6px}
+.notes li::marker{color:var(--red)}
+
+/* bites: key fact cards, coverable */
+.bites{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin:8px 0 18px}
+.bite{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:13px 15px}
+.bite>b{display:block;font-weight:800;font-size:16.5px;margin-bottom:3px}
+.bite p{margin:0;font-size:15.5px;line-height:1.5}
+.trap,.tip,.fix{border-radius:14px;padding:13px 16px;margin:14px 0;font-size:16px}
+.trap{background:var(--tan-soft);border:2px solid var(--tan)}
+.tip{background:var(--panel);border:2px solid var(--rule)}
+.fix{background:light-dark(#e8f0f8,#17222c);border:2px solid light-dark(#9db8d2,#34506a)}
+.trap>b:first-child,.tip>b:first-child,.fix>b:first-child{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:4px}
+.trap>b:first-child svg{color:var(--red-d)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;background:var(--panel);border-radius:12px;overflow:hidden}
+th,td{padding:9px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+thead th{background:var(--bg2);font-weight:800;font-size:14.5px}
+tbody tr:last-child>*{border-bottom:0}
+.tw{overflow-x:auto;margin:10px 0 16px;border:2px solid var(--rule);border-radius:14px}
+
+/* demos */
+.demo{background:var(--bg2);border:2px solid var(--rule);border-radius:18px;padding:12px}
+.demo h3{font-size:18px;font-weight:800;margin:2px 4px 10px}
+.fig{position:relative;border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--rule)}
+.fig canvas{display:block;width:100%;height:100%;touch-action:none}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:10px}
+.rg{display:grid;grid-template-columns:7.6em minmax(0,1fr) 6.6em;align-items:center;gap:8px;width:100%;font-size:14.5px}
+.rg output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--broth);height:28px;margin:0}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;border-right:1px solid var(--rule);background:transparent;min-height:40px;padding:6px 12px;font-size:14.5px;font-weight:650;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:#111;color:#fff}
+:root[data-theme=dark] .seg button[aria-pressed=true]{background:var(--tan);color:#111}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .seg button[aria-pressed=true]{background:var(--tan);color:#111}}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;margin-top:10px}
+.readout div{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:7px 10px;font-size:13px;color:var(--ink2);line-height:1.35}
+.readout b{display:block;font-size:16.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+.note{font-size:14.5px;color:var(--ink2);margin:10px 4px 2px}
+.warn{color:var(--bad);font-weight:700}
+
+/* worked examples */
+.work{background:var(--bg2);border:2px solid var(--ink);border-radius:16px;padding:16px 18px 18px;margin:18px 0}
+.work h4{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;margin-bottom:6px}
+.work h4 span{font:12.5px/1 var(--loud);background:var(--tan);color:#111;padding:6px 9px;border-radius:8px}
+.work .prob{font-size:16.5px;margin-bottom:10px}
+.work ol{margin:0 0 10px;padding-left:1.35em}
+.work li{margin-bottom:6px;font-size:16px}
+.work li[hidden]{display:none}
+.work li::marker{font-weight:800}
+.work .ans{display:none;background:var(--panel);border:2px solid var(--ok);border-radius:10px;padding:9px 12px;font-weight:750}
+.work.done .ans{display:block}
+.work .wb{display:flex;gap:8px;flex-wrap:wrap}
+
+/* recall */
+.recall .cv:not(.shown){color:transparent;background:var(--sheet);border-radius:6px;cursor:pointer;user-select:none;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.recall .cv:not(.shown) *{color:transparent!important;border-color:transparent!important}
+.recall .cv:not(.shown):hover{background:var(--sheet2)}
+.cv.shown{animation:unc .5s var(--ease)}
+@keyframes unc{from{background:color-mix(in srgb,var(--tan) 70%,transparent)}to{background:transparent}}
+
+/* quick check + test */
+.qbox{background:var(--bg2);border:2px solid var(--ink);border-radius:18px;padding:18px 20px 20px;margin-top:22px;max-width:860px}
+.qhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px}
+.qhead h3{font:20px/1.2 var(--loud)}
+.qhead span{font-size:14px;color:var(--ink2)}
+.q{padding-top:14px;margin-top:14px;border-top:1px solid var(--rule)}
+.qhead+.q{border-top:0;margin-top:4px}
+.qq{font-weight:750;font-size:17px;line-height:1.45;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:30px minmax(0,1fr) 22px;align-items:center;gap:10px;width:100%;min-height:48px;padding:9px 12px;border:2px solid var(--rule);border-radius:12px;background:var(--panel);text-align:left;font-size:16px;line-height:1.4;cursor:pointer;transition:border-color .15s,background .15s}
+.opt .k{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--bg2);font-weight:800;font-size:13.5px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.ok .k{background:var(--ok);color:var(--panel)}
+.opt.no{border-color:var(--bad);background:var(--bad-bg)}
+.opt.no .k{background:var(--bad);color:var(--panel)}
+.opt.dim{opacity:.55}
+.opt .mk svg{width:20px;height:20px}
+.opt.ok .mk{color:var(--ok)}.opt.no .mk{color:var(--bad)}
+.nr{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nr input{width:11em;height:48px;padding:0 12px;border:2px solid var(--rule);border-radius:12px;background:var(--panel);font-size:17px;font-variant-numeric:tabular-nums}
+.nr input:focus{border-color:var(--ink)}
+.nr .u{font-weight:700}
+.nr.ok input{border-color:var(--ok);background:var(--ok-bg)}
+.nr.no input{border-color:var(--bad);background:var(--bad-bg)}
+.why{margin:12px 0 0;padding:11px 14px;border-radius:10px;background:var(--panel);border:1px solid var(--rule);font-size:15.5px}
+.qfoot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);font-weight:700}
+
+/* study hall */
+.hall-band{background:var(--tan);color:#111;border-top:18px solid var(--red);padding:clamp(30px,4vw,52px) clamp(18px,3.4vw,48px)}
+.hall-band h2{font:clamp(30px,3.6vw,46px)/1.04 var(--loud)}
+.hall-band p{max-width:62ch;font-size:18px;margin:10px 0 0}
+.tool{padding:clamp(30px,4vw,52px) clamp(18px,3.4vw,48px);border-bottom:1px solid var(--rule)}
+.tool:nth-of-type(even){background:var(--bg2)}
+.tool>h2{font:clamp(24px,2.6vw,32px)/1.1 var(--loud);margin-bottom:8px}
+.tool>p{max-width:68ch;color:var(--ink2)}
+.setup{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0}
+.run{max-width:860px;background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:20px 22px 22px}
+.ebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-weight:650;font-size:14.5px;color:var(--ink2);margin-bottom:8px}
+.ebar .sp{flex:1}
+.prog{height:8px;border-radius:4px;background:var(--bg2);margin-bottom:18px;overflow:hidden}
+.prog span{display:block;height:100%;background:var(--red);transition:width .4s var(--ease)}
+.big{font:clamp(44px,6vw,72px)/1 var(--loud);font-variant-numeric:tabular-nums}
+.big small{font-size:.45em;color:var(--ink2)}
+.bars{display:grid;gap:8px;margin:12px 0 20px}
+.bars div{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 54px;gap:12px;align-items:center;font-size:14.5px}
+.bars .tr{height:14px;border-radius:7px;background:var(--bg2);overflow:hidden;border:1px solid var(--rule)}
+.bars .tr span{display:block;height:100%;background:var(--red)}
+.bars b{text-align:right;font-variant-numeric:tabular-nums}
+.miss{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.miss li{background:var(--bg2);border-radius:12px;padding:12px 14px}
+.miss p{margin:0 0 5px;font-size:15.5px}
+.miss .mq{font-weight:750}
+.miss .yo{color:var(--bad);font-weight:700}.miss .rt{color:var(--ok);font-weight:700}
+.chipset{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:6px 13px;border:2px solid var(--rule);border-radius:999px;background:var(--panel);font-weight:650;font-size:14.5px;cursor:pointer}
+.chip[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:var(--tan);color:#111;border-color:var(--tan)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true]{background:var(--tan);color:#111;border-color:var(--tan)}}
+/* flashcards */
+.card-wrap{perspective:1400px;max-width:760px;margin-top:14px}
+.card{position:relative;display:block;width:100%;height:280px;border:0;padding:0;background:none;cursor:pointer;color:var(--ink);transform-style:preserve-3d;transition:transform .55s var(--ease)}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:26px 30px;border-radius:18px;border:2px solid var(--ink);background:var(--panel);text-align:left}
+.face .fg{position:absolute;top:14px;left:30px;right:30px;display:flex;justify-content:space-between;font-size:13.5px;color:var(--ink2)}
+.face strong{font:clamp(26px,3.4vw,40px)/1.08 var(--loud)}
+.face.back{transform:rotateY(180deg);background:var(--tan-soft)}
+.face.back p{margin:0;font-size:clamp(18px,1.9vw,22px);line-height:1.5}
+.face .hint{position:absolute;bottom:14px;left:30px;font-size:13px;color:var(--ink2)}
+.fcbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;max-width:760px}
+.fcbar .sp{flex:1}
+/* classifier */
+.cls{max-width:860px;background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:18px 20px 20px}
+.cls table{margin:6px 0 12px}
+.cls td,.cls th{font-variant-numeric:tabular-nums}
+/* order steps */
+.olist{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:6px;max-width:860px}
+.orow{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:52px;padding:6px 8px 6px 10px;background:var(--panel);border:2px solid var(--rule);border-radius:12px;font-size:15.5px;line-height:1.35}
+.orow .pos{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--bg2);font-weight:800;font-size:13.5px}
+.orow.ok{border-color:var(--ok);background:var(--ok-bg)}
+.orow.no{border-color:var(--bad);background:var(--bad-bg)}
+.mv{display:flex;gap:4px}
+.ib{display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--rule);border-radius:10px;background:var(--bg2);cursor:pointer}
+.ib:hover{border-color:var(--ink)}
+.ib:disabled{opacity:.35;cursor:default}
+.msg{font-weight:700;min-height:26px;margin:6px 0}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;max-width:1000px}
+.sheet div{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:12px 14px}
+.sheet .eq{font-size:21px}
+.sheet small{display:block;color:var(--ink2);font-size:14px;margin-top:4px}
+.refs{max-width:860px;font-size:15px}
+.refs li{margin-bottom:4px}
+footer{background:#111;color:#d8d8d8;padding:30px clamp(18px,3.4vw,48px) 40px;font-size:14.5px}
+footer p{margin:0 0 6px;max-width:80ch}
+.flash{animation:fl 1.6s var(--ease)}
+@keyframes fl{0%,30%{box-shadow:0 0 0 4px var(--broth)}100%{box-shadow:0 0 0 12px transparent}}
+
+@media (max-width:1100px){
+  .sleeve-in{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:1000px){
+  .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:900px){
+  .site{grid-template-columns:minmax(0,1fr)}
+  .menu-btn{display:grid}
+  .crumb{display:none}
+  .rail{position:fixed;top:0;left:0;bottom:0;height:100vh;width:min(320px,86vw);transform:translateX(-102%);transition:transform .35s var(--ease);box-shadow:0 0 40px rgb(0 0 0/.3);z-index:50}
+  .rail.open{transform:none}
+  .scrim{display:block;position:fixed;inset:0;background:rgb(0 0 0/.4);z-index:45;opacity:0;pointer-events:none;transition:opacity .3s}
+  .scrim.on{opacity:1;pointer-events:auto}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .top-in{padding:0 10px;gap:8px}
+  .brand span{display:none}
+  .rc{padding:6px 9px}
+  .rc .lbl{display:none}
+  .rg{grid-template-columns:6.2em minmax(0,1fr) 5.6em;font-size:13.5px}
+  .meter{margin-left:0;width:100%}
+  .bars div{grid-template-columns:minmax(0,1fr) 54px}
+  .bars .tr{grid-column:1/-1;grid-row:2}
+  .card{height:320px}
+  .face{padding:24px 20px}
+  .face .fg,.face .hint{left:20px;right:20px}
+  .eqb{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .card.flip{transform:none}.card .back{transform:none;opacity:0}.card.flip .back{opacity:1}.card.flip .front{opacity:0}
+}
+
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:14.5px;font-weight:600}
+.chk input{width:20px;height:20px;accent-color:var(--broth)}
+.demo-in .fig{margin-bottom:0}
+.hero-lab .fig{border:0}
+.step-cap{font-weight:700;margin:10px 4px 0;min-height:48px}
+/* math typesetting */
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-family:var(--math);font-style:normal;line-height:1.1;margin:0 .12em}
+.fr>i{font-style:normal;padding:0 .2em}
+.fr>i:first-child{border-bottom:1.5px solid currentColor}
+.rt{border-top:1.5px solid currentColor;padding:0 .08em;margin-left:.02em}
+.m{font-family:var(--math);white-space:nowrap}
+.ex-tab td,.ex-tab th{text-align:center}
+.cast{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:300px;margin:8px 0 14px}
+.cast div{border:1.5px solid var(--rule2,var(--rule));border-radius:10px;padding:10px;text-align:center;font-size:15px}
+.cast b{display:block;font:20px/1.1 var(--loud)}
+.eqline{margin:10px 4px 4px;font-size:19px;min-height:1.4em}
+ol.steps{margin:8px 0 16px;padding-left:22px;display:grid;gap:6px;font-size:16px;line-height:1.5}
+.gm-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:760px){.gm-grid{grid-template-columns:1fr}}
+#spBox .opts{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.cols>*{min-width:0}
+/* this unit: sub/superscripts stay readable, long formulas may wrap, card fronts need lower case for maths */
+sup,sub{font-size:.72em}
+sup sub{font-size:.8em}
+.bite .m,td .m,.sheet .eq{white-space:normal}
+#fc .face strong{font-family:var(--sans);font-weight:800;line-height:1.2}
+.miss .rt{border-top:0}
+.btn[hidden]{display:none}
+.work.done .ans{margin-bottom:12px}
+.readout div:has(sup){padding-top:9px}
+
+
+/* ---------- Cup & Ink (December 2026 redesign) ----------
+   Calm grounds, ink text; chili for the main action and wrong answers, scallion for correct,
+   noodle gold for highlights. The tan-and-red sleeve no longer sits behind reading;
+   diagram vector colours above are unchanged. */
+:root{--rule2:light-dark(#d3d0cb,#4a4743);--action:light-dark(#b23a26,#c2452f);--shadow:light-dark(#1d1712,#000000)}
+::selection{color:#1d1712}
+.skip{background:var(--ink);color:var(--bg)}
+.sleeve{background:var(--bg2);color:var(--ink);border-block:0;border-bottom:1px solid var(--rule)}
+.course{background:var(--ink);color:var(--bg);border-radius:6px}
+.btn{border-width:1.5px;border-radius:8px}
+.sleeve .btn{border-color:var(--ink);color:var(--ink);background:var(--panel)}
+.btn.pri,.sleeve .btn.pri{background:var(--action);color:#fff;border-color:var(--shadow);box-shadow:3px 3px 0 var(--shadow);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+.btn.pri:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow)}
+.btn.pri:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.hero-lab{border:1.5px solid var(--rule2);border-radius:12px}
+.hall-band{background:var(--bg2);color:var(--ink);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.chips>span{background:var(--panel);border:1px solid var(--rule);border-radius:6px}
+.rc[aria-pressed=true]{color:#1d1712;border-color:#1d1712}
+.qbox,.run,.cls,.work{border:1.5px solid var(--rule2);border-radius:12px}
+.demo,.face{border-radius:12px}
+.bite,.trap,.tip,.fix,.tw,.case,.sheet div{border-radius:10px}
+.opt,.orow,.seg,.chip{border-radius:8px}
+.succ-p{background:var(--ink);color:var(--bg)}
+footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 10 6 6 6-6"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5 2.8 19.5h18.4Z"/><path d="M12 10v4.2M12 17.2v.1"/></symbol>
+
+</svg>
+<header class="top">
+  <div class="top-in">
+    <button class="ib menu-btn" id="menuBtn" type="button" aria-controls="rail" aria-expanded="false" aria-label="Open the topic list"><svg class="i"><use href="#i-menu"/></svg></button>
+    <a class="brand" href="../../"><img src="data:image/png;base64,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" alt=""><span>Instant Prep</span></a>
+    <span class="crumb">Math 30-1 › <b>Transformations of functions</b></span>
+    <span class="sp"></span>
+    <button class="rc" type="button" data-recall aria-pressed="false"><span class="lbl">Recall mode</span><span class="sr">Recall mode</span><span class="sw" aria-hidden="true"></span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="site">
+<aside class="rail" id="rail" aria-label="Topics">
+  <div class="search" role="search">
+    <label class="sr" for="q">Search this unit</label>
+    <svg class="i"><use href="#i-search"/></svg>
+    <input id="q" type="search" placeholder="Search: mapping, inverse…" autocomplete="off">
+    <ul class="results" id="results" aria-live="polite"></ul>
+  </div>
+  <h2>Topics</h2>
+  <ol class="plan">
+    <li><a href="#f1" data-t="F1"><span class="n">F1</span><span>Operations</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#f2" data-t="F2"><span class="n">F2</span><span>Composition</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#f3" data-t="F3"><span class="n">F3</span><span>Translations</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#f4" data-t="F4"><span class="n">F4</span><span>Stretches</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#f5" data-t="F5"><span class="n">F5</span><span>Reflections</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#f6" data-t="F6"><span class="n">F6</span><span>Combining them</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#f7" data-t="F7"><span class="n">F7</span><span>Inverses</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+  </ol>
+  <p class="plan-sep">Study hall</p>
+  <ol class="plan">
+    <li class="hall"><a href="#test" data-t="test"><span class="n">T</span><span>Practice test</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#sprint" data-t="sprint"><span class="n">S</span><span>Mapping sprint</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#match" data-t="match"><span class="n">G</span><span>Graph match</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#cards" data-t="cards"><span class="n">F</span><span>Flashcards</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#sheet" data-t="sheet"><span class="n">D</span><span>Formula sheet</span><span class="st"><i class="dot"></i></span></a></li>
+  </ol>
+  <div class="legend" aria-label="Colours used in every diagram"><span><b style="background:var(--v)"></b>Original graph, f</span><span><b style="background:var(--red)"></b>Image, or g</span><span><b style="background:var(--E)"></b>The point to watch</span><span><b style="background:var(--ink2)"></b>Mirror or guide lines</span></div>
+</aside>
+<main id="main">
+<div class="sleeve" id="top">
+  <div class="sleeve-in">
+    <div>
+      <span class="course">Math 30-1 · Transformations of functions</span>
+      <h1>Slide it, stretch it, flip it</h1>
+      <p class="lede">Every graph in Math 30-1 is a simple graph that has been moved. Learn the moves once here and you can read exponential, log, radical and trig graphs with the same four numbers. Operations, composition and inverses are here too.</p>
+      <div class="chips"><span>Relations and Functions 1–6</span><span>7 topics</span><span>Move the sliders →</span></div>
+      <div class="btns"><a class="btn pri" href="#f1">Start with topic 1</a><a class="btn" href="#test">Take the practice test</a></div>
+    </div>
+    <div class="hero-lab">
+      <div class="lab" data-hero></div>
+    </div>
+  </div>
+</div>
+
+<!-- F1 -->
+<section class="topic" id="f1" data-t="F1">
+  <div class="thead"><span class="n">F1</span><h2>Adding, multiplying and dividing functions</h2><span class="meter" aria-label="Difficulty 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+  <p class="out">Outcome 1 (in part): demonstrate an understanding of operations on functions.</p>
+  <p class="intro">Two functions can be added, subtracted, multiplied or divided like numbers. At each <span class="m">x</span>, just combine the two heights.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="tw"><table><thead><tr><th>Notation</th><th>Means</th></tr></thead><tbody>
+        <tr><th scope="row">(f + g)(x)</th><td class="cv">f(x) + g(x)</td></tr>
+        <tr><th scope="row">(f − g)(x)</th><td class="cv">f(x) − g(x)</td></tr>
+        <tr><th scope="row">(f · g)(x)</th><td class="cv">f(x) · g(x)</td></tr>
+        <tr><th scope="row">(f/g)(x)</th><td class="cv">f(x) ÷ g(x), where g(x) ≠ 0</td></tr>
+      </tbody></table></div>
+      <h3>The domain</h3>
+      <p>You can only combine heights where <b>both</b> graphs exist. So the domain is the overlap of the two domains. For a quotient, also remove every <span class="m">x</span> where the bottom is zero.</p>
+      <div class="work">
+        <h4><span>Worked</span>A quotient with a hole</h4>
+        <p class="prob"><span class="m">f(x) = x² − 4</span> and <span class="m">g(x) = x + 2</span>. Find <span class="m">(f/g)(x)</span> and its domain.</p>
+        <ol>
+          <li>Write the quotient: (x² − 4)/(x + 2).</li>
+          <li>Find the restriction before simplifying: x + 2 ≠ 0, so x ≠ −2.</li>
+          <li>Factor and cancel: (x − 2)(x + 2)/(x + 2) = x − 2.</li>
+        </ol>
+        <div class="ans">(f/g)(x) = x − 2, with domain x ≠ −2</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: brackets when you subtract</b>If <span class="m">g(x) = x² − 2x</span>, then <span class="m">f(x) − g(x)</span> is <span class="m">f(x) − x² + 2x</span>. The minus sign hits every term.</div>
+      <div class="trap"><b>Watch out: a cancelled factor still counts</b>After simplifying, <span class="m">x − 2</span> looks fine at −2. The original quotient is not defined there, so the graph has a hole.</div>
+    </div>
+    <div class="stick">
+      <div class="demo"><h3>Two functions, one answer</h3><div data-ops></div></div>
+    </div>
+  </div>
+  <div class="qc" data-t="F1"></div>
+</section>
+
+<!-- F2 -->
+<section class="topic" id="f2" data-t="F2">
+  <div class="thead"><span class="n">F2</span><h2>Composition: a function inside a function</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <p class="out">Outcome 1 (in part): demonstrate an understanding of compositions of functions.</p>
+  <p class="intro">In <span class="m">f(g(x))</span>, the output of <span class="m">g</span> becomes the input of <span class="m">f</span>. Work from the <b>inside out</b>.</p>
+  <div class="cols">
+    <div class="notes">
+<p style="font-size:21px;margin:4px 0 10px"><span class="m">(f ∘ g)(x) = f(g(x))</span></p>
+      <div class="bites">
+        <div class="bite"><b>Order matters</b><p class="cv"><span class="m">f(g(x))</span> and <span class="m">g(f(x))</span> are usually different.</p></div>
+        <div class="bite"><b>At a number</b><p class="cv">Find the inside value first, then put it in the outside function.</p></div>
+        <div class="bite"><b>As a rule</b><p class="cv">Replace every <span class="m">x</span> in the outside function with the whole inside function, in brackets.</p></div>
+        <div class="bite"><b>Not multiplication</b><p class="cv"><span class="m">(f ∘ g)(x)</span> is composition. <span class="m">(f · g)(x)</span> is a product.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Both orders</h4>
+        <p class="prob"><span class="m">f(x) = x² + 1</span> and <span class="m">g(x) = x − 3</span>. Find <span class="m">f(g(x))</span> and <span class="m">g(f(x))</span>.</p>
+        <ol>
+          <li>f(g(x)): put x − 3 into f, giving (x − 3)² + 1 = x² − 6x + 10.</li>
+          <li>g(f(x)): put x² + 1 into g, giving (x² + 1) − 3 = x² − 2.</li>
+        </ol>
+        <div class="ans">f(g(x)) = x² − 6x + 10 and g(f(x)) = x² − 2</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <h3>Domain of a composition</h3>
+      <p>Two checks: <span class="m">x</span> must be allowed in the inside function, and the inside <b>output</b> must be allowed in the outside function.</p>
+      <div class="work">
+        <h4><span>Worked</span>Domain</h4>
+        <p class="prob"><span class="m">f(x) = √x</span> and <span class="m">g(x) = 2x − 10</span>. Find the domain of <span class="m">f(g(x))</span>.</p>
+        <ol>
+          <li>f(g(x)) = √(2x − 10).</li>
+          <li>Any x works in g, but the root needs 2x − 10 ≥ 0.</li>
+        </ol>
+        <div class="ans">x ≥ 5</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="tip"><b>Taking one apart</b>To write <span class="m">h(x) = (3x − 1)<sup>4</sup></span> as <span class="m">f(g(x))</span>, ask what you would do first on a calculator. That is the inside: <span class="m">g(x) = 3x − 1</span> and <span class="m">f(x) = x<sup>4</sup></span>.</div>
+    </div>
+    <div class="stick">
+      <div class="demo"><h3>The machine</h3><div data-comp></div></div>
+    </div>
+  </div>
+  <div class="qc" data-t="F2"></div>
+</section>
+
+<!-- F3 -->
+<section class="topic" id="f3" data-t="F3">
+  <div class="thead"><span class="n">F3</span><h2>Translations</h2><span class="meter" aria-label="Difficulty 1 of 5"><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
+  <p class="out">Outcome 2: demonstrate an understanding of the effects of horizontal and vertical translations.</p>
+  <p class="intro">A translation slides the whole graph. The shape and size stay the same.</p>
+  <div class="cols">
+    <div class="notes">
+<p style="font-size:21px;margin:4px 0 10px"><span class="m">y − k = f(x − h)</span>, or <span class="m">y = f(x − h) + k</span></p>
+      <div class="bites">
+        <div class="bite"><b>h: left or right</b><p class="cv">Moves h units right if h is positive. <span class="m">f(x + 3)</span> means h = −3, so 3 <b>left</b>.</p></div>
+        <div class="bite"><b>k: up or down</b><p class="cv">Moves k units up if k is positive.</p></div>
+        <div class="bite"><b>Mapping notation</b><p class="cv"><span class="m">(x, y) → (x + h, y + k)</span></p></div>
+        <div class="bite"><b>Domain and range</b><p class="cv">h shifts the domain. k shifts the range.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>One point</h4>
+        <p class="prob">(2, −5) is on <span class="m">y = f(x)</span>. What point must be on <span class="m">y = f(x + 3) − 1</span>?</p>
+        <ol>
+          <li>h = −3 and k = −1.</li>
+          <li>(x, y) → (x − 3, y − 1).</li>
+        </ol>
+        <div class="ans">(−1, −6)</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: inside moves look backwards</b><span class="m">f(x − 4)</span> moves the graph <b>right</b> 4. The new graph needs an <span class="m">x</span> that is 4 bigger to get the same height.</div>
+      <div class="trap"><b>Watch out: k on the left side</b><span class="m">y + 3 = f(x)</span> is <span class="m">y = f(x) − 3</span>, so the graph moves <b>down</b> 3.</div>
+    </div>
+    <div class="stick">
+      <div class="demo"><h3>Drag the graph</h3><div data-slide></div></div>
+    </div>
+  </div>
+  <div class="qc" data-t="F3"></div>
+</section>
+
+<!-- F4 -->
+<section class="topic" id="f4" data-t="F4">
+  <div class="thead"><span class="n">F4</span><h2>Stretches</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <p class="out">Outcome 3: demonstrate an understanding of the effects of horizontal and vertical stretches.</p>
+  <p class="intro">A stretch multiplies every distance from an axis by the same factor. A factor less than 1 squashes the graph, but it is still called a stretch.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="tw"><table><thead><tr><th>Equation</th><th>Stretch</th><th>Mapping</th></tr></thead><tbody>
+        <tr><th scope="row">y = a f(x)</th><td class="cv">Vertical, about the x-axis, by a factor of |a|</td><td class="cv">(x, y) → (x, ay)</td></tr>
+        <tr><th scope="row">y = f(bx)</th><td class="cv">Horizontal, about the y-axis, by a factor of 1/|b|</td><td class="cv">(x, y) → (x/b, y)</td></tr>
+      </tbody></table></div>
+      <h3>Invariant points</h3>
+      <p>An <b>invariant point</b> does not move. A vertical stretch leaves points on the <span class="m">x</span>-axis alone, because a times 0 is 0. A horizontal stretch leaves points on the <span class="m">y</span>-axis alone.</p>
+      <div class="work">
+        <h4><span>Worked</span>Mapping a point</h4>
+        <p class="prob">(6, −4) is on <span class="m">y = f(x)</span>. What point must be on <span class="m">y = ½ f(3x)</span>?</p>
+        <ol>
+          <li>The 3 is inside, so divide x by 3: 6 ÷ 3 = 2.</li>
+          <li>The ½ is outside, so multiply y by ½: −4 × ½ = −2.</li>
+        </ol>
+        <div class="ans">(2, −2)</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Finding the factor</h4>
+        <p class="prob">The graph of <span class="m">y = f(x)</span> passes through (2, 6). The graph of <span class="m">y = a f(x)</span> passes through (2, 15). Find <span class="m">a</span>.</p>
+        <ol>
+          <li>The x-coordinate is the same, so only the height was stretched.</li>
+          <li>15 = a(6), so a = 15/6.</li>
+        </ol>
+        <div class="ans">a = 5/2</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: b works in reverse</b><span class="m">y = f(2x)</span> makes the graph <b>half</b> as wide. The factor is 1/2, not 2.</div>
+      <div class="tip"><b>From the bulletin</b>Many students struggle with stretches in mapping notation, and with counting invariant points for stretches. Ask which axis the stretch is about, then count the points on that axis.</div>
+    </div>
+    <div class="stick">
+      <div class="demo"><h3>Stretch and watch what stays still</h3><div data-stretch></div></div>
+    </div>
+  </div>
+  <div class="qc" data-t="F4"></div>
+</section>
+
+<!-- F5 -->
+<section class="topic" id="f5" data-t="F5">
+  <div class="thead"><span class="n">F5</span><h2>Reflections</h2><span class="meter" aria-label="Difficulty 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+  <p class="out">Outcome 5: demonstrate an understanding of the effects of reflections in the x-axis, the y-axis and the line y = x.</p>
+  <p class="intro">A reflection flips the graph across a mirror line. There are three mirrors in this course.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="tw"><table><thead><tr><th>Mirror</th><th>Equation</th><th>Mapping</th></tr></thead><tbody>
+        <tr><th scope="row">x-axis</th><td class="cv">y = −f(x)</td><td class="cv">(x, y) → (x, −y)</td></tr>
+        <tr><th scope="row">y-axis</th><td class="cv">y = f(−x)</td><td class="cv">(x, y) → (−x, y)</td></tr>
+        <tr><th scope="row">Line y = x</th><td class="cv">x = f(y)</td><td class="cv">(x, y) → (y, x)</td></tr>
+      </tbody></table></div>
+      <div class="bites">
+        <div class="bite"><b>Minus outside</b><p class="cv">Flips the heights, so the graph turns upside down. The domain stays the same.</p></div>
+        <div class="bite"><b>Minus inside</b><p class="cv">Swaps left and right. The range stays the same.</p></div>
+        <div class="bite"><b>What stays still</b><p class="cv">Points on the mirror line are invariant.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Reflecting a parabola</h4>
+        <p class="prob">Reflect <span class="m">y = x² − 4x</span> in the y-axis and then, separately, in the x-axis.</p>
+        <ol>
+          <li>y-axis: replace x with −x, giving (−x)² − 4(−x) = x² + 4x.</li>
+          <li>x-axis: make the whole function negative, −(x² − 4x) = −x² + 4x.</li>
+        </ol>
+        <div class="ans">y = x² + 4x and y = −x² + 4x</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: which axis?</b><span class="m">y = −f(x)</span> changes the <b>y</b>-values, so the mirror is the <b>x</b>-axis. The axis named is the one that stays put.</div>
+    </div>
+    <div class="stick">
+      <div class="demo"><h3>Three mirrors</h3><div data-flip></div></div>
+    </div>
+  </div>
+  <div class="qc" data-t="F5"></div>
+</section>
+
+<!-- F6 -->
+<section class="topic" id="f6" data-t="F6">
+  <div class="thead"><span class="n">F6</span><h2>Combining transformations</h2><span class="meter" aria-label="Difficulty 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+  <p class="out">Outcome 4: apply translations and stretches to the graphs and equations of functions (with reflections from outcome 5).</p>
+  <p class="intro">Put everything together and you get one equation with four numbers.</p>
+  <div class="cols">
+    <div class="notes">
+<p style="font-size:22px;margin:4px 0 10px"><span class="m">y = a f[b(x − h)] + k</span></p>
+      <p>Do it in this order: <b>stretches and reflections first, translations last</b>.</p>
+      <p style="font-size:19px;margin:4px 0 14px"><span class="m">(x, y) → (x/b + h, ay + k)</span></p>
+      <div class="work">
+        <h4><span>Worked</span>Tracking a point</h4>
+        <p class="prob">(6, 5) is on <span class="m">y = f(x)</span>. What point must be on <span class="m">y = −2f[3(x − 1)] + 4</span>?</p>
+        <ol>
+          <li>a = −2, b = 3, h = 1, k = 4.</li>
+          <li>x: 6 ÷ 3 = 2, then 2 + 1 = 3.</li>
+          <li>y: 5 × (−2) = −10, then −10 + 4 = −6.</li>
+        </ol>
+        <div class="ans">(3, −6)</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Factor first</h4>
+        <p class="prob">Describe how <span class="m">y = f(x)</span> becomes <span class="m">y = f(2x − 6)</span>.</p>
+        <ol>
+          <li>Factor out the 2: f(2x − 6) = f[2(x − 3)].</li>
+          <li>b = 2: a horizontal stretch about the y-axis by a factor of 1/2.</li>
+          <li>h = 3: a translation 3 units right.</li>
+        </ol>
+        <div class="ans">Horizontal stretch by a factor of 1/2, then 3 units right</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Writing an equation</h4>
+        <p class="prob"><span class="m">y = √x</span> is stretched vertically by a factor of 3, reflected in the y-axis, then moved 5 right and 2 down. Write the equation.</p>
+        <ol>
+          <li>Vertical stretch: a = 3. Reflection in the y-axis: b = −1.</li>
+          <li>Translations: h = 5 and k = −2.</li>
+        </ol>
+        <div class="ans">y = 3√(−(x − 5)) − 2, for x ≤ 5</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: the hidden b</b>In <span class="m">f(2x − 6)</span> the shift is <b>not</b> 6. Factor out <span class="m">b</span> before you read <span class="m">h</span>.</div>
+    </div>
+    <div class="stick">
+      <div class="demo"><h3>Point tracker</h3><div data-chain></div></div>
+    </div>
+  </div>
+  <div class="qc" data-t="F6"></div>
+</section>
+
+<!-- F7 -->
+<section class="topic" id="f7" data-t="F7">
+  <div class="thead"><span class="n">F7</span><h2>Inverses</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <p class="out">Outcome 6: demonstrate an understanding of inverses of relations.</p>
+  <p class="intro">An inverse undoes a function. It swaps every input with its output, so its graph is the reflection in the line <span class="m">y = x</span>.</p>
+  <div class="cols">
+    <div class="notes">
+<h3>Finding the equation</h3>
+      <ol class="steps">
+        <li>Write <span class="m">y = f(x)</span>.</li>
+        <li><b>Swap</b> <span class="m">x</span> and <span class="m">y</span>.</li>
+        <li>Solve for <span class="m">y</span>.</li>
+      </ol>
+      <div class="work">
+        <h4><span>Worked</span>A linear function</h4>
+        <p class="prob">Find the inverse of <span class="m">f(x) = 2x − 6</span>.</p>
+        <ol>
+          <li>Swap: x = 2y − 6.</li>
+          <li>Solve: 2y = x + 6, so y = x/2 + 3.</li>
+          <li>Check: f(4) = 2, and the inverse of 2 is 1 + 3 = 4.</li>
+        </ol>
+        <div class="ans">f<sup>−1</sup>(x) = x/2 + 3</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <h3>Is the inverse a function?</h3>
+      <p>Use the <b>horizontal line test</b> on the original graph. If any horizontal line hits it twice, the inverse is not a function. Then write the inverse as <span class="m">x = f(y)</span>, and save the notation <span class="m">f<sup>−1</sup>(x)</span> for inverses that are functions.</p>
+      <div class="work">
+        <h4><span>Worked</span>Restricting the domain</h4>
+        <p class="prob"><span class="m">f(x) = (x + 2)² − 5</span>. Restrict the domain to the <b>left</b> half and find the inverse.</p>
+        <ol>
+          <li>The vertex is at x = −2, so the left half is x ≤ −2.</li>
+          <li>Swap: x = (y + 2)² − 5, so (y + 2)² = x + 5.</li>
+          <li>y + 2 = ±√(x + 5). The new y-values are the old x-values, so y ≤ −2: use the negative root.</li>
+        </ol>
+        <div class="ans">f<sup>−1</sup>(x) = −√(x + 5) − 2, for x ≥ −5</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="bites">
+        <div class="bite"><b>Domain and range swap</b><p class="cv">The domain of the inverse is the range of the original, and the other way around.</p></div>
+        <div class="bite"><b>Invariant points</b><p class="cv">Points on the line <span class="m">y = x</span>.</p></div>
+        <div class="bite"><b>They cancel</b><p class="cv"><span class="m">f(f<sup>−1</sup>(x)) = x</span></p></div>
+      </div>
+      <div class="trap"><b>Watch out: the −1 is not an exponent</b><span class="m">f<sup>−1</sup>(x)</span> is the inverse. It is not <span class="m">1/f(x)</span>.</div>
+    </div>
+    <div class="stick">
+      <div class="demo"><h3>Mirror in y = x</h3><div data-inv></div></div>
+    </div>
+  </div>
+  <div class="qc" data-t="F7"></div>
+</section>
+
+<div class="hall-band" id="hall">
+  <h2>Study hall</h2>
+  <p>Now make it automatic: a practice test, a mapping sprint, a graph-matching drill, flashcards and the one line of your formula sheet that covers this unit.</p>
+</div>
+
+<section class="tool" id="test" data-t="test">
+  <h2>Practice test</h2>
+  <p>Questions are drawn at random from a bank of <span id="bankn">0</span>, all original, multiple choice and numerical response like the diploma's machine-scored part. The diploma also has written-response questions, which this test does not cover. For numerical response, round as the question says. Every answer is explained.</p>
+  <div class="setup" id="testSetup">
+    <span class="chipset" role="group" aria-label="Length"><button class="chip" type="button" data-len="10" aria-pressed="false">10 questions</button><button class="chip" type="button" data-len="20" aria-pressed="true">20 questions</button><button class="chip" type="button" data-len="40" aria-pressed="false">40 questions</button></span>
+    <button class="btn pri" type="button" id="testGo">Start the test</button>
+    <span class="note" id="testBest"></span>
+  </div>
+  <div class="run" id="testRun" hidden></div>
+</section>
+
+<section class="tool" id="sprint" data-t="sprint">
+  <h2>Mapping sprint</h2>
+  <p>One point on y = f(x), one transformed equation. Where does the point go? Your best streak is kept for this visit.</p>
+  <div class="cls" id="spBox"></div>
+</section>
+
+<section class="tool" id="match" data-t="match">
+  <h2>Graph match</h2>
+  <p>The dashed graph is y = f(x). Work out how it became the solid graph, then choose the equation.</p>
+  <div class="cls" id="gmBox"></div>
+</section>
+
+<section class="tool" id="cards" data-t="cards">
+  <h2>Flashcards</h2>
+  <p>Say the answer before you flip. "Again" sends the card to the back of the pile; "Got it" removes it.</p>
+  <div id="fc"></div>
+</section>
+
+<section class="tool" id="sheet" data-t="sheet">
+  <h2>Your formula sheet, decoded</h2>
+  <p>The Mathematics 30-1 formula sheet has one line for this unit. The rest you need to know.</p>
+  <div class="sheet">
+    <div><span class="eq">y = a f[b(x − h)] + k</span><small>On the sheet. |a| vertical stretch, 1/|b| horizontal stretch, h right, k up.</small></div>
+    <div><span class="eq">(x, y) → (x/b + h, ay + k)</span><small>Not on the sheet. The same thing as mapping notation.</small></div>
+    <div><span class="eq">(f ∘ g)(x) = f(g(x))</span><small>Not on the sheet. Inside first.</small></div>
+    <div><span class="eq">x = f(y)</span><small>Not on the sheet. The reflection in y = x, whether or not it is a function.</small></div>
+  </div>
+  <h3 style="margin:30px 0 8px;font-size:19px" id="sources">Sources</h3>
+  <p class="note" style="margin:0 0 8px">Built from the public outcomes, the diploma information bulletin and the published assessment standards. No teacher materials, textbooks or exam questions were used, and every question is original.</p>
+  <ul class="refs">
+    <li><a href="https://www.alberta.ca/system/files/ecc-math-30-1-info-bulletin.pdf">Alberta Education and Childcare: Mathematics 30–1 Information Bulletin 2026–2027</a> (formula sheet, commentary on students' strengths)</li>
+    <li><a href="https://education.alberta.ca/media/563816/03-math30-1-standardexemp-2015-16_20150826.pdf">Alberta Education: Mathematics 30–1 Assessment Standards and Exemplars 2015–2016</a> (outcomes 1–6 and the limits on each; an older edition)</li>
+    <li><a href="https://curriculum.learnalberta.ca/">LearnAlberta: Mathematics 10–12 program of studies</a> (where the current official outcomes are published)</li>
+  </ul>
+</section>
+
+<footer>
+  <p><b>Instant Prep</b> · Mathematics 30-1, Relations and Functions outcomes 1–6. Built from public Alberta Education documents. Every question is original. Not affiliated with or endorsed by Alberta Education.</p>
+  <p>Your progress is saved only in this browser.</p>
+</footer>
+</main>
+</div>
+<script>
+/* [topic, question, [CORRECT, wrong, wrong, wrong], explanation] or [topic, question, {n, u}, explanation] for numerical response.
+   Every question is original. ^{…} and _{…} are shown as superscripts and subscripts (see the last script). */
+const Q = [
+/* F1 operations */
+["F1","If f(x) = 2x − 1 and g(x) = x² + 3, what is (f + g)(2)?",["10","21","4","7"],"f(2) = 3 and g(2) = 7, so the sum is 10."],
+["F1","If f(x) = x² + 3x and g(x) = x² − 2x + 5, what is (f − g)(x)?",["5x − 5","x − 5","x + 5","5x + 5"],"x² + 3x − x² + 2x − 5 = 5x − 5. The minus sign changes every term of g."],
+["F1","If f(x) = x + 1 and g(x) = x² − 9, what is the domain of (f/g)(x)?",["x ≠ ±3","x ≠ 3","x ≠ −1","x ≠ −1 and x ≠ ±3"],"Only a zero on the bottom is a problem: x² − 9 = 0 at x = 3 and x = −3."],
+["F1","If f(x) = √(x − 2) and g(x) = √(7 − x), what is the domain of (f + g)(x)?",["2 ≤ x ≤ 7","x ≥ 2","x ≤ 7","All real numbers"],"f needs x ≥ 2 and g needs x ≤ 7. The sum exists only where both do."],
+["F1","If f(x) = √x and g(x) = √x, the graph of y = (f · g)(x) is the graph of…",["y = x, for x ≥ 0","y = x, for all real x","y = √(2x), for x ≥ 0","y = 2√x, for x ≥ 0"],"√x · √x = x, but both roots need x ≥ 0, so the product does too."],
+["F1","If f(x) = x² − 4x and g(x) = 3x + 1, find (f · g)(−2).",{n:-60,u:""},"f(−2) = 4 + 8 = 12 and g(−2) = −5, so the product is −60."],
+["F1","If f(x) = 2x + 3 and g(x) = x − 1, find (f/g)(5), to the nearest hundredth.",{n:3.25,u:""},"13 ÷ 4 = 3.25."],
+["F1","(3, 5) is on the graph of f and (3, −2) is on the graph of g. Which point is on the graph of y = (f − g)(x)?",["(3, 7)","(3, 3)","(0, 7)","(3, −10)"],"Subtract the heights at x = 3: 5 − (−2) = 7."],
+["F1","If f(x) = x² − 4 and g(x) = x + 2, then (f/g)(x) is…",["x − 2, where x ≠ −2","x − 2, for all real x","x + 2, where x ≠ 2","x − 2, where x ≠ 2"],"The x + 2 cancels, but the original quotient is undefined at x = −2."],
+["F1","If f(x) = x² and g(x) = −3, what is the range of (f + g)(x)?",["y ≥ −3","y ≤ −3","y ≥ 0","All real numbers"],"Adding −3 lowers every height by 3, so the lowest point drops from 0 to −3."],
+
+/* F2 composition */
+["F2","If f(x) = 2x + 1 and g(x) = x², what is f(g(3))?",["19","49","63","16"],"Inside first: g(3) = 9, then f(9) = 19. Doing f first gives the 49 trap."],
+["F2","If f(x) = x − 3 and g(x) = x² + 2, what is (g ∘ f)(x)?",["(x − 3)² + 2","x² − 1","(x − 3)(x² + 2)","x² − 7"],"f is inside, so x − 3 goes into g."],
+["F2","If f(x) = √x and g(x) = x − 5, what is the domain of f(g(x))?",["x ≥ 5","x ≥ 0","x ≥ −5","All real numbers"],"f(g(x)) = √(x − 5), which needs x − 5 ≥ 0."],
+["F2","If f(x) = 1/x and g(x) = x − 4, what is the domain of f(g(x))?",["x ≠ 4","x ≠ 0","x ≠ 0 and x ≠ 4","All real numbers"],"f(g(x)) = 1/(x − 4). Putting x = 0 into it is fine."],
+["F2","If h(x) = √(3x + 1) and h(x) = f(g(x)), which pair works?",["f(x) = √x and g(x) = 3x + 1","f(x) = 3x + 1 and g(x) = √x","f(x) = √(3x) and g(x) = x + 1","f(x) = x + 1 and g(x) = √(3x)"],"The inside is what happens first: 3x + 1. Then take the root."],
+["F2","If f(x) = x² − 3, find f(f(2)).",{n:-2,u:""},"f(2) = 1, then f(1) = −2."],
+["F2","f(1) = 4, f(4) = 2, g(2) = 1 and g(4) = 3. What is f(g(2))?",["4","2","1","3"],"g(2) = 1, then f(1) = 4."],
+["F2","If f(g(x)) = x and g(f(x)) = x for every x in the domains, then f and g are…",["inverses of each other","equal to each other","reciprocals of each other","reflections in the y-axis"],"Each one undoes the other."],
+["F2","If g(x) = 2x − 1 and f(g(x)) = 4x² − 4x + 1, what is f(x)?",["x²","2x²","x² + 1","(x − 1)²"],"4x² − 4x + 1 = (2x − 1)², so f squares its input."],
+["F2","If f(x) = 2x + 5 and g(x) = x − 4, solve f(g(x)) = 11.",{n:7,u:""},"2(x − 4) + 5 = 2x − 3 = 11, so x = 7."],
+["F2","If f(x) = |x| and g(x) = x² − 4, what is the range of f(g(x))?",["y ≥ 0","y ≥ −4","y ≥ 4","All real numbers"],"The outputs of g start at −4, but |x² − 4| makes them all at least 0, and it reaches 0 at x = ±2."],
+
+/* F3 translations */
+["F3","How does the graph of y = f(x) move to become y = f(x − 4) + 2?",["4 right and 2 up","4 left and 2 up","4 right and 2 down","2 right and 4 up"],"h = 4 moves right, k = 2 moves up."],
+["F3","How does the graph of y = f(x) move to become y + 3 = f(x + 1)?",["1 left and 3 down","1 right and 3 up","1 left and 3 up","1 right and 3 down"],"y = f(x + 1) − 3, so h = −1 and k = −3."],
+["F3","(2, −5) is on y = f(x). Which point must be on y = f(x + 3) − 1?",["(−1, −6)","(5, −6)","(−1, −4)","(5, −4)"],"(x, y) → (x − 3, y − 1)."],
+["F3","The domain of f is −2 ≤ x ≤ 6. What is the domain of y = f(x − 3) + 1?",["1 ≤ x ≤ 9","−5 ≤ x ≤ 3","−1 ≤ x ≤ 7","−2 ≤ x ≤ 6"],"The graph moves 3 right, so add 3 to both ends. The + 1 affects only the range."],
+["F3","y = x² is moved 5 left and 2 down. What is the new equation?",["y = (x + 5)² − 2","y = (x − 5)² − 2","y = (x + 5)² + 2","y = (x − 2)² − 5"],"Left 5 means h = −5, so x becomes x + 5."],
+["F3","y = x² is translated only vertically and passes through (3, 13). How many units up did it move?",{n:4,u:""},"9 + k = 13, so k = 4."],
+["F3","Which equation matches the mapping (x, y) → (x − 6, y + 2)?",["y = f(x + 6) + 2","y = f(x − 6) + 2","y = f(x + 6) − 2","y = f(x − 2) + 6"],"h = −6 and k = 2, and x − (−6) is x + 6."],
+["F3","What is the vertex of y = |x − 2| − 7?",["(2, −7)","(−2, −7)","(2, 7)","(−7, 2)"],"The vertex (0, 0) moves 2 right and 7 down."],
+["F3","y = x² − 6x + 11 is y = x² moved 3 right and how many units up?",{n:2,u:""},"Complete the square: (x − 3)² + 2."],
+["F3","Which feature of a graph never changes in a horizontal translation?",["Its range","Its domain","Its x-intercepts","Its y-intercept"],"Sliding sideways changes no heights, so the range stays the same."],
+
+/* F4 stretches */
+["F4","What happens to the graph of y = f(x) in y = 3f(x)?",["Vertical stretch by a factor of 3","Horizontal stretch by a factor of 3","Horizontal stretch by a factor of 1/3","Vertical stretch by a factor of 1/3"],"The 3 is outside, so it multiplies the heights."],
+["F4","What happens to the graph of y = f(x) in y = f(2x)?",["Horizontal stretch by a factor of 1/2","Horizontal stretch by a factor of 2","Vertical stretch by a factor of 2","Vertical stretch by a factor of 1/2"],"Inside the function, the factor is the reciprocal: 1/2."],
+["F4","(6, −4) is on y = f(x). Which point must be on y = f(3x)?",["(2, −4)","(18, −4)","(6, −12)","(2, −12)"],"Divide the x-coordinate by 3. The height does not change."],
+["F4","(6, −4) is on y = f(x). Which point must be on y = ½ f(x/2)?",["(12, −2)","(3, −2)","(12, −8)","(3, −8)"],"b = 1/2, so x is divided by 1/2, which doubles it. The height is halved."],
+["F4","Which points are invariant when y = f(x) is stretched vertically about the x-axis?",["Points on the x-axis","Points on the y-axis","Points on the line y = x","Points where y = 1"],"Heights of 0 stay 0 when multiplied."],
+["F4","A graph has x-intercepts −3, 1 and 4, and y-intercept 2. How many points stay in place when it becomes y = f(2x)?",["1","3","2","4"],"A horizontal stretch about the y-axis keeps only points on the y-axis, so just (0, 2)."],
+["F4","Which equation stretches y = f(x) horizontally about the y-axis by a factor of 4?",["y = f(x/4)","y = f(4x)","y = 4f(x)","y = ¼ f(x)"],"The factor is 1/b = 4, so b = 1/4."],
+["F4","The zeros of f are −6 and 9. What are the zeros of y = f(3x)?",["−2 and 3","−18 and 27","−6 and 9","−3 and 12"],"Divide each zero by 3."],
+["F4","f passes through (2, 6), and y = a f(x) passes through (2, 15). Find a, as a decimal.",{n:2.5,u:""},"15 = 6a, so a = 2.5."],
+["F4","Stretching y = x² horizontally by a factor of 1/3 gives the same graph as stretching it vertically by what factor?",{n:9,u:""},"(3x)² = 9x²."],
+["F4","What does 4y = f(x) do to the graph of y = f(x)?",["Vertical stretch by a factor of 1/4","Vertical stretch by a factor of 4","Horizontal stretch by a factor of 1/4","Horizontal stretch by a factor of 4"],"Solve for y first: y = ¼ f(x)."],
+
+/* F5 reflections */
+["F5","The graph of y = −f(x) is the graph of y = f(x) reflected in…",["the x-axis","the y-axis","the line y = x","the origin"],"The heights change sign, so the graph flips over the x-axis."],
+["F5","(3, −7) is on y = f(x). Which point must be on y = f(−x)?",["(−3, −7)","(3, 7)","(−3, 7)","(−7, 3)"],"The x-coordinate changes sign: a reflection in the y-axis."],
+["F5","(3, −7) is on a graph. Where does it go when the graph is reflected in the line y = x?",["(−7, 3)","(7, −3)","(−3, 7)","(3, 7)"],"Swap the coordinates."],
+["F5","A graph has x-intercepts −2 and 5 and y-intercept 10. How many points are invariant when it is reflected in the x-axis?",{n:2,u:""},"Points on the mirror stay still, and the two x-intercepts are on the x-axis."],
+["F5","y = √x is reflected in the y-axis. What are the new equation and domain?",["y = √(−x), x ≤ 0","y = −√x, x ≥ 0","y = √(−x), x ≥ 0","y = −√x, x ≤ 0"],"Replace x with −x. The root then needs −x ≥ 0."],
+["F5","y = x² − 4x is reflected in the y-axis. What is the new equation?",["y = x² + 4x","y = −x² + 4x","y = −x² − 4x","y = x² − 4x"],"(−x)² − 4(−x) = x² + 4x."],
+["F5","Which graph looks the same after a reflection in the y-axis?",["y = x² + 3","y = x³","y = 2^{x}","y = √x"],"(−x)² + 3 = x² + 3, so nothing changes."],
+["F5","The domain of f is −2 ≤ x ≤ 7. What is the domain of y = f(−x)?",["−7 ≤ x ≤ 2","−2 ≤ x ≤ 7","2 ≤ x ≤ 7","−7 ≤ x ≤ −2"],"Every x changes sign, so 7 becomes −7 and −2 becomes 2."],
+["F5","(4, 1) is on y = f(x). Which point must be on y = −f(−x)?",["(−4, −1)","(−4, 1)","(4, −1)","(−1, −4)"],"Both signs change: one minus is inside and one is outside."],
+["F5","The range of f is 2 ≤ y ≤ 9. What is the smallest value of y = −f(x)?",{n:-9,u:""},"The largest height, 9, becomes the lowest, −9."],
+
+/* F6 combined */
+["F6","(6, 5) is on y = f(x). Which point must be on y = 2f[3(x − 1)] + 4?",["(3, 14)","(19, 14)","(3, 18)","(1, 14)"],"x: 6 ÷ 3 + 1 = 3. y: 5 × 2 + 4 = 14."],
+["F6","How does y = f(x) become y = f(2x − 6)?",["Horizontal stretch by 1/2, then 3 right","Horizontal stretch by 1/2, then 6 right","Horizontal stretch by 2, then 3 right","Horizontal stretch by 1/2, then 3 left"],"Factor first: f[2(x − 3)]."],
+["F6","For y = a f[b(x − h)] + k, which order always works?",["Stretches and reflections, then translations","Translations, then stretches and reflections","Vertical changes, then nothing else","Horizontal translation, then the stretches"],"Stretches are measured from the axes, so do them before the graph is moved off its starting place."],
+["F6","(1, −4) is on y = f(x). Which point must be on y = −f(x + 2) − 3?",["(−1, 1)","(3, 1)","(−1, −7)","(3, −7)"],"x: 1 − 2 = −1. y: −(−4) − 3 = 1."],
+["F6","Which mapping matches y = a f[b(x − h)] + k?",["(x, y) → (x/b + h, ay + k)","(x, y) → (bx + h, ay + k)","(x, y) → (x/b − h, ay + k)","(x, y) → (bx − h, y/a + k)"],"Horizontal changes work in reverse, so divide by b."],
+["F6","y = f(x) is stretched vertically by a factor of 3, reflected in the y-axis, then moved 5 right. What is the equation?",["y = 3f[−(x − 5)]","y = −3f(x − 5)","y = 3f[−(x + 5)]","y = ⅓ f[−(x − 5)]"],"a = 3, b = −1 and h = 5."],
+["F6","The graph of y = a√(x − 1) + 2 passes through (10, 8). Find a.",{n:2,u:""},"8 = a√9 + 2, so 3a = 6."],
+["F6","The domain of f is −4 ≤ x ≤ 8. What is the largest x in the domain of y = f[½(x − 1)]?",{n:17,u:""},"b = 1/2 doubles the x-values, then add 1: 8 × 2 + 1 = 17."],
+["F6","The range of f is −3 ≤ y ≤ 5. What is the largest value of y = −2f(x) + 1?",{n:7,u:""},"The heights become −2(−3) + 1 = 7 and −2(5) + 1 = −9. The largest is 7."],
+["F6","The graph of y = √(4x) is the same as the graph of…",["y = 2√x","y = 4√x","y = ½√x","y = √x + 2"],"√(4x) = √4 · √x = 2√x, so this horizontal stretch looks like a vertical one."],
+["F6","How does y = f(x) become y = f(−x + 4)?",["Reflect in the y-axis, then 4 right","Reflect in the y-axis, then 4 left","Reflect in the x-axis, then 4 right","Reflect in the x-axis, then 4 left"],"Factor out −1: f[−(x − 4)], so h = 4."],
+["F6","(4, 9) is on y = 3f(x − 2) + 3. Which point must be on y = f(x)?",["(2, 2)","(6, 30)","(6, 2)","(2, 4)"],"Undo it: x = 4 − 2 = 2, and 3y + 3 = 9 gives y = 2."],
+
+/* F7 inverses */
+["F7","What is the inverse of f(x) = 2x − 6?",["f^{−1}(x) = x/2 + 3","f^{−1}(x) = x/2 + 6","f^{−1}(x) = −2x + 6","f^{−1}(x) = 1/(2x − 6)"],"Swap: x = 2y − 6, so y = (x + 6)/2 = x/2 + 3."],
+["F7","(5, −2) is on y = f(x). Which point must be on the inverse?",["(−2, 5)","(2, −5)","(−5, 2)","(5, 2)"],"The inverse swaps each input with its output."],
+["F7","Which restriction makes the inverse of f(x) = x² + 1 a function?",["x ≥ 0","x ≥ −1","x ≤ 1","−1 ≤ x ≤ 1"],"The vertex is at x = 0, so keep one side of it. The others include points on both sides."],
+["F7","What is the inverse of f(x) = (x − 3)², where x ≥ 3?",["f^{−1}(x) = √x + 3","f^{−1}(x) = −√x + 3","f^{−1}(x) = √(x + 3)","f^{−1}(x) = √x − 3"],"y − 3 = ±√x. The original x-values are 3 or more, so use the positive root."],
+["F7","f is one-to-one with domain −1 ≤ x ≤ 4 and range 2 ≤ y ≤ 10. What is the domain of f^{−1}?",["2 ≤ x ≤ 10","−1 ≤ x ≤ 4","−4 ≤ x ≤ 1","−10 ≤ x ≤ −2"],"Domain and range swap."],
+["F7","Which test on the graph of f tells you whether its inverse is a function?",["The horizontal line test","The vertical line test","Counting the x-intercepts","Checking the y-intercept"],"Two points at the same height would give one input with two outputs after the swap."],
+["F7","If f(x) = 3x + 4, find f^{−1}(19).",{n:5,u:""},"Ask which input gives 19: 3x + 4 = 19, so x = 5."],
+["F7","The inverse of y = f(x) is not a function. How should you write it?",["x = f(y)","y = f^{−1}(x)","y = 1/f(x)","y = f(−x)"],"The notation f^{−1}(x) is only for inverses that are functions."],
+["F7","f(x) = 2x − 5 is reflected in the line y = x. What is the x-coordinate of the invariant point?",{n:5,u:""},"Invariant points are on y = x, so 2x − 5 = x and x = 5."],
+["F7","Which function is its own inverse?",["y = 6 − x","y = x + 6","y = 2x","y = 6x"],"Swap: x = 6 − y gives y = 6 − x again."],
+["F7","What is the inverse of f(x) = (x + 2)² − 5, where x ≤ −2?",["f^{−1}(x) = −√(x + 5) − 2","f^{−1}(x) = √(x + 5) − 2","f^{−1}(x) = −√(x − 5) + 2","f^{−1}(x) = −√(x + 2) − 5"],"(y + 2)² = x + 5. The original x-values are −2 or less, so use the negative root."],
+["F7","If f(x) = x + 4, what is f^{−1}(x)?",["x − 4","1/(x + 4)","−x − 4","4 − x"],"The inverse undoes adding 4. It is not the reciprocal."]
+];
+
+const FC = [
+["(f/g)(x): what is the domain?","Where both f and g exist, without the zeros of g."],
+["(f ∘ g)(x)","f(g(x)): do g first."],
+["y = f(x − h) + k","h right, k up."],
+["f(x + 3)","Moves 3 left."],
+["y + 3 = f(x)","Moves 3 down."],
+["y = a f(x)","Vertical stretch about the x-axis by a factor of |a|."],
+["y = f(bx)","Horizontal stretch about the y-axis by a factor of 1/|b|."],
+["y = −f(x)","Reflection in the x-axis."],
+["y = f(−x)","Reflection in the y-axis."],
+["x = f(y)","Reflection in the line y = x."],
+["Invariant point","A point that does not move."],
+["Invariant points of a vertical stretch","Points on the x-axis."],
+["Invariant points of a horizontal stretch","Points on the y-axis."],
+["y = a f[b(x − h)] + k as a mapping","(x, y) → (x/b + h, ay + k)"],
+["Order of transformations","Stretches and reflections, then translations."],
+["f(2x − 6): how far is the shift?","3 right. Factor out the 2 first."],
+["Finding an inverse","Swap x and y, then solve for y."],
+["When is the inverse a function?","When the original passes the horizontal line test."],
+["Domain of the inverse","The range of the original."],
+["f^{−1}(x) or 1/f(x)?","Different things. f^{−1} is the inverse, not the reciprocal."],
+["Inverse of y = x², x ≤ 0","y = −√x"],
+["f(f^{−1}(x))","x"]
+];
+
+const GUIDE = "m30tf", DECK = "Transformations", TOPICS = {"F1": "Operations", "F2": "Composition", "F3": "Translations", "F4": "Stretches", "F5": "Reflections", "F6": "Combining them", "F7": "Inverses"};
+</script>
+<script>
+/* ---------- shared helpers for every simulation ---------- */
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe = document.createElement('span'); probe.style.display = 'none'; document.body.appendChild(probe);
+const COLS = {};
+function readCols() {
+  for (const k of ['ink', 'ink2', 'rule', 'bg', 'bg2', 'panel', 'v', 'p', 'F', 'E', 'ok', 'bad', 'tan', 'red', 'cup', 'broth', 'pos', 'neg', 'B', 'fld']) {
+    probe.style.color = `var(--${k})`; COLS[k] = getComputedStyle(probe).color;
+  }
+}
+readCols();
+const REDRAW = new Set();
+const recolor = () => { readCols(); REDRAW.forEach(f => f()); };
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolor);
+new MutationObserver(recolor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+function fmt(x, sig = 3) {
+  if (!isFinite(x)) return '—';
+  if (x === 0) return '0';
+  const a = Math.abs(x);
+  if (a >= 1e4 || a < 1e-2) {
+    const e = Math.floor(Math.log10(a)); const m = x / 10 ** e;
+    return `${m.toFixed(sig - 1).replace('-', '−')} × 10${String(e).replace(/-/g, '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d])}`;
+  }
+  const d = Math.max(0, sig - 1 - Math.floor(Math.log10(a)));
+  return Number(Number(x.toPrecision(sig)).toFixed(Math.min(d, 6))).toLocaleString('en-CA', { minimumFractionDigits: Math.min(d, 6), maximumFractionDigits: Math.min(d, 6) }).replace('-', '−');
+}
+function setupCanvas(cv, draw) {
+  const ctx = cv.getContext('2d');
+  const size = () => {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw(r.width, r.height);
+  };
+  const ro = new ResizeObserver(size); ro.observe(cv);
+  REDRAW.add(() => { const r = cv.getBoundingClientRect(); draw(r.width, r.height); });
+  return { ctx, redraw: () => { const r = cv.getBoundingClientRect(); draw(r.width, r.height); } };
+}
+function arrow(ctx, x1, y1, x2, y2, col, w = 3, dash) {
+  const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
+  if (L < 1) return;
+  const h = Math.min(12, L * 0.45), ux = dx / L, uy = dy / L;
+  ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round';
+  if (dash) ctx.setLineDash(dash);
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - ux * h * .8, y2 - uy * h * .8); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - ux * h - uy * h * .55, y2 - uy * h + ux * h * .55); ctx.lineTo(x2 - ux * h + uy * h * .55, y2 - uy * h - ux * h * .55); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function label(ctx, txt, x, y, col, size = 13, align = 'left', weight = 700) {
+  ctx.save(); ctx.font = `${weight} ${size}px "Atkinson Hyperlegible Next", system-ui, sans-serif`; ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = 'middle';
+  ctx.fillText(txt, x, y); ctx.restore();
+}
+function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
+const $d = id => document.getElementById(id);
+
+
+/* shared: alpha version of a computed rgb colour */
+const alpha = (col, a) => col.replace('rgb(', 'rgba(').replace(')', `, ${a})`);
+/* shared: drag helper. pick(x,y) returns a handle or null; move(h,x,y) updates it */
+function draggable(cv, pick, move, done) {
+  let h = null;
+  cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); h = pick(e.clientX - r.left, e.clientY - r.top); if (h) { cv.setPointerCapture(e.pointerId); e.preventDefault(); cv.style.cursor = 'grabbing'; } });
+  cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; if (h) move(h, x, y); else cv.style.cursor = pick(x, y) ? 'grab' : 'default'; });
+  const end = () => { if (h) { h = null; cv.style.cursor = 'default'; done && done(); } };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+}
+
+
+/* shared control and graph helpers */
+const ctrlHTML = (id, label, min, max, step, val) => `<label class="rg"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><output id="${id}-o"></output></label>`;
+const segHTML = (name, opts, cur) => `<div class="seg" role="group" aria-label="${name}">${opts.map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`;
+function segOn(el, cb) { el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); cb(b.dataset.k); }); }
+const TAU = Math.PI * 2;
+const nf = (x, d = 3) => (Math.abs(x) < 5e-10 ? 0 : x).toFixed(d).replace('-', '−');
+/* a number without trailing zeros, at most d decimals */
+const sn = (x, d = 3) => String(+(+x).toFixed(d)).replace('-', '−');
+function axes(c, ox, oy, x0, x1, y0, y1, col) { c.strokeStyle = col; c.lineWidth = 1.3; c.beginPath(); c.moveTo(x0, oy); c.lineTo(x1, oy); c.moveTo(ox, y0); c.lineTo(ox, y1); c.stroke(); }
+function dot(c, x, y, col, r = 6, ring) { c.beginPath(); c.arc(x, y, r, 0, TAU); c.fillStyle = col; c.fill(); if (ring) { c.strokeStyle = ring; c.lineWidth = 2; c.stroke(); } }
+function dash(c, x1, y1, x2, y2, col, w = 1.5) { c.save(); c.setLineDash([5, 5]); c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); c.restore(); }
+/* a grid with integer labels; returns the two scales */
+function grid(c, W, H, x0, x1, y0, y1, sx = 1, sy = 1, lx = 2, ly = 2) {
+  const X = x => 8 + (x - x0) / (x1 - x0) * (W - 16), Y = y => H - 8 - (y - y0) / (y1 - y0) * (H - 16);
+  c.strokeStyle = alpha(COLS.rule, .7); c.lineWidth = 1; c.beginPath();
+  for (let x = Math.ceil(x0 / sx) * sx; x <= x1 + 1e-9; x += sx) { c.moveTo(X(x), 8); c.lineTo(X(x), H - 8); }
+  for (let y = Math.ceil(y0 / sy) * sy; y <= y1 + 1e-9; y += sy) { c.moveTo(8, Y(y)); c.lineTo(W - 8, Y(y)); }
+  c.stroke(); axes(c, X(0), Y(0), 8, W - 8, 8, H - 8, COLS.ink2);
+  for (let x = Math.ceil(x0 / lx) * lx; x < x1 - 1e-9; x += lx) if (Math.abs(x) > 1e-9 && x > x0) label(c, sn(x), X(x), Math.min(H - 10, Y(0) + 12), COLS.ink2, 11.5, 'center', 600);
+  for (let y = Math.ceil(y0 / ly) * ly; y < y1 - 1e-9; y += ly) if (Math.abs(y) > 1e-9 && y > y0) label(c, sn(y), X(0) - 5, Y(y), COLS.ink2, 11.5, 'right', 600);
+  return { X, Y };
+}
+/* draw y = f(x), clipped to the figure; f may return NaN */
+function curve(c, f, X, Y, x0, x1, H, col, w = 3, dashed) {
+  c.save(); c.beginPath(); c.rect(0, 4, 1e4, H - 8); c.clip(); c.strokeStyle = col; c.lineWidth = w; c.lineJoin = 'round'; if (dashed) c.setLineDash([3, 4]);
+  c.beginPath(); let on = false; for (let i = 0; i <= 900; i++) { const x = x0 + (x1 - x0) * i / 900, y = f(x); if (!isFinite(y)) { on = false; continue; } const yy = Math.max(-3000, Math.min(3000, Y(y))); on ? c.lineTo(X(x), yy) : c.moveTo(X(x), yy); on = true; } c.stroke(); c.restore();
+}
+/* "x − 3", "x + 2" or "x" */
+const shiftTxt = c => c === 0 ? 'x' : `x ${c > 0 ? '−' : '+'} ${Math.abs(c)}`;
+const tailTxt = d => d ? ` ${d > 0 ? '+' : '−'} ${Math.abs(d)}` : '';
+
+/* draw a joined-up set of points, clipped to the figure */
+function poly(c, pts, X, Y, H, col, w = 3, dashed) { c.save(); c.beginPath(); c.rect(0, 4, 1e4, H - 8); c.clip(); c.strokeStyle = col; c.lineWidth = w; c.lineJoin = 'round'; if (dashed) c.setLineDash([4, 5]); c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(X(x), Y(y)) : c.moveTo(X(x), Y(y))); c.stroke(); c.restore(); }
+const pt = (x, y) => `(${sn(x, 2)}, ${sn(y, 2)})`;
+/* build one model: html, then draw(c, W, H) on its canvas and out() for the text; returns redraw */
+function model(sel, html, draw) { const root = document.querySelector(sel); root.innerHTML = html; const cv = root.querySelector('canvas'), $r = s => root.querySelector(s); const { redraw } = setupCanvas(cv, (W, H) => { const c = cv.getContext('2d'); c.clearRect(0, 0, W, H); draw(c, W, H, $r); }); return { root, cv, $r, redraw }; }
+const fig = (h, aria) => `<div class="fig" style="height:${h}px"><canvas aria-label="${aria}"></canvas></div>`;
+const cells = rows => rows.map(([t, v]) => `<div>${t}<b>${v}</b></div>`).join('');
+
+/* Math 30-1 transformations: interactive models */
+/* the graph used in every topic: x-intercepts −3 and 2, y-intercept 2 */
+const SHAPE = [[-4, -2], [-2, 2], [0, 2], [4, -2]];
+const image = (p, s = SHAPE) => s.map(([x, y]) => [x / p.b + p.h, p.a * y + p.k]);
+const frac = v => ({ 0.5: '½', 0.25: '¼' }[Math.abs(v)] || String(Math.abs(v)));
+/* y = a f[b(x − h)] + k as text, leaving out what does nothing */
+function eqT(p) {
+  const a = p.a === 1 ? '' : p.a === -1 ? '−' : (p.a < 0 ? '−' : '') + frac(p.a) + (p.a % 1 ? ' ' : ''), b = p.b === 1 ? '' : p.b === -1 ? '−' : (p.b < 0 ? '−' : '') + frac(p.b), i = shiftTxt(p.h);
+  return `y = ${a}f${p.h && b ? `[${b}(${i})]` : `(${b}${i})`}${tailTxt(p.k)}`;
+}
+const ends = pts => { const x = pts.map(p => p[0]), y = pts.map(p => p[1]); return [Math.min(...x), Math.max(...x), Math.min(...y), Math.max(...y)]; };
+const dr = pts => { const e = ends(pts).map(v => sn(v, 2)); return [['Domain', `${e[0]} ≤ x ≤ ${e[1]}`], ['Range', `${e[2]} ≤ y ≤ ${e[3]}`]]; };
+const noZero = (el, v) => { if (+el.value === 0) el.value = v; return +el.value; };
+
+/* ---------- hero: all four numbers ---------- */
+{
+  const g = model('[data-hero]', `${fig(300, 'A graph and its image after stretches, reflections and translations')}<p class="eqline" id="he" aria-live="polite"></p><div class="ctrl">${ctrlHTML('ha', 'a (height)', -3, 3, 0.5, 2)}${ctrlHTML('hb', 'b (width)', -3, 3, 0.5, 1)}${ctrlHTML('hh', 'h (right)', -5, 5, 1, 3)}${ctrlHTML('hk', 'k (up)', -5, 5, 1, 1)}</div>`,
+    (c, W, H, $r) => { const p = P(), { X, Y } = grid(c, W, H, -11, 11, -9, 9); poly(c, SHAPE, X, Y, H, COLS.v, 2.4, true); const m = image(p); poly(c, m, X, Y, H, COLS.red, 3.4); m.forEach(q => dot(c, X(q[0]), Y(q[1]), COLS.red, 4)); });
+  const { $r } = g; function P() { return { a: +$r('#ha').value || .5, b: +$r('#hb').value || .5, h: +$r('#hh').value, k: +$r('#hk').value }; }
+  function out() { noZero($r('#ha'), .5); noZero($r('#hb'), .5); const p = P(); ['a', 'b', 'h', 'k'].forEach(k => $r(`#h${k}-o`).textContent = sn(p[k])); $r('#he').innerHTML = `<span class="m">${eqT(p)}</span>`; g.redraw(); }
+  g.root.querySelectorAll('input').forEach(i => i.addEventListener('input', out)); out();
+}
+
+/* ---------- operations (F1) ---------- */
+{
+  const PAIR = {
+    a: { ft: 'x² − 4', gt: 'x + 2', f: x => x * x - 4, g: x => x + 2 },
+    b: { ft: '√(x + 4)', gt: '3 − x', f: x => x >= -4 ? Math.sqrt(x + 4) : NaN, g: x => 3 - x }
+  }, OP = { p: ['+', (u, v) => u + v], m: ['−', (u, v) => u - v], t: ['·', (u, v) => u * v], d: ['÷', (u, v) => v === 0 ? NaN : u / v] };
+  let e = PAIR.a, o = 'd';
+  const g = model('[data-ops]', `<div class="ctrl" style="margin:0 0 10px">${segHTML('Functions', [['a', 'Pair 1'], ['b', 'Pair 2']], 'a')}${segHTML('Operation', [['p', 'f + g'], ['m', 'f − g'], ['t', 'f · g'], ['d', 'f ÷ g']], 'd')}</div>${fig(280, 'Graphs of f, g and their combination')}<div class="ctrl">${ctrlHTML('ox', 'x', -6, 6, 0.5, 1)}</div><div class="readout" id="or" aria-live="polite"></div><p class="note" id="on"></p>`,
+    (c, W, H, $r) => { const x = +$r('#ox').value, h = z => OP[o][1](e.f(z), e.g(z)), { X, Y } = grid(c, W, H, -7, 7, -9, 9); curve(c, e.f, X, Y, -7, 7, H, COLS.v, 2.2); curve(c, e.g, X, Y, -7, 7, H, COLS.red, 2.2); curve(c, h, X, Y, -7, 7, H, COLS.E, 4); dash(c, X(x), 8, X(x), H - 8, COLS.ink2);
+      if (o === 'd' && e === PAIR.a) { dot(c, X(-2), Y(-4), COLS.bg, 6, COLS.E); } [[e.f, COLS.v], [e.g, COLS.red], [h, COLS.E]].forEach(([k, col]) => { const y = k(x); if (isFinite(y) && Math.abs(y) < 9) dot(c, X(x), Y(y), col, 5.5, COLS.panel); }); });
+  const { $r } = g; const sh = v => isFinite(v) ? sn(v, 2) : 'undefined';
+  function out() { const x = +$r('#ox').value, u = e.f(x), v = e.g(x); $r('#ox-o').textContent = sn(x); $r('#or').innerHTML = cells([[`f(x) = ${e.ft}`, `<span style="color:var(--v)">${sh(u)}</span>`], [`g(x) = ${e.gt}`, `<span style="color:var(--red-d)">${sh(v)}</span>`], ['Combined (gold)', isFinite(u) ? `${sh(u)} ${OP[o][0]} ${v < 0 ? `(${sh(v)})` : sh(v)} = ${sh(OP[o][1](u, v))}` : 'undefined']]);
+    $r('#on').textContent = e === PAIR.a ? (o === 'd' ? 'g is zero at x = −2, so the quotient has a hole there.' : 'Both functions exist everywhere, so the domain is all real numbers.') : `f starts at x = −4, so the combination does too${o === 'd' ? ', and x = 3 is out because g is zero there' : ''}.`; g.redraw(); }
+  const s = g.root.querySelectorAll('.seg'); segOn(s[0], k => { e = PAIR[k]; out(); }); segOn(s[1], k => { o = k; out(); }); $r('#ox').addEventListener('input', out); out();
+}
+
+/* ---------- composition (F2) ---------- */
+{
+  const PAIR = { a: { ft: 'x² + 1', gt: 'x − 3', f: x => x * x + 1, g: x => x - 3 }, b: { ft: '√x', gt: 'x − 2', f: x => x >= 0 ? Math.sqrt(x) : NaN, g: x => x - 2 }, c: { ft: '2x', gt: '|x|', f: x => 2 * x, g: x => Math.abs(x) } };
+  let e = PAIR.a, ord = 'fg'; const parts = () => ord === 'fg' ? ['g', e.g, e.gt, 'f', e.f, e.ft] : ['f', e.f, e.ft, 'g', e.g, e.gt], sh = v => isFinite(v) ? sn(v, 2) : 'none';
+  const g = model('[data-comp]', `<div class="ctrl" style="margin:0 0 10px">${segHTML('Functions', [['a', 'Pair 1'], ['b', 'Pair 2'], ['c', 'Pair 3']], 'a')}${segHTML('Order', [['fg', 'f(g(x))'], ['gf', 'g(f(x))']], 'fg')}</div>${fig(270, 'Two function machines in a row, and the graph of the composition')}<div class="ctrl">${ctrlHTML('cx', 'x', -5, 6, 0.5, 5)}</div><div class="readout" id="cr" aria-live="polite"></div>`,
+    (c, W, H, $r) => { const x = +$r('#cx').value, [n1, f1, , n2, f2] = parts(), m = f1(x), y = f2(m), bw = W * .2, by = 14, bh = 44, xs = [W * .06, W * .2, W * .5, W * .64, W * .94];
+      arrow(c, xs[0] + 10, by + 22, xs[1] - 2, by + 22, COLS.ink2, 2); arrow(c, xs[1] + bw + 2, by + 22, xs[3] - 2, by + 22, COLS.ink2, 2); arrow(c, xs[3] + bw + 2, by + 22, W * .9, by + 22, COLS.ink2, 2);
+      [[xs[1], n1], [xs[3], n2]].forEach(([q, n]) => { const col = n === 'f' ? COLS.v : COLS.red; c.fillStyle = alpha(col, .18); rrect(c, q, by, bw, bh, 8); c.fill(); c.strokeStyle = col; c.lineWidth = 2; c.stroke(); label(c, n, q + bw / 2, by + 23, COLS.ink, 18, 'center', 800); });
+      label(c, sh(x), xs[0] - 2, by + 22, COLS.ink, 14, 'center', 800); label(c, sh(m), (xs[1] + bw + xs[3]) / 2, by + 6, COLS.ink, 14, 'center', 800); label(c, sh(y), W * .95, by + 22, COLS.E, 15, 'center', 800);
+      const oy = 70; c.save(); c.translate(0, oy); const { X, Y } = grid(c, W, H - oy, -7, 8, -7, 11); curve(c, z => f2(f1(z)), X, Y, -7, 8, H - oy, COLS.E, 3.4); if (isFinite(y) && y < 11) { dash(c, X(x), Y(0), X(x), Y(y), COLS.ink2); dot(c, X(x), Y(y), COLS.E, 7, COLS.panel); } c.restore(); });
+  const { $r } = g;
+  function out() { const x = +$r('#cx').value, [n1, f1, t1, n2, f2, t2] = parts(), m = f1(x), y = f2(m); $r('#cx-o').textContent = sn(x);
+    $r('#cr').innerHTML = cells([[`First, ${n1}(x) = ${t1}`, isFinite(m) ? `${n1}(${sn(x)}) = ${sh(m)}` : `${sn(x)} is not allowed`], [`Then, ${n2}(x) = ${t2}`, !isFinite(m) ? 'no input arrives' : isFinite(y) ? `${n2}(${sh(m)}) = ${sh(y)}` : `${sh(m)} is not allowed`]]); g.redraw(); }
+  const s = g.root.querySelectorAll('.seg'); segOn(s[0], k => { e = PAIR[k]; out(); }); segOn(s[1], k => { ord = k; out(); }); $r('#cx').addEventListener('input', out); out();
+}
+
+/* ---------- translations (F3): drag, or use the sliders ---------- */
+{
+  let geo, from = null;
+  const g = model('[data-slide]', `${fig(300, 'A graph you can drag to translate it')}<p class="eqline" id="se" aria-live="polite"></p><div class="ctrl">${ctrlHTML('sh', 'h', -6, 6, 1, 4)}${ctrlHTML('sk', 'k', -6, 6, 1, 2)}</div><div class="readout" id="sr"></div>`,
+    (c, W, H, $r) => { geo = grid(c, W, H, -11, 11, -9, 9); const { X, Y } = geo, m = image({ a: 1, b: 1, h: +$r('#sh').value, k: +$r('#sk').value }); poly(c, SHAPE, X, Y, H, COLS.v, 2.4, true); poly(c, m, X, Y, H, COLS.red, 3.6); SHAPE.forEach((q, i) => { arrow(c, X(q[0]), Y(q[1]), X(m[i][0]), Y(m[i][1]), alpha(COLS.E, .75), 1.6); dot(c, X(m[i][0]), Y(m[i][1]), COLS.red, 4.5); }); });
+  const { $r } = g;
+  function out() { const h = +$r('#sh').value, k = +$r('#sk').value, m = image({ a: 1, b: 1, h, k }); $r('#sh-o').textContent = sn(h); $r('#sk-o').textContent = sn(k); $r('#se').innerHTML = `<span class="m">${eqT({ a: 1, b: 1, h, k })}</span>`;
+    $r('#sr').innerHTML = cells([['Move', `${h ? `${Math.abs(h)} ${h > 0 ? 'right' : 'left'}` : 'no sideways move'}, ${k ? `${Math.abs(k)} ${k > 0 ? 'up' : 'down'}` : 'no up or down'}`], ['Mapping', `(x, y) → (${h ? `x ${h > 0 ? '+' : '−'} ${Math.abs(h)}` : 'x'}, ${k ? `y ${k > 0 ? '+' : '−'} ${Math.abs(k)}` : 'y'})`], ...dr(m)]); g.redraw(); }
+  draggable(g.cv, (x, y) => { from = from || 0; return geo ? { x, y, h: +$r('#sh').value, k: +$r('#sk').value } : null; }, (s, x, y) => { const u = geo.X(1) - geo.X(0), v = geo.Y(0) - geo.Y(1); $r('#sh').value = Math.round(s.h + (x - s.x) / u); $r('#sk').value = Math.round(s.k - (y - s.y) / v); out(); });
+  ['#sh', '#sk'].forEach(i => $r(i).addEventListener('input', out)); out();
+}
+
+/* ---------- stretches (F4) ---------- */
+{
+  let dir = 'v';
+  const g = model('[data-stretch]', `<div class="ctrl" style="margin:0 0 10px">${segHTML('Direction', [['v', 'Vertical, y = a f(x)'], ['h', 'Horizontal, y = f(bx)']], 'v')}</div>${fig(300, 'A graph stretched about an axis, with the points that do not move marked')}<p class="eqline" id="te" aria-live="polite"></p><div class="ctrl">${ctrlHTML('tv', 'a or b', 0.5, 4, 0.5, 2)}</div><div class="readout" id="tr"></div>`,
+    (c, W, H, $r) => { const { X, Y } = grid(c, W, H, -11, 11, -9, 9), m = image(P()); poly(c, SHAPE, X, Y, H, COLS.v, 2.4, true); poly(c, m, X, Y, H, COLS.red, 3.4); SHAPE.forEach((q, i) => { if (Math.hypot(q[0] - m[i][0], q[1] - m[i][1]) > .3) arrow(c, X(q[0]), Y(q[1]), X(m[i][0]), Y(m[i][1]), alpha(COLS.ink2, .8), 1.4); }); (dir === 'v' ? [[-3, 0], [2, 0]] : [[0, 2]]).forEach(q => dot(c, X(q[0]), Y(q[1]), COLS.E, 7, COLS.panel)); });
+  const { $r } = g; function P() { const v = +$r('#tv').value; return { a: dir === 'v' ? v : 1, b: dir === 'h' ? v : 1, h: 0, k: 0 }; }
+  function out() { const v = +$r('#tv').value, p = P(), one = v === 1; $r('#tv-o').textContent = `${dir === 'v' ? 'a' : 'b'} = ${sn(v)}`; $r('#te').innerHTML = `<span class="m">${eqT(p)}</span>`;
+    $r('#tr').innerHTML = cells([['Stretch factor', dir === 'v' ? `${sn(v)}, about the x-axis` : `${v < 1 ? sn(1 / v) : `1/${sn(v)}${v % 1 ? ` = ${{ 1.5: '2/3', 2.5: '2/5', 3.5: '2/7' }[v]}` : ''}`}, about the y-axis`], ['Invariant points (gold)', one ? 'every point' : dir === 'v' ? '(−3, 0) and (2, 0)' : '(0, 2)'], ...dr(image(p))]); g.redraw(); }
+  segOn(g.root.querySelector('.seg'), k => { dir = k; out(); }); $r('#tv').addEventListener('input', out); out();
+}
+
+/* ---------- reflections (F5) ---------- */
+{
+  let m = 'x'; const M = { x: { f: ([x, y]) => [x, -y], eq: 'y = −f(x)', map: '(x, y) → (x, −y)', inv: [[-3, 0], [2, 0]] }, y: { f: ([x, y]) => [-x, y], eq: 'y = f(−x)', map: '(x, y) → (−x, y)', inv: [[0, 2]] }, d: { f: ([x, y]) => [y, x], eq: 'x = f(y)', map: '(x, y) → (y, x)', inv: [[1, 1]] } };
+  const g = model('[data-flip]', `<div class="ctrl" style="margin:0 0 10px">${segHTML('Mirror', [['x', 'x-axis'], ['y', 'y-axis'], ['d', 'line y = x']], 'x')}</div>${fig(300, 'A graph and its reflection')}<div class="ctrl">${ctrlHTML('fp', 'Point on f', -4, 4, 0.5, -2)}</div><div class="readout" id="fr" aria-live="polite"></div>`,
+    (c, W, H, $r) => { const u = (H - 16) / 12, half = (W - 16) / u / 2, { X, Y } = grid(c, W, H, -half, half, -6, 6), R = M[m], q = at(); poly(c, SHAPE, X, Y, H, COLS.v, 2.6, true); poly(c, SHAPE.map(R.f), X, Y, H, COLS.red, 3.4); const L = 5.8; m === 'x' ? dash(c, 8, Y(0), W - 8, Y(0), COLS.E, 3) : m === 'y' ? dash(c, X(0), 8, X(0), H - 8, COLS.E, 3) : dash(c, X(-L), Y(-L), X(L), Y(L), COLS.E, 3);
+      const r = R.f(q); dash(c, X(q[0]), Y(q[1]), X(r[0]), Y(r[1]), COLS.ink2); R.inv.forEach(z => dot(c, X(z[0]), Y(z[1]), COLS.E, 5.5, COLS.panel)); dot(c, X(q[0]), Y(q[1]), COLS.v, 6.5, COLS.panel); dot(c, X(r[0]), Y(r[1]), COLS.red, 6.5, COLS.panel); });
+  const { $r } = g; function at() { const x = +$r('#fp').value; for (let i = 0; i < 3; i++) { const [a, b] = SHAPE[i], [p, q] = SHAPE[i + 1]; if (x <= p) return [x, b + (q - b) * (x - a) / (p - a)]; } }
+  function out() { const q = at(), R = M[m]; $r('#fp-o').textContent = `x = ${sn(q[0])}`; $r('#fr').innerHTML = cells([['Equation', R.eq], ['Mapping', R.map], ['This point', `${pt(...q)} → ${pt(...R.f(q))}`], ['Invariant', R.inv.map(z => pt(...z)).join(' and ')]]); g.redraw(); }
+  segOn(g.root.querySelector('.seg'), k => { m = k; out(); }); $r('#fp').addEventListener('input', out); out();
+}
+
+/* ---------- point tracker (F6) ---------- */
+{
+  let step = 2;
+  const g = model('[data-chain]', `${fig(290, 'A graph shown at each stage: original, stretched and reflected, then translated')}<div class="ctrl">${segHTML('Stage', [['0', 'Original'], ['1', 'Stretch, reflect'], ['2', 'Then translate']], '2')}</div><p class="eqline" id="ke" aria-live="polite"></p><div class="ctrl">${ctrlHTML('ka', 'a', -3, 3, 0.5, -2)}${ctrlHTML('kb', 'b', -2, 2, 0.5, 2)}${ctrlHTML('kh', 'h', -5, 5, 1, 3)}${ctrlHTML('kk', 'k', -5, 5, 1, 1)}</div><div class="readout" id="kr"></div><p class="note" id="kn"></p>`,
+    (c, W, H, $r) => { const p = P(), { X, Y } = grid(c, W, H, -13, 13, -11, 11), A = image({ ...p, h: 0, k: 0 }), B = image(p); poly(c, SHAPE, X, Y, H, COLS.v, step ? 2 : 3.4, !!step); if (step) poly(c, A, X, Y, H, step === 1 ? COLS.red : COLS.ink2, step === 1 ? 3.4 : 2, step > 1); if (step > 1) poly(c, B, X, Y, H, COLS.red, 3.4);
+      const S0 = SHAPE[1]; const way = [S0, A[1], B[1]].slice(0, step + 1); way.forEach((q, i) => { if (i) arrow(c, X(way[i - 1][0]), Y(way[i - 1][1]), X(q[0]), Y(q[1]), COLS.E, 2); }); way.forEach(q => dot(c, X(q[0]), Y(q[1]), COLS.E, 6, COLS.panel)); });
+  const { $r } = g; function P() { return { a: +$r('#ka').value || .5, b: +$r('#kb').value || .5, h: +$r('#kh').value, k: +$r('#kk').value }; }
+  function out() { noZero($r('#ka'), .5); noZero($r('#kb'), .5); const p = P(), [x, y] = SHAPE[1], A = image({ ...p, h: 0, k: 0 })[1], B = image(p)[1]; ['a', 'b', 'h', 'k'].forEach(k => $r(`#k${k}-o`).textContent = sn(p[k])); $r('#ke').innerHTML = `<span class="m">${eqT(p)}</span>`;
+    $r('#kr').innerHTML = cells([['Start', pt(x, y)], ['x ÷ b and y × a', pt(...A)], ['+ h and + k', pt(...B)]]); const wrong = [(x + p.h) / p.b, p.a * (y + p.k)]; $r('#kn').textContent = Math.hypot(wrong[0] - B[0], wrong[1] - B[1]) < 1e-9 ? 'Here the order makes no difference.' : `Translating first would send the point to ${pt(...wrong)}, which is wrong.`; g.redraw(); }
+  segOn(g.root.querySelector('.seg'), k => { step = +k; g.redraw(); }); g.root.querySelectorAll('input').forEach(i => i.addEventListener('input', out)); out();
+}
+
+/* ---------- inverses (F7) ---------- */
+{
+  const F = { a: { f: x => 2 * x - 4, t: 'f(x) = 2x − 4', i: 'f<sup>−1</sup>(x) = x/2 + 2', r: null, one: true }, b: { f: x => x * x - 2, t: 'f(x) = x² − 2', i: 'x = y² − 2', ri: 'f<sup>−1</sup>(x) = √(x + 2)', v: 0 }, c: { f: x => x ** 3 / 4, t: 'f(x) = x³/4', i: 'f<sup>−1</sup>(x) = ∛(4x)', one: true } }; let e = F.b;
+  const g = model('[data-inv]', `<div class="ctrl" style="margin:0 0 10px">${segHTML('Function', [['a', 'Linear'], ['b', 'Quadratic'], ['c', 'Cubic']], 'b')}<label class="chk"><input type="checkbox" id="ir"> Keep only x ≥ 0</label></div>${fig(320, 'A function, the line y = x and its inverse')}<div class="ctrl">${ctrlHTML('ix', 'Point on f', -3, 3, 0.25, 1)}</div><div class="readout" id="io" aria-live="polite"></div>`,
+    (c, W, H, $r) => { const u = (H - 16) / 13, half = (W - 16) / u / 2, { X, Y } = grid(c, W, H, -half, half, -6.5, 6.5), lo = $r('#ir').checked ? 0 : -8, x = +$r('#ix').value, y = e.f(x); dash(c, X(-6.4), Y(-6.4), X(6.4), Y(6.4), COLS.ink2);
+      const pts = []; for (let i = 0; i <= 400; i++) { const z = lo + (8 - lo) * i / 400; pts.push([z, e.f(z)]); } poly(c, pts, X, Y, H, COLS.v, 3); poly(c, pts.map(q => [q[1], q[0]]), X, Y, H, COLS.red, 3);
+      if (Math.abs(y) < 6.5) { dash(c, X(x), Y(y), X(y), Y(x), COLS.E, 1.8); dot(c, X(x), Y(y), COLS.v, 7, COLS.panel); dot(c, X(y), Y(x), COLS.red, 7, COLS.panel); if (e === F.b && lo < 0 && x) { dash(c, 8, Y(y), W - 8, Y(y), COLS.bad, 1.6); dot(c, X(-x), Y(y), COLS.bad, 5); } } });
+  const { $r } = g;
+  function out() { const re = $r('#ir').checked, ip = $r('#ix'); ip.min = re ? 0 : -3; const x = +ip.value, y = e.f(x); $r('#ix-o').textContent = `x = ${sn(x)}`; $r('#io').innerHTML = cells([['Original (blue)', e.t + (re ? ', x ≥ 0' : '')], ['Inverse (red)', re && e.ri ? e.ri : e.i], ['Points', `${pt(x, y)} ↔ ${pt(y, x)}`], ['Is the inverse a function?', e.one || re ? 'Yes' : 'No: a horizontal line hits f twice']]); g.redraw(); }
+  segOn(g.root.querySelector('.seg'), k => { e = F[k]; out(); }); ['#ir', '#ix'].forEach(i => $r(i).addEventListener('input', out)); out();
+}
+</script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const icon = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const TNAME = TOPICS;
+
+/* storage (optional) */
+const KEY = 'instantprep-' + GUIDE + '-v1';
+let S = { v: {}, qc: {}, test: null, tools: {} };
+try { const r = localStorage.getItem(KEY); if (r) S = Object.assign(S, JSON.parse(r)); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+function paint() {
+  for (const a of $$('.plan a[data-t]')) {
+    const t = a.dataset.t, d = $('.dot', a), sc = $('.sc', a);
+    const done = S.qc[t] || S.tools[t];
+    d.className = 'dot' + (done ? ' d' : S.v[t] ? ' v' : '') + (S.qc[t] && S.qc[t][0] === S.qc[t][1] ? ' p' : '');
+    if (sc) sc.textContent = S.qc[t] ? `${S.qc[t][0]}/${S.qc[t][1]}` : t === 'test' && S.test != null ? `${S.test}%` : '';
+  }
+  const tb = $('#testBest'); if (tb) tb.textContent = S.test != null ? `Best so far: ${S.test}%` : '';
+}
+
+/* notes get icons */
+$$('.trap>b:first-child').forEach(b => b.insertAdjacentHTML('afterbegin', icon('warn')));
+
+/* recall mode */
+const covers = $$('.cv'); let recall = false;
+function setRecall(on) {
+  recall = on; document.body.classList.toggle('recall', on);
+  $$('[data-recall]').forEach(b => b.setAttribute('aria-pressed', on));
+  covers.forEach(c => { c.classList.remove('shown'); if (on) { c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-label', 'Covered answer. Press to uncover.'); } else { c.removeAttribute('tabindex'); c.removeAttribute('role'); c.removeAttribute('aria-label'); } });
+}
+const uncover = c => { c.classList.add('shown'); c.removeAttribute('tabindex'); c.removeAttribute('role'); c.removeAttribute('aria-label'); };
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-recall]')) return setRecall(!recall);
+  if (recall) { const c = e.target.closest('.cv:not(.shown)'); if (c) { e.preventDefault(); uncover(c); } }
+});
+document.addEventListener('keydown', e => { if (!recall) return; const c = e.target.closest && e.target.closest('.cv:not(.shown)'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); uncover(c); } });
+
+/* drawer */
+const rail = $('#rail'), scrim = $('#scrim'), mb = $('#menuBtn');
+const drawer = on => { rail.classList.toggle('open', on); scrim.classList.toggle('on', on); mb.setAttribute('aria-expanded', on); };
+mb.addEventListener('click', () => drawer(!rail.classList.contains('open')));
+scrim.addEventListener('click', () => drawer(false));
+rail.addEventListener('click', e => { if (e.target.closest('a') && matchMedia('(max-width:900px)').matches) drawer(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && rail.classList.contains('open')) { drawer(false); mb.focus(); } });
+
+/* where am I */
+const secs = $$('[data-t]').filter(x => x.matches('section'));
+const io = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting) {
+    const t = e.target.dataset.t;
+    if (!S.v[t]) { S.v[t] = 1; save(); paint(); }
+    $$('.plan a').forEach(a => a.setAttribute('aria-current', a.dataset.t === t));
+  }
+}, { rootMargin: '-40% 0px -55% 0px' });
+secs.forEach(s => io.observe(s));
+
+/* worked examples, one step at a time */
+for (const w of $$('.work')) {
+  const steps = $$('ol li', w); let n = 0;
+  steps.forEach(li => li.hidden = true);
+  const sb = $('[data-step]', w), ab = $('[data-all]', w);
+  const show = k => { n = k; steps.forEach((li, i) => li.hidden = i >= n); w.classList.toggle('done', n >= steps.length); sb.textContent = n >= steps.length ? 'Hide steps' : n ? 'Next step' : 'Show first step'; ab.hidden = n >= steps.length; };
+  sb.addEventListener('click', () => { show(n >= steps.length ? 0 : n + 1); if (n) steps[n - 1].setAttribute('tabindex', '-1'), steps[n - 1].focus({ preventScroll: true }); });
+  ab.addEventListener('click', () => show(steps.length));
+  show(0);
+}
+
+/* search */
+const idx = [];
+let k = 0;
+for (const s of secs) {
+  const h = $('h2', s); if (!h) continue;
+  const tag = TOPICS[s.dataset.t] ? `Topic ${s.dataset.t}` : 'Study hall';
+  idx.push({ t: h.textContent, s: tag, id: s.id, b: s.textContent });
+  for (const el of $$('.bite, .work, .trap, .tip, .fix, tbody tr', s)) {
+    const title = $('b, h4, th', el); if (!title) continue;
+    if (!el.id) el.id = 'x' + (++k);
+    idx.push({ t: title.textContent.replace(/^Worked/, '').trim(), s: `${tag} · ${h.textContent}`, id: el.id, b: el.textContent });
+  }
+}
+const qi = $('#q'), res = $('#results');
+qi.addEventListener('input', () => {
+  const q = qi.value.trim().toLowerCase();
+  if (q.length < 2) { res.innerHTML = ''; return; }
+  const hits = idx.map(x => ({ x, s: x.t.toLowerCase().includes(q) ? 2 : x.b.toLowerCase().includes(q) ? 1 : 0 })).filter(o => o.s).sort((a, b) => b.s - a.s).slice(0, 8);
+  res.innerHTML = hits.length ? hits.map(({ x }) => `<li><a href="#${x.id}" data-j="${x.id}">${esc(x.t)}<small>${esc(x.s)}</small></a></li>`).join('') : `<li class="none">Nothing found for "${esc(qi.value.trim())}".</li>`;
+});
+res.addEventListener('click', e => { const a = e.target.closest('[data-j]'); if (!a) return; const t = document.getElementById(a.dataset.j); if (t) setTimeout(() => { t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); }, 350); });
+
+/* question rendering shared by quick checks and the test */
+const isNR = q => !Array.isArray(q[2]);
+function qHTML(q, i) {
+  if (isNR(q)) return `<div class="q" data-i="${i}"><p class="qq" id="qq${i}-${uid}">${esc(q[1])}</p><form class="nr" data-nr><label class="sr" for="nr${i}-${uid}">Your answer</label><input id="nr${i}-${uid}" inputmode="decimal" autocomplete="off" placeholder="e.g. 4.32 or 4.32e3"><span class="u">${esc(q[2].u)}</span><button class="btn sm" type="submit">Check</button></form></div>`;
+  return `<div class="q" data-i="${i}"><p class="qq" id="qq${i}-${uid}">${esc(q[1])}</p><div class="opts" role="group" aria-labelledby="qq${i}-${uid}">${shuffle([0, 1, 2, 3]).map((o, n) => `<button class="opt" type="button" data-o="${o}"><span class="k">${'ABCD'[n]}</span><span>${esc(q[2][o])}</span><span class="mk"></span></button>`).join('')}</div></div>`;
+}
+let uid = 0;
+const parseNum = s => { s = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/[×x*]10\^?/i, 'e').replace(/−/g, '-'); return s === '' ? NaN : Number(s); };
+/* significant digits the student typed: 13 -> 2, 0.0114 -> 3, 1.1e-2 -> 2 */
+const sigFigs = s => { const m = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/−/g, '-').split(/[eE]|[×x*]10/)[0].replace(/^[-+]/, ''); const d = m.replace('.', '').replace(/^0+/, ''); return m.includes('.') ? d.length : d.replace(/0+$/, '').length || 1; };
+/* "to the nearest tenth" and similar: how many decimal places the question asks for, or null */
+const places = q => { const m = /nearest (whole|tenth|hundredth|thousandth)/i.exec(q[1]); return m ? { whole: 0, tenth: 1, hundredth: 2, thousandth: 3 }[m[1].toLowerCase()] : null; };
+const roundTo = (x, d) => Math.round(x * 10 ** d + (x >= 0 ? 1e-9 : -1e-9)) / 10 ** d;
+const ansText = q => { const d = places(q); return (d == null ? fmt(q[2].n, 3) : roundTo(q[2].n, d).toFixed(d).replace('-', '−')) + (q[2].u ? ' ' + q[2].u : ''); };
+function grade(box, q, ans) {
+  let ok;
+  if (isNR(q)) {
+    const x = parseNum(ans), sf = sigFigs(ans), n = q[2].n, d = places(q);
+    ok = isFinite(x) && (d != null
+      ? Math.abs(roundTo(x, d) - roundTo(n, d)) < 10 ** -d / 2
+      : Math.abs(x - n) <= Math.max(Math.abs(n) * 0.01, 1e-9) || (sf >= 2 && Math.abs(Number(n.toPrecision(sf)) - x) <= Math.abs(x) * 1e-9));
+    const f = $('form', box); f.classList.add(ok ? 'ok' : 'no'); $$('input,button', f).forEach(el => el.disabled = true);
+    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : `Not quite. The answer is ${esc(ansText(q))}.`}</b> ${esc(q[3])}</p>`);
+  } else {
+    ok = ans === 0;
+    $$('.opt', box).forEach(b => { b.disabled = true; const o = +b.dataset.o; if (o === 0) { b.classList.add('ok'); $('.mk', b).innerHTML = icon('check'); } else if (o === ans) { b.classList.add('no'); $('.mk', b).innerHTML = icon('x'); } else b.classList.add('dim'); });
+    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(q[3])}</p>`);
+  }
+  return ok;
+}
+function answerFrom(e, box) {
+  const b = e.target.closest('.opt'); if (b && !b.disabled) return +b.dataset.o;
+  return null;
+}
+
+/* quick checks */
+for (const host of $$('.qc')) {
+  const t = host.dataset.t, pool = Q.filter(q => q[0] === t);
+  const draw = () => {
+    uid++;
+    const mc = shuffle(pool.filter(q => !isNR(q))).slice(0, 3), nr = shuffle(pool.filter(isNR)).slice(0, 1);
+    const set = shuffle(mc.concat(nr)); let n = 0, right = 0;
+    host.innerHTML = `<div class="qbox"><div class="qhead"><h3>Quick check</h3><span>${set.length} questions from a pool of ${pool.length}</span></div>${set.map(qHTML).join('')}<div class="qfoot" aria-live="polite">Answer all ${set.length} to see your score.</div></div>`;
+    const done = () => {
+      if (++n < set.length) return;
+      const prev = S.qc[t]; if (!prev || right / set.length >= prev[0] / prev[1]) S.qc[t] = [right, set.length]; save(); paint();
+      $('.qfoot', host).innerHTML = `<span>You got ${right} of ${set.length}.</span><span>${right === set.length ? 'All right. On to the next topic.' : 'Reread the cards above with Recall mode on, then try a new set.'}</span><button class="btn sm" type="button" data-again>Try a new set</button>`;
+    };
+    host.onclick = e => {
+      if (e.target.closest('[data-again]')) { draw(); $('.opt, input', host).focus(); return; }
+      const o = answerFrom(e); if (o == null) return;
+      const box = e.target.closest('.q'); if (grade(box, set[+box.dataset.i], o)) right++; done();
+    };
+    host.onsubmit = e => { e.preventDefault(); const box = e.target.closest('.q'); const inp = $('input', box); if (inp.disabled || !inp.value.trim()) return; if (grade(box, set[+box.dataset.i], inp.value)) right++; done(); };
+  };
+  draw();
+}
+
+/* practice test */
+{
+  const setup = $('#testSetup'), run = $('#testRun'); let len = 20, T = null;
+  $('#bankn').textContent = Q.length;
+  setup.addEventListener('click', e => { const c = e.target.closest('[data-len]'); if (c) { len = +c.dataset.len; $$('[data-len]', setup).forEach(x => x.setAttribute('aria-pressed', x === c)); } });
+  const start = (list, full) => { T = { list, i: 0, ans: [], full }; run.hidden = false; show(); run.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  $('#testGo').addEventListener('click', () => {
+    const nr = shuffle(Q.filter(isNR)), mc = shuffle(Q.filter(q => !isNR(q)));
+    /* about 28% numerical response, but never fewer questions than chosen when a bank has few NR items */
+    const nNR = Math.min(nr.length, Math.round(len * 0.28)), list = nr.slice(0, nNR).concat(mc.slice(0, len - nNR));
+    start(shuffle(list), true);
+  });
+  function show() {
+    uid++;
+    const q = T.list[T.i];
+    run.innerHTML = `<div class="ebar"><span>Question ${T.i + 1} of ${T.list.length}</span><span>Topic ${q[0]} · ${TNAME[q[0]]}</span><span class="sp"></span><span>${isNR(q) ? 'Numerical response' : 'Multiple choice'}</span></div><div class="prog"><span style="width:${T.i / T.list.length * 100}%"></span></div>${qHTML(q, 0).replace('class="q"', 'class="q tq"')}<div class="qfoot" id="tnav"></div>`;
+    const f = $('.opt, input', run); if (f) f.focus({ preventScroll: true });
+  }
+  const after = ok => {
+    T.ans[T.i] = ok;
+    $('#tnav', run).innerHTML = `<button class="btn pri" type="button" data-next>${T.i === T.list.length - 1 ? 'See my results' : 'Next question'} ${icon('arrow')}</button>`;
+    $('[data-next]', run).focus({ preventScroll: true });
+  };
+  run.addEventListener('click', e => {
+    if (e.target.closest('[data-next]')) { if (++T.i < T.list.length) show(); else results(); return; }
+    if (e.target.closest('[data-retry]')) return start(shuffle(T.missed), false);
+    if (e.target.closest('[data-new]')) return $('#testGo').click();
+    const o = answerFrom(e); if (o == null || T.ans[T.i] != null) return;
+    T.pick = o; after(grade($('.q', run), T.list[T.i], o));
+  });
+  run.addEventListener('submit', e => { e.preventDefault(); const inp = $('input', run); if (inp.disabled || !inp.value.trim()) return; T.pick = inp.value; after(grade($('.q', run), T.list[T.i], inp.value)); });
+  function results() {
+    const n = T.list.length, r = T.ans.filter(Boolean).length, pct = Math.round(r / n * 100);
+    if (T.full) S.test = Math.max(S.test || 0, pct); S.tools.test = 1; save(); paint();
+    const by = {}; T.list.forEach((q, i) => { by[q[0]] = by[q[0]] || [0, 0]; by[q[0]][1]++; if (T.ans[i]) by[q[0]][0]++; });
+    const miss = T.list.filter((q, i) => !T.ans[i]); T.missed = miss;
+    run.innerHTML = `<div class="big">${r}<small> / ${n}</small></div><p style="font-weight:700;margin:10px 0 4px">${T.full ? '' : 'Retry of missed questions (doesn\'t change your best score). '}${pct}%. ${pct >= 80 ? 'Strong. Review any misses and you are ready.' : pct >= 60 ? 'Getting there. Revisit the weakest topic below, then retry your misses.' : 'Go back to the topics with the shortest bars, use Recall mode, then try again.'}</p>
+      <div class="bars">${Object.keys(by).sort().map(t => `<div><span>${t} · ${TNAME[t]}</span><span class="tr"><span style="width:${by[t][0] / by[t][1] * 100}%"></span></span><b>${by[t][0]}/${by[t][1]}</b></div>`).join('')}</div>
+      <div class="btns">${miss.length ? '<button class="btn pri" type="button" data-retry>Retry the ones I missed</button>' : ''}<button class="btn" type="button" data-new>New test</button></div>
+      ${miss.length ? `<h3 style="margin:22px 0 10px;font-size:19px">Review (${miss.length})</h3><ol class="miss">${miss.map(q => `<li><p class="mq">${esc(q[1])}</p><p class="rt">${icon('check')} ${isNR(q) ? esc(ansText(q)) : esc(q[2][0])}</p><p>${esc(q[3])}</p></li>`).join('')}</ol>` : ''}`;
+    run.scrollIntoView({ block: 'start' });
+  }
+}
+
+/* flashcards */
+{
+  const host = $('#fc'); let q = shuffle(FC), got = 0, flip = false;
+  function draw() {
+    if (!q.length) { S.tools.cards = 1; save(); paint(); host.innerHTML = `<div class="tip" style="max-width:760px"><b>Deck finished</b>Every card sorted into "Got it".<div class="btns" style="margin-top:10px"><button class="btn pri" type="button" data-re>Shuffle and go again</button></div></div>`; return; }
+    const c = q[0];
+    host.innerHTML = `<div class="card-wrap"><button class="card${flip ? ' flip' : ''}" type="button" aria-label="${flip ? 'Answer: ' + esc(c[1]) : 'Term: ' + esc(c[0]) + '. Press to flip.'}"><span class="face front"><span class="fg"><span>${esc(DECK)}</span><span>${q.length} left</span></span><strong>${esc(c[0])}</strong><span class="hint">Click or press Space to flip</span></span><span class="face back"><span class="fg"><span>${esc(c[0])}</span><span>${q.length} left</span></span><p>${esc(c[1])}</p></span></button></div>
+      <div class="fcbar"><button class="btn" type="button" data-ag>Again</button><button class="btn pri" type="button" data-got>Got it</button><span class="sp"></span><span class="note" style="margin:0">${got} got it · ${q.length} to go</span></div>`;
+  }
+  host.addEventListener('click', e => {
+    if (e.target.closest('[data-re]')) { q = shuffle(FC); got = 0; flip = false; draw(); return; }
+    if (e.target.closest('.card')) { flip = !flip; const c = $('.card', host); c.classList.toggle('flip', flip); c.setAttribute('aria-label', flip ? 'Answer: ' + q[0][1] : 'Term: ' + q[0][0] + '. Press to flip.'); return; }
+    if (e.target.closest('[data-got]')) { q.shift(); got++; flip = false; draw(); const c = $('.card', host); if (c) c.focus(); return; }
+    if (e.target.closest('[data-ag]')) { q.push(q.shift()); flip = false; draw(); $('.card', host).focus(); }
+  });
+  draw();
+}
+
+/* step sorter */
+if (typeof STEPS !== 'undefined' && document.getElementById('ord')) {
+  const host = $('#ord'); let order;
+  const fresh = () => { do order = shuffle(STEPS.map((_, i) => i)); while (order.every((v, i) => v === i)); draw(); };
+  const okAt = (i) => { const v = order[i]; if (v === i) return true; return SWAPS.some(([a, b]) => (i === a && v === b && order[b] === a) || (i === b && v === a && order[a] === b)); };
+  function draw(msg = '', marks = false) {
+    host.innerHTML = `<p class="msg" aria-live="polite">${msg}</p><ol class="olist">${order.map((v, i) => `<li class="orow${marks ? okAt(i) ? ' ok' : ' no' : ''}"><span class="pos">${i + 1}</span><span>${esc(STEPS[v])}</span><span class="mv"><button class="ib" type="button" data-up aria-label="Move earlier: ${esc(STEPS[v])}" ${i ? '' : 'disabled'}>${icon('up')}</button><button class="ib" type="button" data-dn aria-label="Move later: ${esc(STEPS[v])}" ${i < order.length - 1 ? '' : 'disabled'}>${icon('down')}</button></span></li>`).join('')}</ol>
+      <div class="btns"><button class="btn pri" type="button" data-chk>Check my order</button><button class="btn" type="button" data-sol>Show a correct order</button><button class="btn" type="button" data-new>Shuffle</button></div>`;
+  }
+  host.addEventListener('click', e => {
+    const row = e.target.closest('.orow'), i = row ? $$('.orow', host).indexOf(row) : -1;
+    if (e.target.closest('[data-up]') && i > 0) { [order[i - 1], order[i]] = [order[i], order[i - 1]]; draw(); $$('.orow', host)[i - 1].querySelector(i - 1 ? '[data-up]' : '[data-dn]').focus(); return; }
+    if (e.target.closest('[data-dn]') && i < order.length - 1) { [order[i + 1], order[i]] = [order[i], order[i + 1]]; draw(); $$('.orow', host)[i + 1].querySelector(i + 1 < order.length - 1 ? '[data-dn]' : '[data-up]').focus(); return; }
+    if (e.target.closest('[data-chk]')) { const n = order.filter((_, i) => okAt(i)).length; S.tools.order = 1; save(); paint(); draw(n === order.length ? 'That order works.' : `${n} of ${order.length} steps are in a working position. Red ones need to move.`, true); return; }
+    if (e.target.closest('[data-sol]')) { order = STEPS.map((_, i) => i); draw(typeof STEPS_NOTE !== 'undefined' ? STEPS_NOTE : 'One correct order.', true); return; }
+    if (e.target.closest('[data-new]')) fresh();
+  });
+  fresh();
+}
+
+window.IP = { $, $$, esc, icon, shuffle, save, paint, get S() { return S; } };
+paint();
+}
+
+</script>
+<script>
+/* Study hall: sprint and drill */
+{
+const { $, $$, esc, icon, shuffle, save, paint } = IP; const S = IP.S;
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const markOpts = (box, ans, b) => $$('.opt', box).forEach(x => { x.disabled = true; if (x.dataset.k === ans) { x.classList.add('ok'); $('.mk', x).innerHTML = icon('check'); } else if (x === b) { x.classList.add('no'); $('.mk', x).innerHTML = icon('x'); } else x.classList.add('dim'); });
+const optHTML = (opts) => `<div class="opts">${opts.map((o, i) => `<button class="opt" type="button" data-k="${esc(o)}"><span class="k">${i + 1}</span><span class="m">${esc(o)}</span><span class="mk"></span></button>`).join('')}</div>`;
+
+/* a sprint: make() returns { q, a, w: tempting wrong answers, why } */
+function sprint(make) {
+  const sp = $('#spBox'); let cur, n = 0, right = 0, streak = 0, best = 0;
+  function next() {
+    let c; do c = pick(make)(); while (cur && c.q === cur.q); cur = c;
+    const opts = new Set([c.a]); for (const w of shuffle(c.w)) if (opts.size < 4) opts.add(w);
+    sp.innerHTML = `<p class="qq" style="font-size:21px">${esc(c.q)}</p>${optHTML(shuffle([...opts]))}<div class="sp-out"></div>`;
+  }
+  sp.addEventListener('click', e => {
+    if (e.target.closest('[data-more]')) { next(); $('.opt', sp).focus(); return; }
+    const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+    const ok = b.dataset.k === cur.a; n++; if (ok) { right++; streak++; best = Math.max(best, streak); } else streak = 0;
+    markOpts(sp, cur.a, b);
+    $('.sp-out', sp).innerHTML = `<p class="why"><b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(cur.why)}</p><div class="qfoot"><span>${right} of ${n} · streak ${streak} · best ${best}</span><button class="btn pri sm" type="button" data-more>Next</button></div>`;
+    if (n >= 10) { S.tools.sprint = 1; save(); paint(); }
+    $('[data-more]', sp).focus({ preventScroll: true });
+  });
+  next();
+}
+/* a graph match: make() returns { p, opts, eq(p), draw(p, c, W, H), why } with p one of opts */
+function graphMatch(make, aria) {
+  const gm = $('#gmBox'); let g, n = 0, right = 0;
+  gm.innerHTML = `<div class="gm-grid"><div class="fig" style="height:300px"><canvas aria-label="${aria}"></canvas></div><div class="gm-q"></div></div>`;
+  const cv = $('canvas', gm), { redraw } = setupCanvas(cv, (W, H) => { const c = cv.getContext('2d'); c.clearRect(0, 0, W, H); if (g) g.draw(g.p, c, W, H); });
+  function next() {
+    g = make(); const o = shuffle(g.opts); g.ans = String(o.indexOf(g.p));
+    $('.gm-q', gm).innerHTML = `<p class="qq">Which equation matches the graph?</p><div class="opts" style="grid-template-columns:1fr">${o.map((x, i) => `<button class="opt" type="button" data-k="${i}"><span class="k">${i + 1}</span><span class="m">${esc(g.eq(x))}</span><span class="mk"></span></button>`).join('')}</div><div class="gm-out"></div>`;
+    redraw();
+  }
+  gm.addEventListener('click', e => {
+    if (e.target.closest('[data-more]')) { next(); $('.opt', gm).focus(); return; }
+    const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+    const ok = b.dataset.k === g.ans; n++; if (ok) right++; markOpts(gm, g.ans, b);
+    $('.gm-out', gm).innerHTML = `<p class="why"><b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(g.why)}</p><div class="qfoot"><span>${right} of ${n} right</span><button class="btn pri sm" type="button" data-more>Next graph</button></div>`;
+    if (n >= 5) { S.tools.match = 1; save(); paint(); }
+    $('[data-more]', gm).focus({ preventScroll: true });
+  });
+  next();
+}
+
+const nz = a => pick(a.filter(v => v));
+sprint([
+  () => { const h = nz([-6, -5, -3, -2, 2, 3, 4, 7]), k = nz([-5, -4, -1, 1, 3, 6]), x = pick([-4, -1, 2, 5]), y = pick([-3, 0, 2, 4]); return mk({ a: 1, b: 1, h, k }, x, y); },
+  () => mk({ a: nz([2, 3, -2, .5]), b: 1, h: 0, k: 0 }, pick([-5, 3, 4]), pick([-6, -2, 4, 8])),
+  () => mk({ a: 1, b: pick([2, 3, .5, -1]), h: 0, k: 0 }, pick([-12, -6, 6, 12]), pick([-5, 1, 7])),
+  () => mk({ a: pick([2, -1, -3, .5]), b: pick([2, .5, -1, 3]), h: nz([-4, -1, 2, 5]), k: nz([-3, 1, 4]) }, pick([-12, -6, 6, 12]), pick([-4, -2, 2, 6])),
+  () => { const b = pick([2, 3, -1]), h = nz([-4, -2, 1, 3, 5]), x = pick([-12, -6, 6, 12]), y = pick([-3, 2, 5]), c = b * h; const m = mk({ a: 1, b, h, k: 0 }, x, y); return { ...m, q: m.q.replace(/ on y = [^.]*\?$/, ` on y = f(${b === -1 ? '−' : b}x ${c > 0 ? '−' : '+'} ${Math.abs(c)})?`), w: [pt(x / b + c, y), ...m.w], why: `Factor first: ${eqT({ a: 1, b, h, k: 0 })}. ${m.why}` }; }
+]);
+function mk(p, x, y) {
+  const good = pt(x / p.b + p.h, p.a * y + p.k), w = [pt(x * p.b + p.h, p.a * y + p.k), pt(x / p.b - p.h, p.a * y + p.k), pt((x + p.h) / p.b, p.a * (y + p.k)), pt(x / p.b + p.h, p.a * y - p.k), pt(x / p.b + p.h, y / p.a + p.k), pt(-(x / p.b + p.h), p.a * y + p.k), pt(x / p.b + p.h, -(p.a * y + p.k)), pt(p.a * y + p.k, x / p.b + p.h), pt(x / p.b + p.h + 1, p.a * y + p.k), pt(x / p.b + p.h, p.a * y + p.k + 2)];
+  const sx = [p.b !== 1 && `x ÷ ${p.b < 0 ? `(${sn(p.b)})` : sn(p.b)}`, p.h && `${p.h > 0 ? 'add' : 'subtract'} ${Math.abs(p.h)}`].filter(Boolean).join(', then ') || 'x stays the same', sy = [p.a !== 1 && `y × ${p.a < 0 ? `(${sn(p.a)})` : sn(p.a)}`, p.k && `${p.k > 0 ? 'add' : 'subtract'} ${Math.abs(p.k)}`].filter(Boolean).join(', then ') || 'y stays the same';
+  /* the near misses come first; the last few only fill gaps when some coincide */
+  const near = [...new Set(w)].filter(v => v !== good).slice(0, 3);
+  return { q: `${pt(x, y)} is on y = f(x). Which point is on ${eqT(p)}?`, a: good, w: near, why: `Horizontal: ${sx}. Vertical: ${sy}. That gives ${good}.` };
+}
+graphMatch(() => {
+  const key = q => JSON.stringify(image(q)); let p, opts;
+  do {
+    p = { a: pick([1, 1, 2, -1, -2, .5]), b: pick([1, 1, 2, -1, .5]), h: pick([-4, -2, 0, 0, 1, 3]), k: pick([-3, -1, 0, 0, 2, 4]) };
+    const m = [q => ({ ...q, a: -q.a }), q => ({ ...q, b: -q.b }), q => ({ ...q, h: -q.h || 2 }), q => ({ ...q, k: -q.k || 3 }), q => ({ ...q, b: q.b === 1 ? 2 : 1 / q.b }), q => ({ ...q, a: q.a === 1 ? 2 : 1 / q.a })];
+    opts = [p]; for (const f of shuffle(m)) { const q = f(p); if (opts.length < 4 && !opts.some(o => key(o) === key(q))) opts.push(q); }
+  } while (opts.length < 4 || (p.a === 1 && p.b === 1 && !p.h && !p.k) || image(p).some(([x, y]) => Math.abs(x) > 11 || Math.abs(y) > 8));
+  const bits = [Math.abs(p.a) !== 1 && `the heights are multiplied by ${sn(Math.abs(p.a))}`, p.a < 0 && 'it is flipped in the x-axis', Math.abs(p.b) !== 1 && `the widths are multiplied by ${sn(1 / Math.abs(p.b))}`, p.b < 0 && 'it is flipped in the y-axis', p.h && `it moves ${Math.abs(p.h)} ${p.h > 0 ? 'right' : 'left'}`, p.k && `it moves ${Math.abs(p.k)} ${p.k > 0 ? 'up' : 'down'}`].filter(Boolean).join(', ');
+  return { p, opts, eq: eqT, why: `From the dashed graph: ${bits}. Check with one corner: (−2, 2) goes to ${pt(...image(p)[1])}.`, draw(q, c, W, H) { const { X, Y } = grid(c, W, H, -12, 12, -9, 9); poly(c, SHAPE, X, Y, H, COLS.v, 2.2, true); const m = image(q); poly(c, m, X, Y, H, COLS.red, 3.4); dot(c, X(m[1][0]), Y(m[1][1]), COLS.E, 6, COLS.panel); dot(c, X(-2), Y(2), COLS.v, 4.5); } };
+}, 'A dashed graph of f and a solid transformed graph');
+}
+
+/* Superscripts and subscripts. The shared quiz engine escapes question text, so exponents and bases
+   are written ^{…} and _{…} in the question bank and turned into <sup> and <sub> here, after rendering. */
+{
+  const MARK = /([\^_])\{((?:[^{}]|_\{[^{}]*\})*)\}/;
+  const spoken = s => { while (MARK.test(s)) s = s.replace(MARK, (_, k, t) => k === '^' ? ` to the power ${t}` : ` base ${t}`); return s; };
+  function typeset(node) {
+    const w = document.createTreeWalker(node, NodeFilter.SHOW_TEXT), list = [];
+    while (w.nextNode()) if (MARK.test(w.currentNode.data)) list.push(w.currentNode);
+    for (let t of list) for (let m; (m = MARK.exec(t.data));) {
+      const rest = t.splitText(m.index), after = rest.splitText(m[0].length), el = document.createElement(m[1] === '^' ? 'sup' : 'sub');
+      el.textContent = m[2]; rest.replaceWith(el); if (MARK.test(m[2])) typeset(el); t = after;
+    }
+    for (const el of node.querySelectorAll('[aria-label*="{"]')) el.setAttribute('aria-label', spoken(el.getAttribute('aria-label')));
+  }
+  const hosts = [...document.querySelectorAll('.qc, #testRun, #spBox, #gmBox, #fc')];
+  const mo = new MutationObserver(() => hosts.forEach(typeset));
+  hosts.forEach(h => { typeset(h); mo.observe(h, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-label'] }); });
+}
+</script>
+</body>
+</html>
