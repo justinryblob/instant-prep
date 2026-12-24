@@ -560,7 +560,7 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
   <div class="cols">
     <div class="notes">
       <p class="m big-m">m<span class="rw">√<span class="rad">a</span></span> × n<span class="rw">√<span class="rad">b</span></span> = mn<span class="rw">√<span class="rad">ab</span></span></p>
-      <p class="m big-m"><span class="fr"><i>m<span class="rw">√<span class="rad">a</span></span></i><span class="sr"> over </span><i>n<span class="rw">√<span class="rad">b</span></span></i></span> = <span class="fr"><i>m</i><span class="sr"> over </span><i>n</i></span><span class="rw">√<span class="rad"><span class="fr"><i>a</i><span class="sr"> over </span><i>b</i></span></span></span></p>
+      <p class="m big-m"><span class="fr"><i>m<span class="rw">√<span class="rad">a</span></span></i><span class="sr"> over </span><i>n<span class="rw">√<span class="rad">b</span></span></i></span> = <span class="fr"><i>m</i><span class="sr"> over </span><i>n</i></span><span class="rw">√<span class="rad">a ÷ b</span></span></p>
       <div class="work">
         <h4><span>Worked</span>Two binomials</h4>
         <p class="prob">Expand and simplify <span class="m">(3 + <span class="rw">√<span class="rad">5</span></span>)(2 − 4<span class="rw">√<span class="rad">5</span></span>)</span>.</p>
@@ -697,7 +697,7 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
 
 <!-- R5 -->
 <section class="topic" id="r5" data-t="R5">
-  <div class="thead"><span class="n">R5</span><h2>Multiplying and dividing rational expressions</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <div class="thead"><span class="n">R5</span><h2>Multiply and divide fractions</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
   <p class="out">Algebra and Number 5: multiply and divide rational expressions.</p>
   <p class="intro">Factor everything first. Then multiplying is just cancelling, and dividing is multiplying by the reciprocal.</p>
   <div class="cols">
@@ -738,9 +738,9 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
 
 <!-- R6 -->
 <section class="topic" id="r6" data-t="R6">
-  <div class="thead"><span class="n">R6</span><h2>Adding and subtracting rational expressions</h2><span class="meter" aria-label="Difficulty 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+  <div class="thead"><span class="n">R6</span><h2>Add and subtract fractions</h2><span class="meter" aria-label="Difficulty 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
   <p class="out">Algebra and Number 5: add and subtract rational expressions.</p>
-  <p class="intro">Same rule as <span class="m">{1}{2} + {1}{3}</span>: get a common denominator, then add only the tops.</p>
+  <p class="intro">Same rule as <span class="m"><span class="fr"><i>1</i><span class="sr"> over </span><i>2</i></span> + <span class="fr"><i>1</i><span class="sr"> over </span><i>3</i></span></span>: get a common denominator, then add only the tops.</p>
   <div class="cols">
     <div class="notes">
       <ol class="steps"><li><b>Factor</b> the denominators.</li><li><b>Build the LCD</b>: every different factor, as many times as it appears in any one denominator.</li><li><b>Multiply</b> the top and bottom of each fraction by what is missing.</li><li><b>Combine</b> the tops, with brackets if you are subtracting.</li><li><b>Factor</b> the new top, in case something cancels.</li></ol>
@@ -937,7 +937,7 @@ const Q = [
 ["R4", "What is the value of \\f{x² − 25}{x − 5} when x = 7?", {n:12,u:""}, "It simplifies to x + 5, and 7 + 5 = 12."],
 ["R4", "The graph of y = \\f{(x − 2)(x + 1)}{x − 2} is a line with a hole. What is the y-coordinate of the hole?", {n:3,u:""}, "The line is y = x + 1, and the hole is at x = 2, where the height would be 3."],
 ["R4", "Which expression is equivalent to \\f{x}{x − 1}, for all permitted values?", ["\\f{x² + x}{x² − 1}", "\\f{x + 1}{x}", "\\f{x²}{x² − 1}", "\\f{2x}{2x − 1}"], "\\f{x(x + 1)}{(x − 1)(x + 1)}: top and bottom are multiplied by the same factor."],
-/* R5 Multiplying and dividing rational expressions */
+/* R5 Multiply and divide fractions */
 ["R5", "Simplify \\f{x + 5}{x} × \\f{x²}{x + 5}, for permitted values.", ["x", "x²", "\\f{1}{x}", "x + 5"], "x + 5 cancels, and x² ÷ x = x."],
 ["R5", "What are the non-permissible values of \\f{x}{x − 1} ÷ \\f{x + 2}{x + 3}?", ["1, −2 and −3", "1 and −3", "1 and −2", "0, 1, −2 and −3"], "Look at both denominators, and at the numerator of the second fraction."],
 ["R5", "Simplify \\f{x² − 1}{4x} ÷ \\f{x + 1}{8x²}, for permitted values.", ["2x(x − 1)", "\\f{x − 1}{2x}", "2x(x + 1)", "\\f{(x − 1)(x + 1)²}{32x³}"], "\\f{(x − 1)(x + 1)}{4x} × \\f{8x²}{x + 1} = 2x(x − 1)."],
@@ -947,7 +947,7 @@ const Q = [
 ["R5", "A rectangle has area \\f{x² + 7x + 10}{3} and length \\f{x + 5}{6}. What is its width?", ["2(x + 2)", "\\f{x + 2}{2}", "2(x + 5)", "\\f{(x + 2)(x + 5)²}{18}"], "Width = area ÷ length = \\f{(x + 2)(x + 5)}{3} × \\f{6}{x + 5}."],
 ["R5", "What is the value of \\f{x² − 9}{x + 2} ÷ \\f{x − 3}{x} when x = 4, to the nearest hundredth?", {n:4.66667,u:""}, "It simplifies to \\f{x(x + 3)}{x + 2} = \\f{28}{6} ≈ 4.67."],
 ["R5", "How many non-permissible values does \\f{x − 6}{x² + 6x} ÷ \\f{x² − 36}{x} have?", {n:3,u:""}, "0 and −6 from the first denominator, 0 again from the second, and 6 and −6 from x² − 36: that is −6, 0 and 6."],
-/* R6 Adding and subtracting rational expressions */
+/* R6 Add and subtract fractions */
 ["R6", "Simplify \\f{5}{x} + \\f{3}{x}, x ≠ 0.", ["\\f{8}{x}", "\\f{8}{2x}", "\\f{8}{x²}", "\\f{15}{x}"], "The denominators match, so add only the tops."],
 ["R6", "What is the lowest common denominator of \\f{1}{4x} and \\f{1}{6x²}?", ["12x²", "24x³", "2x", "10x²"], "12 is the LCM of 4 and 6, and x² covers both powers of x."],
 ["R6", "Simplify \\f{2}{x − 1} + \\f{3}{x + 1}.", ["\\f{5x − 1}{(x − 1)(x + 1)}", "\\f{5}{2x}", "\\f{5x + 1}{(x − 1)(x + 1)}", "\\f{5}{(x − 1)(x + 1)}"], "2(x + 1) + 3(x − 1) = 5x − 1."],
