@@ -25,9 +25,12 @@ Free, interactive study guides for the Alberta curriculum. Studying made quick a
 | Math 20-1 | Radical and rational expressions | `math-20-1/radical-rational/` |
 | Math 20-1 | Absolute value and reciprocal functions | `math-20-1/absolute-reciprocal/` |
 | Math 20-1 | Systems of equations and inequalities | `math-20-1/systems-inequalities/` |
+| Math 30-1 | Transformations of functions | `math-30-1/transformations/` |
 | Math 30-1 | Trigonometry: unit circle and graphs | `math-30-1/unit-circle/` |
 | Math 30-1 | Trigonometry: equations and identities | `math-30-1/equations-identities/` |
 | Math 30-1 | Exponents and logarithms | `math-30-1/exponents-logarithms/` |
+| Math 30-1 | Polynomial, radical and rational functions | `math-30-1/polynomial-radical-rational/` |
+| Math 30-1 | Permutations and combinations | `math-30-1/permutations-combinations/` |
 | Social Studies 20-1 | Nation and identity (Related Issue 1) | `social-20-1/nation-and-identity/` |
 | Social Studies 20-1 | National interest (Related Issue 2) | `social-20-1/national-interest/` |
 | Social Studies 30-1 | Ideology and identity (Related Issue 1) | `social-30-1/ideology-identity/` |
