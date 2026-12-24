@@ -1118,10 +1118,10 @@ function player(root, tick) {
 }
 const playBtn = '<button class="btn sm" type="button" data-play>Play</button>';
 /* shared: plot axes. Returns X(x), Y(y) */
-function axes(c, x, y, w, h, x0, x1, y0, y1, xl, yl) {
+function axes(c, x, y, w, h, x0, x1, y0, y1, xl, yl, drop = 11) {
   const X = v => x + w * (v - x0) / (x1 - x0), Y = v => y + h * (1 - (v - y0) / (y1 - y0));
   line(c, x, y, x, y + h, COLS.ink, 1.5); line(c, x, Y(Math.max(y0, Math.min(y1, 0))), x + w, Y(Math.max(y0, Math.min(y1, 0))), COLS.ink, 1.5);
-  label(c, yl, x + 6, y + 4, COLS.ink2, 11.5); label(c, xl, x + w, y + h + 11, COLS.ink2, 11.5, 'right'); return { X, Y };
+  label(c, yl, x + 6, y + 4, COLS.ink2, 11.5); label(c, xl, x + w, y + h + drop, COLS.ink2, 11.5, 'right'); return { X, Y };
 }
 const curve = (c, f, a, b, X, Y, col, w = 2.5) => { c.save(); c.strokeStyle = col; c.lineWidth = w; c.lineJoin = 'round'; c.beginPath(); for (let i = 0; i <= 160; i++) { const x = a + (b - a) * i / 160; c[i ? 'lineTo' : 'moveTo'](X(x), Y(f(x))); } c.stroke(); c.restore(); };
 const disc = (c, x, y, r, col, edge) => { c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = col; c.fill(); if (edge) { c.strokeStyle = edge; c.lineWidth = 1.5; c.stroke(); } };
