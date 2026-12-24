@@ -18,15 +18,31 @@ Free, interactive study guides for the Alberta curriculum. Studying made quick a
 | ELA 30-1 | Critical/analytical response | `ela-30-1/critical-analytical-response/` |
 | ELA 30-1 | Reading comprehension | `ela-30-1/reading-comprehension/` |
 | ELA 30-1 | Timed writing practice | `ela-30-1/timed-writing/` |
+| Science 10 | Energy and matter in chemical change | `science-10/chemical-change/` |
+| Science 10 | Energy flow in technological systems | `science-10/energy-flow/` |
+| Science 10 | Cycling of matter in living systems | `science-10/cells-and-plants/` |
+| Science 10 | Energy flow in global systems | `science-10/climate-and-biomes/` |
 | Biology 20 | Energy and matter in the biosphere | `biology-20/biosphere/` |
 | Biology 20 | Ecosystems and population change | `biology-20/ecosystems/` |
 | Biology 20 | Photosynthesis and cellular respiration | `biology-20/photosynthesis-respiration/` |
 | Biology 20 | Human systems | `biology-20/human-systems/` |
+| Chemistry 20 | Chemical bonding | `chemistry-20/chemical-bonding/` |
+| Chemistry 20 | Gases | `chemistry-20/gases/` |
+| Chemistry 20 | Solutions, acids and bases | `chemistry-20/solutions-acids-bases/` |
+| Chemistry 20 | Stoichiometry | `chemistry-20/stoichiometry/` |
+| Physics 20 | Kinematics | `physics-20/kinematics/` |
+| Physics 20 | Dynamics | `physics-20/dynamics/` |
+| Physics 20 | Circular motion, work and energy | `physics-20/circular-motion-work-energy/` |
+| Physics 20 | Oscillations and mechanical waves | `physics-20/oscillations-waves/` |
 | Physics 30 | Momentum and impulse | `physics-30/momentum/` |
 | Physics 30 | Electric forces and fields | `physics-30/electrostatics/` |
 | Physics 30 | Magnetism, electric motors and generators | `physics-30/magnetism/` |
 | Physics 30 | Electromagnetic radiation | `physics-30/electromagnetic-radiation/` |
 | Physics 30 | Atomic physics | `physics-30/atomic-physics/` |
+| Chemistry 30 | Thermochemical changes | `chemistry-30/thermochemistry/` |
+| Chemistry 30 | Electrochemical changes | `chemistry-30/electrochemistry/` |
+| Chemistry 30 | Organic chemistry | `chemistry-30/organic-chemistry/` |
+| Chemistry 30 | Equilibrium and acid-base systems | `chemistry-30/equilibrium-acids-bases/` |
 | Math 20-1 | Sequences and series | `math-20-1/sequences-series/` |
 | Math 20-1 | Trigonometry | `math-20-1/trigonometry/` |
 | Math 20-1 | Quadratic functions and equations | `math-20-1/quadratics/` |
@@ -39,6 +55,10 @@ Free, interactive study guides for the Alberta curriculum. Studying made quick a
 | Math 30-1 | Exponents and logarithms | `math-30-1/exponents-logarithms/` |
 | Math 30-1 | Polynomial, radical and rational functions | `math-30-1/polynomial-radical-rational/` |
 | Math 30-1 | Permutations and combinations | `math-30-1/permutations-combinations/` |
+| Social Studies 10-1 | Globalization and identity (Related Issue 1) | `social-10-1/identity/` |
+| Social Studies 10-1 | Legacies of historical globalization (Related Issue 2) | `social-10-1/legacies/` |
+| Social Studies 10-1 | Should globalization be pursued? (Related Issue 3) | `social-10-1/prosperity/` |
+| Social Studies 10-1 | Citizenship in a globalizing world (Related Issue 4) | `social-10-1/citizenship/` |
 | Social Studies 20-1 | Nation and identity (Related Issue 1) | `social-20-1/nation-and-identity/` |
 | Social Studies 20-1 | National interest (Related Issue 2) | `social-20-1/national-interest/` |
 | Social Studies 30-1 | Ideology and identity (Related Issue 1) | `social-30-1/ideology-identity/` |
