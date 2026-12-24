@@ -23,6 +23,7 @@ Free, interactive study guides for the Alberta curriculum. Studying made quick a
 | Biology 20 | Photosynthesis and cellular respiration | `biology-20/photosynthesis-respiration/` |
 | Biology 20 | Human systems | `biology-20/human-systems/` |
 | Biology 30 | Nervous and endocrine systems | `biology-30/nervous-endocrine/` |
+| Biology 30 | Reproduction and development | `biology-30/reproduction-development/` |
 | Physics 30 | Momentum and impulse | `physics-30/momentum/` |
 | Physics 30 | Electric forces and fields | `physics-30/electrostatics/` |
 | Physics 30 | Magnetism, electric motors and generators | `physics-30/magnetism/` |
