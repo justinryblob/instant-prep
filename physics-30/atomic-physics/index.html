@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atomic Physics · Instant Prep</title>
+<meta name="description" content="Physics 30 Unit D study guide: the electron, Rutherford's nucleus, energy levels, matter waves, radioactive decay, half-life, fission and fusion, and quarks, with live labs and practice questions.">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Instant Prep">
+<meta property="og:title" content="Atomic Physics · Instant Prep">
+<meta property="og:description" content="Physics 30 Unit D study guide: the electron, Rutherford's nucleus, energy levels, matter waves, radioactive decay, half-life, fission and fusion, and quarks, with live labs and practice questions.">
+<meta property="og:url" content="https://justinryblob.github.io/instant-prep/physics-30/atomic-physics/">
+<meta property="og:image" content="https://justinryblob.github.io/instant-prep/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..600&display=swap">
+<style>
+/*
+VOICE: a friendly older student who is good at physics: short sentences, exact numbers, warns you before the trap.
+IDEA: the Instant Prep cup on a lab bench: the tan-and-red sleeve frames the unit, each topic is a bite with a working experiment beside it.
+PICTURE: the live 1D collision lab in the hero, then one adjustable model per topic; vector colours stay fixed across every diagram.
+COLOUR and TYPE: logo palette (ink, sleeve tan, sleeve red, broth, cup grey) plus fixed vector colours; Bungee for loud lines, Atkinson Hyperlegible Next for reading.
+LAYOUT: sticky floor-plan rail of topics with progress dots, topics as notes beside a sticky demo, study hall at the end.
+*/
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#161514);
+  --bg2:light-dark(#f4f4f2,#201f1d);
+  --panel:light-dark(#ffffff,#2a2826);
+  --ink:light-dark(#1d1712,#f2f1ee);
+  --ink2:light-dark(#5f5b57,#a9a59f);
+  --rule:light-dark(#e4e2de,#3a3835);
+  --tan:#f4b266; --red:light-dark(#b23a26,#c2452f); --red-d:light-dark(#b23a26,#f08a74); --broth:#ce7249; --cup:#d8d8d8;
+  --tan-soft:light-dark(#fbefdd,#2a2418);
+  --sheet:light-dark(#d4d2cd,#3b3b3b); --sheet2:light-dark(#c6c4be,#474747);
+  /* vector colours, fixed meaning in every diagram */
+  --v:light-dark(#1f5fa8,#7db4f2);
+  --p:light-dark(#b9501a,#f29a62);
+  --F:light-dark(#7a3fb0,#c49af0);
+  --E:light-dark(#8a6a00,#e6c24e);
+  --pos:light-dark(#c62f3b,#ff6b74);
+  --neg:light-dark(#1d5fd8,#72a3ff);
+  --B:light-dark(#0f766e,#5ad1c4);
+  --fld:light-dark(#4b5563,#aab3c0);
+  --ok:light-dark(#2f6b4a,#6fc293); --ok-bg:light-dark(#f1f7f2,#17291f);
+  --bad:light-dark(#b23a26,#f08a74); --bad-bg:light-dark(#fbf0ee,#2e1a17);
+  --loud:"Bungee","Arial Black",Impact,sans-serif;
+  --sans:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,"Segoe UI",Arial,sans-serif;
+  --math:"Cambria Math","STIX Two Math","Times New Roman",serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+::selection{background:var(--tan);color:#111}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--broth);outline-offset:2px}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+p{margin:0 0 12px}
+sub,sup{line-height:0}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:60;background:#111;color:#fff;padding:10px 14px}
+.skip:focus{top:12px}
+.eq{font-family:var(--math);font-style:italic;font-size:1.08em;white-space:nowrap}
+.eqb{display:block;font-family:var(--math);font-size:22px;text-align:center;padding:12px 10px;margin:12px 0;background:var(--bg2);border-radius:12px;overflow-x:auto;white-space:nowrap}
+.cv-v{color:var(--v);font-weight:700}.pos{color:var(--pos);font-weight:800}.neg{color:var(--neg);font-weight:800}.cv-p{color:var(--p);font-weight:700}.cv-F{color:var(--F);font-weight:700}.cv-E{color:var(--E);font-weight:700}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top-in{display:flex;align-items:center;gap:14px;height:62px;padding:0 18px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;flex:none}
+.brand img{width:36px;height:auto}
+.brand span{font:18px/1 var(--loud)}
+.crumb{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink2);white-space:nowrap;overflow:hidden}
+.crumb b{color:var(--ink)}
+.top .sp{flex:1}
+.menu-btn{display:none}
+.rc{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:6px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--panel);font-weight:700;font-size:15px;cursor:pointer}
+.rc .sw{width:34px;height:20px;border-radius:10px;border:2px solid currentColor;position:relative}
+.rc .sw::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:currentColor;transition:transform .25s var(--ease)}
+.rc[aria-pressed=true]{background:var(--tan);color:#111;border-color:#111}
+.rc[aria-pressed=true] .sw::after{transform:translateX(14px)}
+
+/* frame */
+.site{display:grid;grid-template-columns:280px minmax(0,1fr)}
+.rail{position:sticky;top:62px;height:calc(100vh - 62px);overflow:auto;border-right:1px solid var(--rule);background:var(--bg2);padding:18px 14px 30px;z-index:20}
+.rail h2{font:15px/1.2 var(--loud);margin:0 6px 10px}
+.search{position:relative;margin-bottom:16px}
+.search input{width:100%;height:44px;padding:0 12px 0 38px;border:2px solid var(--rule);border-radius:10px;background:var(--panel);font-size:16px}
+.search input:focus{border-color:var(--ink)}
+.search svg{position:absolute;left:11px;top:12px;color:var(--ink2)}
+.results{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
+.results a{display:block;padding:7px 10px;border-radius:8px;text-decoration:none;font-size:14.5px;line-height:1.3;background:var(--panel)}
+.results a:hover,.results a:focus-visible{background:var(--tan);color:#111}
+.results small{display:block;color:var(--ink2);font-size:12.5px}
+.results .none{font-size:14px;color:var(--ink2);padding:4px}
+.plan{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.plan a{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 8px;border-radius:10px;text-decoration:none;font-size:15px;line-height:1.25}
+.plan a:hover{background:var(--panel)}
+.plan a[aria-current=true]{background:var(--panel);box-shadow:inset 0 0 0 2px var(--ink)}
+.plan .n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font:13px/1 var(--loud)}
+.plan .hall .n{background:var(--tan);color:#111}
+.plan .st{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink2)}
+.dot.v{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 30%,transparent)}
+.dot.d{border-color:var(--ink);background:var(--ink)}
+.dot.p{border-color:var(--ok);background:var(--ok)}
+.plan-sep{margin:14px 8px 6px;font-size:13px;font-weight:700;color:var(--ink2)}
+.legend{margin:20px 6px 0;padding-top:14px;border-top:1px solid var(--rule);display:grid;gap:6px;font-size:13.5px}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend b{width:24px;height:4px;border-radius:2px;display:inline-block}
+.scrim{display:none}
+
+/* hero sleeve */
+.sleeve{background:var(--tan);color:#111;border-block:18px solid var(--red)}
+.sleeve-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,3vw,40px);align-items:center;padding:clamp(26px,3vw,40px) clamp(18px,3.4vw,48px)}
+.course{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:#111;color:#fff;font-weight:700;font-size:14px}
+.sleeve h1{font:clamp(34px,4.4vw,58px)/1.02 var(--loud);margin:14px 0 12px}
+.sleeve .lede{font-size:17.5px;max-width:52ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.chips>span{padding:6px 12px;border-radius:10px;background:rgb(255 255 255/.55);font-size:14.5px;font-weight:600}
+.chips .eq{font-size:16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:10px 18px;border:2px solid var(--ink);border-radius:12px;background:var(--panel);color:var(--ink);font-weight:750;font-size:15.5px;text-decoration:none;cursor:pointer;transition:transform .15s var(--ease),background .15s}
+.btn:hover{background:var(--bg2)}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:#111;color:#fff;border-color:#111}
+.btn.pri:hover{background:#2b2b2b}
+.sleeve .btn{border-color:#111;color:#111;background:rgb(255 255 255/.4)}
+.sleeve .btn.pri{background:#111;color:#fff}
+.btn.sm{min-height:40px;padding:7px 13px;font-size:14.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero-lab{background:var(--panel);color:var(--ink);border:2px solid #111;border-radius:18px;padding:12px}
+
+/* topics */
+.topic{padding:clamp(34px,4.5vw,64px) clamp(18px,3.4vw,48px);border-bottom:1px solid var(--rule)}
+.topic:nth-of-type(even){background:var(--bg2)}
+.topic:nth-of-type(even) .demo,.topic:nth-of-type(even) .work,.topic:nth-of-type(even) .qbox{background:var(--panel)}
+.thead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:12px}
+.thead .n{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;font:19px/1 var(--loud);flex:none}
+.thead h2{font:clamp(26px,3vw,38px)/1.05 var(--loud)}
+.meter{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--ink2);margin-left:auto}
+.meter i{width:10px;height:16px;border-radius:3px;background:var(--rule)}
+.meter i.on{background:var(--ink)}
+.meter.hot i.on{background:var(--red)}
+.out{font-size:14px;color:var(--ink2);margin:0 0 6px}
+.intro{font-size:18.5px;max-width:68ch;margin-bottom:22px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(22px,3vw,44px);align-items:start}
+@media(min-width:1000px){.cols>.stick{position:sticky;top:80px}}
+.notes h3{font-size:21px;font-weight:800;margin:24px 0 8px}
+.notes h3:first-child{margin-top:0}
+.notes ul,.notes ol{padding-left:1.25em;margin:0 0 14px}
+.notes li{margin-bottom:6px}
+.notes li::marker{color:var(--red)}
+
+/* bites: key fact cards, coverable */
+.bites{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin:8px 0 18px}
+.bite{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:13px 15px}
+.bite>b{display:block;font-weight:800;font-size:16.5px;margin-bottom:3px}
+.bite p{margin:0;font-size:15.5px;line-height:1.5}
+.trap,.tip,.fix{border-radius:14px;padding:13px 16px;margin:14px 0;font-size:16px}
+.trap{background:var(--tan-soft);border:2px solid var(--tan)}
+.tip{background:var(--panel);border:2px solid var(--rule)}
+.fix{background:light-dark(#e8f0f8,#17222c);border:2px solid light-dark(#9db8d2,#34506a)}
+.trap>b:first-child,.tip>b:first-child,.fix>b:first-child{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:4px}
+.trap>b:first-child svg{color:var(--red-d)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;background:var(--panel);border-radius:12px;overflow:hidden}
+th,td{padding:9px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+thead th{background:var(--bg2);font-weight:800;font-size:14.5px}
+tbody tr:last-child>*{border-bottom:0}
+.tw{overflow-x:auto;margin:10px 0 16px;border:2px solid var(--rule);border-radius:14px}
+
+/* demos */
+.demo{background:var(--bg2);border:2px solid var(--rule);border-radius:18px;padding:12px}
+.demo h3{font-size:18px;font-weight:800;margin:2px 4px 10px}
+.fig{position:relative;border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--rule)}
+.fig canvas{display:block;width:100%;height:100%;touch-action:none}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:10px}
+.rg{display:grid;grid-template-columns:7.6em minmax(0,1fr) 6.6em;align-items:center;gap:8px;width:100%;font-size:14.5px}
+.rg output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--broth);height:28px;margin:0}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;border-right:1px solid var(--rule);background:transparent;min-height:40px;padding:6px 12px;font-size:14.5px;font-weight:650;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:#111;color:#fff}
+:root[data-theme=dark] .seg button[aria-pressed=true]{background:var(--tan);color:#111}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .seg button[aria-pressed=true]{background:var(--tan);color:#111}}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;margin-top:10px}
+.readout div{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:7px 10px;font-size:13px;color:var(--ink2);line-height:1.35}
+.readout b{display:block;font-size:16.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+.note{font-size:14.5px;color:var(--ink2);margin:10px 4px 2px}
+.warn{color:var(--bad);font-weight:700}
+
+/* worked examples */
+.work{background:var(--bg2);border:2px solid var(--ink);border-radius:16px;padding:16px 18px 18px;margin:18px 0}
+.work h4{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;margin-bottom:6px}
+.work h4 span{font:12.5px/1 var(--loud);background:var(--tan);color:#111;padding:6px 9px;border-radius:8px}
+.work .prob{font-size:16.5px;margin-bottom:10px}
+.work ol{margin:0 0 10px;padding-left:1.35em}
+.work li{margin-bottom:6px;font-size:16px}
+.work li[hidden]{display:none}
+.work li::marker{font-weight:800}
+.work .ans{display:none;background:var(--panel);border:2px solid var(--ok);border-radius:10px;padding:9px 12px;font-weight:750}
+.work.done .ans{display:block}
+.work .wb{display:flex;gap:8px;flex-wrap:wrap}
+
+/* recall */
+.recall .cv:not(.shown){color:transparent;background:var(--sheet);border-radius:6px;cursor:pointer;user-select:none;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.recall .cv:not(.shown) *{color:transparent!important;border-color:transparent!important}
+.recall .cv:not(.shown):hover{background:var(--sheet2)}
+.cv.shown{animation:unc .5s var(--ease)}
+@keyframes unc{from{background:color-mix(in srgb,var(--tan) 70%,transparent)}to{background:transparent}}
+
+/* quick check + test */
+.qbox{background:var(--bg2);border:2px solid var(--ink);border-radius:18px;padding:18px 20px 20px;margin-top:22px;max-width:860px}
+.qhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px}
+.qhead h3{font:20px/1.2 var(--loud)}
+.qhead span{font-size:14px;color:var(--ink2)}
+.q{padding-top:14px;margin-top:14px;border-top:1px solid var(--rule)}
+.qhead+.q{border-top:0;margin-top:4px}
+.qq{font-weight:750;font-size:17px;line-height:1.45;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:30px minmax(0,1fr) 22px;align-items:center;gap:10px;width:100%;min-height:48px;padding:9px 12px;border:2px solid var(--rule);border-radius:12px;background:var(--panel);text-align:left;font-size:16px;line-height:1.4;cursor:pointer;transition:border-color .15s,background .15s}
+.opt .k{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--bg2);font-weight:800;font-size:13.5px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.ok .k{background:var(--ok);color:var(--panel)}
+.opt.no{border-color:var(--bad);background:var(--bad-bg)}
+.opt.no .k{background:var(--bad);color:var(--panel)}
+.opt.dim{opacity:.55}
+.opt .mk svg{width:20px;height:20px}
+.opt.ok .mk{color:var(--ok)}.opt.no .mk{color:var(--bad)}
+.nr{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nr input{width:11em;height:48px;padding:0 12px;border:2px solid var(--rule);border-radius:12px;background:var(--panel);font-size:17px;font-variant-numeric:tabular-nums}
+.nr input:focus{border-color:var(--ink)}
+.nr .u{font-weight:700}
+.nr.ok input{border-color:var(--ok);background:var(--ok-bg)}
+.nr.no input{border-color:var(--bad);background:var(--bad-bg)}
+.why{margin:12px 0 0;padding:11px 14px;border-radius:10px;background:var(--panel);border:1px solid var(--rule);font-size:15.5px}
+.qfoot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);font-weight:700}
+
+/* study hall */
+.hall-band{background:var(--tan);color:#111;border-top:18px solid var(--red);padding:clamp(30px,4vw,52px) clamp(18px,3.4vw,48px)}
+.hall-band h2{font:clamp(30px,3.6vw,46px)/1.04 var(--loud)}
+.hall-band p{max-width:62ch;font-size:18px;margin:10px 0 0}
+.tool{padding:clamp(30px,4vw,52px) clamp(18px,3.4vw,48px);border-bottom:1px solid var(--rule)}
+.tool:nth-of-type(even){background:var(--bg2)}
+.tool>h2{font:clamp(24px,2.6vw,32px)/1.1 var(--loud);margin-bottom:8px}
+.tool>p{max-width:68ch;color:var(--ink2)}
+.setup{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0}
+.run{max-width:860px;background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:20px 22px 22px}
+.ebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-weight:650;font-size:14.5px;color:var(--ink2);margin-bottom:8px}
+.ebar .sp{flex:1}
+.prog{height:8px;border-radius:4px;background:var(--bg2);margin-bottom:18px;overflow:hidden}
+.prog span{display:block;height:100%;background:var(--red);transition:width .4s var(--ease)}
+.big{font:clamp(44px,6vw,72px)/1 var(--loud);font-variant-numeric:tabular-nums}
+.big small{font-size:.45em;color:var(--ink2)}
+.bars{display:grid;gap:8px;margin:12px 0 20px}
+.bars div{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 54px;gap:12px;align-items:center;font-size:14.5px}
+.bars .tr{height:14px;border-radius:7px;background:var(--bg2);overflow:hidden;border:1px solid var(--rule)}
+.bars .tr span{display:block;height:100%;background:var(--red)}
+.bars b{text-align:right;font-variant-numeric:tabular-nums}
+.miss{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.miss li{background:var(--bg2);border-radius:12px;padding:12px 14px}
+.miss p{margin:0 0 5px;font-size:15.5px}
+.miss .mq{font-weight:750}
+.miss .yo{color:var(--bad);font-weight:700}.miss .rt{color:var(--ok);font-weight:700}
+.chipset{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:6px 13px;border:2px solid var(--rule);border-radius:999px;background:var(--panel);font-weight:650;font-size:14.5px;cursor:pointer}
+.chip[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:var(--tan);color:#111;border-color:var(--tan)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true]{background:var(--tan);color:#111;border-color:var(--tan)}}
+/* flashcards */
+.card-wrap{perspective:1400px;max-width:760px;margin-top:14px}
+.card{position:relative;display:block;width:100%;height:280px;border:0;padding:0;background:none;cursor:pointer;color:var(--ink);transform-style:preserve-3d;transition:transform .55s var(--ease)}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:26px 30px;border-radius:18px;border:2px solid var(--ink);background:var(--panel);text-align:left}
+.face .fg{position:absolute;top:14px;left:30px;right:30px;display:flex;justify-content:space-between;font-size:13.5px;color:var(--ink2)}
+.face strong{font:clamp(26px,3.4vw,40px)/1.08 var(--loud)}
+.face.back{transform:rotateY(180deg);background:var(--tan-soft)}
+.face.back p{margin:0;font-size:clamp(18px,1.9vw,22px);line-height:1.5}
+.face .hint{position:absolute;bottom:14px;left:30px;font-size:13px;color:var(--ink2)}
+.fcbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;max-width:760px}
+.fcbar .sp{flex:1}
+/* classifier */
+.cls{max-width:860px;background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:18px 20px 20px}
+.cls table{margin:6px 0 12px}
+.cls td,.cls th{font-variant-numeric:tabular-nums}
+/* order steps */
+.olist{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:6px;max-width:860px}
+.orow{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:52px;padding:6px 8px 6px 10px;background:var(--panel);border:2px solid var(--rule);border-radius:12px;font-size:15.5px;line-height:1.35}
+.orow .pos{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--bg2);font-weight:800;font-size:13.5px}
+.orow.ok{border-color:var(--ok);background:var(--ok-bg)}
+.orow.no{border-color:var(--bad);background:var(--bad-bg)}
+.mv{display:flex;gap:4px}
+.ib{display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--rule);border-radius:10px;background:var(--bg2);cursor:pointer}
+.ib:hover{border-color:var(--ink)}
+.ib:disabled{opacity:.35;cursor:default}
+.msg{font-weight:700;min-height:26px;margin:6px 0}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;max-width:1000px}
+.sheet div{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:12px 14px}
+.sheet .eq{font-size:21px}
+.sheet small{display:block;color:var(--ink2);font-size:14px;margin-top:4px}
+.refs{max-width:860px;font-size:15px}
+.refs li{margin-bottom:4px}
+footer{background:#111;color:#d8d8d8;padding:30px clamp(18px,3.4vw,48px) 40px;font-size:14.5px}
+footer p{margin:0 0 6px;max-width:80ch}
+.flash{animation:fl 1.6s var(--ease)}
+@keyframes fl{0%,30%{box-shadow:0 0 0 4px var(--broth)}100%{box-shadow:0 0 0 12px transparent}}
+
+@media (max-width:1100px){
+  .sleeve-in{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:1000px){
+  .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:900px){
+  .site{grid-template-columns:minmax(0,1fr)}
+  .menu-btn{display:grid}
+  .crumb{display:none}
+  .rail{position:fixed;top:0;left:0;bottom:0;height:100vh;width:min(320px,86vw);transform:translateX(-102%);transition:transform .35s var(--ease);box-shadow:0 0 40px rgb(0 0 0/.3);z-index:50}
+  .rail.open{transform:none}
+  .scrim{display:block;position:fixed;inset:0;background:rgb(0 0 0/.4);z-index:45;opacity:0;pointer-events:none;transition:opacity .3s}
+  .scrim.on{opacity:1;pointer-events:auto}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .top-in{padding:0 10px;gap:8px}
+  .brand span{display:none}
+  .rc{padding:6px 9px}
+  .rc .lbl{display:none}
+  .rg{grid-template-columns:6.2em minmax(0,1fr) 5.6em;font-size:13.5px}
+  .meter{margin-left:0;width:100%}
+  .bars div{grid-template-columns:minmax(0,1fr) 54px}
+  .bars .tr{grid-column:1/-1;grid-row:2}
+  .card{height:320px}
+  .face{padding:24px 20px}
+  .face .fg,.face .hint{left:20px;right:20px}
+  .eqb{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .card.flip{transform:none}.card .back{transform:none;opacity:0}.card.flip .back{opacity:1}.card.flip .front{opacity:0}
+}
+
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:14.5px;font-weight:600}
+.chk input{width:20px;height:20px;accent-color:var(--broth)}
+.demo-in .fig{margin-bottom:0}
+.hero-lab .fig{border:0}
+.step-cap{font-weight:700;margin:10px 4px 0;min-height:48px}
+/* ---------- Cup & Ink (December 2026 redesign) ----------
+   Calm grounds, ink text; chili for the main action and wrong answers, scallion for correct,
+   noodle gold for highlights. The tan-and-red sleeve no longer sits behind reading;
+   diagram vector colours above are unchanged. */
+:root{--rule2:light-dark(#d3d0cb,#4a4743);--action:light-dark(#b23a26,#c2452f);--shadow:light-dark(#1d1712,#000000)}
+::selection{color:#1d1712}
+.skip{background:var(--ink);color:var(--bg)}
+.sleeve{background:var(--bg2);color:var(--ink);border-block:0;border-bottom:1px solid var(--rule)}
+.course{background:var(--ink);color:var(--bg);border-radius:6px}
+.btn{border-width:1.5px;border-radius:8px}
+.sleeve .btn{border-color:var(--ink);color:var(--ink);background:var(--panel)}
+.btn.pri,.sleeve .btn.pri{background:var(--action);color:#fff;border-color:var(--shadow);box-shadow:3px 3px 0 var(--shadow);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+.btn.pri:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow)}
+.btn.pri:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.hero-lab{border:1.5px solid var(--rule2);border-radius:12px}
+.hall-band{background:var(--bg2);color:var(--ink);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.chips>span{background:var(--panel);border:1px solid var(--rule);border-radius:6px}
+.rc[aria-pressed=true]{color:#1d1712;border-color:#1d1712}
+.qbox,.run,.cls,.work{border:1.5px solid var(--rule2);border-radius:12px}
+.demo,.face{border-radius:12px}
+.bite,.trap,.tip,.fix,.tw,.case,.sheet div{border-radius:10px}
+.opt,.orow,.seg,.chip{border-radius:8px}
+.succ-p{background:var(--ink);color:var(--bg)}
+footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
+.cols>.stick.tall{position:static}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 10 6 6 6-6"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5 2.8 19.5h18.4Z"/><path d="M12 10v4.2M12 17.2v.1"/></symbol>
+
+</svg>
+<header class="top">
+  <div class="top-in">
+    <button class="ib menu-btn" id="menuBtn" type="button" aria-controls="rail" aria-expanded="false" aria-label="Open the topic list"><svg class="i"><use href="#i-menu"/></svg></button>
+    <a class="brand" href="../../"><img src="data:image/png;base64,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" alt=""><span>Instant Prep</span></a>
+    <span class="crumb">Physics 30 › <b>Unit D: Atomic physics</b></span>
+    <span class="sp"></span>
+    <button class="rc" type="button" data-recall aria-pressed="false"><span class="lbl">Recall mode</span><span class="sr">Recall mode</span><span class="sw" aria-hidden="true"></span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="site">
+<aside class="rail" id="rail" aria-label="Topics">
+  <div class="search" role="search">
+    <label class="sr" for="q">Search this unit</label>
+    <svg class="i"><use href="#i-search"/></svg>
+    <input id="q" type="search" placeholder="Search: half-life, quark…" autocomplete="off">
+    <ul class="results" id="results" aria-live="polite"></ul>
+  </div>
+  <h2>Topics</h2>
+  <ol class="plan">
+    <li><a href="#a1" data-t="A1"><span class="n">A1</span><span>Discovering the electron</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#a2" data-t="A2"><span class="n">A2</span><span>Rutherford's atom</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#a3" data-t="A3"><span class="n">A3</span><span>Spectra &amp; energy levels</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#a4" data-t="A4"><span class="n">A4</span><span>Matter waves</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#a5" data-t="A5"><span class="n">A5</span><span>Radioactive decay</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#a6" data-t="A6"><span class="n">A6</span><span>Half-life</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#a7" data-t="A7"><span class="n">A7</span><span>Fission, fusion &amp; E = mc²</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#a8" data-t="A8"><span class="n">A8</span><span>Quarks &amp; particles</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+  </ol>
+  <p class="plan-sep">Study hall</p>
+  <ol class="plan">
+    <li class="hall"><a href="#test" data-t="test"><span class="n">T</span><span>Practice test</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#gym" data-t="gym"><span class="n">G</span><span>Problem gym</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#sort" data-t="sort"><span class="n">S</span><span>Who found it?</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#cards" data-t="cards"><span class="n">F</span><span>Flashcards</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#sheet" data-t="sheet"><span class="n">D</span><span>Data sheet</span><span class="st"><i class="dot"></i></span></a></li>
+  </ol>
+  <div class="legend" aria-label="Colours used in every diagram"><span><b style="background:var(--B)"></b>Magnetic field</span><span><b style="background:var(--E)"></b>Electric field</span><span><b style="background:var(--neg)"></b>Negative charge</span><span><b style="background:var(--pos)"></b>Positive charge</span></div>
+</aside>
+<main id="main">
+<div class="sleeve" id="top">
+  <div class="sleeve-in">
+    <div>
+      <span class="course">Physics 30 · Unit D</span>
+      <h1>Atomic physics</h1>
+      <p class="lede">What atoms are made of, how we found out, and what happens when they fall apart. Eight bite-sized topics, live labs, an endless problem gym and a practice test that explains every answer.</p>
+      <div class="chips"><span>20–30% of the diploma exam</span><span><span class="eq">N = N₀(½)</span><sup>n</sup></span><span><span class="eq">ΔE = Δmc²</span></span></div>
+      <div class="btns"><a class="btn pri" href="#a1">Start with topic 1</a><a class="btn" href="#test">Take the practice test</a></div>
+    </div>
+    <div class="hero-lab">
+      <div class="demo-in" data-thomson></div>
+    </div>
+  </div>
+</div>
+
+<!-- A1 -->
+<section class="topic" id="a1" data-t="A1">
+  <div class="thead"><span class="n">A1</span><h2>Discovering the electron</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <p class="out">Outcomes D1.1k, D1.2k and D1.3k: matter contains separate positive and negative charges; cathode rays and atomic models; J. J. Thomson's experiment and why it mattered.</p>
+  <p class="intro">In 1897 atoms were thought to be the smallest things there are. Then J. J. Thomson measured something almost two thousand times lighter than a hydrogen atom. Try his experiment in the lab at the top of the page.</p>
+  <div class="cols">
+    <div class="notes">
+      <h3>Cathode rays</h3>
+      <p>Put a high voltage across a tube with almost no air in it and rays stream from the negative plate, the <b>cathode</b>. People argued about whether they were waves or particles.</p>
+      <div class="bites">
+        <div class="bite"><b>They bend in an electric field</b><p class="cv">Toward the positive plate, so they carry <b>negative charge</b>. EMR would go straight through.</p></div>
+        <div class="bite"><b>They bend in a magnetic field</b><p class="cv">The left-hand rule for negative charges gives the right direction.</p></div>
+        <div class="bite"><b>Same for every metal</b><p class="cv">Any cathode gives the same rays, so the particles are part of <b>all</b> matter.</p></div>
+        <div class="bite"><b>Result</b><p class="cv">Atoms are not the smallest things. They contain negative electrons, so they must contain positive charge too.</p></div>
+      </div>
+      <h3>Thomson's two steps</h3>
+      <ol>
+        <li><b>Balance the fields.</b> With crossed electric and magnetic fields the beam goes straight when <span class="eq">qE = qvB</span>, so <span class="eq">v = E/B</span>.</li>
+        <li><b>Turn off the electric field.</b> The beam follows a circle: <span class="eq">qvB = mv²/r</span>, so <span class="eq">q/m = v/(Br)</span>.</li>
+      </ol>
+      <span class="eqb">q/m = v/(Br) = E/(B²r)</span>
+      <div class="work">
+        <h4><span>Worked</span>Thomson's calculation</h4>
+        <p class="prob">Cathode rays go straight through crossed fields of 1.20 × 10⁴ N/C and 6.00 × 10⁻⁴ T. With only the magnetic field on, they curve with a radius of 0.190 m. Find their speed and charge-to-mass ratio.</p>
+        <ol>
+          <li><span class="eq">v = E/B</span> = (1.20 × 10⁴) ÷ (6.00 × 10⁻⁴) = 2.00 × 10⁷ m/s.</li>
+          <li><span class="eq">q/m = v/(Br)</span> = (2.00 × 10⁷) ÷ [(6.00 × 10⁻⁴)(0.190)].</li>
+          <li><span class="eq">q/m</span> = 1.75 × 10¹¹ C/kg. From the data sheet, <span class="eq">e/m</span> for an electron is 1.76 × 10¹¹ C/kg.</li>
+        </ol>
+        <div class="ans">2.00 × 10⁷ m/s; 1.75 × 10¹¹ C/kg</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <h3>The model that came out of it</h3>
+      <p>Thomson pictured the atom as a ball of positive charge with electrons stuck in it, the <b>"plum pudding"</b> or raisin-bun model. It explained why atoms are neutral. It lasted about ten years.</p>
+      <div class="trap"><b>Watch out: Thomson did not measure the electron's charge or mass</b>He found only the <b>ratio</b> <span class="eq">q/m</span>. Millikan's oil-drop experiment (1909) found the charge, and then the mass followed.</div>
+    </div>
+    <div class="stick">
+      <div class="tip"><b>Try it in the lab at the top</b>Choose "Both fields" and adjust <span class="eq">E</span> until the beam runs straight. Read off <span class="eq">v = E/B</span>. Then choose "Magnetic only" and use the radius to get <span class="eq">q/m</span>.</div>
+      <div class="tip"><b>Why it mattered outside science</b>Steering an electron beam with fields is how old television tubes, oscilloscopes and electron microscopes work. A mass spectrometer uses the same two steps on ions.</div>
+    </div>
+  </div>
+  <div class="qc" data-t="A1"></div>
+</section>
+
+<!-- A2 -->
+<section class="topic" id="a2" data-t="A2">
+  <div class="thead"><span class="n">A2</span><h2>Rutherford's nuclear atom</h2><span class="meter" aria-label="Difficulty 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+  <p class="out">Outcome D1.4k: explain, qualitatively, the results of Rutherford's scattering experiment and what they say about the size and mass of the nucleus.</p>
+  <p class="intro">In 1909 Geiger and Marsden, working for Ernest Rutherford, fired alpha particles at very thin gold foil. If atoms were soft pudding, every one should have sailed through. A few bounced back.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="tw"><table><thead><tr><th>What they saw</th><th>What it means</th></tr></thead><tbody>
+        <tr><th scope="row">Most alphas went almost straight through</th><td class="cv">The atom is mostly <b>empty space</b></td></tr>
+        <tr><th scope="row">Some were deflected through noticeable angles</th><td class="cv">There is a concentrated <b>positive</b> charge that repels them</td></tr>
+        <tr><th scope="row">A very few came nearly straight back</th><td class="cv">That charge is <b>tiny</b> and holds almost all the atom's <b>mass</b></td></tr>
+      </tbody></table></div>
+      <div class="bites">
+        <div class="bite"><b>Nucleus</b><p class="cv">About 10⁻¹⁵ to 10⁻¹⁴ m across. The atom is about 10⁻¹⁰ m, at least ten thousand times wider.</p></div>
+        <div class="bite"><b>Planetary model</b><p class="cv">Electrons orbit a small, dense, positive nucleus.</p></div>
+        <div class="bite"><b>Why gold?</b><p class="cv">It can be hammered extremely thin, and its nucleus has a large charge and mass.</p></div>
+        <div class="bite"><b>Why alphas?</b><p class="cv">They are positive, fast, and thousands of times heavier than an electron, so electrons barely affect them.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>How close can it get?</h4>
+        <p class="prob">A 5.00 MeV alpha particle heads straight for a gold nucleus (79 protons). How close does it get before stopping?</p>
+        <ol>
+          <li>All the kinetic energy becomes electric potential energy: <span class="eq">E = kq₁q₂/d</span>.</li>
+          <li><span class="eq">E</span> = (5.00 × 10⁶)(1.60 × 10⁻¹⁹) = 8.00 × 10⁻¹³ J.</li>
+          <li><span class="eq">d</span> = (8.99 × 10⁹)(3.20 × 10⁻¹⁹)(79 × 1.60 × 10⁻¹⁹) ÷ (8.00 × 10⁻¹³).</li>
+          <li><span class="eq">d</span> = 4.55 × 10⁻¹⁴ m. The nucleus must be smaller than this.</li>
+        </ol>
+        <div class="ans">4.55 × 10⁻¹⁴ m</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="tip"><b>That example goes a little further</b>The outcome itself is qualitative. The calculation is good practice at joining energy conservation (Unit A) with electric forces (Unit B).</div>
+      <div class="trap"><b>Watch out: alphas don't bounce off electrons</b>They are repelled by the nucleus and never need to touch it. The closer the aim, the bigger the deflection.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Scattering lab</h3>
+        <div class="demo-in" data-ruth></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="A2"></div>
+</section>
+
+<!-- A3 -->
+<section class="topic" id="a3" data-t="A3">
+  <div class="thead"><span class="n">A3</span><h2>Spectra &amp; energy levels</h2><span class="meter hot" aria-label="Difficulty 5 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+  <p class="out">Outcomes D2.1k to D2.5k: why classical physics rules out the planetary atom; line spectra; how continuous, emission and absorption spectra are made; stationary states; calculating the energy between states.</p>
+  <p class="intro">Rutherford's atom had a fatal problem. An orbiting electron is always accelerating, so by Maxwell's theory it should give off EMR, lose energy and spiral into the nucleus almost instantly. Atoms plainly don't do that.</p>
+  <div class="cols">
+    <div class="notes">
+      <h3>Bohr's fix (1913)</h3>
+      <div class="bites">
+        <div class="bite"><b>Stationary states</b><p class="cv">Electrons can have only certain energies. While in one of these states they do <b>not</b> give off EMR.</p></div>
+        <div class="bite"><b>Going down</b><p class="cv">The electron drops to a lower level and emits <b>one photon</b> with exactly the energy difference.</p></div>
+        <div class="bite"><b>Going up</b><p class="cv">The electron absorbs a photon with exactly the energy difference, or gets energy from a collision.</p></div>
+        <div class="bite"><b>Ground state</b><p class="cv">The lowest level, <span class="eq">n</span> = 1.</p></div>
+        <div class="bite"><b>Ionization</b><p class="cv">Giving the electron enough energy to leave completely (to reach 0 eV).</p></div>
+      </div>
+      <span class="eqb">ΔE = E<sub>f</sub> − E<sub>i</sub> &nbsp;&nbsp;&nbsp; |ΔE| = hf = hc/λ</span>
+      <h3>Three kinds of spectrum</h3>
+      <div class="tw"><table><thead><tr><th>Spectrum</th><th>Looks like</th><th>Made by</th></tr></thead><tbody>
+        <tr><th scope="row">Continuous</th><td class="cv">All colours, no gaps</td><td class="cv">A hot, dense solid, liquid or gas</td></tr>
+        <tr><th scope="row">Emission (bright line)</th><td class="cv">A few bright lines on black</td><td class="cv">A hot, low-pressure gas</td></tr>
+        <tr><th scope="row">Absorption (dark line)</th><td class="cv">A rainbow with dark lines missing</td><td class="cv">Continuous light passing through a cooler, low-pressure gas</td></tr>
+      </tbody></table></div>
+      <p>Each element has its own set of levels, so its lines act like a <b>fingerprint</b>. That is how we know what the Sun and stars are made of. The dark lines of a gas match some of its bright ones.</p>
+      <div class="work">
+        <h4><span>Worked</span>A line in hydrogen</h4>
+        <p class="prob">An electron in hydrogen drops from <span class="eq">n</span> = 3 (−1.51 eV) to <span class="eq">n</span> = 2 (−3.40 eV). What wavelength does it emit?</p>
+        <ol>
+          <li>Energy difference: −1.51 − (−3.40) = 1.89 eV. That is the photon's energy.</li>
+          <li><span class="eq">λ = hc/E</span> = (4.14 × 10⁻¹⁵)(3.00 × 10⁸) ÷ 1.89.</li>
+          <li><span class="eq">λ</span> = 6.57 × 10⁻⁷ m = 657 nm: hydrogen's red line.</li>
+        </ol>
+        <div class="ans">6.57 × 10⁻⁷ m</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Hit by an electron</h4>
+        <p class="prob">A mercury atom's first excited state is 4.90 eV above its ground state. An 8.00 eV electron hits a ground-state atom and excites it to that level. How much kinetic energy does the electron keep?</p>
+        <ol>
+          <li>A colliding electron can give away <b>part</b> of its energy. (A photon can't.)</li>
+          <li>The atom takes exactly 4.90 eV.</li>
+          <li>8.00 − 4.90 = 3.10 eV is left.</li>
+        </ol>
+        <div class="ans">3.10 eV</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="fix"><b>Diploma weak spot</b>The bulletin says students struggle to combine collisions with excitation. If a 4.00 eV electron hits that same mercury atom, it can't excite it at all: the collision is elastic and the electron keeps essentially all 4.00 eV.</div>
+      <div class="trap"><b>Watch out: photons are all or nothing</b>A photon is absorbed only if its energy <b>exactly</b> matches a jump, or is more than enough to ionize the atom. Also, use the difference between levels, never the level itself.</div>
+      <div class="tip"><b>What the Bohr model can't do</b>It works well for hydrogen but fails for atoms with more electrons, and it can't say why the states are stable. That needed matter waves, coming up next.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Hydrogen energy levels</h3>
+        <div class="demo-in" data-bohr></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="A3"></div>
+</section>
+
+<!-- A4 -->
+<section class="topic" id="a4" data-t="A4">
+  <div class="thead"><span class="n">A4</span><h2>Matter waves</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <p class="out">Outcomes D2.6k and D2.7k: electron diffraction as support for de Broglie's hypothesis; how two-slit electron interference shows that quantum objects don't behave like ordinary ones.</p>
+  <p class="intro">If light waves can act like particles, can particles act like waves? In 1924 Louis de Broglie said yes, and three years later electrons were caught diffracting.</p>
+  <div class="cols">
+    <div class="notes">
+      <span class="eqb">λ = h/p = h/(mv)</span>
+      <div class="bites">
+        <div class="bite"><b>De Broglie's hypothesis</b><p class="cv">Everything with momentum has a wavelength.</p></div>
+        <div class="bite"><b>Electron diffraction (1927)</b><p class="cv">Davisson and Germer, and separately G. P. Thomson, sent electrons at crystals and saw interference patterns. Particles alone can't do that.</p></div>
+        <div class="bite"><b>Why crystals?</b><p class="cv">The atoms are about 10⁻¹⁰ m apart, similar to the electrons' wavelength, so they act like a grating.</p></div>
+        <div class="bite"><b>Why don't you diffract?</b><p class="cv">Your momentum is huge, so your wavelength is absurdly small.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>An electron's wavelength</h4>
+        <p class="prob">What is the wavelength of an electron moving at 2.00 × 10⁶ m/s?</p>
+        <ol>
+          <li><span class="eq">p = mv</span> = (9.11 × 10⁻³¹)(2.00 × 10⁶) = 1.82 × 10⁻²⁴ kg·m/s.</li>
+          <li><span class="eq">λ = h/p</span> = (6.63 × 10⁻³⁴) ÷ (1.82 × 10⁻²⁴) = 3.64 × 10⁻¹⁰ m.</li>
+          <li>That is about the spacing of atoms in a crystal, so diffraction shows up.</li>
+        </ol>
+        <div class="ans">3.64 × 10⁻¹⁰ m</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <h3>One electron at a time</h3>
+      <p>Send electrons toward two slits so slowly that only one is in the apparatus at any moment. Each lands as a <b>single dot</b>, like a particle. But after thousands of dots, an interference pattern appears, like a wave.</p>
+      <div class="bites">
+        <div class="bite"><b>What it means</b><p class="cv">You can't predict where one electron will land. You can predict the <b>probability</b>, and that spreads and interferes like a wave.</p></div>
+        <div class="bite"><b>If you watch the slits</b><p class="cv">Measure which slit each electron goes through and the interference pattern disappears.</p></div>
+        <div class="bite"><b>Link to Bohr</b><p class="cv">Only orbits that fit a whole number of wavelengths can last. That gives a reason for stationary states.</p></div>
+      </div>
+      <div class="trap"><b>Watch out: p = E/c is only for photons</b>For electrons use <span class="eq">p = mv</span>. Both kinds of object use <span class="eq">p = h/λ</span>.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Electrons through two slits</h3>
+        <div class="demo-in" data-eslit></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="A4"></div>
+</section>
+
+<!-- A5 -->
+<section class="topic" id="a5" data-t="A5">
+  <div class="thead"><span class="n">A5</span><h2>Radioactive decay</h2><span class="meter hot" aria-label="Difficulty 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+  <p class="out">Outcomes D3.1k, D3.2k and D3.4k: the nature, properties and biological effects of alpha, beta and gamma radiation; nuclear equations, including neutrinos; using conservation of charge and mass number.</p>
+  <p class="intro">Some nuclei are unstable. Sooner or later they throw something out and become more stable. Two conservation laws tell you what is left behind.</p>
+  <div class="tw"><table><thead><tr><th></th><th>Alpha, α</th><th>Beta-minus, β⁻</th><th>Beta-plus, β⁺</th><th>Gamma, γ</th></tr></thead><tbody>
+        <tr><th scope="row">What it is</th><td class="cv">Helium nucleus, ⁴₂He</td><td class="cv">Electron</td><td class="cv">Positron</td><td class="cv">High-energy photon</td></tr>
+        <tr><th scope="row">Charge</th><td class="cv">+2<span class="eq">e</span></td><td class="cv">−1<span class="eq">e</span></td><td class="cv">+1<span class="eq">e</span></td><td class="cv">0</td></tr>
+        <tr><th scope="row">Mass number <span class="eq">A</span></th><td class="cv">Drops by 4</td><td class="cv">No change</td><td class="cv">No change</td><td class="cv">No change</td></tr>
+        <tr><th scope="row">Atomic number <span class="eq">Z</span></th><td class="cv">Drops by 2</td><td class="cv">Rises by 1</td><td class="cv">Drops by 1</td><td class="cv">No change</td></tr>
+        <tr><th scope="row">Also emitted</th><td class="cv">Nothing else</td><td class="cv">Antineutrino, ν̄</td><td class="cv">Neutrino, ν</td><td class="cv">Nothing else</td></tr>
+        <tr><th scope="row">Stopped by</th><td class="cv">Paper or skin</td><td class="cv">A few mm of aluminium</td><td class="cv">Meets an electron and annihilates</td><td class="cv">Reduced by thick lead or concrete</td></tr>
+      </tbody></table></div>
+  <div class="cols">
+    <div class="notes">
+      <span class="eqb">²³⁸₉₂U → ²³⁴₉₀Th + ⁴₂He</span>
+      <span class="eqb">¹⁴₆C → ¹⁴₇N + ⁰₋₁e + ν̄</span>
+      <span class="eqb">¹⁸₉F → ¹⁸₈O + ⁰₁e + ν</span>
+      <h3>Balancing a nuclear equation</h3>
+      <ol>
+        <li>The <b>top</b> numbers (nucleons) must add up to the same total on both sides.</li>
+        <li>The <b>bottom</b> numbers (charge) must too.</li>
+        <li>Use the bottom number to look up the element.</li>
+        <li>Beta decay? Add the neutrino: β⁻ goes with an <b>anti</b>neutrino, β⁺ with a neutrino.</li>
+      </ol>
+      <div class="work">
+        <h4><span>Worked</span>What came out?</h4>
+        <p class="prob">Polonium-210 (²¹⁰₈₄Po) decays into lead-206 (²⁰⁶₈₂Pb). What was emitted?</p>
+        <ol>
+          <li>Top: 210 = 206 + <span class="eq">A</span>, so <span class="eq">A</span> = 4.</li>
+          <li>Bottom: 84 = 82 + <span class="eq">Z</span>, so <span class="eq">Z</span> = 2.</li>
+          <li>Four nucleons and a charge of +2: a helium nucleus.</li>
+        </ol>
+        <div class="ans">An alpha particle</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="fix"><b>Think, don't just add</b>The bulletin says some students balance the numbers without knowing what they mean. In β⁻ decay a <b>neutron turns into a proton</b>, so the charge goes up by one and the number of nucleons stays the same.</div>
+      <h3>Why physicists needed the neutrino</h3>
+      <p>In beta decay the electrons come out with a whole range of energies, and energy and momentum seemed to go missing. In 1930 Pauli suggested an unseen neutral particle was carrying the rest. It was finally detected in 1956.</p>
+      <h3>Effects on the body</h3>
+      <div class="bites">
+        <div class="bite"><b>Ionizing radiation</b><p class="cv">Knocks electrons off atoms, which can damage DNA and kill cells or cause cancer.</p></div>
+        <div class="bite"><b>Alpha</b><p class="cv">Ionizes the most densely. Harmless outside the body, very dangerous if breathed in or swallowed.</p></div>
+        <div class="bite"><b>Beta</b><p class="cv">Less densely ionizing. Can burn skin and is harmful inside the body.</p></div>
+        <div class="bite"><b>Gamma</b><p class="cv">Least densely ionizing but goes right through you, so it is a danger from outside.</p></div>
+        <div class="bite"><b>Activity</b><p class="cv">Decays per second, in becquerels (Bq).</p></div>
+        <div class="bite"><b>Dose</b><p class="cv">Gray (Gy): energy absorbed per kilogram. Sievert (Sv): also counts how harmful that type of radiation is.</p></div>
+      </div>
+      <div class="trap"><b>Watch out: radiation is not always dangerous</b>You are exposed to natural background radiation all the time. The risk depends on the type, the energy, the dose, and whether the source is inside or outside your body.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Radiation in a magnetic field</h3>
+        <div class="demo-in" data-decay></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="A5"></div>
+</section>
+
+<!-- A6 -->
+<section class="topic" id="a6" data-t="A6">
+  <div class="thead"><span class="n">A6</span><h2>Half-life</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <p class="out">Outcome D3.3k, with skills outcome D3.2s: simple half-life calculations without logarithms, and finding a half-life from a graph.</p>
+  <p class="intro">You can't say when one nucleus will decay. With billions of them, you can say exactly how long half will take.</p>
+  <div class="cols">
+    <div class="notes">
+      <span class="eqb">N = N₀(½)<sup>n</sup> &nbsp;&nbsp;&nbsp; n = t ÷ t<sub>½</sub></span>
+      <div class="bites">
+        <div class="bite"><b>Half-life, <span class="eq">t<sub>½</sub></span></b><p class="cv">The time for half of the radioactive nuclei in a sample to decay.</p></div>
+        <div class="bite"><b>What <span class="eq">N</span> can be</b><p class="cv">Number of nuclei, mass of the radioactive isotope, activity or percentage. They all fall the same way.</p></div>
+        <div class="bite"><b>Random</b><p class="cv">Each nucleus has the same chance of decaying in the next second, however old it is.</p></div>
+        <div class="bite"><b>Can't be changed</b><p class="cv">Heating, squeezing or chemical reactions don't change a half-life.</p></div>
+      </div>
+      <div class="tw"><table><thead><tr><th>Half-lives passed</th><th>Left</th><th>Decayed</th></tr></thead><tbody>
+        <tr><th scope="row">1</th><td class="cv">50%</td><td class="cv">50%</td></tr>
+        <tr><th scope="row">2</th><td class="cv">25%</td><td class="cv">75%</td></tr>
+        <tr><th scope="row">3</th><td class="cv">12.5%</td><td class="cv">87.5%</td></tr>
+        <tr><th scope="row">4</th><td class="cv">6.25%</td><td class="cv">93.75%</td></tr>
+        <tr><th scope="row">5</th><td class="cv">3.125%</td><td class="cv">96.875%</td></tr>
+      </tbody></table></div>
+      <div class="work">
+        <h4><span>Worked</span>A medical sample</h4>
+        <p class="prob">Iodine-131 has a half-life of 8.0 days. A hospital receives 80 g. How much is left after 24 days?</p>
+        <ol>
+          <li>Number of half-lives: <span class="eq">n</span> = 24 ÷ 8.0 = 3.</li>
+          <li><span class="eq">N</span> = 80 × (½)³ = 80 × 0.125.</li>
+          <li><span class="eq">N</span> = 10 g. The other 70 g has become another element, not vanished.</li>
+        </ol>
+        <div class="ans">10 g</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Working backward</h4>
+        <p class="prob">A sample's activity falls from 1600 Bq to 100 Bq in 24 h. What is the half-life?</p>
+        <ol>
+          <li>Halve until you get there: 1600 → 800 → 400 → 200 → 100.</li>
+          <li>That is 4 half-lives in 24 h.</li>
+          <li>24 h ÷ 4 = 6.0 h.</li>
+        </ol>
+        <div class="ans">6.0 h</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <h3>From a graph</h3>
+      <p>Pick a value on the vertical axis, find when it drops to half, and read off the time. Then do it again from a different starting value and <b>average</b> them. The bulletin says to use more than one pair of points.</p>
+      <div class="trap"><b>Watch out: two half-lives is not "all gone"</b>After one half-life half is left; after two, a quarter. Each half-life takes half of what <b>remains</b>. Also check whether the question asks for the amount left or the amount decayed.</div>
+      <div class="tip"><b><span class="eq">n</span> doesn't have to be whole</b>After 12 days of an 8.0-day half-life, <span class="eq">n</span> = 1.5 and (½)<sup>1.5</sup> = 0.354. Your calculator handles it.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Decay lab</h3>
+        <div class="demo-in" data-half></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="A6"></div>
+</section>
+
+<!-- A7 -->
+<section class="topic" id="a7" data-t="A7">
+  <div class="thead"><span class="n">A7</span><h2>Fission, fusion &amp; E = mc²</h2><span class="meter hot" aria-label="Difficulty 5 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+  <p class="out">Outcomes D3.5k and D3.6k: compare fission and fusion; relate the mass defect of a nucleus to the energy released in nuclear reactions.</p>
+  <p class="intro">Weigh a helium nucleus, then weigh its two protons and two neutrons separately. The nucleus is lighter. The missing mass left as energy when the nucleus formed.</p>
+  <div class="cols">
+    <div class="notes">
+      <span class="eqb">ΔE = Δmc²</span>
+      <div class="bites">
+        <div class="bite"><b>Mass defect, <span class="eq">Δm</span></b><p class="cv">Mass of the separate nucleons minus the mass of the nucleus.</p></div>
+        <div class="bite"><b>Binding energy</b><p class="cv">The energy equal to the mass defect: what you would need to pull the nucleus completely apart.</p></div>
+        <div class="bite"><b>Energy released</b><p class="cv">In a reaction, use mass before minus mass after. If mass goes down, energy comes out.</p></div>
+        <div class="bite"><b>Atomic mass unit</b><p class="cv">1 u = 1.66 × 10⁻²⁷ kg. Convert to kilograms before using <span class="eq">c²</span>.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Helium's mass defect</h4>
+        <p class="prob">Find the binding energy of a helium-4 nucleus. Masses: proton 1.00728 u, neutron 1.00866 u, helium-4 nucleus 4.00151 u.</p>
+        <ol>
+          <li>Separate: 2(1.00728) + 2(1.00866) = 4.03188 u.</li>
+          <li><span class="eq">Δm</span> = 4.03188 − 4.00151 = 0.03037 u.</li>
+          <li>In kg: 0.03037 × 1.66 × 10⁻²⁷ = 5.04 × 10⁻²⁹ kg.</li>
+          <li><span class="eq">ΔE</span> = (5.04 × 10⁻²⁹)(3.00 × 10⁸)² = 4.54 × 10⁻¹² J, or 28.4 MeV.</li>
+        </ol>
+        <div class="ans">4.54 × 10⁻¹² J (28.4 MeV)</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <h3>Fission and fusion</h3>
+      <div class="tw"><table><thead><tr><th></th><th>Fission</th><th>Fusion</th></tr></thead><tbody>
+        <tr><th scope="row">What happens</th><td class="cv">A heavy nucleus splits into medium ones</td><td class="cv">Light nuclei join into a heavier one</td></tr>
+        <tr><th scope="row">Example</th><td class="cv">²³⁵₉₂U + ¹₀n → ¹⁴¹₅₆Ba + ⁹²₃₆Kr + 3 ¹₀n</td><td class="cv">²₁H + ³₁H → ⁴₂He + ¹₀n</td></tr>
+        <tr><th scope="row">How to start it</th><td class="cv">A neutron hits the nucleus</td><td class="cv">Extreme temperature and pressure, so nuclei get close despite repelling</td></tr>
+        <tr><th scope="row">Energy per reaction</th><td class="cv">More (about 200 MeV)</td><td class="cv">Less (about 18 MeV)</td></tr>
+        <tr><th scope="row">Energy per kilogram</th><td class="cv">Less</td><td class="cv"><b>More</b></td></tr>
+        <tr><th scope="row">Where</th><td class="cv">Nuclear power stations</td><td class="cv">The Sun and stars</td></tr>
+        <tr><th scope="row">Waste</th><td class="cv">Long-lived radioactive products</td><td class="cv">Helium; much less radioactive waste</td></tr>
+      </tbody></table></div>
+      <div class="fix"><b>The exam checks this one</b>The bulletin points out that some classroom resources get this wrong. One fission reaction releases more energy than one fusion reaction, but fusion releases more <b>per unit of mass</b> (and per nucleon).</div>
+      <h3>Why both release energy</h3>
+      <p>Binding energy per nucleon peaks near iron and nickel. Moving <b>toward</b> the peak from either side makes nuclei more tightly bound, lowers their total mass, and releases energy. Light nuclei get there by fusing, heavy ones by splitting.</p>
+      <div class="work">
+        <h4><span>Worked</span>Fusion energy</h4>
+        <p class="prob">Find the energy released by ²₁H + ³₁H → ⁴₂He + ¹₀n. Nuclear masses: 2.01355 u, 3.01550 u, 4.00151 u and 1.00866 u.</p>
+        <ol>
+          <li>Before: 5.02905 u. After: 5.01017 u.</li>
+          <li><span class="eq">Δm</span> = 0.01888 u × 1.66 × 10⁻²⁷ = 3.13 × 10⁻²⁹ kg.</li>
+          <li><span class="eq">ΔE</span> = (3.13 × 10⁻²⁹)(3.00 × 10⁸)² = 2.82 × 10⁻¹² J, or 17.6 MeV.</li>
+        </ol>
+        <div class="ans">2.82 × 10⁻¹² J</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: don't round the masses early</b>The mass defect is a tiny difference between big numbers. Keep every decimal place until after you subtract, and don't use the data sheet's three-digit proton and neutron masses for this.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Binding energy curve</h3>
+        <div class="demo-in" data-bind></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="A7"></div>
+</section>
+
+<!-- A8 -->
+<section class="topic" id="a8" data-t="A8">
+  <div class="thead"><span class="n">A8</span><h2>Quarks &amp; particles</h2><span class="meter hot" aria-label="Difficulty 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+  <p class="out">Outcomes D4.1k to D4.5k: particle tracks; why high-energy accelerators are needed; protons and neutrons as quarks; first-generation fermions and their antiparticles; beta decay in terms of quarks.</p>
+  <p class="intro">Protons and neutrons are not the smallest pieces either. Each one is three quarks held together by the strongest force there is.</p>
+  <div class="cols">
+    <div class="notes">
+      <h3>First-generation particles</h3>
+      <div class="tw"><table><thead><tr><th>Particle</th><th>Charge</th><th>Approx. mass (MeV/c²)</th><th>Antiparticle</th></tr></thead><tbody>
+        <tr><th scope="row">Up quark, u</th><td class="cv">+⅔<span class="eq">e</span></td><td class="cv">2.4</td><td class="cv">ū, charge −⅔<span class="eq">e</span></td></tr>
+        <tr><th scope="row">Down quark, d</th><td class="cv">−⅓<span class="eq">e</span></td><td class="cv">4.8</td><td class="cv">d̄, charge +⅓<span class="eq">e</span></td></tr>
+        <tr><th scope="row">Electron, e⁻</th><td class="cv">−1<span class="eq">e</span></td><td class="cv">0.511</td><td class="cv">Positron e⁺, charge +1<span class="eq">e</span></td></tr>
+        <tr><th scope="row">Electron neutrino, ν</th><td class="cv">0</td><td class="cv">Less than 0.0000022</td><td class="cv">Antineutrino ν̄, charge 0</td></tr>
+      </tbody></table></div>
+      <div class="bites">
+        <div class="bite"><b>Proton</b><p class="cv"><b>uud</b>: ⅔ + ⅔ − ⅓ = +1</p></div>
+        <div class="bite"><b>Neutron</b><p class="cv"><b>udd</b>: ⅔ − ⅓ − ⅓ = 0</p></div>
+        <div class="bite"><b>Antiparticle</b><p class="cv">Same mass, opposite charge. When matter meets antimatter they annihilate, and their mass becomes photons.</p></div>
+        <div class="bite"><b>Quarks are never found alone</b><p class="cv">They come in groups, held by the strong nuclear force.</p></div>
+      </div>
+      <h3>Beta decay, one level deeper</h3>
+      <span class="eqb">β⁻: d → u + e⁻ + ν̄</span>
+      <span class="eqb">β⁺: u → d + e⁺ + ν</span>
+      <div class="work">
+        <h4><span>Worked</span>Check a beta decay</h4>
+        <p class="prob">Show that charge is conserved when a down quark changes in β⁻ decay.</p>
+        <ol>
+          <li>Before: the down quark has −⅓<span class="eq">e</span>.</li>
+          <li>After: up quark +⅔<span class="eq">e</span>, electron −1<span class="eq">e</span>, antineutrino 0.</li>
+          <li>+⅔ − 1 + 0 = −⅓. It balances, and udd has become uud: a neutron is now a proton.</li>
+        </ol>
+        <div class="ans">−⅓e = +⅔e − 1e + 0</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <h3>The strong nuclear force</h3>
+      <p>Protons in a nucleus repel each other electrically. The strong force holds them together. It is very strongly attractive at about 10⁻¹⁵ m, insignificant much beyond that, and repulsive at much shorter distances (below about 10⁻¹⁶ m).</p>
+      <p>To study something that small you need to get very close, against huge forces, and use a very short de Broglie wavelength. Both take enormous energy. That is why <b>particle accelerators</b> are so big. The energy can also become mass, making new particles.</p>
+      <h3>Reading particle tracks</h3>
+      <div class="bites">
+        <div class="bite"><b>Cloud and bubble chambers</b><p class="cv">Charged particles leave a trail of droplets or bubbles. A magnetic field bends the trail.</p></div>
+        <div class="bite"><b>Which way it curves</b><p class="cv">Gives the sign of the charge (use the hand rule).</p></div>
+        <div class="bite"><b>How tightly it curves</b><p class="cv"><span class="eq">r = mv/(qB)</span>: more momentum, bigger radius.</p></div>
+        <div class="bite"><b>Spiralling inward</b><p class="cv">The particle is losing energy.</p></div>
+        <div class="bite"><b>No track</b><p class="cv">Neutral particles (neutrons, photons, neutrinos) leave none. You infer them from conservation laws.</p></div>
+        <div class="bite"><b>The positron (1932)</b><p class="cv">Carl Anderson saw a track like an electron's that curved the wrong way: the first antimatter.</p></div>
+      </div>
+      <div class="trap"><b>Watch out: a missing track is still evidence</b>If two opposite spirals start from an empty point, something neutral arrived there. A photon has turned into an electron and a positron.</div>
+      <div class="tip"><b>Use the data sheet</b>The first-generation table is on it. The bulletin says you should be reasoning with the model, not memorizing it.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Quark builder</h3>
+        <div class="demo-in" data-quark></div>
+      </div>
+      <div class="demo" style="margin-top:16px">
+        <h3>Bubble chamber</h3>
+        <div class="demo-in" data-track></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="A8"></div>
+</section>
+
+<!-- STUDY HALL -->
+<div class="hall-band" id="hall">
+  <h2>Study hall</h2>
+  <p>A practice test, an endless problem gym, a "who found it?" sorting drill and flashcards.</p>
+</div>
+
+<section class="tool" id="test" data-t="test">
+  <h2>Practice test</h2>
+  <p>Questions drawn at random from a bank of <span id="bankn">0</span>, multiple choice and numerical response, all explained. Give numerical answers to three significant digits unless the question gives fewer. Use the data sheet values: <span class="eq">c</span> = 3.00 × 10⁸ m/s, <span class="eq">h</span> = 6.63 × 10⁻³⁴ J·s or 4.14 × 10⁻¹⁵ eV·s, <span class="eq">e</span> = 1.60 × 10⁻¹⁹ C and 1 u = 1.66 × 10⁻²⁷ kg.</p>
+  <div class="setup" id="testSetup">
+    <span class="chipset" role="group" aria-label="Length"><button class="chip" type="button" data-len="10" aria-pressed="false">10 questions</button><button class="chip" type="button" data-len="20" aria-pressed="true">20 questions</button><button class="chip" type="button" data-len="40" aria-pressed="false">40 questions</button></span>
+    <button class="btn pri" type="button" id="testGo">Start the test</button>
+    <span class="note" id="testBest"></span>
+  </div>
+  <div class="run" id="testRun" hidden></div>
+</section>
+
+<section class="tool" id="gym" data-t="gym">
+  <h2>Problem gym</h2>
+  <p>Fresh decays, half-lives and energy levels every time. Pick a type or mix them all. Numerical answers within 1.5% are accepted.</p>
+  <div class="cls" id="gymBox"></div>
+</section>
+
+<section class="tool" id="sort" data-t="sort">
+  <h2>Who found it?</h2>
+  <p>Match each result to the scientist whose work showed it.</p>
+  <div class="cls" id="sortBox"></div>
+</section>
+
+<section class="tool" id="cards" data-t="cards">
+  <h2>Flashcards</h2>
+  <p>Say the answer before you flip. "Again" sends the card to the back; "Got it" removes it.</p>
+  <div id="fc"></div>
+</section>
+
+<section class="tool" id="sheet" data-t="sheet">
+  <h2>Your data sheet, decoded</h2>
+  <p>The equations from the Physics 30 data sheet that this unit uses, including a few from earlier units.</p>
+  <div class="sheet">
+    <div><span class="eq">v = E/B</span><small>Not printed: comes from <span class="eq">qE = qvB</span> in crossed fields.</small></div>
+    <div><span class="eq">F<sub>m</sub> = qvB<sub>⊥</sub></span><small>Set equal to <span class="eq">mv²/r</span> for the curve of a beam or track.</small></div>
+    <div><span class="eq">E = hf = hc/λ</span><small>Photon energy. For atoms it equals the gap between two levels.</small></div>
+    <div><span class="eq">p = h/λ</span><small>With <span class="eq">p = mv</span> it gives a particle's de Broglie wavelength.</small></div>
+    <div><span class="eq">N = N₀(½)<sup>n</sup></span><small>What is left after <span class="eq">n</span> half-lives.</small></div>
+    <div><span class="eq">ΔE = Δmc²</span><small>Mass defect to energy. Mass in kg gives joules.</small></div>
+    <div><span class="eq">ΔV = ΔE/q</span><small>Speeds up electrons: <span class="eq">qΔV = ½mv²</span>.</small></div>
+    <div><span class="eq">1 u = 1.66 × 10⁻²⁷ kg</span><small>Atomic mass unit.</small></div>
+    <div><span class="eq">1 eV = 1.60 × 10⁻¹⁹ J</span><small>Divide joules by this to get eV; 1 MeV is a million eV.</small></div>
+  </div>
+  <h3 style="margin:26px 0 8px;font-size:19px">Notes on this first version</h3>
+  <ul class="refs">
+    <li>Hydrogen energy levels are rounded: −13.6, −3.40, −1.51, −0.850, −0.544 and −0.378 eV. Calculated wavelengths land within a nanometre or two of measured ones.</li>
+    <li>Binding energies in the curve are rounded reference values for real nuclei.</li>
+    <li>Quark masses follow the values on the Alberta data sheet. Newer measurements differ slightly.</li>
+    <li>The scattering, magnetic-field and bubble-chamber labs show the right directions and trends, but sizes are not to scale. Each one says so.</li>
+  </ul>
+  <h3 style="margin:26px 0 8px;font-size:19px">Sources</h3>
+  <ul class="refs">
+    <li><a href="https://open.alberta.ca/publications/3949185">Alberta Education: Physics 20–30 Program of Studies</a> (Unit D outcomes)</li>
+    <li><a href="https://www.alberta.ca/system/files/ecc-physics-30-info-bulletin.pdf">Alberta Education and Childcare: Physics 30 Information Bulletin 2026–2027</a> (exam weighting, clarified outcomes, common errors)</li>
+    <li><a href="https://www.alberta.ca/writing-diploma-exams">Alberta: Writing diploma exams</a> (where the Physics 30 data booklet is published)</li>
+  </ul>
+</section>
+
+<footer>
+  <p><b>Instant Prep</b> · Physics 30, Unit D (outcomes D1 to D4). Built from the public Alberta Physics 20–30 program of studies and the Physics 30 information bulletin. All questions are original. Not affiliated with or endorsed by Alberta Education.</p>
+  <p>Your progress is saved only in this browser.</p>
+</footer>
+</main>
+</div>
+<script>
+/* [topic, question, [CORRECT, wrong, wrong, wrong], explanation] or [topic, question, {n, u}, explanation]. */
+const Q = [
+/* A1 */
+["A1","Cathode rays bend toward a positively charged plate. This shows that they…",["carry negative charge","carry positive charge","are a form of EMR","have no mass"],"Opposite charges attract. EMR would not be deflected at all."],
+["A1","What did Thomson measure for cathode rays?",["Their charge-to-mass ratio","Their charge alone","Their mass alone","Their wavelength"],"He found q/m. Millikan later measured the charge, which then gave the mass."],
+["A1","Thomson got the same result whatever metal the cathode was made of. This suggested that electrons…",["are part of all atoms","come from the glass tube","exist only in metals","are created by the voltage"],"The same particle from every metal must be a common building block of matter."],
+["A1","In Thomson's model, the atom is…",["a ball of positive charge with electrons set in it","a tiny nucleus with electrons orbiting far away","a solid neutral ball with no parts inside","a cloud of neutrons with protons orbiting it"],"The \"plum pudding\" model came before the nucleus was discovered."],
+["A1","An electron beam goes straight through crossed electric and magnetic fields. The electric field is then switched off. The beam…",["curves in a circular arc","keeps going straight","stops inside the tube","speeds up in a straight line"],"Only the magnetic force is left, and it is always perpendicular to the motion."],
+["A1","In crossed fields, the speed of undeflected cathode rays is found from…",["v = E/B","v = B/E","v = EB","v = qE/m"],"The forces balance: qE = qvB."],
+["A1","Which device uses the same physics as Thomson's experiment?",["A mass spectrometer","A nuclear reactor","A diffraction grating","A polarizing filter"],"It selects a speed and then bends ions in a magnetic field to compare their masses."],
+["A1","Cathode rays pass undeflected through an electric field of 1.20 × 10⁴ N/C and a perpendicular magnetic field of 6.00 × 10⁻⁴ T. What is their speed?",{n:2.0e7,u:"m/s"},"v = E/B = (1.20 × 10⁴) ÷ (6.00 × 10⁻⁴) = 2.00 × 10⁷ m/s."],
+["A1","Particles moving at 2.00 × 10⁷ m/s curve with a radius of 0.228 m in a 5.00 × 10⁻⁴ T field. What is their charge-to-mass ratio?",{n:1.754386e11,u:"C/kg"},"q/m = v/(Br) = (2.00 × 10⁷) ÷ [(5.00 × 10⁻⁴)(0.228)] = 1.75 × 10¹¹ C/kg: electrons."],
+/* A2 */
+["A2","Most alpha particles went straight through the gold foil. This showed that atoms are…",["mostly empty space","mostly positive charge","made of solid gold","electrically neutral"],"If the atom's mass filled its volume, the alphas would have been affected much more."],
+["A2","A few alpha particles bounced almost straight back. This showed that the atom's positive charge is…",["concentrated in a tiny, massive nucleus","spread evenly through the whole atom","carried by the orbiting electrons","cancelled by the electrons inside it"],"Only a tiny, dense, strongly charged target can turn a fast alpha around."],
+["A2","What result did Thomson's model predict for the gold foil experiment?",["Nearly all alphas pass through with tiny deflections","Nearly all alphas bounce straight back","Half the alphas pass through and half are absorbed","The alphas split into protons and neutrons"],"Spread-out charge could never produce a force strong enough to turn an alpha around."],
+["A2","The force that deflects an alpha particle near a gold nucleus is…",["electric repulsion between positive charges","gravity between two large masses","magnetic attraction to the electrons","the strong force from the gold protons"],"Both are positively charged. The alpha never gets close enough for the strong force."],
+["A2","Roughly how does the width of an atom compare with the width of its nucleus?",["At least ten thousand times wider","About ten times wider","About one hundred times wider","About the same width"],"About 10⁻¹⁰ m compared with 10⁻¹⁵ to 10⁻¹⁴ m."],
+["A2","Which alpha particle is deflected the most?",["One aimed almost directly at a nucleus","One passing halfway between two nuclei","One that passes close to an electron","One moving faster than all the others"],"The closer it gets, the stronger the repulsion. Faster alphas are deflected less."],
+["A2","A 5.00 MeV alpha particle (charge 3.20 × 10⁻¹⁹ C) heads straight at a gold nucleus (charge 1.264 × 10⁻¹⁷ C). How close does it get?",{n:4.54534e-14,u:"m"},"5.00 MeV = 8.00 × 10⁻¹³ J. d = kq₁q₂/E = (8.99 × 10⁹)(3.20 × 10⁻¹⁹)(1.264 × 10⁻¹⁷) ÷ (8.00 × 10⁻¹³) = 4.55 × 10⁻¹⁴ m."],
+["A2","What is the electric force on an alpha particle (3.20 × 10⁻¹⁹ C) that is 1.00 × 10⁻¹³ m from a gold nucleus (1.264 × 10⁻¹⁷ C)?",{n:3.63628,u:"N"},"F = kq₁q₂/r² = (8.99 × 10⁹)(3.20 × 10⁻¹⁹)(1.264 × 10⁻¹⁷) ÷ (1.00 × 10⁻¹³)² = 3.64 N, enormous for something so small."],
+/* A3 */
+["A3","According to Maxwell's theory, why should a planetary atom collapse?",["An orbiting electron accelerates, so it should radiate energy and spiral in","An orbiting electron is attracted by the other electrons, so it should fall in","The nucleus is negative, so it should pull the electrons straight in","The electron gains mass as it orbits, so it should slow down and fall"],"Circular motion is accelerated motion, and accelerating charges give off EMR."],
+["A3","In a stationary state, an electron…",["does not give off EMR","is not moving at all","gives off EMR constantly","has left the atom"],"This was Bohr's bold assumption. EMR is given off only in a jump between states."],
+["A3","An electron in an atom drops to a lower energy level. The atom…",["emits a photon","absorbs a photon","becomes an ion","gains a proton"],"The energy difference leaves as one photon."],
+["A3","A cool, low-pressure gas sits in front of a hot, dense source. The spectrum seen through the gas is…",["a dark-line (absorption) spectrum","a bright-line (emission) spectrum","a continuous spectrum with no gaps","completely black, with no light"],"The gas removes the photons that match its own energy jumps."],
+["A3","What makes a continuous spectrum?",["A hot, dense object such as a lamp filament","A hot, low-pressure gas in a glass tube","A cool, low-pressure gas in front of a lamp","A cloud of cold hydrogen in deep space"],"Atoms packed closely together don't show separate sharp levels, so all colours appear."],
+["A3","Why can astronomers tell which elements are in a star?",["Each element has its own unique pattern of spectral lines","Each element makes the star a single, unique colour","Each element gives off light at its own unique speed","Each element glows at its own unique brightness"],"The pattern comes from that element's energy levels."],
+["A3","In an atom, which jump emits the photon with the shortest wavelength?",["The one with the largest energy drop","The one with the smallest energy drop","The one that starts from the ground state","The one that starts nearest the nucleus"],"E = hc/λ: most energy, shortest wavelength."],
+["A3","An atom's first excited state is 4.9 eV above its ground state. A 4.0 eV electron hits it in the ground state. The electron…",["bounces off with about 4.0 eV","excites the atom and stops","excites the atom and keeps 0.9 eV","ionizes the atom and is absorbed"],"It can't supply 4.9 eV, so the atom takes nothing: an elastic collision."],
+["A3","A hydrogen atom's electron needs exactly 10.2 eV to reach the next level. An 11.0 eV photon arrives. Most likely…",["it is not absorbed","it is absorbed and 0.8 eV is left over","it is absorbed and the atom is ionized","it splits into two smaller photons"],"A photon is all or nothing. 11.0 eV matches no jump from hydrogen's ground state (10.2 or 12.1 eV) and is less than the 13.6 eV needed to ionize it."],
+["A3","A hydrogen electron drops from −1.51 eV to −3.40 eV. What wavelength does it emit?",{n:6.57143e-7,u:"m"},"ΔE = 1.89 eV. λ = hc/E = (4.14 × 10⁻¹⁵)(3.00 × 10⁸) ÷ 1.89 = 6.57 × 10⁻⁷ m."],
+["A3","A hydrogen electron drops from −0.850 eV to −13.6 eV. What is the frequency of the photon?",{n:3.07971e15,u:"Hz"},"ΔE = 12.75 eV. f = E/h = 12.75 ÷ (4.14 × 10⁻¹⁵) = 3.08 × 10¹⁵ Hz."],
+["A3","An 8.00 eV electron hits a mercury atom and raises it from its ground state to a level 4.90 eV higher. How much kinetic energy does the electron have left, in eV?",{n:3.1,u:"eV"},"8.00 − 4.90 = 3.10 eV."],
+["A3","How much energy, in joules, is needed to ionize a hydrogen atom whose electron is at −3.40 eV?",{n:5.44e-19,u:"J"},"It must reach 0 eV: 3.40 eV × 1.60 × 10⁻¹⁹ = 5.44 × 10⁻¹⁹ J."],
+["A3","What wavelength of light raises a mercury atom from its ground state to a level 4.90 eV higher?",{n:2.534694e-7,u:"m"},"λ = hc/E = (1.242 × 10⁻⁶) ÷ 4.90 = 2.53 × 10⁻⁷ m, in the ultraviolet."],
+/* A4 */
+["A4","De Broglie's hypothesis says that…",["moving particles have a wavelength","light has no wave properties","electrons are a type of photon","all waves are made of electrons"],"λ = h/p applies to matter as well as light."],
+["A4","Which observation supported de Broglie?",["Electrons make a diffraction pattern when they pass through a crystal","Electrons are released when ultraviolet light shines on a metal","Electrons bend toward a positive plate in a vacuum tube","Electrons are lost by glass when it is rubbed with silk"],"Diffraction and interference are wave behaviours."],
+["A4","Two particles have the same speed. Which has the longer de Broglie wavelength?",["The one with less mass","The one with more mass","The one with more charge","They have the same wavelength"],"λ = h/(mv): less mass means less momentum and a longer wavelength."],
+["A4","Electrons are sent through two slits one at a time. After thousands have landed, the screen shows…",["an interference pattern built from single dots","two bright bands, one behind each slit","one bright band exactly behind the centre","an even glow with no pattern at all"],"Each lands as a particle, but the pattern follows a wave."],
+["A4","In the one-at-a-time two-slit experiment, what can be predicted?",["The probability of an electron landing in each place","The exact place where the next electron will land","Which of the two slits the next electron will use","The exact path each electron takes to the screen"],"Quantum physics predicts probabilities, not single outcomes."],
+["A4","Why don't we notice a thrown baseball diffracting?",["Its wavelength is far too small","It has no wavelength at all","It has no electric charge","It moves much too slowly"],"A large momentum gives a wavelength around 10⁻³⁴ m."],
+["A4","An electron is sped up. Its de Broglie wavelength…",["gets shorter","gets longer","stays the same","becomes zero"],"λ = h/(mv), so more speed means a shorter wavelength."],
+["A4","What is the wavelength of an electron moving at 2.00 × 10⁶ m/s?",{n:3.63886e-10,u:"m"},"λ = h/(mv) = (6.63 × 10⁻³⁴) ÷ [(9.11 × 10⁻³¹)(2.00 × 10⁶)] = 3.64 × 10⁻¹⁰ m."],
+["A4","An electron starts from rest and is accelerated through 100 V. What is its de Broglie wavelength?",{n:1.227935e-10,u:"m"},"qΔV = ½mv² gives v = 5.93 × 10⁶ m/s. λ = h/(mv) = 1.23 × 10⁻¹⁰ m."],
+["A4","A 0.145 kg baseball moves at 40.0 m/s. What is its de Broglie wavelength?",{n:1.143103e-34,u:"m"},"λ = (6.63 × 10⁻³⁴) ÷ [(0.145)(40.0)] = 1.14 × 10⁻³⁴ m."],
+/* A5 */
+["A5","An alpha particle is the same as…",["a helium nucleus","a hydrogen nucleus","a fast electron","a high-energy photon"],"Two protons and two neutrons: ⁴₂He."],
+["A5","²²⁶₈₈Ra gives off an alpha particle. What is left?",["²²²₈₆Rn","²²²₉₀Th","²³⁰₉₀Th","²²⁶₈₉Ac"],"A: 226 − 4 = 222. Z: 88 − 2 = 86, which is radon."],
+["A5","⁶⁰₂₇Co undergoes beta-minus decay. What is left?",["⁶⁰₂₈Ni","⁶⁰₂₆Fe","⁵⁶₂₅Mn","⁵⁹₂₇Co"],"A neutron becomes a proton: A stays 60, Z rises to 28."],
+["A5","²²₁₁Na undergoes beta-plus decay. What is emitted with the positron?",["A neutrino","An antineutrino","A neutron","A proton"],"β⁺ comes with a neutrino; β⁻ comes with an antineutrino. The nucleus becomes ²²₁₀Ne."],
+["A5","In beta-minus decay, what happens inside the nucleus?",["A neutron becomes a proton","A proton becomes a neutron","An orbiting electron falls in","Two protons are thrown out"],"The electron is created in the decay; it was not there before."],
+["A5","A nucleus gives off a gamma ray. Its mass number and atomic number…",["both stay the same","both decrease by one","stay the same and rise by one","drop by four and by two"],"A gamma ray is a photon: no charge and no nucleons. The nucleus just loses energy."],
+["A5","Which radiation is the greatest hazard if its source is swallowed?",["Alpha","Gamma","Visible light","Radio waves"],"Alpha ionizes most densely, and inside the body there is no skin to stop it."],
+["A5","Radiation passes through a magnetic field without bending. It is…",["gamma","alpha","beta-minus","beta-plus"],"Only gamma has no charge."],
+["A5","Why did Pauli propose the neutrino?",["Energy and momentum seemed to go missing in beta decay","Alpha particles were heavier than expected in alpha decay","Gamma rays were seen to curve in strong magnetic fields","Atoms were found to have more protons than electrons"],"An unseen neutral particle carries away the missing energy and momentum."],
+["A5","¹⁴₇N + ⁴₂He → ¹⁷₈O + X. What is X?",["A proton","A neutron","An electron","An alpha particle"],"A: 18 − 17 = 1. Z: 9 − 8 = 1. That's ¹₁H, a proton."],
+["A5","Which statement about radiation is the most accurate?",["The risk depends on the type, energy, dose and location of the source","Any exposure to radiation is certain to cause serious illness","Radiation is only found near nuclear power stations and hospitals","Gamma rays are harmless because they have no electric charge"],"We all live with natural background radiation."],
+["A5","²³²₉₀Th decays in steps to ²⁰⁸₈₂Pb by giving off alpha and beta particles. How many alpha particles are given off?",{n:6,u:"alpha particles"},"Only alpha changes A: (232 − 208) ÷ 4 = 6."],
+["A5","²³⁸₉₂U gives off 8 alpha particles and 6 beta-minus particles in total. What is the atomic number of the final nucleus?",{n:82,u:""},"92 − 8(2) + 6(1) = 82, which is lead."],
+/* A6 */
+["A6","After two half-lives, how much of a radioactive sample is left?",["One quarter","One half","None","One eighth"],"Half of a half."],
+["A6","After three half-lives, what fraction of the original nuclei have decayed?",["7/8","1/8","3/4","1/3"],"(½)³ = 1/8 is left, so 7/8 have decayed."],
+["A6","A radioactive sample is heated strongly. Its half-life…",["stays the same","gets shorter","gets longer","becomes zero"],"Decay happens in the nucleus, which heat and chemistry don't affect."],
+["A6","A nucleus has a half-life of 10 minutes and has not decayed after 30 minutes. In the next 10 minutes, its chance of decaying is…",["50%","100%","12.5%","87.5%"],"Nuclei don't age. The chance is the same for every 10 minutes."],
+["A6","What is the best way to find a half-life from a decay graph?",["Find the time to halve from several starting values and average them","Read the time at which the curve first touches the horizontal axis","Divide the total time shown on the graph by two","Use the slope of the curve at time zero as the half-life"],"Averaging several readings reduces the effect of random scatter."],
+["A6","Which isotope would be the best choice for a tracer injected into a patient?",["A gamma emitter with a half-life of 6 hours","An alpha emitter with a half-life of 6 hours","A gamma emitter with a half-life of 6000 years","An alpha emitter with a half-life of 6000 years"],"Gamma gets out of the body to be detected and does less damage; a short half-life means it is soon gone."],
+["A6","Iodine-131 has a half-life of 8.00 days. How much of an 80.0 g sample is left after 24.0 days?",{n:10,u:"g"},"n = 24.0 ÷ 8.00 = 3. N = 80.0(½)³ = 10.0 g."],
+["A6","Carbon-14 has a half-life of 5730 years. A sample has 1/16 of its original carbon-14. How old is it?",{n:22920,u:"years"},"1/16 = (½)⁴, so 4 half-lives: 4 × 5730 = 2.29 × 10⁴ years."],
+["A6","A sample's activity falls from 1600 Bq to 100 Bq in 24.0 h. What is its half-life?",{n:6,u:"h"},"1600 to 100 is four halvings. 24.0 ÷ 4 = 6.00 h."],
+["A6","What percentage of a radioactive sample is left after 5 half-lives?",{n:3.125,u:"%"},"(½)⁵ = 0.03125, or 3.13%."],
+["A6","Cobalt-60 has a half-life of 5.27 years. How much of a 200 g sample is left after 8.00 years?",{n:69.834,u:"g"},"n = 8.00 ÷ 5.27 = 1.518. N = 200(½)^1.518 = 69.8 g."],
+/* A7 */
+["A7","The mass of a nucleus is…",["less than the total mass of its separate nucleons","more than the total mass of its separate nucleons","equal to the total mass of its separate nucleons","equal to the total mass of its electrons"],"The difference is the mass defect, and it equals the binding energy."],
+["A7","Compared with fission, fusion releases…",["more energy per kilogram of fuel","less energy per kilogram of fuel","more energy in every single reaction","the same energy per kilogram of fuel"],"One fission reaction gives more energy, but fusion fuel is so light that it wins per unit mass."],
+["A7","Why does fusion need extremely high temperatures?",["Nuclei must move fast enough to get close despite repelling each other","Neutrons must be boiled out of the nuclei before they can join","Hydrogen must be melted before its nuclei are able to combine","Electrons must be heated until they turn into protons"],"Positive nuclei repel. They have to come within about 10⁻¹⁵ m for the strong force to take over."],
+["A7","Which nuclei are the most tightly bound per nucleon?",["Those near iron and nickel","Those near hydrogen","Those near uranium","All nuclei equally"],"The binding energy curve peaks around a mass number of 56 to 62."],
+["A7","²³⁵₉₂U + ¹₀n → ¹⁴⁴₅₆Ba + ⁸⁹₃₆Kr + ? How many neutrons are released?",["3","1","2","4"],"Before: 236 nucleons. 144 + 89 = 233, leaving 3."],
+["A7","What keeps a fission chain reaction going?",["Neutrons released by one fission cause others","Electrons released by one fission cause others","Protons released by one fission cause others","Heat released by one fission causes others"],"Each fission releases two or three neutrons that can split more nuclei."],
+["A7","In a nuclear reaction, the products have less total mass than the reactants. The reaction…",["releases energy","absorbs energy","breaks conservation of charge","is impossible"],"ΔE = Δmc²: the lost mass appears as energy."],
+["A7","The energy of the Sun comes from…",["fusion of hydrogen into helium","fission of uranium into lighter nuclei","burning of hydrogen with oxygen","alpha decay of heavy elements"],"Its core is hot and dense enough to fuse hydrogen."],
+["A7","How much energy is released if 1.00 g of mass is converted completely into energy?",{n:9.0e13,u:"J"},"E = mc² = (1.00 × 10⁻³)(3.00 × 10⁸)² = 9.00 × 10¹³ J."],
+["A7","A helium-4 nucleus has a mass defect of 0.03037 u. What is its binding energy, in joules?",{n:4.53728e-12,u:"J"},"Δm = 0.03037 × 1.66 × 10⁻²⁷ = 5.041 × 10⁻²⁹ kg. ΔE = Δmc² = 4.54 × 10⁻¹² J."],
+["A7","²₁H + ³₁H → ⁴₂He + ¹₀n. The masses are 2.01355 u, 3.01550 u, 4.00151 u and 1.00866 u. How much energy is released, in joules?",{n:2.82067e-12,u:"J"},"Δm = 5.02905 − 5.01017 = 0.01888 u = 3.134 × 10⁻²⁹ kg. ΔE = 2.82 × 10⁻¹² J."],
+["A7","A fission reaction has a mass defect of 0.18604 u. How much energy is released, in MeV?",{n:173.7149,u:"MeV"},"Δm = 3.088 × 10⁻²⁸ kg. ΔE = 2.779 × 10⁻¹¹ J. Divide by 1.60 × 10⁻¹³ J/MeV: 174 MeV."],
+["A7","An electron and a positron, both nearly at rest, annihilate. What is the total energy of the photons, in joules?",{n:1.6398e-13,u:"J"},"E = 2mc² = 2(9.11 × 10⁻³¹)(3.00 × 10⁸)² = 1.64 × 10⁻¹³ J."],
+/* A8 */
+["A8","A proton is made of…",["two up quarks and one down quark","one up quark and two down quarks","three up quarks","one up quark and one down antiquark"],"⅔ + ⅔ − ⅓ = +1."],
+["A8","A neutron is made of…",["one up quark and two down quarks","two up quarks and one down quark","three down quarks","a proton and an electron"],"⅔ − ⅓ − ⅓ = 0."],
+["A8","In beta-minus decay, which quark change happens?",["A down quark becomes an up quark","An up quark becomes a down quark","An up quark becomes an electron","A down quark becomes a neutrino"],"udd becomes uud: a neutron becomes a proton."],
+["A8","u → d + e⁺ + ? What completes this beta-plus decay?",["A neutrino","An antineutrino","A neutron","A gamma ray"],"The positron is antimatter, so it is balanced by a matter particle: the neutrino."],
+["A8","How does a positron compare with an electron?",["Same mass, opposite charge","Same charge, opposite mass","Same charge, larger mass","Same mass, no charge"],"It is the electron's antiparticle."],
+["A8","Which particle leaves no track in a bubble chamber?",["A neutron","A proton","An electron","An alpha particle"],"Only charged particles ionize the liquid along their path."],
+["A8","Two tracks in a magnetic field curve in opposite directions from the same point. The two particles have…",["opposite charges","equal charges","equal but opposite masses","no charge at all"],"The direction of the magnetic force depends on the sign of the charge."],
+["A8","Two particles with the same charge cross the same magnetic field. The one with the larger track radius has…",["more momentum","less momentum","less mass for certain","no kinetic energy"],"r = mv/(qB), so r is proportional to momentum."],
+["A8","What holds the protons in a nucleus together?",["The strong nuclear force","The electric force","The gravitational force","The magnetic force"],"It beats the electric repulsion, but only over about 10⁻¹⁵ m."],
+["A8","Why are high-energy accelerators needed to study quarks?",["Particles must get extremely close and have very short wavelengths","Quarks move so slowly that they have to be pushed into view","Quarks are too heavy to be moved by any smaller machine","Particles must be cooled down until the quarks separate"],"High energy overcomes the huge short-range forces and gives a tiny de Broglie wavelength."],
+["A8","A particle made of three quarks has the combination uuu. What is its charge?",["+2e","+1e","0","+3e"],"3 × ⅔ = +2. (It is a real, very short-lived particle.)"],
+["A8","A particle with a charge of 1.60 × 10⁻¹⁹ C makes a track with a radius of 0.500 m in a 1.20 T magnetic field. What is its momentum?",{n:9.6e-20,u:"kg·m/s"},"mv = qBr = (1.60 × 10⁻¹⁹)(1.20)(0.500) = 9.60 × 10⁻²⁰ kg·m/s."],
+["A8","An electron's mass is 0.511 MeV/c². What is that in kilograms?",{n:9.08444e-31,u:"kg"},"m = E/c² = (0.511 × 10⁶)(1.60 × 10⁻¹⁹) ÷ (3.00 × 10⁸)² = 9.08 × 10⁻³¹ kg. (The data sheet's 9.11 × 10⁻³¹ differs only by rounding.)"]
+];
+
+const FC = [
+["Cathode rays","Beams of electrons from the negative plate of a vacuum tube."],
+["Thomson (1897)","Measured q/m for cathode rays and discovered the electron."],
+["Plum pudding model","Thomson's atom: a ball of positive charge with electrons set in it."],
+["q/m from fields","v = E/B with both fields on; q/m = v/(Br) with only the magnetic field."],
+["Rutherford's result","Most alphas went through, a very few bounced back: a tiny, dense, positive nucleus."],
+["Size of an atom and its nucleus","About 10⁻¹⁰ m and about 10⁻¹⁵ to 10⁻¹⁴ m."],
+["Problem with the planetary atom","An orbiting electron accelerates, so it should radiate and spiral in."],
+["Stationary state","An allowed energy in which an electron does not give off EMR."],
+["Emission of a photon","An electron drops a level; the photon's energy equals the gap."],
+["Continuous spectrum","From a hot, dense object."],
+["Bright-line spectrum","From a hot, low-pressure gas."],
+["Dark-line spectrum","Continuous light through a cooler, low-pressure gas."],
+["Ionization energy","Energy needed to raise an electron to 0 eV, so it leaves the atom."],
+["Photon or electron hitting an atom","A photon must match a jump exactly (or ionize). An electron can give part of its energy."],
+["De Broglie wavelength","λ = h/(mv)"],
+["Electron diffraction","Electrons make interference patterns with crystals: evidence for matter waves."],
+["Electrons one at a time through two slits","Single dots that build an interference pattern. Only probability can be predicted."],
+["Alpha particle","⁴₂He. A drops by 4, Z by 2. Stopped by paper."],
+["Beta-minus","Neutron becomes proton; emits an electron and an antineutrino. Z rises by 1."],
+["Beta-plus","Proton becomes neutron; emits a positron and a neutrino. Z drops by 1."],
+["Gamma","A photon from the nucleus. A and Z don't change."],
+["Most densely ionizing","Alpha, then beta, then gamma."],
+["Most penetrating","Gamma, then beta, then alpha."],
+["Becquerel","One decay per second."],
+["Sievert","Radiation dose adjusted for how harmful the type is."],
+["Half-life","Time for half of the radioactive nuclei to decay."],
+["Half-life equation","N = N₀(½)ⁿ, with n = time ÷ half-life."],
+["Mass defect","Mass of the separate nucleons minus mass of the nucleus."],
+["Binding energy","ΔE = Δmc²: the energy needed to pull a nucleus apart."],
+["Fission","A heavy nucleus splits. More energy per reaction."],
+["Fusion","Light nuclei join. More energy per kilogram."],
+["Most tightly bound nuclei","Near iron and nickel."],
+["Up and down quark charges","u: +⅔e, d: −⅓e"],
+["Proton and neutron","uud and udd"],
+["Quark change in β⁻","d → u + e⁻ + antineutrino"],
+["Quark change in β⁺","u → d + e⁺ + neutrino"],
+["Antiparticle","Same mass, opposite charge."],
+["Strong nuclear force","Holds nuclei together; very strong at about 10⁻¹⁵ m, insignificant much farther out."],
+["Track radius","r = mv/(qB): more momentum, straighter track."]
+];
+
+const SORT_NAMES = { t: 'Thomson', r: 'Rutherford', b: 'Bohr', d: 'de Broglie' };
+const SORT = [
+["Atoms contain much smaller, negatively charged particles","t","He found the electron in cathode rays in 1897."],
+["The atom's positive charge is packed into a tiny nucleus","r","A few alpha particles bounced back from gold foil."],
+["Electrons in atoms can have only certain energies","b","These are stationary states."],
+["Moving matter has a wavelength","d","λ = h/p for everything with momentum."],
+["Cathode rays have the same q/m for any metal","t","So electrons are part of all atoms."],
+["An atom is mostly empty space","r","Most alpha particles went straight through."],
+["A photon is emitted when an electron drops between states","b","This explains line spectra."],
+["Electrons should make diffraction patterns","d","Confirmed with crystals in 1927."],
+["The atom is a ball of positive charge with electrons set in it","t","The plum pudding model, later disproved."],
+["Electrons orbit a dense centre like planets, with no fixed energies","r","The planetary model. It couldn't explain why atoms don't collapse."],
+["An electron in an allowed state gives off no EMR","b","A new rule that broke with classical physics."],
+["Particles and light share the relationship p = h/λ","d","He extended the photon's rule to matter."]
+];
+
+/* problem gym: every problem is generated, and its answer is calculated from the same numbers */
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const SUP = n => String(n).replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]), SUB = n => String(n).replace(/\d/g, d => '₀₁₂₃₄₅₆₇₈₉'[d]);
+const SYM = { 1: 'H', 2: 'He', 5: 'B', 6: 'C', 7: 'N', 8: 'O', 9: 'F', 10: 'Ne', 11: 'Na', 12: 'Mg', 14: 'Si', 15: 'P', 16: 'S', 17: 'Cl', 25: 'Mn', 26: 'Fe', 27: 'Co', 28: 'Ni', 29: 'Cu', 36: 'Kr', 37: 'Rb', 38: 'Sr', 39: 'Y', 40: 'Zr', 52: 'Te', 53: 'I', 54: 'Xe', 55: 'Cs', 56: 'Ba', 57: 'La', 80: 'Hg', 81: 'Tl', 82: 'Pb', 83: 'Bi', 84: 'Po', 85: 'At', 86: 'Rn', 87: 'Fr', 88: 'Ra', 89: 'Ac', 90: 'Th', 91: 'Pa', 92: 'U', 93: 'Np', 94: 'Pu', 95: 'Am', 96: 'Cm', 97: 'Bk' };
+const nuc = (A, Z) => SUP(A) + SUB(Z) + SYM[Z];
+/* real decays: [A, Z, type] */
+const DECAYS = [[238, 92, 'a'], [226, 88, 'a'], [210, 84, 'a'], [241, 95, 'a'], [222, 86, 'a'], [239, 94, 'a'], [232, 90, 'a'], [14, 6, 'm'], [60, 27, 'm'], [131, 53, 'm'], [137, 55, 'm'], [90, 38, 'm'], [32, 15, 'm'], [234, 90, 'm'], [24, 11, 'm'], [18, 9, 'p'], [22, 11, 'p'], [11, 6, 'p'], [13, 7, 'p'], [15, 8, 'p']];
+const DTYPE = { a: ['alpha', 4, 2], m: ['beta-minus', 0, -1], p: ['beta-plus', 0, 1] }, HYD = [0, -13.6, -3.40, -1.51, -0.850, -0.544, -0.378];
+const neg = x => x.toFixed(Math.abs(x) >= 10 ? 1 : Math.abs(x) >= 1 ? 2 : 3).replace('-', '−');
+const GYM = {
+  decay: ['Decay equations', () => {
+    const [A, Z, t] = pick(DECAYS), [name, dA, dZ] = DTYPE[t], a = A - dA, z = Z - dZ;
+    if (Math.random() < 0.55) {
+      const wrong = [[A, Z + 1], [A, Z - 1], [A - 4, Z - 2], [A - 4, Z + 2], [A - 1, Z]].filter(([x, y]) => (x !== a || y !== z) && SYM[y]).slice(0, 3);
+      return { q: `${nuc(A, Z)} undergoes ${name} decay. What nucleus is left?`, opts: [nuc(a, z), ...wrong.map(w => nuc(...w))], why: `Top numbers: ${A} − ${dA} = ${a}. Bottom numbers: ${Z} ${dZ < 0 ? '+ 1' : '− ' + dZ} = ${z}, which is ${SYM[z]}.` };
+    }
+    const names = { a: 'An alpha particle', m: 'An electron and an antineutrino', p: 'A positron and a neutrino' }, others = ['A gamma ray only', ...Object.keys(names).filter(k => k !== t).map(k => names[k])];
+    return { q: `${nuc(A, Z)} decays into ${nuc(a, z)}. What is emitted?`, opts: [names[t], ...others], why: `The mass number ${dA ? 'drops by 4' : 'stays the same'} and the atomic number ${dZ === 2 ? 'drops by 2' : dZ === 1 ? 'drops by 1' : 'rises by 1'}: ${name} decay.` };
+  }],
+  half: ['Half-life', () => {
+    const [iso, T, u] = pick([['Iodine-131', 8.02, 'days'], ['Cobalt-60', 5.27, 'years'], ['Technetium-99m', 6.01, 'h'], ['Fluorine-18', 110, 'min'], ['Radon-222', 3.82, 'days'], ['Carbon-14', 5730, 'years']]), n = pick([1, 2, 3, 4, 5]), N0 = pick([40, 80, 120, 160, 200, 320, 640]);
+    if (Math.random() < 0.35) return { q: `${iso} has a half-life of ${T} ${u}. How long does it take for a sample to fall to 1/${2 ** n} of its original activity?`, n: n * T, u, why: `1/${2 ** n} is ${n} ${n === 1 ? 'half-life' : 'half-lives'}: ${n} × ${T} = ${fmt(n * T)} ${u}.` };
+    const m = Math.random() < 0.5 ? n : n - 0.5, t = Number((m * T).toPrecision(3)), N = N0 * 0.5 ** (t / T);
+    return { q: `${iso} has a half-life of ${T} ${u}. How much of a ${N0} g sample is left after ${t} ${u}?`, n: N, u: 'g', why: `n = ${t} ÷ ${T} = ${fmt(t / T)}. N = ${N0} × (½)^${fmt(t / T)} = ${fmt(N)} g.` };
+  }],
+  level: ['Energy levels', () => {
+    const lo = pick([1, 2, 3]), hi = lo + 1 + Math.floor(Math.random() * (6 - lo)), E = HYD[hi] - HYD[lo], lam = 4.14e-15 * 3e8 / E;
+    if (Math.random() < 0.5) return { q: `A hydrogen electron drops from n = ${hi} (${neg(HYD[hi])} eV) to n = ${lo} (${neg(HYD[lo])} eV). What wavelength does it emit?`, n: lam, u: 'm', why: `ΔE = ${fmt(E)} eV. λ = hc/ΔE = ${fmt(lam)} m.` };
+    return { q: `A hydrogen electron is raised from n = ${lo} (${neg(HYD[lo])} eV) to n = ${hi} (${neg(HYD[hi])} eV). What frequency of light does this?`, n: E / 4.14e-15, u: 'Hz', why: `ΔE = ${fmt(E)} eV. f = ΔE/h = ${fmt(E / 4.14e-15)} Hz.` };
+  }],
+  wave: ['Matter waves', () => {
+    const [name, m, sp] = pick([['electron', 9.11e-31, 6], ['proton', 1.67e-27, 4], ['neutron', 1.67e-27, 3], ['alpha particle', 6.65e-27, 4]]), k = pick([1.5, 2, 2.5, 3, 4, 5, 6, 8]), v = k * 10 ** sp, L = 6.63e-34 / (m * v);
+    if (Math.random() < 0.6) return { q: `What is the de Broglie wavelength of ${/^[aeiou]/.test(name) ? 'an' : 'a'} ${name} moving at ${k.toFixed(2)} × 10${SUP(sp)} m/s?`, n: L, u: 'm', why: `λ = h/(mv) = (6.63 × 10⁻³⁴) ÷ [(${fmt(m)})(${k.toFixed(2)} × 10${SUP(sp)})] = ${fmt(L)} m.` };
+    const V = pick([50, 100, 150, 200, 300, 400]), l = 6.63e-34 / Math.sqrt(2 * 9.11e-31 * 1.6e-19 * V);
+    return { q: `An electron starts from rest and is accelerated through ${V} V. What is its de Broglie wavelength?`, n: l, u: 'm', why: `v = √(2qΔV/m) = ${fmt(Math.sqrt(2 * 1.6e-19 * V / 9.11e-31))} m/s. λ = h/(mv) = ${fmt(l)} m.` };
+  }],
+  mass: ['Mass to energy', () => {
+    const d = (Math.floor(Math.random() * 1900) + 100) / 1e4, kg = d * 1.66e-27, J = kg * 9e16;
+    if (Math.random() < 0.5) return { q: `A nuclear reaction has a mass defect of ${d.toFixed(4)} u. How much energy is released, in joules?`, n: J, u: 'J', why: `Δm = ${d.toFixed(4)} × 1.66 × 10⁻²⁷ = ${fmt(kg)} kg. ΔE = Δmc² = ${fmt(J)} J.` };
+    return { q: `A nuclear reaction has a mass defect of ${d.toFixed(4)} u. How much energy is released, in MeV?`, n: J / 1.6e-13, u: 'MeV', why: `ΔE = Δmc² = ${fmt(J)} J. Divide by 1.60 × 10⁻¹³ J/MeV: ${fmt(J / 1.6e-13)} MeV.` };
+  }]
+};
+
+const GUIDE = "p30d", DECK = "Atomic physics", TOPICS = {"A1": "Discovering the electron", "A2": "Rutherford's atom", "A3": "Spectra & energy levels", "A4": "Matter waves", "A5": "Radioactive decay", "A6": "Half-life", "A7": "Fission, fusion & E = mc²", "A8": "Quarks & particles"};
+</script>
+<script>
+/* ---------- shared helpers for every simulation ---------- */
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe = document.createElement('span'); probe.style.display = 'none'; document.body.appendChild(probe);
+const COLS = {};
+function readCols() {
+  for (const k of ['ink', 'ink2', 'rule', 'bg', 'bg2', 'panel', 'v', 'p', 'F', 'E', 'ok', 'bad', 'tan', 'red', 'cup', 'broth', 'pos', 'neg', 'B', 'fld']) {
+    probe.style.color = `var(--${k})`; COLS[k] = getComputedStyle(probe).color;
+  }
+}
+readCols();
+const REDRAW = new Set();
+const recolor = () => { readCols(); REDRAW.forEach(f => f()); };
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolor);
+new MutationObserver(recolor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+function fmt(x, sig = 3) {
+  if (!isFinite(x)) return '—';
+  if (x === 0) return '0';
+  const a = Math.abs(x);
+  if (a >= 1e4 || a < 1e-2) {
+    const e = Math.floor(Math.log10(a)); const m = x / 10 ** e;
+    return `${m.toFixed(sig - 1).replace('-', '−')} × 10${String(e).replace(/-/g, '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d])}`;
+  }
+  const d = Math.max(0, sig - 1 - Math.floor(Math.log10(a)));
+  return Number(Number(x.toPrecision(sig)).toFixed(Math.min(d, 6))).toLocaleString('en-CA', { minimumFractionDigits: Math.min(d, 6), maximumFractionDigits: Math.min(d, 6) }).replace('-', '−');
+}
+function setupCanvas(cv, draw) {
+  const ctx = cv.getContext('2d');
+  const size = () => {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw(r.width, r.height);
+  };
+  const ro = new ResizeObserver(size); ro.observe(cv);
+  REDRAW.add(() => { const r = cv.getBoundingClientRect(); draw(r.width, r.height); });
+  return { ctx, redraw: () => { const r = cv.getBoundingClientRect(); draw(r.width, r.height); } };
+}
+function arrow(ctx, x1, y1, x2, y2, col, w = 3, dash) {
+  const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
+  if (L < 1) return;
+  const h = Math.min(12, L * 0.45), ux = dx / L, uy = dy / L;
+  ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round';
+  if (dash) ctx.setLineDash(dash);
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - ux * h * .8, y2 - uy * h * .8); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - ux * h - uy * h * .55, y2 - uy * h + ux * h * .55); ctx.lineTo(x2 - ux * h + uy * h * .55, y2 - uy * h - ux * h * .55); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function label(ctx, txt, x, y, col, size = 13, align = 'left', weight = 700) {
+  ctx.save(); ctx.font = `${weight} ${size}px "Atkinson Hyperlegible Next", system-ui, sans-serif`; ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = 'middle';
+  ctx.fillText(txt, x, y); ctx.restore();
+}
+function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
+const $d = id => document.getElementById(id);
+
+
+/* shared: alpha version of a computed rgb colour */
+const alpha = (col, a) => col.replace('rgb(', 'rgba(').replace(')', `, ${a})`);
+/* shared: drag helper. pick(x,y) returns a handle or null; move(h,x,y) updates it */
+function draggable(cv, pick, move, done) {
+  let h = null;
+  cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); h = pick(e.clientX - r.left, e.clientY - r.top); if (h) { cv.setPointerCapture(e.pointerId); e.preventDefault(); cv.style.cursor = 'grabbing'; } });
+  cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; if (h) move(h, x, y); else cv.style.cursor = pick(x, y) ? 'grab' : 'default'; });
+  const end = () => { if (h) { h = null; cv.style.cursor = 'default'; done && done(); } };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+}
+/* shared: format a direction from x (east) and y (north) components */
+function compass(x, y) { if (Math.abs(y) < 1e-12 && Math.abs(x) < 1e-12) return '—'; if (Math.abs(y) < 1e-9 * Math.abs(x)) return x > 0 ? 'east' : 'west'; if (Math.abs(x) < 1e-9 * Math.abs(y)) return y > 0 ? 'north' : 'south'; return `${fmt(Math.atan(Math.abs(y) / Math.abs(x)) * 180 / Math.PI, 3)}° ${y > 0 ? 'N' : 'S'} of ${x > 0 ? 'E' : 'W'}`; }
+
+const QE = 1.60e-19, MEL = 9.11e-31, MPR = 1.67e-27, GRAV = 9.81;
+const ctrlHTML = (id, label, min, max, step, val) => `<label class="rg"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><output id="${id}-o"></output></label>`;
+const segHTML = (name, opts, cur) => `<div class="seg" role="group" aria-label="${name}">${opts.map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`;
+function segOn(el, cb) { el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); cb(b.dataset.k); }); }
+function dotX(c, x, y, out, col, r = 7) { c.save(); c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 1.6; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.stroke(); if (out) { c.beginPath(); c.arc(x, y, 2.2, 0, Math.PI * 2); c.fill(); } else { c.beginPath(); c.moveTo(x - r * .6, y - r * .6); c.lineTo(x + r * .6, y + r * .6); c.moveTo(x + r * .6, y - r * .6); c.lineTo(x - r * .6, y + r * .6); c.stroke(); } c.restore(); }
+function needle(c, x, y, ang, L = 15) { const dx = Math.cos(ang) * L, dy = Math.sin(ang) * L, px = -dy * .28, py = dx * .28; c.beginPath(); c.moveTo(x + dx, y + dy); c.lineTo(x + px, y + py); c.lineTo(x - px, y - py); c.closePath(); c.fillStyle = COLS.red; c.fill(); c.beginPath(); c.moveTo(x - dx, y - dy); c.lineTo(x + px, y + py); c.lineTo(x - px, y - py); c.closePath(); c.fillStyle = COLS.cup; c.fill(); c.strokeStyle = '#111'; c.lineWidth = 1; c.beginPath(); c.moveTo(x + dx, y + dy); c.lineTo(x + px, y + py); c.lineTo(x - dx, y - dy); c.lineTo(x - px, y - py); c.closePath(); c.stroke(); }
+const logMap = (s, lo, hi) => lo * (hi / lo) ** s, logInv = (v, lo, hi) => Math.log(v / lo) / Math.log(hi / lo);
+
+/* shared: colour of visible light, from its wavelength in nm */
+function lightRGB(nm) {
+  let r = 0, g = 0, b = 0;
+  if (nm < 380 || nm > 750) return null;
+  if (nm < 440) { r = (440 - nm) / 60; b = 1; } else if (nm < 490) { g = (nm - 440) / 50; b = 1; } else if (nm < 510) { g = 1; b = (510 - nm) / 20; } else if (nm < 580) { r = (nm - 510) / 70; g = 1; } else if (nm < 645) { r = 1; g = (645 - nm) / 65; } else r = 1;
+  const k = nm < 420 ? 0.45 + 0.55 * (nm - 380) / 40 : nm > 700 ? 0.45 + 0.55 * (750 - nm) / 50 : 1;
+  return [r, g, b].map(v => Math.round(255 * Math.pow(v * k, 0.8)));
+}
+const lightCol = (nm, a = 1) => { const c = lightRGB(nm); return c ? `rgba(${c.join(',')},${a})` : alpha(COLS.ink2, a); };
+const line = (c, x1, y1, x2, y2, col, w = 2, dash) => { c.save(); c.strokeStyle = col; c.lineWidth = w; if (dash) c.setLineDash(dash); c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); c.restore(); };
+/* shared: wire up sliders. Each id shows text from its formatter and calls back on change */
+function sliders(root, defs, cb) { const get = {}; for (const [id, f] of Object.entries(defs)) { const el = root.querySelector('#' + id), o = root.querySelector('#' + id + '-o'); get[id] = () => +el.value; el.addEventListener('input', () => { o.textContent = f(+el.value); cb(); }); o.textContent = f(+el.value); get[id].set = v => { el.value = v; o.textContent = f(+el.value); }; } return get; }
+const cells = o => Object.entries(o).map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join('');
+
+/* ---------- Thomson's crossed-field tube (hero) ---------- */
+{
+  const root = document.querySelector('[data-thomson]'); if (root) {
+    root.innerHTML = `<div class="fig" style="height:270px"><canvas aria-label="An electron beam passing between charged plates in a magnetic field"></canvas></div>
+      <div class="ctrl">${segHTML('Fields', [['both', 'Both fields'], ['e', 'Electric only'], ['b', 'Magnetic only']], 'both')}</div>
+      <div class="ctrl">${ctrlHTML('th-e', 'Electric field', 0, 30, 0.5, 8)}${ctrlHTML('th-b', 'Magnetic field', 0.2, 1.2, 0.05, 0.6)}${ctrlHTML('th-v', 'Speed (m/s)', 1, 4, 0.1, 2)}</div><div class="readout" id="th-r"></div><p class="note" id="th-n" aria-live="polite"></p>`;
+    const cv = root.querySelector('canvas'); let mode = 'both'; const g = sliders(root, { 'th-e': v => `${v.toFixed(1)} kN/C`, 'th-b': v => `${v.toFixed(2)} mT`, 'th-v': v => `${v.toFixed(1)} × 10⁷`, }, () => up());
+    const calc = () => { const E = mode === 'b' ? 0 : g['th-e']() * 1e3, B = mode === 'e' ? 0 : g['th-b']() * 1e-3, v = g['th-v']() * 1e7; return { E, B, v, r: B ? MEL * v / (QE * B) : null, ok: mode === 'both' && Math.abs(E - v * B) < 0.02 * v * B }; };
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'), q = calc(), S = W / 0.30, cy = H / 2, x0 = 0.075, x1 = 0.175, gap = 0.034; c.clearRect(0, 0, W, H);
+      if (q.B) { for (let x = x0 + 0.008; x < x1; x += 0.0168) for (const y of [-0.021, 0, 0.021]) dotX(c, x * S, cy + y * S, false, alpha(COLS.B, 0.55), 6); }
+      const plate = (y, col, t) => { c.fillStyle = q.E ? col : COLS.cup; c.fillRect(x0 * S, y - 5, (x1 - x0) * S, 10); if (q.E) label(c, t, (x0 + x1) / 2 * S, y, COLS.panel, 12, 'center', 800); };
+      plate(cy - gap * S - 5, COLS.pos, '+   +   +   +   +'); plate(cy + gap * S + 5, COLS.neg, '−   −   −   −   −');
+      c.fillStyle = COLS.cup; c.strokeStyle = COLS.ink; c.lineWidth = 1.5; c.fillRect(6, cy - 16, 22, 32); c.strokeRect(6, cy - 16, 22, 32); label(c, 'cathode −', 6, cy + 32, COLS.ink2, 11.5); line(c, W - 10, 16, W - 10, H - 16, COLS.ink, 5); label(c, 'screen', W - 18, H - 14, COLS.ink2, 11.5, 'right');
+      line(c, 28, cy, W - 12, cy, COLS.ink2, 1, [4, 6]);
+      let x = 28 / S, y = 0, vx = q.v, vy = 0; const dt = 0.0008 / q.v; c.strokeStyle = COLS.neg; c.lineWidth = 3.5; c.beginPath(); c.moveTo(28, cy); let hit = false;
+      for (let i = 0; i < 900; i++) { if (x > x0 && x < x1) { const k = QE / MEL, ax = k * q.B * vy, ay = k * (q.E - vx * q.B); vx += ax * dt; vy += ay * dt; if (Math.abs(y) > gap) { hit = true; break; } } x += vx * dt; y += vy * dt; c.lineTo(x * S, cy - y * S); if (x * S > W - 12) break; } c.stroke();
+      if (!hit) { c.beginPath(); c.arc(W - 13, cy - y * S, 6, 0, 7); c.fillStyle = COLS.ok; c.fill(); }
+      if (q.B) label(c, '⊗ B into the page', 8, 14, COLS.B, 12); if (q.E) label(c, 'E points down', 8, q.B ? 32 : 14, COLS.E, 12);
+    });
+    function up() {
+      const q = calc(), o = {}; if (mode === 'both') { o['E/B'] = fmt(q.E / q.B) + ' m/s'; o.Beam = q.ok ? 'Straight' : q.E > q.v * q.B ? 'Bends up' : 'Bends down'; } if (mode === 'e') o.Beam = q.E ? 'Bends toward +' : 'Straight'; if (mode === 'b') { o['Radius of curve'] = fmt(q.r) + ' m'; o['q/m = v/(Br)'] = fmt(q.v / (q.B * q.r)) + ' C/kg'; }
+      root.querySelector('#th-r').innerHTML = cells(o); root.querySelector('#th-n').textContent = mode === 'both' ? (q.ok ? 'Balanced: qE = qvB, so E/B is the speed of the electrons.' : 'Adjust the electric field until the beam runs straight. Then E/B tells you its speed.') : mode === 'b' ? 'Only the magnetic force acts, so the beam follows part of a circle between the plates. Any speed and field give the same q/m.' : 'The beam bends toward the positive plate, so its particles are negative.'; redraw();
+    }
+    segOn(root.querySelector('.seg'), k => { mode = k; up(); }); up();
+  }
+}
+
+/* ---------- alpha scattering (A2) ---------- */
+{
+  const root = document.querySelector('[data-ruth]'); if (root) {
+    root.innerHTML = `<div class="fig" style="height:330px"><canvas aria-label="Alpha particles passing an atom"></canvas></div>
+      <div class="ctrl">${segHTML('Model', [['n', 'Nuclear atom'], ['p', 'Plum pudding']], 'n')}</div><div class="ctrl">${ctrlHTML('ru-b', 'Aim', -90, 90, 1, 12)}${ctrlHTML('ru-e', 'Alpha energy', 3, 10, 0.5, 5)}</div><div class="readout" id="ru-r"></div><p class="note" id="ru-n"></p>`;
+    const cv = root.querySelector('canvas'); let mode = 'n'; const g = sliders(root, { 'ru-b': v => v === 0 ? 'dead centre' : `${Math.abs(v)} ${v > 0 ? 'above' : 'below'}`, 'ru-e': v => `${v.toFixed(1)} MeV` }, () => up());
+    const d0 = () => 130 / g['ru-e'](), th = b => mode === 'n' ? (b === 0 ? 180 : 2 * Math.atan(d0() / (2 * Math.abs(b))) * 180 / Math.PI) : null;
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'), cx = W * 0.58, cy = H / 2, R = H * 0.42; c.clearRect(0, 0, W, H);
+      if (mode === 'p') { c.beginPath(); c.arc(cx, cy, R, 0, 7); c.fillStyle = alpha(COLS.pos, 0.22); c.fill(); for (let k = 0; k < 14; k++) { const a = k * 2.4, r = R * Math.sqrt((k + 0.5) / 14) * 0.92; c.beginPath(); c.arc(cx + r * Math.cos(a), cy + r * Math.sin(a), 5, 0, 7); c.fillStyle = COLS.neg; c.fill(); } }
+      const K = d0() / 2 * (mode === 'n' ? 1 : 0.02);
+      const path = (b, col, w) => { let x = -cx - 60, y = b, vx = 1, vy = 0; c.strokeStyle = col; c.lineWidth = w; c.beginPath(); let lx = 0, ly = 0; for (let i = 0; i < 9000; i++) { const r = Math.hypot(x, y), dt = Math.max(0.03, Math.min(2, r * 0.02)), a = r > R || mode === 'n' ? K / (r * r * r) : K / (R * R * R); vx += a * x * dt; vy += a * y * dt; x += vx * dt; y += vy * dt; lx = cx + x; ly = cy - y; i ? c.lineTo(lx, ly) : c.moveTo(lx, ly); if (lx > W + 5 || ly < -5 || ly > H + 5 || (lx < -65 && vx < 0)) break; } c.stroke(); };
+      for (let b = -154; b <= 154; b += 14) path(b, alpha(COLS.ink2, 0.45), 1.4); path(g['ru-b'](), COLS.red, 3.5);
+      if (mode === 'n') { c.beginPath(); c.arc(cx, cy, 5, 0, 7); c.fillStyle = COLS.pos; c.fill(); label(c, 'nucleus', cx + 12, cy, COLS.pos, 12); }
+      label(c, 'alpha particles →', 8, 14, COLS.ink2, 12);
+    });
+    function up() { root.querySelector('#ru-r').innerHTML = cells({ 'Your alpha turns by': mode === 'n' ? fmt(th(g['ru-b']())) + '°' : 'hardly at all', 'Aimed straight at the centre': mode === 'n' ? 'bounces back' : 'goes through' }); root.querySelector('#ru-n').textContent = mode === 'n' ? 'Only alphas aimed very close to the nucleus turn sharply. Not to scale: if the nucleus were this dot, the atom would be tens of metres wide.' : 'Spread-out charge never pushes hard in one place, so nothing bounces back. This is what Rutherford expected to see.'; redraw(); }
+    segOn(root.querySelector('.seg'), k => { mode = k; up(); }); up();
+  }
+}
+
+/* ---------- hydrogen energy levels (A3) ---------- */
+{
+  const root = document.querySelector('[data-bohr]'); if (root) {
+    const N = [1, 2, 3, 4, 5, 6].map(n => [String(n), String(n)]);
+    root.innerHTML = `<div class="fig" style="height:330px"><canvas aria-label="Energy levels of hydrogen and the photon from a jump"></canvas></div>
+      <div class="ctrl"><span class="note" style="margin:0">From n =</span>${segHTML('From level', N, '3')}</div><div class="ctrl"><span class="note" style="margin:0">To n =</span>${segHTML('To level', N, '2')}</div><div class="readout" id="bo-r"></div><p class="note" id="bo-n" aria-live="polite"></p>`;
+    const cv = root.querySelector('canvas'); let a = 3, b = 2; const YS = [0, 224, 150, 104, 74, 54, 40];
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'); c.clearRect(0, 0, W, H); const x0 = 56, x1 = W - 84;
+      line(c, x0, 20, x1, 20, COLS.ink2, 1.5, [5, 5]); label(c, '0 eV: free', x1 + 6, 20, COLS.ink2, 11.5);
+      for (let n = 1; n <= 6; n++) { line(c, x0, YS[n], x1, YS[n], n === a || n === b ? COLS.ink : COLS.ink2, n === a || n === b ? 3 : 1.5); label(c, `n = ${n}`, 8, YS[n], COLS.ink, 11.5); label(c, `${neg(HYD[n])} eV`, x1 + 6, YS[n], COLS.ink, 11.5); }
+      const E = Math.abs(HYD[a] - HYD[b]), nm = E ? 1242 / E : 0, col = lightRGB(nm) ? lightCol(nm) : COLS.F;
+      if (a !== b) { const X = (x0 + x1) / 2 - 30; arrow(c, X, YS[a], X, YS[b], COLS.red, 4); c.beginPath(); c.arc(X, YS[b], 6, 0, 7); c.fillStyle = COLS.neg; c.fill(); const ym = (YS[a] + YS[b]) / 2, px = X + 14, L = Math.min(110, x1 - px - 4); c.strokeStyle = col; c.lineWidth = 2.5; c.beginPath(); for (let d = 0; d <= L - 12; d++) c[d ? 'lineTo' : 'moveTo'](px + d, ym + 6 * Math.sin(d / 14 * 2 * Math.PI)); c.stroke(); a > b ? arrow(c, px + L - 14, ym, px + L, ym, col, 2.5) : arrow(c, px + 14, ym, px, ym, col, 2.5); }
+      const sy = 262, sh = 34, X = l => 10 + (W - 20) * (l - 380) / 320; c.fillStyle = '#0c0b0a'; c.fillRect(10, sy, W - 20, sh); for (let n = 3; n <= 6; n++) { const l = 1242 / (HYD[n] - HYD[2]); const on = b === 2 && a === n || a === 2 && b === n; line(c, X(l), sy, X(l), sy + sh, lightCol(l, on ? 1 : 0.6), on ? 5 : 2); }
+      label(c, "Hydrogen's visible lines", 10, sy - 10, COLS.ink2, 11.5); for (const v of [400, 500, 600, 700]) label(c, v + (v === 400 ? ' nm' : ''), Math.min(W - 22, X(v)), sy + sh + 13, COLS.ink2, 11, 'center');
+    });
+    function up() {
+      const E = HYD[b] - HYD[a], nm = E ? 1242 / Math.abs(E) : 0, reg = nm < 400 ? 'Ultraviolet' : nm > 700 ? 'Infrared' : 'Visible';
+      root.querySelector('#bo-r').innerHTML = cells(E ? { 'ΔE = Ef − Ei': fmt(E) + ' eV', Photon: E < 0 ? 'Emitted' : 'Absorbed', Wavelength: fmt(nm) + ' nm', Region: reg } : { 'ΔE': '0 eV', Photon: 'None' });
+      root.querySelector('#bo-n').textContent = !E ? 'Same level: a stationary state, so no photon.' : `${E < 0 ? 'The electron drops and one photon leaves with the difference in energy.' : 'The atom absorbs a photon with exactly this energy.'} ${reg === 'Visible' ? 'You can see this one: find it on the strip.' : 'Your eyes can\'t see this one.'} Level spacing is not to scale.`; redraw();
+    }
+    const sg = root.querySelectorAll('.seg'); segOn(sg[0], k => { a = +k; up(); }); segOn(sg[1], k => { b = +k; up(); }); up();
+  }
+}
+
+/* ---------- electrons through two slits, one at a time (A4) ---------- */
+{
+  const root = document.querySelector('[data-eslit]'); if (root) {
+    root.innerHTML = `<div class="fig" style="height:300px"><canvas aria-label="Dots left by single electrons on a screen"></canvas></div>
+      <div class="ctrl"><button class="btn sm" type="button" data-f="1">Fire 1</button><button class="btn sm" type="button" data-f="50">Fire 50</button><button class="btn sm" type="button" data-f="1000">Fire 1000</button><button class="btn sm" type="button" data-f="0">Clear</button></div>
+      <div class="ctrl">${ctrlHTML('es-v', 'Speed (m/s)', 1, 6, 0.5, 2)}<label class="chk"><input type="checkbox" id="es-w"> Watch which slit each one uses</label></div><div class="readout" id="es-r" aria-live="polite"></div><p class="note" id="es-n"></p>`;
+    const cv = root.querySelector('canvas'), wt = root.querySelector('#es-w'); let dots = []; const g = sliders(root, { 'es-v': v => `${v.toFixed(1)} × 10⁶` }, () => { dots = []; up(); });
+    const lam = () => 6.63e-34 / (MEL * g['es-v']() * 1e6), env = u => Math.exp(-((u / 0.62) ** 2));
+    const P = u => wt.checked ? 0.5 * (Math.exp(-(((u - 0.22) / 0.2) ** 2)) + Math.exp(-(((u + 0.22) / 0.2) ** 2))) : env(u) * Math.cos(Math.PI * u / (0.34 * lam() / 3.64e-10)) ** 2;
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'), h = H - 84; c.fillStyle = '#0c0b0a'; c.fillRect(0, 0, W, h); c.clearRect(0, h, W, H - h); c.fillStyle = 'rgba(150,220,255,.85)'; const s = dots.length > 3000 ? 1.5 : 2.2; for (const [u, y] of dots) c.fillRect((u + 1) / 2 * W - s / 2, y * (h - 8) + 4, s, s);
+      const n = Math.max(30, Math.floor(W / 7)), bins = new Array(n).fill(0); for (const [u] of dots) bins[Math.min(n - 1, Math.floor((u + 1) / 2 * n))]++; const mx = Math.max(4, ...bins); c.fillStyle = COLS.neg; bins.forEach((v, i) => c.fillRect(i * W / n + 0.5, H - 4 - v / mx * 58, W / n - 1, v / mx * 58)); label(c, 'Where they landed', 8, h + 12, COLS.ink2, 11.5);
+    });
+    const fire = n => { let k = 0; while (k < n) { const u = Math.random() * 2 - 1; if (Math.random() < P(u)) { dots.push([u, Math.random()]); k++; } } if (dots.length > 12000) dots = dots.slice(-12000); };
+    function up() { root.querySelector('#es-r').innerHTML = cells({ 'Electrons so far': dots.length, 'de Broglie wavelength': fmt(lam()) + ' m' }); root.querySelector('#es-n').textContent = wt.checked ? 'Once you know which slit each electron used, the interference pattern is gone.' : dots.length < 60 ? 'Each electron makes one dot, somewhere you can\'t predict. Keep firing.' : 'Single dots, but together they make bands. Slow the electrons down: a longer wavelength spreads the bands out.'; redraw(); }
+    root.addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; +b.dataset.f ? fire(+b.dataset.f) : dots = []; up(); }); wt.addEventListener('change', () => { dots = []; fire(1000); up(); }); up();
+  }
+}
+
+/* ---------- alpha, beta, gamma: bending and stopping (A5) ---------- */
+{
+  const root = document.querySelector('[data-decay]'); if (root) {
+    const KIND = [['α', 'pos'], ['β⁺', 'pos'], ['γ', 'ink'], ['β⁻', 'neg']];
+    root.innerHTML = `<div class="fig" style="height:300px"><canvas aria-label="How alpha, beta and gamma radiation bend in a magnetic field and what stops them"></canvas></div><div class="ctrl">${segHTML('Show', [['bend', 'Bending'], ['stop', 'What stops it']], 'bend')}<button class="btn sm" type="button" data-rev>Reverse the field</button></div><p class="note" id="dk-n" aria-live="polite"></p>`;
+    const cv = root.querySelector('canvas'), rb = root.querySelector('[data-rev]'); let mode = 'bend', out = false;
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'), cy = H / 2; c.clearRect(0, 0, W, H);
+      const src = (x, y, h) => { c.fillStyle = COLS.cup; c.strokeStyle = '#1d1712'; c.lineWidth = 2; c.fillRect(x, y - h / 2, 30, h); c.strokeRect(x, y - h / 2, 30, h); };
+      if (mode === 'bend') {
+        for (let x = 74; x < W - 10; x += 38) for (let y = 24; y < H; y += 42) dotX(c, x, y, out, alpha(COLS.B, 0.35), 5);
+        const x0 = 40, sg = out ? 1 : -1, arc = (r, q, max, col, t) => { const s = sg * q; c.strokeStyle = col; c.lineWidth = 3.5; c.beginPath(); let X, Y; for (let a = 0; a <= max; a += 0.01) { X = x0 + r * Math.sin(a); Y = cy + s * r * (1 - Math.cos(a)); if (X > W - 30 || Y < 16 || Y > H - 16) break; a ? c.lineTo(X, Y) : c.moveTo(X, Y); } c.stroke(); label(c, t, X + 14, Y + (t === 'α' ? -14 * -s : 0), col, 19, 'center', 800); };
+        line(c, x0, cy, W - 34, cy, COLS.ink, 3, [9, 5]); label(c, 'γ', W - 18, cy, COLS.ink, 19, 'center', 800); arc(W * 1.5, 1, 1.5, COLS.pos, 'α'); arc(92, 1, 1.7, COLS.pos, 'β⁺'); arc(92, -1, 1.7, COLS.neg, 'β⁻'); src(8, cy, 44);
+      } else {
+        const bx = [0.36, 0.6, 0.84].map(f => f * W), wd = [5, 16, 40], nm = ['Paper', 'Aluminium', 'Thick lead'], cl = [COLS.tan, COLS.cup, COLS.ink2];
+        bx.forEach((x, i) => { c.fillStyle = cl[i]; c.fillRect(x - wd[i] / 2, 34, wd[i], H - 50); c.strokeStyle = COLS.ink; c.lineWidth = 1.2; c.strokeRect(x - wd[i] / 2, 34, wd[i], H - 50); label(c, nm[i], x, 18, COLS.ink, 12, 'center'); });
+        [['α', bx[0] - 4, COLS.pos], ['β⁻', bx[1] - 2, COLS.neg], ['γ', W - 8, COLS.ink]].forEach(([t, xe, col], i) => { const y = 82 + i * 72; src(30, y, 26); label(c, t, 16, y, col, 19, 'center', 800); if (t === 'γ') { arrow(c, 62, y, bx[2] - 18, y, col, 4); arrow(c, bx[2] + 21, y, xe, y, alpha(col, 0.5), 1.5); } else arrow(c, 62, y, xe, y, col, 4); });
+      }
+    });
+    function up() { rb.hidden = mode !== 'bend'; root.querySelector('#dk-n').textContent = mode === 'bend' ? `Field ${out ? 'out of' : 'into'} the page. Positive particles bend one way, negative the other, and gamma has no charge so it goes straight. Alphas bend much less because they have far more momentum. (Not to scale.)` : 'Alphas stop first because they ionize so much, so quickly. Lead weakens gamma rays but never quite stops them all. β⁺ particles soon meet an electron and annihilate into gamma rays.'; redraw(); }
+    segOn(root.querySelector('.seg'), k => { mode = k; up(); }); rb.addEventListener('click', () => { out = !out; up(); }); up();
+  }
+}
+
+/* ---------- random decay and half-life (A6) ---------- */
+{
+  const root = document.querySelector('[data-half]'); if (root) {
+    root.innerHTML = `<div class="fig" style="height:220px"><canvas aria-label="A grid of 400 nuclei, some decayed"></canvas></div><div class="ctrl"><button class="btn sm" type="button" data-w="0.25">Wait ¼ half-life</button><button class="btn sm" type="button" data-w="1">Wait 1 half-life</button><button class="btn sm" type="button" data-w="0">Start over</button></div>
+      <div class="ctrl">${ctrlHTML('hl-t', 'Half-life', 1, 20, 0.5, 8)}</div><div class="readout" id="hl-r" aria-live="polite"></div><div class="fig" style="height:220px;margin-top:10px"><canvas aria-label="Graph of nuclei left against time"></canvas></div><p class="note">The line is N = N₀(½)ⁿ. The dots are this random sample. They never match perfectly, but they get closer with more nuclei.</p>`;
+    const [cv, gv] = root.querySelectorAll('canvas'); let at, t, log; const reset = () => { at = new Array(400).fill(true); t = 0; log = [[0, 400]]; }; reset();
+    const g = sliders(root, { 'hl-t': v => `${v.toFixed(1)} days` }, () => { reset(); up(); }), left = () => at.filter(Boolean).length;
+    const A = setupCanvas(cv, (W, H) => { const c = cv.getContext('2d'); c.clearRect(0, 0, W, H); const nx = 25, ny = 16, s = Math.min((W - 16) / nx, (H - 12) / ny), ox = (W - s * nx) / 2, oy = (H - s * ny) / 2; at.forEach((a, i) => { c.beginPath(); c.arc(ox + (i % nx + 0.5) * s, oy + (Math.floor(i / nx) + 0.5) * s, s * 0.36, 0, 7); c.fillStyle = a ? COLS.red : COLS.rule; c.fill(); }); });
+    const G = setupCanvas(gv, (W, H) => {
+      const c = gv.getContext('2d'); c.clearRect(0, 0, W, H); const X = n => 42 + (W - 58) * n / 6, Y = N => 14 + (H - 50) * (1 - N / 400);
+      for (let k = 1; k <= 3; k++) { const N = 400 / 2 ** k; line(c, X(0), Y(N), X(k), Y(N), COLS.ink2, 1, [4, 4]); line(c, X(k), Y(N), X(k), Y(0), COLS.ink2, 1, [4, 4]); }
+      line(c, X(0), 8, X(0), Y(0), COLS.ink, 1.6); line(c, X(0), Y(0), W - 8, Y(0), COLS.ink, 1.6); for (const N of [100, 200, 300, 400]) label(c, String(N), X(0) - 6, Y(N), COLS.ink2, 11, 'right'); for (let k = 0; k <= 6; k++) label(c, String(+(k * g['hl-t']()).toFixed(1)), X(k), Y(0) + 12, COLS.ink2, 11, 'center'); label(c, 'time (days)', W - 10, H - 8, COLS.ink2, 11.5, 'right'); label(c, 'nuclei left', X(0) + 8, 12, COLS.ink2, 11.5);
+      c.strokeStyle = COLS.v; c.lineWidth = 2.5; c.beginPath(); for (let k = 0; k <= 6; k += 0.05) c[k ? 'lineTo' : 'moveTo'](X(k), Y(400 * 0.5 ** k)); c.stroke(); for (const [n, N] of log) if (n <= 6) { c.beginPath(); c.arc(X(n), Y(N), 4.5, 0, 7); c.fillStyle = COLS.red; c.fill(); }
+    });
+    function up() { root.querySelector('#hl-r').innerHTML = cells({ Time: fmt(t * g['hl-t']()) + ' days', 'Nuclei left': `${left()} of 400`, Expected: fmt(400 * 0.5 ** t) }); A.redraw(); G.redraw(); }
+    root.addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (!b) return; const w = +b.dataset.w; if (w) { const p = 0.5 ** w; at = at.map(a => a && Math.random() < p); t += w; log.push([t, left()]); } else reset(); up(); }); up();
+  }
+}
+
+/* ---------- binding energy per nucleon (A7) ---------- */
+{
+  const root = document.querySelector('[data-bind]'); if (root) {
+    const D = [[2, 'H', 1.11], [3, 'H', 2.83], [3, 'He', 2.57], [4, 'He', 7.07], [6, 'Li', 5.33], [7, 'Li', 5.61], [9, 'Be', 6.46], [12, 'C', 7.68], [14, 'N', 7.48], [16, 'O', 7.98], [20, 'Ne', 8.03], [24, 'Mg', 8.26], [28, 'Si', 8.45], [32, 'S', 8.49], [40, 'Ca', 8.55], [56, 'Fe', 8.79], [62, 'Ni', 8.79], [84, 'Kr', 8.72], [98, 'Mo', 8.64], [120, 'Sn', 8.50], [138, 'Ba', 8.39], [158, 'Gd', 8.20], [184, 'W', 8.01], [197, 'Au', 7.92], [208, 'Pb', 7.87], [232, 'Th', 7.62], [235, 'U', 7.59], [238, 'U', 7.57]];
+    root.innerHTML = `<div class="fig" style="height:310px"><canvas aria-label="Binding energy per nucleon against mass number"></canvas></div><div class="ctrl">${ctrlHTML('bi-k', 'Nucleus', 0, D.length - 1, 1, 15)}</div><div class="readout" id="bi-r"></div><p class="note" id="bi-n"></p>`;
+    const cv = root.querySelector('canvas'), nm = d => `${d[1]}-${d[0]}`, g = sliders(root, { 'bi-k': v => nm(D[v]) }, () => up());
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'), X = a => 34 + (W - 48) * a / 245, Y = e => 24 + (H - 66) * (1 - e / 9.4), cur = D[g['bi-k']()]; c.clearRect(0, 0, W, H);
+      c.fillStyle = alpha(COLS.ok, 0.16); c.fillRect(X(48), 24, X(70) - X(48), Y(0) - 24); line(c, X(0), 16, X(0), Y(0), COLS.ink, 1.6); line(c, X(0), Y(0), W - 8, Y(0), COLS.ink, 1.6);
+      for (const e of [2, 4, 6, 8]) label(c, String(e), X(0) - 6, Y(e), COLS.ink2, 11, 'right'); for (const a of [50, 100, 150, 200]) label(c, String(a), X(a), Y(0) + 12, COLS.ink2, 11, 'center'); label(c, 'MeV per nucleon', X(0) + 6, 12, COLS.ink2, 11.5); label(c, 'mass number A', W - 10, H - 10, COLS.ink2, 11.5, 'right');
+      c.strokeStyle = COLS.v; c.lineWidth = 2; c.beginPath(); D.forEach((d, i) => c[i ? 'lineTo' : 'moveTo'](X(d[0]), Y(d[2]))); c.stroke(); for (const d of D) { c.beginPath(); c.arc(X(d[0]), Y(d[2]), 3, 0, 7); c.fillStyle = COLS.v; c.fill(); }
+      arrow(c, X(22), Y(5), X(46), Y(6.6), COLS.red, 3.5); label(c, 'fusion', X(28), Y(4.5), COLS.red, 14); arrow(c, X(225), Y(6.3), X(130), Y(7.1), COLS.F, 3.5); label(c, 'fission', X(180), Y(5.9), COLS.F, 14, 'center'); label(c, 'most tightly bound', X(59), Y(0) - 14, COLS.ok, 11.5, 'left');
+      c.beginPath(); c.arc(X(cur[0]), Y(cur[2]), 8, 0, 7); c.strokeStyle = COLS.red; c.lineWidth = 3; c.stroke();
+    });
+    function up() { const d = D[g['bi-k']()]; root.querySelector('#bi-r').innerHTML = cells({ Nucleus: nm(d), 'Per nucleon': d[2].toFixed(2) + ' MeV', 'Total binding energy': fmt(d[2] * d[0]) + ' MeV' }); root.querySelector('#bi-n').textContent = d[0] < 50 ? 'Lighter than the peak: joining with other light nuclei moves up the curve and releases energy.' : d[0] <= 70 ? 'At the peak: neither fission nor fusion would release energy.' : 'Heavier than the peak: splitting into medium nuclei moves up the curve and releases energy.'; redraw(); }
+    up();
+  }
+}
+
+/* ---------- quark builder (A8) ---------- */
+{
+  const root = document.querySelector('[data-quark]'); if (root) {
+    let q = ['u', 'd', 'd'], msg = 'Press a quark to switch it between up and down.'; const NAME = { 0: ['Three down quarks', 'a short-lived particle, not found in ordinary matter'], 1: ['Neutron', 'one up, two down'], 2: ['Proton', 'two up, one down'], 3: ['Three up quarks', 'a short-lived particle, not found in ordinary matter'] };
+    root.innerHTML = `<div class="btns" id="qk-b" style="justify-content:center;padding:16px 0 10px"></div><div class="readout" id="qk-r"></div><div class="ctrl"><button class="btn sm" type="button" data-b="m">Do a β⁻ decay</button><button class="btn sm" type="button" data-b="p">Do a β⁺ decay</button></div><p class="note" id="qk-n" aria-live="polite"></p>`;
+    const box = root.querySelector('#qk-b');
+    box.innerHTML = q.map((_, i) => `<button type="button" data-q="${i}" style="width:84px;height:84px;border-radius:50%;border:2px solid var(--ink);cursor:pointer;color:var(--panel);font-weight:800;font-size:26px;line-height:1.05"></button>`).join('');
+    const up = () => {
+      box.querySelectorAll('button').forEach((b, i) => { const u = q[i] === 'u'; b.innerHTML = `${q[i]}<br><span style="font-size:15px">${u ? '+⅔' : '−⅓'}</span>`; b.style.background = `var(--${u ? 'pos' : 'neg'})`; b.setAttribute('aria-label', `${u ? 'Up' : 'Down'} quark. Press to switch.`); });
+      const n = q.filter(x => x === 'u').length; root.querySelector('#qk-r').innerHTML = cells({ 'You made': NAME[n][0], 'Total charge': ['−1e', '0', '+1e', '+2e'][n] }); root.querySelector('#qk-n').textContent = `${NAME[n][0]}: ${NAME[n][1]}. ${msg}`;
+      root.querySelector('[data-b=m]').disabled = n !== 1; root.querySelector('[data-b=p]').disabled = n !== 2;
+    };
+    root.addEventListener('click', e => { const b = e.target.closest('[data-q]'), d = e.target.closest('[data-b]'); if (b) { const i = +b.dataset.q; q[i] = q[i] === 'u' ? 'd' : 'u'; msg = ''; } else if (d) { const m = d.dataset.b === 'm', i = q.indexOf(m ? 'd' : 'u'); q[i] = m ? 'u' : 'd'; msg = m ? 'A down quark became an up quark, giving off an electron and an antineutrino. Charge before: 0. After: +1 − 1 = 0.' : 'An up quark became a down quark, giving off a positron and a neutrino. Charge before: +1. After: 0 + 1 = +1. (This happens only inside some nuclei: a proton on its own is stable.)'; } else return; up(); });
+    up();
+  }
+}
+
+/* ---------- bubble chamber tracks (A8) ---------- */
+{
+  const root = document.querySelector('[data-track]'); if (root) {
+    root.innerHTML = `<div class="fig" style="height:300px"><canvas aria-label="Particle tracks in a bubble chamber"></canvas></div><div class="ctrl">${segHTML('Event', [['pair', 'Photon makes a pair'], ['two', 'Fast and slow electron'], ['np', 'Neutron hits a proton']], 'pair')}</div><div class="ctrl"><button class="btn sm" type="button" data-rev>Reverse the field</button><label class="chk"><input type="checkbox" id="tr-l"> Show the answer</label></div><p class="note" id="tr-n" aria-live="polite"></p>`;
+    const cv = root.querySelector('canvas'), lb = root.querySelector('#tr-l'); let ev = 'pair', out = true;
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'); c.fillStyle = '#12202b'; c.fillRect(0, 0, W, H); const cy = H / 2, sg = out ? 1 : -1; for (let x = 24; x < W; x += 46) for (let y = 22; y < H; y += 44) dotX(c, x, y, out, 'rgba(120,200,190,.28)', 5);
+      const spiral = (x, y, a, q, r0, loss, n, t, col) => { let r = r0, X = x, Y = y, lx = x, ly = y; c.fillStyle = 'rgba(255,255,255,.92)'; for (let i = 0; i < n && r > 5; i++) { X += 2.4 * Math.cos(a); Y += 2.4 * Math.sin(a); a += sg * q * 2.4 / r; r -= loss; const j = Math.sin(i * 12.9) * 0.7; c.beginPath(); c.arc(X + j, Y - j, 1.25, 0, 7); c.fill(); if (i === Math.floor(n * 0.16)) { lx = X; ly = Y; } } if (lb.checked) label(c, t, lx + 10, ly + (ly < y ? -16 : 16), col, 16, 'center', 800); };
+      const W0 = W * 0.36, ghost = t => { if (lb.checked) { line(c, 6, cy, W0 - 4, cy, 'rgba(255,255,255,.5)', 1.6, [6, 6]); label(c, t, 12, cy - 14, '#fff', 13); } }, P = '#ff8a90', N = '#8ab4ff';
+      if (ev === 'pair') { ghost('photon (no track)'); spiral(W0, cy, 0, -1, 74, 0.16, 440, 'e⁻', N); spiral(W0, cy, 0, 1, 74, 0.16, 440, 'e⁺', P); }
+      else if (ev === 'two') { spiral(10, cy - sg * 20, 0, -1, 330, 0.12, 400, 'fast e⁻', N); spiral(W * 0.38, cy + sg * 120, 0, -1, 60, 0.1, 560, 'slow e⁻', N); }
+      else { ghost('neutron (no track)'); spiral(W0, cy, -0.25 * sg, 1, 420, 0.4, 150, 'proton', P); }
+      label(c, `field ${out ? 'out of' : 'into'} the page`, W - 10, H - 12, '#8fd8cc', 12, 'right');
+    });
+    const T = { pair: ['Two opposite spirals start from an empty point. What came in, and what are the two particles?', 'A photon came in, leaving no track. It became an electron and a positron: same curvature, opposite directions, so equal momentum and opposite charge.'], two: ['Both tracks are electrons. Which one has more momentum?', 'The straighter track: r = mv/(qB). Both curl inward as they lose energy.'], np: ['A track starts in the middle of the liquid. What hit it?', 'A neutral particle, here a neutron. The curve shows the struck particle is positive: a proton.'] };
+    function up() { root.querySelector('#tr-n').textContent = T[ev][lb.checked ? 1 : 0] + ' (Not to scale.)'; redraw(); }
+    segOn(root.querySelector('.seg'), k => { ev = k; lb.checked = false; up(); }); lb.addEventListener('change', up); root.querySelector('[data-rev]').addEventListener('click', () => { out = !out; up(); }); up();
+  }
+}
+</script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const icon = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const TNAME = TOPICS;
+
+/* storage (optional) */
+const KEY = 'instantprep-' + GUIDE + '-v1';
+let S = { v: {}, qc: {}, test: null, tools: {} };
+try { const r = localStorage.getItem(KEY); if (r) S = Object.assign(S, JSON.parse(r)); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+function paint() {
+  for (const a of $$('.plan a[data-t]')) {
+    const t = a.dataset.t, d = $('.dot', a), sc = $('.sc', a);
+    const done = S.qc[t] || S.tools[t];
+    d.className = 'dot' + (done ? ' d' : S.v[t] ? ' v' : '') + (S.qc[t] && S.qc[t][0] === S.qc[t][1] ? ' p' : '');
+    if (sc) sc.textContent = S.qc[t] ? `${S.qc[t][0]}/${S.qc[t][1]}` : t === 'test' && S.test != null ? `${S.test}%` : '';
+  }
+  const tb = $('#testBest'); if (tb) tb.textContent = S.test != null ? `Best so far: ${S.test}%` : '';
+}
+
+/* notes get icons */
+$$('.trap>b:first-child').forEach(b => b.insertAdjacentHTML('afterbegin', icon('warn')));
+
+/* recall mode */
+const covers = $$('.cv'); let recall = false;
+function setRecall(on) {
+  recall = on; document.body.classList.toggle('recall', on);
+  $$('[data-recall]').forEach(b => b.setAttribute('aria-pressed', on));
+  covers.forEach(c => { c.classList.remove('shown'); if (on) { c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-label', 'Covered answer. Press to uncover.'); } else { c.removeAttribute('tabindex'); c.removeAttribute('role'); c.removeAttribute('aria-label'); } });
+}
+const uncover = c => { c.classList.add('shown'); c.removeAttribute('tabindex'); c.removeAttribute('role'); c.removeAttribute('aria-label'); };
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-recall]')) return setRecall(!recall);
+  if (recall) { const c = e.target.closest('.cv:not(.shown)'); if (c) { e.preventDefault(); uncover(c); } }
+});
+document.addEventListener('keydown', e => { if (!recall) return; const c = e.target.closest && e.target.closest('.cv:not(.shown)'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); uncover(c); } });
+
+/* drawer */
+const rail = $('#rail'), scrim = $('#scrim'), mb = $('#menuBtn');
+const drawer = on => { rail.classList.toggle('open', on); scrim.classList.toggle('on', on); mb.setAttribute('aria-expanded', on); };
+mb.addEventListener('click', () => drawer(!rail.classList.contains('open')));
+scrim.addEventListener('click', () => drawer(false));
+rail.addEventListener('click', e => { if (e.target.closest('a') && matchMedia('(max-width:900px)').matches) drawer(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && rail.classList.contains('open')) { drawer(false); mb.focus(); } });
+
+/* where am I */
+const secs = $$('[data-t]').filter(x => x.matches('section'));
+const io = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting) {
+    const t = e.target.dataset.t;
+    if (!S.v[t]) { S.v[t] = 1; save(); paint(); }
+    $$('.plan a').forEach(a => a.setAttribute('aria-current', a.dataset.t === t));
+  }
+}, { rootMargin: '-40% 0px -55% 0px' });
+secs.forEach(s => io.observe(s));
+
+/* worked examples, one step at a time */
+for (const w of $$('.work')) {
+  const steps = $$('ol li', w); let n = 0;
+  steps.forEach(li => li.hidden = true);
+  const sb = $('[data-step]', w), ab = $('[data-all]', w);
+  const show = k => { n = k; steps.forEach((li, i) => li.hidden = i >= n); w.classList.toggle('done', n >= steps.length); sb.textContent = n >= steps.length ? 'Hide steps' : n ? 'Next step' : 'Show first step'; ab.hidden = n >= steps.length; };
+  sb.addEventListener('click', () => { show(n >= steps.length ? 0 : n + 1); if (n) steps[n - 1].setAttribute('tabindex', '-1'), steps[n - 1].focus({ preventScroll: true }); });
+  ab.addEventListener('click', () => show(steps.length));
+  show(0);
+}
+
+/* search */
+const idx = [];
+let k = 0;
+for (const s of secs) {
+  const h = $('h2', s); if (!h) continue;
+  const tag = TOPICS[s.dataset.t] ? `Topic ${s.dataset.t}` : 'Study hall';
+  idx.push({ t: h.textContent, s: tag, id: s.id, b: s.textContent });
+  for (const el of $$('.bite, .work, .trap, .tip, .fix, tbody tr', s)) {
+    const title = $('b, h4, th', el); if (!title) continue;
+    if (!el.id) el.id = 'x' + (++k);
+    idx.push({ t: title.textContent.replace(/^Worked/, '').trim(), s: `${tag} · ${h.textContent}`, id: el.id, b: el.textContent });
+  }
+}
+const qi = $('#q'), res = $('#results');
+qi.addEventListener('input', () => {
+  const q = qi.value.trim().toLowerCase();
+  if (q.length < 2) { res.innerHTML = ''; return; }
+  const hits = idx.map(x => ({ x, s: x.t.toLowerCase().includes(q) ? 2 : x.b.toLowerCase().includes(q) ? 1 : 0 })).filter(o => o.s).sort((a, b) => b.s - a.s).slice(0, 8);
+  res.innerHTML = hits.length ? hits.map(({ x }) => `<li><a href="#${x.id}" data-j="${x.id}">${esc(x.t)}<small>${esc(x.s)}</small></a></li>`).join('') : `<li class="none">Nothing found for "${esc(qi.value.trim())}".</li>`;
+});
+res.addEventListener('click', e => { const a = e.target.closest('[data-j]'); if (!a) return; const t = document.getElementById(a.dataset.j); if (t) setTimeout(() => { t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); }, 350); });
+
+/* question rendering shared by quick checks and the test */
+const isNR = q => !Array.isArray(q[2]);
+function qHTML(q, i) {
+  if (isNR(q)) return `<div class="q" data-i="${i}"><p class="qq" id="qq${i}-${uid}">${esc(q[1])}</p><form class="nr" data-nr><label class="sr" for="nr${i}-${uid}">Your answer</label><input id="nr${i}-${uid}" inputmode="decimal" autocomplete="off" placeholder="e.g. 4.32 or 4.32e3"><span class="u">${esc(q[2].u)}</span><button class="btn sm" type="submit">Check</button></form></div>`;
+  return `<div class="q" data-i="${i}"><p class="qq" id="qq${i}-${uid}">${esc(q[1])}</p><div class="opts" role="group" aria-labelledby="qq${i}-${uid}">${shuffle([0, 1, 2, 3]).map((o, n) => `<button class="opt" type="button" data-o="${o}"><span class="k">${'ABCD'[n]}</span><span>${esc(q[2][o])}</span><span class="mk"></span></button>`).join('')}</div></div>`;
+}
+let uid = 0;
+const parseNum = s => { s = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/[×x*]10\^?/i, 'e').replace(/−/g, '-'); return s === '' ? NaN : Number(s); };
+/* significant digits the student typed: 13 -> 2, 0.0114 -> 3, 1.1e-2 -> 2 */
+const sigFigs = s => { const m = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/−/g, '-').split(/[eE]|[×x*]10/)[0].replace(/^[-+]/, ''); const d = m.replace('.', '').replace(/^0+/, ''); return m.includes('.') ? d.length : d.replace(/0+$/, '').length || 1; };
+/* "to the nearest tenth" and similar: how many decimal places the question asks for, or null */
+const places = q => { const m = /nearest (whole|tenth|hundredth|thousandth)/i.exec(q[1]); return m ? { whole: 0, tenth: 1, hundredth: 2, thousandth: 3 }[m[1].toLowerCase()] : null; };
+const roundTo = (x, d) => Math.round(x * 10 ** d + (x >= 0 ? 1e-9 : -1e-9)) / 10 ** d;
+const ansText = q => { const d = places(q); return (d == null ? fmt(q[2].n, 3) : roundTo(q[2].n, d).toFixed(d).replace('-', '−')) + (q[2].u ? ' ' + q[2].u : ''); };
+function grade(box, q, ans) {
+  let ok;
+  if (isNR(q)) {
+    const x = parseNum(ans), sf = sigFigs(ans), n = q[2].n, d = places(q);
+    ok = isFinite(x) && (d != null
+      ? Math.abs(roundTo(x, d) - roundTo(n, d)) < 10 ** -d / 2
+      : Math.abs(x - n) <= Math.max(Math.abs(n) * 0.01, 1e-9) || (sf >= 2 && Math.abs(Number(n.toPrecision(sf)) - x) <= Math.abs(x) * 1e-9));
+    const f = $('form', box); f.classList.add(ok ? 'ok' : 'no'); $$('input,button', f).forEach(el => el.disabled = true);
+    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : `Not quite. The answer is ${esc(ansText(q))}.`}</b> ${esc(q[3])}</p>`);
+  } else {
+    ok = ans === 0;
+    $$('.opt', box).forEach(b => { b.disabled = true; const o = +b.dataset.o; if (o === 0) { b.classList.add('ok'); $('.mk', b).innerHTML = icon('check'); } else if (o === ans) { b.classList.add('no'); $('.mk', b).innerHTML = icon('x'); } else b.classList.add('dim'); });
+    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(q[3])}</p>`);
+  }
+  return ok;
+}
+function answerFrom(e, box) {
+  const b = e.target.closest('.opt'); if (b && !b.disabled) return +b.dataset.o;
+  return null;
+}
+
+/* quick checks */
+for (const host of $$('.qc')) {
+  const t = host.dataset.t, pool = Q.filter(q => q[0] === t);
+  const draw = () => {
+    uid++;
+    const mc = shuffle(pool.filter(q => !isNR(q))).slice(0, 3), nr = shuffle(pool.filter(isNR)).slice(0, 1);
+    const set = shuffle(mc.concat(nr)); let n = 0, right = 0;
+    host.innerHTML = `<div class="qbox"><div class="qhead"><h3>Quick check</h3><span>${set.length} questions from a pool of ${pool.length}</span></div>${set.map(qHTML).join('')}<div class="qfoot" aria-live="polite">Answer all ${set.length} to see your score.</div></div>`;
+    const done = () => {
+      if (++n < set.length) return;
+      const prev = S.qc[t]; if (!prev || right / set.length >= prev[0] / prev[1]) S.qc[t] = [right, set.length]; save(); paint();
+      $('.qfoot', host).innerHTML = `<span>You got ${right} of ${set.length}.</span><span>${right === set.length ? 'All right. On to the next topic.' : 'Reread the cards above with Recall mode on, then try a new set.'}</span><button class="btn sm" type="button" data-again>Try a new set</button>`;
+    };
+    host.onclick = e => {
+      if (e.target.closest('[data-again]')) { draw(); $('.opt, input', host).focus(); return; }
+      const o = answerFrom(e); if (o == null) return;
+      const box = e.target.closest('.q'); if (grade(box, set[+box.dataset.i], o)) right++; done();
+    };
+    host.onsubmit = e => { e.preventDefault(); const box = e.target.closest('.q'); const inp = $('input', box); if (inp.disabled || !inp.value.trim()) return; if (grade(box, set[+box.dataset.i], inp.value)) right++; done(); };
+  };
+  draw();
+}
+
+/* practice test */
+{
+  const setup = $('#testSetup'), run = $('#testRun'); let len = 20, T = null;
+  $('#bankn').textContent = Q.length;
+  setup.addEventListener('click', e => { const c = e.target.closest('[data-len]'); if (c) { len = +c.dataset.len; $$('[data-len]', setup).forEach(x => x.setAttribute('aria-pressed', x === c)); } });
+  const start = (list, full) => { T = { list, i: 0, ans: [], full }; run.hidden = false; show(); run.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  $('#testGo').addEventListener('click', () => {
+    const nr = shuffle(Q.filter(isNR)), mc = shuffle(Q.filter(q => !isNR(q)));
+    /* about 28% numerical response, but never fewer questions than chosen when a bank has few NR items */
+    const nNR = Math.min(nr.length, Math.round(len * 0.28)), list = nr.slice(0, nNR).concat(mc.slice(0, len - nNR));
+    start(shuffle(list), true);
+  });
+  function show() {
+    uid++;
+    const q = T.list[T.i];
+    run.innerHTML = `<div class="ebar"><span>Question ${T.i + 1} of ${T.list.length}</span><span>Topic ${q[0]} · ${TNAME[q[0]]}</span><span class="sp"></span><span>${isNR(q) ? 'Numerical response' : 'Multiple choice'}</span></div><div class="prog"><span style="width:${T.i / T.list.length * 100}%"></span></div>${qHTML(q, 0).replace('class="q"', 'class="q tq"')}<div class="qfoot" id="tnav"></div>`;
+    const f = $('.opt, input', run); if (f) f.focus({ preventScroll: true });
+  }
+  const after = ok => {
+    T.ans[T.i] = ok;
+    $('#tnav', run).innerHTML = `<button class="btn pri" type="button" data-next>${T.i === T.list.length - 1 ? 'See my results' : 'Next question'} ${icon('arrow')}</button>`;
+    $('[data-next]', run).focus({ preventScroll: true });
+  };
+  run.addEventListener('click', e => {
+    if (e.target.closest('[data-next]')) { if (++T.i < T.list.length) show(); else results(); return; }
+    if (e.target.closest('[data-retry]')) return start(shuffle(T.missed), false);
+    if (e.target.closest('[data-new]')) return $('#testGo').click();
+    const o = answerFrom(e); if (o == null || T.ans[T.i] != null) return;
+    T.pick = o; after(grade($('.q', run), T.list[T.i], o));
+  });
+  run.addEventListener('submit', e => { e.preventDefault(); const inp = $('input', run); if (inp.disabled || !inp.value.trim()) return; T.pick = inp.value; after(grade($('.q', run), T.list[T.i], inp.value)); });
+  function results() {
+    const n = T.list.length, r = T.ans.filter(Boolean).length, pct = Math.round(r / n * 100);
+    if (T.full) S.test = Math.max(S.test || 0, pct); S.tools.test = 1; save(); paint();
+    const by = {}; T.list.forEach((q, i) => { by[q[0]] = by[q[0]] || [0, 0]; by[q[0]][1]++; if (T.ans[i]) by[q[0]][0]++; });
+    const miss = T.list.filter((q, i) => !T.ans[i]); T.missed = miss;
+    run.innerHTML = `<div class="big">${r}<small> / ${n}</small></div><p style="font-weight:700;margin:10px 0 4px">${T.full ? '' : 'Retry of missed questions (doesn\'t change your best score). '}${pct}%. ${pct >= 80 ? 'Strong. Review any misses and you are ready.' : pct >= 60 ? 'Getting there. Revisit the weakest topic below, then retry your misses.' : 'Go back to the topics with the shortest bars, use Recall mode, then try again.'}</p>
+      <div class="bars">${Object.keys(by).sort().map(t => `<div><span>${t} · ${TNAME[t]}</span><span class="tr"><span style="width:${by[t][0] / by[t][1] * 100}%"></span></span><b>${by[t][0]}/${by[t][1]}</b></div>`).join('')}</div>
+      <div class="btns">${miss.length ? '<button class="btn pri" type="button" data-retry>Retry the ones I missed</button>' : ''}<button class="btn" type="button" data-new>New test</button></div>
+      ${miss.length ? `<h3 style="margin:22px 0 10px;font-size:19px">Review (${miss.length})</h3><ol class="miss">${miss.map(q => `<li><p class="mq">${esc(q[1])}</p><p class="rt">${icon('check')} ${isNR(q) ? esc(ansText(q)) : esc(q[2][0])}</p><p>${esc(q[3])}</p></li>`).join('')}</ol>` : ''}`;
+    run.scrollIntoView({ block: 'start' });
+  }
+}
+
+/* flashcards */
+{
+  const host = $('#fc'); let q = shuffle(FC), got = 0, flip = false;
+  function draw() {
+    if (!q.length) { S.tools.cards = 1; save(); paint(); host.innerHTML = `<div class="tip" style="max-width:760px"><b>Deck finished</b>Every card sorted into "Got it".<div class="btns" style="margin-top:10px"><button class="btn pri" type="button" data-re>Shuffle and go again</button></div></div>`; return; }
+    const c = q[0];
+    host.innerHTML = `<div class="card-wrap"><button class="card${flip ? ' flip' : ''}" type="button" aria-label="${flip ? 'Answer: ' + esc(c[1]) : 'Term: ' + esc(c[0]) + '. Press to flip.'}"><span class="face front"><span class="fg"><span>${esc(DECK)}</span><span>${q.length} left</span></span><strong>${esc(c[0])}</strong><span class="hint">Click or press Space to flip</span></span><span class="face back"><span class="fg"><span>${esc(c[0])}</span><span>${q.length} left</span></span><p>${esc(c[1])}</p></span></button></div>
+      <div class="fcbar"><button class="btn" type="button" data-ag>Again</button><button class="btn pri" type="button" data-got>Got it</button><span class="sp"></span><span class="note" style="margin:0">${got} got it · ${q.length} to go</span></div>`;
+  }
+  host.addEventListener('click', e => {
+    if (e.target.closest('[data-re]')) { q = shuffle(FC); got = 0; flip = false; draw(); return; }
+    if (e.target.closest('.card')) { flip = !flip; const c = $('.card', host); c.classList.toggle('flip', flip); c.setAttribute('aria-label', flip ? 'Answer: ' + q[0][1] : 'Term: ' + q[0][0] + '. Press to flip.'); return; }
+    if (e.target.closest('[data-got]')) { q.shift(); got++; flip = false; draw(); const c = $('.card', host); if (c) c.focus(); return; }
+    if (e.target.closest('[data-ag]')) { q.push(q.shift()); flip = false; draw(); $('.card', host).focus(); }
+  });
+  draw();
+}
+
+/* step sorter */
+if (typeof STEPS !== 'undefined' && document.getElementById('ord')) {
+  const host = $('#ord'); let order;
+  const fresh = () => { do order = shuffle(STEPS.map((_, i) => i)); while (order.every((v, i) => v === i)); draw(); };
+  const okAt = (i) => { const v = order[i]; if (v === i) return true; return SWAPS.some(([a, b]) => (i === a && v === b && order[b] === a) || (i === b && v === a && order[a] === b)); };
+  function draw(msg = '', marks = false) {
+    host.innerHTML = `<p class="msg" aria-live="polite">${msg}</p><ol class="olist">${order.map((v, i) => `<li class="orow${marks ? okAt(i) ? ' ok' : ' no' : ''}"><span class="pos">${i + 1}</span><span>${esc(STEPS[v])}</span><span class="mv"><button class="ib" type="button" data-up aria-label="Move earlier: ${esc(STEPS[v])}" ${i ? '' : 'disabled'}>${icon('up')}</button><button class="ib" type="button" data-dn aria-label="Move later: ${esc(STEPS[v])}" ${i < order.length - 1 ? '' : 'disabled'}>${icon('down')}</button></span></li>`).join('')}</ol>
+      <div class="btns"><button class="btn pri" type="button" data-chk>Check my order</button><button class="btn" type="button" data-sol>Show a correct order</button><button class="btn" type="button" data-new>Shuffle</button></div>`;
+  }
+  host.addEventListener('click', e => {
+    const row = e.target.closest('.orow'), i = row ? $$('.orow', host).indexOf(row) : -1;
+    if (e.target.closest('[data-up]') && i > 0) { [order[i - 1], order[i]] = [order[i], order[i - 1]]; draw(); $$('.orow', host)[i - 1].querySelector(i - 1 ? '[data-up]' : '[data-dn]').focus(); return; }
+    if (e.target.closest('[data-dn]') && i < order.length - 1) { [order[i + 1], order[i]] = [order[i], order[i + 1]]; draw(); $$('.orow', host)[i + 1].querySelector(i + 1 < order.length - 1 ? '[data-dn]' : '[data-up]').focus(); return; }
+    if (e.target.closest('[data-chk]')) { const n = order.filter((_, i) => okAt(i)).length; S.tools.order = 1; save(); paint(); draw(n === order.length ? 'That order works.' : `${n} of ${order.length} steps are in a working position. Red ones need to move.`, true); return; }
+    if (e.target.closest('[data-sol]')) { order = STEPS.map((_, i) => i); draw(typeof STEPS_NOTE !== 'undefined' ? STEPS_NOTE : 'One correct order.', true); return; }
+    if (e.target.closest('[data-new]')) fresh();
+  });
+  fresh();
+}
+
+window.IP = { $, $$, esc, icon, shuffle, save, paint, get S() { return S; } };
+paint();
+}
+
+</script>
+<script>
+{
+const { $, $$, esc, icon, shuffle, save, paint } = IP; const S = IP.S;
+
+/* ---------- sorting drill ---------- */
+{
+const box = $('#sortBox'), KEYS = Object.keys(SORT_NAMES);
+let deck, i, right;
+function start() { deck = shuffle(SORT); i = 0; right = 0; show(); }
+function show() {
+  if (i >= deck.length) {
+    S.tools.sort = 1; save(); paint();
+    box.innerHTML = `<div class="tip" style="max-width:760px"><b>${right} of ${deck.length} sorted correctly</b>${right === deck.length ? 'A clean sweep.' : 'Go round again and watch the ones that tripped you up.'}<div class="btns" style="margin-top:10px"><button class="btn pri" type="button" data-re>Shuffle and go again</button></div></div>`;
+    return;
+  }
+  box.innerHTML = `<p class="note" style="margin:0 2px 6px">Statement ${i + 1} of ${deck.length}</p><p class="qq">${esc(deck[i][0])}</p>
+    <div class="opts" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))">${KEYS.map((k, n) => `<button class="opt" type="button" data-k="${k}"><span class="k">${n + 1}</span><span>${SORT_NAMES[k]}</span><span class="mk"></span></button>`).join('')}</div><div class="so-out" aria-live="polite"></div>`;
+}
+box.addEventListener('click', e => {
+  if (e.target.closest('[data-re]')) { start(); $('.opt', box).focus(); return; }
+  if (e.target.closest('[data-more]')) { i++; show(); const f = $('.opt', box) || $('[data-re]', box); f && f.focus(); return; }
+  const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+  const [, ans, why] = deck[i], ok = b.dataset.k === ans; if (ok) right++;
+  $$('.opt', box).forEach(x => { x.disabled = true; if (x.dataset.k === ans) { x.classList.add('ok'); $('.mk', x).innerHTML = icon('check'); } else if (x === b) { x.classList.add('no'); $('.mk', x).innerHTML = icon('x'); } else x.classList.add('dim'); });
+  $('.so-out', box).innerHTML = `<p class="why"><b>${ok ? 'Correct.' : `It's "${SORT_NAMES[ans]}".`}</b> ${esc(why)}</p><div class="qfoot"><span>${right} of ${i + 1} right</span><button class="btn pri sm" type="button" data-more>${i + 1 < deck.length ? 'Next statement' : 'See your score'}</button></div>`;
+  $('[data-more]', box).focus({ preventScroll: true });
+});
+start();
+}
+
+/* ---------- problem gym: GYM = { key: [label, generator] }; a generator returns { q, n, u, why } or { q, opts: [correct, ...wrong], why } ---------- */
+{
+const box = $('#gymBox'); let kind = 'mix', cur, streak = 0, best = 0;
+box.innerHTML = `${segHTML('Problem type', [['mix', 'Mix'], ...Object.entries(GYM).map(([k, v]) => [k, v[0]])], 'mix')}<div class="gy-q" style="margin-top:14px"></div>`;
+const host = $('.gy-q', box);
+function next() {
+  const ks = Object.keys(GYM), k = kind === 'mix' ? ks[Math.floor(Math.random() * ks.length)] : kind;
+  cur = GYM[k][1]();
+  host.innerHTML = `<p class="qq">${esc(cur.q)}</p>` + (cur.opts
+    ? `<div class="opts">${shuffle(cur.opts.map((_, i) => i)).map((o, n) => `<button class="opt" type="button" data-o="${o}"><span class="k">${'ABCD'[n]}</span><span>${esc(cur.opts[o])}</span><span class="mk"></span></button>`).join('')}</div>`
+    : `<form class="nr"><label class="sr" for="gyIn">Your answer</label><input id="gyIn" inputmode="decimal" autocomplete="off" placeholder="e.g. 4.32 or 4.32e3"><span class="u">${esc(cur.u)}</span><button class="btn sm" type="submit">Check</button></form>`) + '<div class="gy-out" aria-live="polite"></div>';
+}
+function finish(ok) {
+  streak = ok ? streak + 1 : 0; best = Math.max(best, streak); S.tools.gym = 1; save(); paint();
+  $('.gy-out', host).innerHTML = `<p class="why"><b>${ok ? 'Correct.' : cur.opts ? 'Not quite.' : `Not quite. The answer is ${esc(fmt(cur.n) + (cur.u ? ' ' + cur.u : ''))}.`}</b> ${esc(cur.why)}</p><div class="qfoot"><span>Streak: ${streak} · best ${best}</span><button class="btn pri sm" type="button" data-more>Next problem</button></div>`;
+  $('[data-more]', host).focus({ preventScroll: true });
+}
+segOn($('.seg', box), k => { kind = k; next(); });
+host.addEventListener('click', e => {
+  if (e.target.closest('[data-more]')) { next(); const f = $('.opt, input', host); f && f.focus({ preventScroll: true }); return; }
+  const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+  $$('.opt', host).forEach(x => { x.disabled = true; if (x.dataset.o === '0') { x.classList.add('ok'); $('.mk', x).innerHTML = icon('check'); } else if (x === b) { x.classList.add('no'); $('.mk', x).innerHTML = icon('x'); } else x.classList.add('dim'); });
+  finish(b.dataset.o === '0');
+});
+host.addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target, inp = $('input', f); if (inp.disabled || !inp.value.trim()) return;
+  const x = Number(inp.value.replace(/[\s,]/g, '').replace(/[×x*]10\^?/i, 'e').replace(/−/g, '-'));
+  const ok = isFinite(x) && Math.abs(x - cur.n) <= Math.abs(cur.n) * 0.015;
+  f.classList.add(ok ? 'ok' : 'no'); $$('input,button', f).forEach(el => el.disabled = true); finish(ok);
+});
+next();
+}
+}
+</script>
+</body>
+</html>
