@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sequences and series · Instant Prep</title>
+<meta name="description" content="Math 20-1 sequences and series: arithmetic and geometric sequences, their sums, infinite geometric series, and word problems, with interactive models and practice questions.">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Instant Prep">
+<meta property="og:title" content="Sequences and series · Instant Prep">
+<meta property="og:description" content="Math 20-1 sequences and series: arithmetic and geometric sequences, their sums, infinite geometric series, and word problems, with interactive models and practice questions.">
+<meta property="og:url" content="https://justinryblob.github.io/instant-prep/math-20-1/sequences-series/">
+<meta property="og:image" content="https://justinryblob.github.io/instant-prep/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..600&display=swap">
+<style>
+/*
+VOICE: a friendly older student who is good at math: short sentences, exact numbers, warns you before the trap.
+IDEA: adding the same amount or multiplying by the same amount. Every topic asks which one it is first.
+PICTURE: two sequences climbing side by side in the hero, then one adjustable model per topic.
+COLOUR and TYPE: logo palette plus fixed curve colours (arithmetic red, geometric blue, the marked term gold); Bungee for loud lines, Atkinson Hyperlegible Next for reading.
+LAYOUT: sticky floor-plan rail of topics with progress dots, topics as notes beside a sticky demo, study hall at the end.
+*/
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#161514);
+  --bg2:light-dark(#f4f4f2,#201f1d);
+  --panel:light-dark(#ffffff,#2a2826);
+  --ink:light-dark(#1d1712,#f2f1ee);
+  --ink2:light-dark(#5f5b57,#a9a59f);
+  --rule:light-dark(#e4e2de,#3a3835);
+  --tan:#f4b266; --red:light-dark(#b23a26,#c2452f); --red-d:light-dark(#b23a26,#f08a74); --broth:#ce7249; --cup:#d8d8d8;
+  --tan-soft:light-dark(#fbefdd,#2a2418);
+  --sheet:light-dark(#d4d2cd,#3b3b3b); --sheet2:light-dark(#c6c4be,#474747);
+  /* vector colours, fixed meaning in every diagram */
+  --v:light-dark(#1f5fa8,#7db4f2);
+  --p:light-dark(#b9501a,#f29a62);
+  --F:light-dark(#7a3fb0,#c49af0);
+  --E:light-dark(#8a6a00,#e6c24e);
+  --pos:light-dark(#c62f3b,#ff6b74);
+  --neg:light-dark(#1d5fd8,#72a3ff);
+  --B:light-dark(#0f766e,#5ad1c4);
+  --fld:light-dark(#4b5563,#aab3c0);
+  --ok:light-dark(#2f6b4a,#6fc293); --ok-bg:light-dark(#f1f7f2,#17291f);
+  --bad:light-dark(#b23a26,#f08a74); --bad-bg:light-dark(#fbf0ee,#2e1a17);
+  --loud:"Bungee","Arial Black",Impact,sans-serif;
+  --sans:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,"Segoe UI",Arial,sans-serif;
+  --math:"Cambria Math","STIX Two Math","Times New Roman",serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+::selection{background:var(--tan);color:#111}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--broth);outline-offset:2px}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+p{margin:0 0 12px}
+sub,sup{line-height:0}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:60;background:#111;color:#fff;padding:10px 14px}
+.skip:focus{top:12px}
+.eq{font-family:var(--math);font-style:italic;font-size:1.08em;white-space:nowrap}
+.eqb{display:block;font-family:var(--math);font-size:22px;text-align:center;padding:12px 10px;margin:12px 0;background:var(--bg2);border-radius:12px;overflow-x:auto;white-space:nowrap}
+.cv-v{color:var(--v);font-weight:700}.pos{color:var(--pos);font-weight:800}.neg{color:var(--neg);font-weight:800}.cv-p{color:var(--p);font-weight:700}.cv-F{color:var(--F);font-weight:700}.cv-E{color:var(--E);font-weight:700}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top-in{display:flex;align-items:center;gap:14px;height:62px;padding:0 18px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;flex:none}
+.brand img{width:36px;height:auto}
+.brand span{font:18px/1 var(--loud)}
+.crumb{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink2);white-space:nowrap;overflow:hidden}
+.crumb b{color:var(--ink)}
+.top .sp{flex:1}
+.menu-btn{display:none}
+.rc{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:6px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--panel);font-weight:700;font-size:15px;cursor:pointer}
+.rc .sw{width:34px;height:20px;border-radius:10px;border:2px solid currentColor;position:relative}
+.rc .sw::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:currentColor;transition:transform .25s var(--ease)}
+.rc[aria-pressed=true]{background:var(--tan);color:#111;border-color:#111}
+.rc[aria-pressed=true] .sw::after{transform:translateX(14px)}
+
+/* frame */
+.site{display:grid;grid-template-columns:280px minmax(0,1fr)}
+.rail{position:sticky;top:62px;height:calc(100vh - 62px);overflow:auto;border-right:1px solid var(--rule);background:var(--bg2);padding:18px 14px 30px;z-index:20}
+.rail h2{font:15px/1.2 var(--loud);margin:0 6px 10px}
+.search{position:relative;margin-bottom:16px}
+.search input{width:100%;height:44px;padding:0 12px 0 38px;border:2px solid var(--rule);border-radius:10px;background:var(--panel);font-size:16px}
+.search input:focus{border-color:var(--ink)}
+.search svg{position:absolute;left:11px;top:12px;color:var(--ink2)}
+.results{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
+.results a{display:block;padding:7px 10px;border-radius:8px;text-decoration:none;font-size:14.5px;line-height:1.3;background:var(--panel)}
+.results a:hover,.results a:focus-visible{background:var(--tan);color:#111}
+.results small{display:block;color:var(--ink2);font-size:12.5px}
+.results .none{font-size:14px;color:var(--ink2);padding:4px}
+.plan{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.plan a{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 8px;border-radius:10px;text-decoration:none;font-size:15px;line-height:1.25}
+.plan a:hover{background:var(--panel)}
+.plan a[aria-current=true]{background:var(--panel);box-shadow:inset 0 0 0 2px var(--ink)}
+.plan .n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font:13px/1 var(--loud)}
+.plan .hall .n{background:var(--tan);color:#111}
+.plan .st{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink2)}
+.dot.v{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 30%,transparent)}
+.dot.d{border-color:var(--ink);background:var(--ink)}
+.dot.p{border-color:var(--ok);background:var(--ok)}
+.plan-sep{margin:14px 8px 6px;font-size:13px;font-weight:700;color:var(--ink2)}
+.legend{margin:20px 6px 0;padding-top:14px;border-top:1px solid var(--rule);display:grid;gap:6px;font-size:13.5px}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend b{width:24px;height:4px;border-radius:2px;display:inline-block}
+.scrim{display:none}
+
+/* hero sleeve */
+.sleeve{background:var(--tan);color:#111;border-block:18px solid var(--red)}
+.sleeve-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,3vw,40px);align-items:center;padding:clamp(26px,3vw,40px) clamp(18px,3.4vw,48px)}
+.course{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:#111;color:#fff;font-weight:700;font-size:14px}
+.sleeve h1{font:clamp(34px,4.4vw,58px)/1.02 var(--loud);margin:14px 0 12px}
+.sleeve .lede{font-size:17.5px;max-width:52ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.chips>span{padding:6px 12px;border-radius:10px;background:rgb(255 255 255/.55);font-size:14.5px;font-weight:600}
+.chips .eq{font-size:16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:10px 18px;border:2px solid var(--ink);border-radius:12px;background:var(--panel);color:var(--ink);font-weight:750;font-size:15.5px;text-decoration:none;cursor:pointer;transition:transform .15s var(--ease),background .15s}
+.btn:hover{background:var(--bg2)}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:#111;color:#fff;border-color:#111}
+.btn.pri:hover{background:#2b2b2b}
+.sleeve .btn{border-color:#111;color:#111;background:rgb(255 255 255/.4)}
+.sleeve .btn.pri{background:#111;color:#fff}
+.btn.sm{min-height:40px;padding:7px 13px;font-size:14.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero-lab{background:var(--panel);color:var(--ink);border:2px solid #111;border-radius:18px;padding:12px}
+
+/* topics */
+.topic{padding:clamp(34px,4.5vw,64px) clamp(18px,3.4vw,48px);border-bottom:1px solid var(--rule)}
+.topic:nth-of-type(even){background:var(--bg2)}
+.topic:nth-of-type(even) .demo,.topic:nth-of-type(even) .work,.topic:nth-of-type(even) .qbox{background:var(--panel)}
+.thead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:12px}
+.thead .n{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;font:19px/1 var(--loud);flex:none}
+.thead h2{font:clamp(26px,3vw,38px)/1.05 var(--loud)}
+.meter{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--ink2);margin-left:auto}
+.meter i{width:10px;height:16px;border-radius:3px;background:var(--rule)}
+.meter i.on{background:var(--ink)}
+.meter.hot i.on{background:var(--red)}
+.out{font-size:14px;color:var(--ink2);margin:0 0 6px}
+.intro{font-size:18.5px;max-width:68ch;margin-bottom:22px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(22px,3vw,44px);align-items:start}
+@media(min-width:1000px){.cols>.stick{position:sticky;top:80px}}
+.notes h3{font-size:21px;font-weight:800;margin:24px 0 8px}
+.notes h3:first-child{margin-top:0}
+.notes ul,.notes ol{padding-left:1.25em;margin:0 0 14px}
+.notes li{margin-bottom:6px}
+.notes li::marker{color:var(--red)}
+
+/* bites: key fact cards, coverable */
+.bites{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin:8px 0 18px}
+.bite{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:13px 15px}
+.bite>b{display:block;font-weight:800;font-size:16.5px;margin-bottom:3px}
+.bite p{margin:0;font-size:15.5px;line-height:1.5}
+.trap,.tip,.fix{border-radius:14px;padding:13px 16px;margin:14px 0;font-size:16px}
+.trap{background:var(--tan-soft);border:2px solid var(--tan)}
+.tip{background:var(--panel);border:2px solid var(--rule)}
+.fix{background:light-dark(#e8f0f8,#17222c);border:2px solid light-dark(#9db8d2,#34506a)}
+.trap>b:first-child,.tip>b:first-child,.fix>b:first-child{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:4px}
+.trap>b:first-child svg{color:var(--red-d)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;background:var(--panel);border-radius:12px;overflow:hidden}
+th,td{padding:9px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+thead th{background:var(--bg2);font-weight:800;font-size:14.5px}
+tbody tr:last-child>*{border-bottom:0}
+.tw{overflow-x:auto;margin:10px 0 16px;border:2px solid var(--rule);border-radius:14px}
+
+/* demos */
+.demo{background:var(--bg2);border:2px solid var(--rule);border-radius:18px;padding:12px}
+.demo h3{font-size:18px;font-weight:800;margin:2px 4px 10px}
+.fig{position:relative;border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--rule)}
+.fig canvas{display:block;width:100%;height:100%;touch-action:none}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:10px}
+.rg{display:grid;grid-template-columns:7.6em minmax(0,1fr) 6.6em;align-items:center;gap:8px;width:100%;font-size:14.5px}
+.rg output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--broth);height:28px;margin:0}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;border-right:1px solid var(--rule);background:transparent;min-height:40px;padding:6px 12px;font-size:14.5px;font-weight:650;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:#111;color:#fff}
+:root[data-theme=dark] .seg button[aria-pressed=true]{background:var(--tan);color:#111}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .seg button[aria-pressed=true]{background:var(--tan);color:#111}}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;margin-top:10px}
+.readout div{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:7px 10px;font-size:13px;color:var(--ink2);line-height:1.35}
+.readout b{display:block;font-size:16.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+.note{font-size:14.5px;color:var(--ink2);margin:10px 4px 2px}
+.warn{color:var(--bad);font-weight:700}
+
+/* worked examples */
+.work{background:var(--bg2);border:2px solid var(--ink);border-radius:16px;padding:16px 18px 18px;margin:18px 0}
+.work h4{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;margin-bottom:6px}
+.work h4 span{font:12.5px/1 var(--loud);background:var(--tan);color:#111;padding:6px 9px;border-radius:8px}
+.work .prob{font-size:16.5px;margin-bottom:10px}
+.work ol{margin:0 0 10px;padding-left:1.35em}
+.work li{margin-bottom:6px;font-size:16px}
+.work li[hidden]{display:none}
+.work li::marker{font-weight:800}
+.work .ans{display:none;background:var(--panel);border:2px solid var(--ok);border-radius:10px;padding:9px 12px;font-weight:750}
+.work.done .ans{display:block}
+.work .wb{display:flex;gap:8px;flex-wrap:wrap}
+
+/* recall */
+.recall .cv:not(.shown){color:transparent;background:var(--sheet);border-radius:6px;cursor:pointer;user-select:none;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.recall .cv:not(.shown) *{color:transparent!important;border-color:transparent!important}
+.recall .cv:not(.shown):hover{background:var(--sheet2)}
+.cv.shown{animation:unc .5s var(--ease)}
+@keyframes unc{from{background:color-mix(in srgb,var(--tan) 70%,transparent)}to{background:transparent}}
+
+/* quick check + test */
+.qbox{background:var(--bg2);border:2px solid var(--ink);border-radius:18px;padding:18px 20px 20px;margin-top:22px;max-width:860px}
+.qhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px}
+.qhead h3{font:20px/1.2 var(--loud)}
+.qhead span{font-size:14px;color:var(--ink2)}
+.q{padding-top:14px;margin-top:14px;border-top:1px solid var(--rule)}
+.qhead+.q{border-top:0;margin-top:4px}
+.qq{font-weight:750;font-size:17px;line-height:1.45;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:30px minmax(0,1fr) 22px;align-items:center;gap:10px;width:100%;min-height:48px;padding:9px 12px;border:2px solid var(--rule);border-radius:12px;background:var(--panel);text-align:left;font-size:16px;line-height:1.4;cursor:pointer;transition:border-color .15s,background .15s}
+.opt .k{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--bg2);font-weight:800;font-size:13.5px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.ok .k{background:var(--ok);color:var(--panel)}
+.opt.no{border-color:var(--bad);background:var(--bad-bg)}
+.opt.no .k{background:var(--bad);color:var(--panel)}
+.opt.dim{opacity:.55}
+.opt .mk svg{width:20px;height:20px}
+.opt.ok .mk{color:var(--ok)}.opt.no .mk{color:var(--bad)}
+.nr{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nr input{width:11em;height:48px;padding:0 12px;border:2px solid var(--rule);border-radius:12px;background:var(--panel);font-size:17px;font-variant-numeric:tabular-nums}
+.nr input:focus{border-color:var(--ink)}
+.nr .u{font-weight:700}
+.nr.ok input{border-color:var(--ok);background:var(--ok-bg)}
+.nr.no input{border-color:var(--bad);background:var(--bad-bg)}
+.why{margin:12px 0 0;padding:11px 14px;border-radius:10px;background:var(--panel);border:1px solid var(--rule);font-size:15.5px}
+.qfoot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);font-weight:700}
+
+/* study hall */
+.hall-band{background:var(--tan);color:#111;border-top:18px solid var(--red);padding:clamp(30px,4vw,52px) clamp(18px,3.4vw,48px)}
+.hall-band h2{font:clamp(30px,3.6vw,46px)/1.04 var(--loud)}
+.hall-band p{max-width:62ch;font-size:18px;margin:10px 0 0}
+.tool{padding:clamp(30px,4vw,52px) clamp(18px,3.4vw,48px);border-bottom:1px solid var(--rule)}
+.tool:nth-of-type(even){background:var(--bg2)}
+.tool>h2{font:clamp(24px,2.6vw,32px)/1.1 var(--loud);margin-bottom:8px}
+.tool>p{max-width:68ch;color:var(--ink2)}
+.setup{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0}
+.run{max-width:860px;background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:20px 22px 22px}
+.ebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-weight:650;font-size:14.5px;color:var(--ink2);margin-bottom:8px}
+.ebar .sp{flex:1}
+.prog{height:8px;border-radius:4px;background:var(--bg2);margin-bottom:18px;overflow:hidden}
+.prog span{display:block;height:100%;background:var(--red);transition:width .4s var(--ease)}
+.big{font:clamp(44px,6vw,72px)/1 var(--loud);font-variant-numeric:tabular-nums}
+.big small{font-size:.45em;color:var(--ink2)}
+.bars{display:grid;gap:8px;margin:12px 0 20px}
+.bars div{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 54px;gap:12px;align-items:center;font-size:14.5px}
+.bars .tr{height:14px;border-radius:7px;background:var(--bg2);overflow:hidden;border:1px solid var(--rule)}
+.bars .tr span{display:block;height:100%;background:var(--red)}
+.bars b{text-align:right;font-variant-numeric:tabular-nums}
+.miss{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.miss li{background:var(--bg2);border-radius:12px;padding:12px 14px}
+.miss p{margin:0 0 5px;font-size:15.5px}
+.miss .mq{font-weight:750}
+.miss .yo{color:var(--bad);font-weight:700}.miss .rt{color:var(--ok);font-weight:700}
+.chipset{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:6px 13px;border:2px solid var(--rule);border-radius:999px;background:var(--panel);font-weight:650;font-size:14.5px;cursor:pointer}
+.chip[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:var(--tan);color:#111;border-color:var(--tan)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true]{background:var(--tan);color:#111;border-color:var(--tan)}}
+/* flashcards */
+.card-wrap{perspective:1400px;max-width:760px;margin-top:14px}
+.card{position:relative;display:block;width:100%;height:280px;border:0;padding:0;background:none;cursor:pointer;color:var(--ink);transform-style:preserve-3d;transition:transform .55s var(--ease)}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:26px 30px;border-radius:18px;border:2px solid var(--ink);background:var(--panel);text-align:left}
+.face .fg{position:absolute;top:14px;left:30px;right:30px;display:flex;justify-content:space-between;font-size:13.5px;color:var(--ink2)}
+.face strong{font:clamp(26px,3.4vw,40px)/1.08 var(--loud)}
+.face.back{transform:rotateY(180deg);background:var(--tan-soft)}
+.face.back p{margin:0;font-size:clamp(18px,1.9vw,22px);line-height:1.5}
+.face .hint{position:absolute;bottom:14px;left:30px;font-size:13px;color:var(--ink2)}
+.fcbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;max-width:760px}
+.fcbar .sp{flex:1}
+/* classifier */
+.cls{max-width:860px;background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:18px 20px 20px}
+.cls table{margin:6px 0 12px}
+.cls td,.cls th{font-variant-numeric:tabular-nums}
+/* order steps */
+.olist{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:6px;max-width:860px}
+.orow{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:52px;padding:6px 8px 6px 10px;background:var(--panel);border:2px solid var(--rule);border-radius:12px;font-size:15.5px;line-height:1.35}
+.orow .pos{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--bg2);font-weight:800;font-size:13.5px}
+.orow.ok{border-color:var(--ok);background:var(--ok-bg)}
+.orow.no{border-color:var(--bad);background:var(--bad-bg)}
+.mv{display:flex;gap:4px}
+.ib{display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--rule);border-radius:10px;background:var(--bg2);cursor:pointer}
+.ib:hover{border-color:var(--ink)}
+.ib:disabled{opacity:.35;cursor:default}
+.msg{font-weight:700;min-height:26px;margin:6px 0}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;max-width:1000px}
+.sheet div{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:12px 14px}
+.sheet .eq{font-size:21px}
+.sheet small{display:block;color:var(--ink2);font-size:14px;margin-top:4px}
+.refs{max-width:860px;font-size:15px}
+.refs li{margin-bottom:4px}
+footer{background:#111;color:#d8d8d8;padding:30px clamp(18px,3.4vw,48px) 40px;font-size:14.5px}
+footer p{margin:0 0 6px;max-width:80ch}
+.flash{animation:fl 1.6s var(--ease)}
+@keyframes fl{0%,30%{box-shadow:0 0 0 4px var(--broth)}100%{box-shadow:0 0 0 12px transparent}}
+
+@media (max-width:1100px){
+  .sleeve-in{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:1000px){
+  .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:900px){
+  .site{grid-template-columns:minmax(0,1fr)}
+  .menu-btn{display:grid}
+  .crumb{display:none}
+  .rail{position:fixed;top:0;left:0;bottom:0;height:100vh;width:min(320px,86vw);transform:translateX(-102%);transition:transform .35s var(--ease);box-shadow:0 0 40px rgb(0 0 0/.3);z-index:50}
+  .rail.open{transform:none}
+  .scrim{display:block;position:fixed;inset:0;background:rgb(0 0 0/.4);z-index:45;opacity:0;pointer-events:none;transition:opacity .3s}
+  .scrim.on{opacity:1;pointer-events:auto}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .top-in{padding:0 10px;gap:8px}
+  .brand span{display:none}
+  .rc{padding:6px 9px}
+  .rc .lbl{display:none}
+  .rg{grid-template-columns:6.2em minmax(0,1fr) 5.6em;font-size:13.5px}
+  .meter{margin-left:0;width:100%}
+  .bars div{grid-template-columns:minmax(0,1fr) 54px}
+  .bars .tr{grid-column:1/-1;grid-row:2}
+  .card{height:320px}
+  .face{padding:24px 20px}
+  .face .fg,.face .hint{left:20px;right:20px}
+  .eqb{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .card.flip{transform:none}.card .back{transform:none;opacity:0}.card.flip .back{opacity:1}.card.flip .front{opacity:0}
+}
+
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:14.5px;font-weight:600}
+.chk input{width:20px;height:20px;accent-color:var(--broth)}
+.demo-in .fig{margin-bottom:0}
+.hero-lab .fig{border:0}
+.step-cap{font-weight:700;margin:10px 4px 0;min-height:48px}
+/* math typesetting */
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-family:var(--math);font-style:normal;line-height:1.1;margin:0 .12em}
+.fr>i{font-style:normal;padding:0 .2em}
+.fr>i:first-child{border-bottom:1.5px solid currentColor}
+.rt{border-top:1.5px solid currentColor;padding:0 .08em;margin-left:.02em}
+.m{font-family:var(--math);white-space:nowrap}
+.ex-tab td,.ex-tab th{text-align:center}
+.cast{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:300px;margin:8px 0 14px}
+.cast div{border:1.5px solid var(--rule2,var(--rule));border-radius:10px;padding:10px;text-align:center;font-size:15px}
+.cast b{display:block;font:20px/1.1 var(--loud)}
+.eqline{margin:10px 4px 4px;font-size:19px;min-height:1.4em}
+ol.steps{margin:8px 0 16px;padding-left:22px;display:grid;gap:6px;font-size:16px;line-height:1.5}
+.gm-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:760px){.gm-grid{grid-template-columns:1fr}}
+#spBox .opts{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.cols>*{min-width:0}
+/* this unit: sub/superscripts stay readable, long formulas may wrap, card fronts need lower case for maths */
+sup,sub{font-size:.72em}
+sup sub{font-size:.8em}
+.bite .m,td .m,.sheet .eq{white-space:normal}
+#fc .face strong{font-family:var(--sans);font-weight:800;line-height:1.2}
+.miss .rt{border-top:0}
+.btn[hidden]{display:none}
+.work.done .ans{margin-bottom:12px}
+.readout div:has(sup){padding-top:9px}
+
+
+/* ---------- Cup & Ink (December 2026 redesign) ----------
+   Calm grounds, ink text; chili for the main action and wrong answers, scallion for correct,
+   noodle gold for highlights. The tan-and-red sleeve no longer sits behind reading;
+   diagram vector colours above are unchanged. */
+:root{--rule2:light-dark(#d3d0cb,#4a4743);--action:light-dark(#b23a26,#c2452f);--shadow:light-dark(#1d1712,#000000)}
+::selection{color:#1d1712}
+.skip{background:var(--ink);color:var(--bg)}
+.sleeve{background:var(--bg2);color:var(--ink);border-block:0;border-bottom:1px solid var(--rule)}
+.course{background:var(--ink);color:var(--bg);border-radius:6px}
+.btn{border-width:1.5px;border-radius:8px}
+.sleeve .btn{border-color:var(--ink);color:var(--ink);background:var(--panel)}
+.btn.pri,.sleeve .btn.pri{background:var(--action);color:#fff;border-color:var(--shadow);box-shadow:3px 3px 0 var(--shadow);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+.btn.pri:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow)}
+.btn.pri:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.hero-lab{border:1.5px solid var(--rule2);border-radius:12px}
+.hall-band{background:var(--bg2);color:var(--ink);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.chips>span{background:var(--panel);border:1px solid var(--rule);border-radius:6px}
+.rc[aria-pressed=true]{color:#1d1712;border-color:#1d1712}
+.qbox,.run,.cls,.work{border:1.5px solid var(--rule2);border-radius:12px}
+.demo,.face{border-radius:12px}
+.bite,.trap,.tip,.fix,.tw,.case,.sheet div{border-radius:10px}
+.opt,.orow,.seg,.chip{border-radius:8px}
+.succ-p{background:var(--ink);color:var(--bg)}
+footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
+/* fractions, roots and long formulas */
+.fr{position:relative}
+.fr>i:last-child{padding-top:.08em}
+.rw{white-space:nowrap}
+.rad{border-top:1.5px solid currentColor;padding:0 .1em;margin-left:-.04em}
+.fr .rad{border-top-width:1.2px}
+.m.w{white-space:normal}
+.big-m{font-size:22px;margin:4px 0 10px;white-space:normal}
+.work li:has(.fr),.why:has(.fr),.prob:has(.fr),.ans:has(.fr){line-height:2}
+.readout[hidden],.note[hidden],.eqline[hidden]{display:none}
+#gmBox .opts{grid-template-columns:1fr}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 10 6 6 6-6"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5 2.8 19.5h18.4Z"/><path d="M12 10v4.2M12 17.2v.1"/></symbol>
+
+</svg>
+<header class="top">
+  <div class="top-in">
+    <button class="ib menu-btn" id="menuBtn" type="button" aria-controls="rail" aria-expanded="false" aria-label="Open the topic list"><svg class="i"><use href="#i-menu"/></svg></button>
+    <a class="brand" href="../../"><img src="data:image/png;base64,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" alt=""><span>Instant Prep</span></a>
+    <span class="crumb">Math 20-1 › <b>Sequences and series</b></span>
+    <span class="sp"></span>
+    <button class="rc" type="button" data-recall aria-pressed="false"><span class="lbl">Recall mode</span><span class="sr">Recall mode</span><span class="sw" aria-hidden="true"></span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="site">
+<aside class="rail" id="rail" aria-label="Topics">
+  <div class="search" role="search">
+    <label class="sr" for="q">Search this unit</label>
+    <svg class="i"><use href="#i-search"/></svg>
+    <input id="q" type="search" placeholder="Search: common ratio, converge…" autocomplete="off">
+    <ul class="results" id="results" aria-live="polite"></ul>
+  </div>
+  <h2>Topics</h2>
+  <ol class="plan">
+    <li><a href="#q1" data-t="Q1"><span class="n">Q1</span><span>Arithmetic sequences</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#q2" data-t="Q2"><span class="n">Q2</span><span>Arithmetic series</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#q3" data-t="Q3"><span class="n">Q3</span><span>Geometric sequences</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#q4" data-t="Q4"><span class="n">Q4</span><span>Geometric series</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#q5" data-t="Q5"><span class="n">Q5</span><span>Infinite geometric series</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#q6" data-t="Q6"><span class="n">Q6</span><span>Choosing and applying</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+  </ol>
+  <p class="plan-sep">Study hall</p>
+  <ol class="plan">
+    <li class="hall"><a href="#test" data-t="test"><span class="n">T</span><span>Practice test</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#sprint" data-t="sprint"><span class="n">S</span><span>Term sprint</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#match" data-t="match"><span class="n">G</span><span>Which kind is it?</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#cards" data-t="cards"><span class="n">F</span><span>Flashcards</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#sheet" data-t="sheet"><span class="n">D</span><span>Formulas to know</span><span class="st"><i class="dot"></i></span></a></li>
+  </ol>
+  <div class="legend" aria-label="Colours used in every diagram"><span><b style="background:var(--red)"></b>Arithmetic (adding)</span><span><b style="background:var(--v)"></b>Geometric (multiplying)</span><span><b style="background:var(--E)"></b>The term or sum to look at</span><span><b style="background:var(--ink2)"></b>Guide lines</span></div>
+</aside>
+<main id="main">
+<div class="sleeve" id="top">
+  <div class="sleeve-in">
+    <div>
+      <span class="course">Math 20-1 · Sequences and series</span>
+      <h1>Add it or multiply it</h1>
+      <p class="lede">Arithmetic sequences add the same number each time. Geometric sequences multiply by the same number. Decide which one you have and the right formula follows.</p>
+      <div class="chips"><span>Relations and Functions 9–10</span><span>6 topics</span><span>Move the sliders →</span></div>
+      <div class="btns"><a class="btn pri" href="#q1">Start with topic 1</a><a class="btn" href="#test">Take the practice test</a></div>
+    </div>
+    <div class="hero-lab">
+      <div class="lab" data-hero></div>
+    </div>
+  </div>
+</div>
+
+<!-- Q1 -->
+<section class="topic" id="q1" data-t="Q1">
+  <div class="thead"><span class="n">Q1</span><h2>Arithmetic sequences</h2><span class="meter" aria-label="Difficulty 1 of 5"><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
+  <p class="out">Outcome 9: analyze arithmetic sequences to solve problems.</p>
+  <p class="intro">An arithmetic sequence <b>adds the same number</b> every time. That number is the common difference, <span class="m">d</span>. It can be negative.</p>
+  <div class="cols">
+    <div class="notes">
+      <h3>The general term</h3>
+      <p>To reach term <span class="m">n</span> you start at <span class="m">t<sub>1</sub></span> and take <span class="m">n − 1</span> steps of size <span class="m">d</span>.</p>
+      <p class="m big-m">t<sub>n</sub> = t<sub>1</sub> + (n − 1)d</p>
+      <div class="bites">
+        <div class="bite"><b>First term, <span class="m">t<sub>1</sub></span></b><p class="cv">Where the sequence starts. Some books call it <span class="m">a</span>.</p></div>
+        <div class="bite"><b>Common difference, <span class="m">d</span></b><p class="cv">Any term minus the one before it: <span class="m">t<sub>2</sub> − t<sub>1</sub></span>.</p></div>
+        <div class="bite"><b>Position, <span class="m">n</span></b><p class="cv">Which term it is. <span class="m">n</span> is always a natural number: 1, 2, 3, …</p></div>
+        <div class="bite"><b>Linear link</b><p class="cv">The points <span class="m">(n, t<sub>n</sub>)</span> lie on a line with slope <span class="m">d</span>.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Which term is it?</h4>
+        <p class="prob">In the sequence 7, 11, 15, …, which term is 163?</p>
+        <ol>
+          <li><span class="m">t<sub>1</sub> = 7</span> and <span class="m">d = 4</span>, so <span class="m">t<sub>n</sub> = 7 + (n − 1)4</span>.</li>
+          <li>Tidy it: <span class="m">t<sub>n</sub> = 4n + 3</span>.</li>
+          <li>Set it equal to 163: <span class="m">4n + 3 = 163</span>, so <span class="m">4n = 160</span>.</li>
+        </ol>
+        <div class="ans">n = 40, so 163 is the 40th term</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Two terms, no start</h4>
+        <p class="prob">In an arithmetic sequence, <span class="m">t<sub>5</sub> = 17</span> and <span class="m">t<sub>12</sub> = 52</span>. Find <span class="m">t<sub>1</sub></span> and <span class="m">d</span>.</p>
+        <ol>
+          <li>From term 5 to term 12 is 7 steps, and the value rises by 52 − 17 = 35.</li>
+          <li>So <span class="m">d = 35 ÷ 7 = 5</span>.</li>
+          <li>Go back 4 steps from term 5: <span class="m">t<sub>1</sub> = 17 − 4(5) = −3</span>.</li>
+        </ol>
+        <div class="ans">t<sub>1</sub> = −3 and d = 5</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: n − 1 steps, not n</b>The 20th term is 19 steps from the first. Using <span class="m">20d</span> gives you the 21st term.</div>
+      <div class="tip"><b>A quick check on n</b>If you solve for <span class="m">n</span> and get a fraction, the number is not in the sequence.</div>
+    </div>
+    <div class="stick">
+      <div class="demo"><h3>Staircase of terms</h3><div data-arith></div></div>
+    </div>
+  </div>
+  <div class="qc" data-t="Q1"></div>
+</section>
+
+<!-- Q2 -->
+<section class="topic" id="q2" data-t="Q2">
+  <div class="thead"><span class="n">Q2</span><h2>Arithmetic series</h2><span class="meter" aria-label="Difficulty 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+  <p class="out">Outcome 9: analyze arithmetic series to solve problems.</p>
+  <p class="intro">A <b>series</b> is a sequence added up. For an arithmetic one, pair the first term with the last: every pair has the same total.</p>
+  <div class="cols">
+    <div class="notes">
+      <h3>Two forms of one formula</h3>
+      <p class="m big-m">S<sub>n</sub> = <span class="fr"><i>n</i><span class="sr"> over </span><i>2</i></span>(t<sub>1</sub> + t<sub>n</sub>)</p>
+      <p class="m big-m">S<sub>n</sub> = <span class="fr"><i>n</i><span class="sr"> over </span><i>2</i></span>[2t<sub>1</sub> + (n − 1)d]</p>
+      <div class="bites">
+        <div class="bite"><b>Know the last term?</b><p class="cv">Use the first form: average of first and last, times how many.</p></div>
+        <div class="bite"><b>Know the difference?</b><p class="cv">Use the second form. It has <span class="m">t<sub>n</sub> = t<sub>1</sub> + (n − 1)d</span> already put in.</p></div>
+        <div class="bite"><b>Sum to one term</b><p class="cv"><span class="m">S<sub>n</sub> − S<sub>n − 1</sub> = t<sub>n</sub></span>: take away the previous sum and the last term is left.</p></div>
+        <div class="bite"><b>First sum</b><p class="cv"><span class="m">S<sub>1</sub> = t<sub>1</sub></span>, because a sum of one term is that term.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Find n first</h4>
+        <p class="prob">Find the sum of 5 + 9 + 13 + … + 101.</p>
+        <ol>
+          <li><span class="m">t<sub>1</sub> = 5</span>, <span class="m">d = 4</span> and the last term is 101. The formula needs <span class="m">n</span>.</li>
+          <li><span class="m">101 = 5 + (n − 1)4</span>, so <span class="m">96 = 4(n − 1)</span> and <span class="m">n = 25</span>.</li>
+          <li><span class="m w">S<sub>25</sub> = <span class="fr"><i>25</i><span class="sr"> over </span><i>2</i></span>(5 + 101) = <span class="fr"><i>25</i><span class="sr"> over </span><i>2</i></span>(106)</span>.</li>
+        </ol>
+        <div class="ans">S<sub>25</sub> = 1325</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Starting from a sum formula</h4>
+        <p class="prob">A series has <span class="m">S<sub>n</sub> = 2n<sup>2</sup> + 3n</span>. Find <span class="m">t<sub>1</sub></span> and <span class="m">d</span>.</p>
+        <ol>
+          <li><span class="m">S<sub>1</sub> = 2 + 3 = 5</span>, so <span class="m">t<sub>1</sub> = 5</span>.</li>
+          <li><span class="m">S<sub>2</sub> = 8 + 6 = 14</span>, so <span class="m">t<sub>2</sub> = 14 − 5 = 9</span>.</li>
+          <li><span class="m">d = 9 − 5 = 4</span>.</li>
+        </ol>
+        <div class="ans">t<sub>1</sub> = 5 and d = 4</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: a term is not a sum</b>"The 10th row has…" asks for <span class="m">t<sub>10</sub></span>. "The first 10 rows have…" asks for <span class="m">S<sub>10</sub></span>. Underline the word before you choose.</div>
+      <div class="tip"><b>Why it works</b>Write the series forwards and backwards and add. You get <span class="m">n</span> copies of <span class="m">t<sub>1</sub> + t<sub>n</sub></span>, which is twice the sum.</div>
+    </div>
+    <div class="stick">
+      <div class="demo"><h3>The pairing trick</h3><div data-pair></div></div>
+    </div>
+  </div>
+  <div class="qc" data-t="Q2"></div>
+</section>
+
+<!-- Q3 -->
+<section class="topic" id="q3" data-t="Q3">
+  <div class="thead"><span class="n">Q3</span><h2>Geometric sequences</h2><span class="meter" aria-label="Difficulty 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+  <p class="out">Outcome 10: analyze geometric sequences to solve problems.</p>
+  <p class="intro">A geometric sequence <b>multiplies by the same number</b> every time. That number is the common ratio, <span class="m">r</span>.</p>
+  <div class="cols">
+    <div class="notes">
+      <h3>The general term</h3>
+      <p class="m big-m">t<sub>n</sub> = t<sub>1</sub>r<sup>n − 1</sup></p>
+      <div class="bites">
+        <div class="bite"><b>Common ratio, <span class="m">r</span></b><p class="cv">Any term divided by the one before it: <span class="m">r = t<sub>2</sub> ÷ t<sub>1</sub></span>.</p></div>
+        <div class="bite"><b><span class="m">r &gt; 1</span></b><p class="cv">Terms move away from zero, faster and faster.</p></div>
+        <div class="bite"><b><span class="m">0 &lt; r &lt; 1</span></b><p class="cv">Terms shrink towards zero.</p></div>
+        <div class="bite"><b><span class="m">r &lt; 0</span></b><p class="cv">The signs alternate: +, −, +, −, …</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>A fractional ratio</h4>
+        <p class="prob">Find the 8th term of 384, 192, 96, …</p>
+        <ol>
+          <li><span class="m">r = 192 ÷ 384 = <span class="fr"><i>1</i><span class="sr"> over </span><i>2</i></span></span>.</li>
+          <li><span class="m">t<sub>8</sub> = 384(<span class="fr"><i>1</i><span class="sr"> over </span><i>2</i></span>)<sup>7</sup></span>.</li>
+          <li><span class="m">2<sup>7</sup> = 128</span>, and <span class="m">384 ÷ 128 = 3</span>.</li>
+        </ol>
+        <div class="ans">t<sub>8</sub> = 3</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Two terms, no ratio</h4>
+        <p class="prob">In a geometric sequence, <span class="m">t<sub>3</sub> = 20</span> and <span class="m">t<sub>5</sub> = 80</span>. Find the possible values of <span class="m">r</span> and <span class="m">t<sub>1</sub></span>.</p>
+        <ol>
+          <li>Two steps from term 3 to term 5, so <span class="m">20r<sup>2</sup> = 80</span>.</li>
+          <li><span class="m">r<sup>2</sup> = 4</span>, so <span class="m">r = 2</span> <b>or</b> <span class="m">r = −2</span>.</li>
+          <li><span class="m">t<sub>1</sub> = 20 ÷ r<sup>2</sup> = 5</span> either way.</li>
+        </ol>
+        <div class="ans">r = ±2 and t<sub>1</sub> = 5</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: an even gap gives two ratios</b>If the gap between the terms is an even number of steps, <span class="m">r</span> can be positive or negative. Give both unless the problem rules one out.</div>
+      <div class="tip"><b>Exponent first</b><span class="m">3(2)<sup>4</sup></span> is <span class="m">3 × 16 = 48</span>, not <span class="m">6<sup>4</sup></span>. The power belongs only to the ratio.</div>
+      <div class="fix"><b>Finding n in Math 20-1</b>Logarithms come in Math 30-1. Here, write both sides as powers of the same number, or use a table or graph.</div>
+    </div>
+    <div class="stick">
+      <div class="demo"><h3>Ratio explorer</h3><div data-geo></div></div>
+    </div>
+  </div>
+  <div class="qc" data-t="Q3"></div>
+</section>
+
+<!-- Q4 -->
+<section class="topic" id="q4" data-t="Q4">
+  <div class="thead"><span class="n">Q4</span><h2>Geometric series</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <p class="out">Outcome 10: analyze geometric series to solve problems.</p>
+  <p class="intro">Adding up a geometric sequence has its own shortcut: multiply the whole sum by <span class="m">r</span>, subtract, and nearly everything cancels.</p>
+  <div class="cols">
+    <div class="notes">
+      <p class="m big-m">S<sub>n</sub> = <span class="fr"><i>t<sub>1</sub>(r<sup>n</sup> − 1)</i><span class="sr"> over </span><i>r − 1</i></span>, r ≠ 1</p>
+      <p class="m big-m">S<sub>n</sub> = <span class="fr"><i>rt<sub>n</sub> − t<sub>1</sub></i><span class="sr"> over </span><i>r − 1</i></span>, r ≠ 1</p>
+      <div class="bites">
+        <div class="bite"><b>Know n?</b><p class="cv">Use the first form. The exponent is <span class="m">n</span>, not <span class="m">n − 1</span>.</p></div>
+        <div class="bite"><b>Know the last term?</b><p class="cv">Use the second form. You never need to find <span class="m">n</span>.</p></div>
+        <div class="bite"><b>Why r ≠ 1</b><p class="cv">You would divide by zero. If <span class="m">r = 1</span> every term is equal, so <span class="m">S<sub>n</sub> = n × t<sub>1</sub></span>.</p></div>
+        <div class="bite"><b>Negative r</b><p class="cv">Put it in brackets: <span class="m">(−2)<sup>6</sup> = 64</span> but <span class="m">−2<sup>6</sup> = −64</span>.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Using n</h4>
+        <p class="prob">Find the sum of the first 8 terms of 3 + 6 + 12 + …</p>
+        <ol>
+          <li><span class="m">t<sub>1</sub> = 3</span>, <span class="m">r = 2</span> and <span class="m">n = 8</span>.</li>
+          <li><span class="m">S<sub>8</sub> = <span class="fr"><i>3(2<sup>8</sup> − 1)</i><span class="sr"> over </span><i>2 − 1</i></span></span>.</li>
+          <li><span class="m">= 3(255)</span>.</li>
+        </ol>
+        <div class="ans">S<sub>8</sub> = 765</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Using the last term</h4>
+        <p class="prob">Find the sum of 5 + 15 + 45 + … + 3645.</p>
+        <ol>
+          <li><span class="m">t<sub>1</sub> = 5</span>, <span class="m">r = 3</span> and the last term is 3645.</li>
+          <li><span class="m w">S<sub>n</sub> = <span class="fr"><i>3(3645) − 5</i><span class="sr"> over </span><i>3 − 1</i></span> = <span class="fr"><i>10930</i><span class="sr"> over </span><i>2</i></span></span>.</li>
+        </ol>
+        <div class="ans">S<sub>n</sub> = 5465</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <h3>Where the formula comes from</h3>
+      <p>Write <span class="m">S = 3 + 6 + 12 + 24</span>. Then <span class="m">2S = 6 + 12 + 24 + 48</span>. Subtract: <span class="m">2S − S = 48 − 3</span>. Every middle term cancels.</p>
+      <div class="trap"><b>Watch out: two different exponents</b>A <b>term</b> uses <span class="m">r<sup>n − 1</sup></span>. A <b>sum</b> uses <span class="m">r<sup>n</sup></span>. Mixing them up is the easiest mark to lose in this unit.</div>
+    </div>
+    <div class="stick">
+      <div class="demo"><h3>Watching the sum grow</h3><div data-gsum></div></div>
+    </div>
+  </div>
+  <div class="qc" data-t="Q4"></div>
+</section>
+
+<!-- Q5 -->
+<section class="topic" id="q5" data-t="Q5">
+  <div class="thead"><span class="n">Q5</span><h2>Infinite geometric series</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <p class="out">Outcome 10: explain why a geometric series converges or diverges, and find an infinite sum.</p>
+  <p class="intro">Can you add forever and get a finite answer? Yes, if each term is a small enough fraction of the one before.</p>
+  <div class="cols">
+    <div class="notes">
+      <h3>Converge or diverge</h3>
+      <div class="tw"><table><thead><tr><th>Ratio</th><th>What happens</th><th>Infinite sum</th></tr></thead><tbody>
+        <tr><th scope="row"><span class="m">−1 &lt; r &lt; 1</span></th><td class="cv"><span class="m">r<sup>n</sup></span> shrinks to 0, so the partial sums settle: it <b>converges</b></td><td class="cv"><span class="m">S<sub>∞</sub> = <span class="fr"><i>t<sub>1</sub></i><span class="sr"> over </span><i>1 − r</i></span></span></td></tr>
+        <tr><th scope="row"><span class="m">r ≥ 1</span> or <span class="m">r ≤ −1</span></th><td class="cv">The partial sums never settle: it <b>diverges</b></td><td class="cv">None</td></tr>
+      </tbody></table></div>
+      <div class="work">
+        <h4><span>Worked</span>A sum to infinity</h4>
+        <p class="prob">Find the sum of 12 + 8 + <span class="m"><span class="fr"><i>16</i><span class="sr"> over </span><i>3</i></span></span> + …</p>
+        <ol>
+          <li><span class="m">r = <span class="fr"><i>8</i><span class="sr"> over </span><i>12</i></span> = <span class="fr"><i>2</i><span class="sr"> over </span><i>3</i></span></span>, which is between −1 and 1, so it converges.</li>
+          <li><span class="m">S<sub>∞</sub> = <span class="fr"><i>12</i><span class="sr"> over </span><i>1 − 2/3</i></span> = 12 ÷ <span class="fr"><i>1</i><span class="sr"> over </span><i>3</i></span></span>.</li>
+        </ol>
+        <div class="ans">S<sub>∞</sub> = 36</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>A repeating decimal</h4>
+        <p class="prob">Write 0.272727… as a fraction.</p>
+        <ol>
+          <li><span class="m">0.27 + 0.0027 + …</span> has <span class="m">t<sub>1</sub> = 0.27</span> and <span class="m">r = 0.01</span>.</li>
+          <li><span class="m w">S<sub>∞</sub> = <span class="fr"><i>0.27</i><span class="sr"> over </span><i>1 − 0.01</i></span> = <span class="fr"><i>0.27</i><span class="sr"> over </span><i>0.99</i></span></span>.</li>
+          <li><span class="m"><span class="fr"><i>27</i><span class="sr"> over </span><i>99</i></span></span> reduces by 9.</li>
+        </ol>
+        <div class="ans"><span class="fr"><i>3</i><span class="sr"> over </span><i>11</i></span></div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: check r before you use the formula</b>For 2 + 4 + 8 + … the formula gives <span class="m"><span class="fr"><i>2</i><span class="sr"> over </span><i>1 − 2</i></span> = −2</span>, which is nonsense. The formula only means something when <span class="m">−1 &lt; r &lt; 1</span>.</div>
+      <div class="tip"><b>Same formula, different clothes</b>Start with <span class="m">S<sub>n</sub> = <span class="fr"><i>t<sub>1</sub>(1 − r<sup>n</sup>)</i><span class="sr"> over </span><i>1 − r</i></span></span>. When <span class="m">r<sup>n</sup></span> goes to 0, what is left is <span class="m"><span class="fr"><i>t<sub>1</sub></i><span class="sr"> over </span><i>1 − r</i></span></span>.</div>
+    </div>
+    <div class="stick">
+      <div class="demo"><h3>Heading for a limit</h3><div data-inf></div></div>
+    </div>
+  </div>
+  <div class="qc" data-t="Q5"></div>
+</section>
+
+<!-- Q6 -->
+<section class="topic" id="q6" data-t="Q6">
+  <div class="thead"><span class="n">Q6</span><h2>Choosing the right formula</h2><span class="meter" aria-label="Difficulty 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+  <p class="out">Outcomes 9 and 10: solve problems with arithmetic and geometric sequences and series.</p>
+  <p class="intro">In a word problem, two questions pick the formula: <b>adding or multiplying?</b> and <b>one term or a total?</b></p>
+  <div class="cols">
+    <div class="notes">
+      <div class="tw"><table><thead><tr><th>The problem says</th><th>Kind</th><th>Because</th></tr></thead><tbody>
+        <tr><th scope="row">"goes up by $50 each year"</th><td class="cv">Arithmetic, <span class="m">d = 50</span></td><td class="cv">A fixed amount is added</td></tr>
+        <tr><th scope="row">"goes up by 5% each year"</th><td class="cv">Geometric, <span class="m">r = 1.05</span></td><td class="cv">A fixed percent multiplies</td></tr>
+        <tr><th scope="row">"loses 12% each year"</th><td class="cv">Geometric, <span class="m">r = 0.88</span></td><td class="cv">88% is left</td></tr>
+        <tr><th scope="row">"in the 8th week"</th><td class="cv">One term, <span class="m">t<sub>8</sub></span></td><td class="cv">A single week</td></tr>
+        <tr><th scope="row">"over the 8 weeks"</th><td class="cv">A sum, <span class="m">S<sub>8</sub></span></td><td class="cv">All the weeks together</td></tr>
+      </tbody></table></div>
+      <div class="work">
+        <h4><span>Worked</span>A bouncing ball</h4>
+        <p class="prob">A ball is dropped from 10 m. Each bounce reaches 60% of the height before. Find the total vertical distance it travels before it stops.</p>
+        <ol>
+          <li>Down 10 m once. After that, each bounce goes <b>up and down</b> the same height.</li>
+          <li>The bounce heights are 6, 3.6, …: geometric with <span class="m">t<sub>1</sub> = 6</span> and <span class="m">r = 0.6</span>.</li>
+          <li>Their infinite sum is <span class="m"><span class="fr"><i>6</i><span class="sr"> over </span><i>1 − 0.6</i></span> = 15</span> m.</li>
+          <li>Total: <span class="m">10 + 2(15)</span>.</li>
+        </ol>
+        <div class="ans">40 m</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Theatre seats</h4>
+        <p class="prob">A theatre has 18 seats in row 1 and 2 more in each row after that. It has 25 rows. How many seats are there?</p>
+        <ol>
+          <li>Adding 2 each time: arithmetic, <span class="m">t<sub>1</sub> = 18</span> and <span class="m">d = 2</span>.</li>
+          <li>"How many seats" is a total, so use <span class="m">S<sub>25</sub></span>.</li>
+          <li><span class="m w">S<sub>25</sub> = <span class="fr"><i>25</i><span class="sr"> over </span><i>2</i></span>[2(18) + 24(2)] = <span class="fr"><i>25</i><span class="sr"> over </span><i>2</i></span>(84)</span>.</li>
+        </ol>
+        <div class="ans">1050 seats</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: what counts as term 1</b>"Worth $20 000 now; what is it worth after 5 years?" If <b>now</b> is <span class="m">t<sub>1</sub></span>, then after 5 years is <span class="m">t<sub>6</sub></span>. Write out the first few terms with their times.</div>
+    </div>
+    <div class="stick">
+      <div class="demo"><h3>Two job offers</h3><div data-offer></div></div>
+    </div>
+  </div>
+  <div class="qc" data-t="Q6"></div>
+</section>
+
+<div class="hall-band" id="hall">
+  <h2>Study hall</h2>
+  <p>Now make it automatic: a practice test, a term sprint, a sorting drill, flashcards and the formulas in one place.</p>
+</div>
+
+<section class="tool" id="test" data-t="test">
+  <h2>Practice test</h2>
+  <p>Questions are drawn at random from a bank of <span id="bankn">0</span>, all original, multiple choice and numerical response. Math 20-1 has no diploma exam, so your teacher decides the style of your final. Expect some written-response questions there, which this test does not cover. Every answer is explained.</p>
+  <div class="setup" id="testSetup">
+    <span class="chipset" role="group" aria-label="Length"><button class="chip" type="button" data-len="10" aria-pressed="false">10 questions</button><button class="chip" type="button" data-len="20" aria-pressed="true">20 questions</button><button class="chip" type="button" data-len="40" aria-pressed="false">40 questions</button></span>
+    <button class="btn pri" type="button" id="testGo">Start the test</button>
+    <span class="note" id="testBest"></span>
+  </div>
+  <div class="run" id="testRun" hidden></div>
+</section>
+
+<section class="tool" id="sprint" data-t="sprint">
+  <h2>Term sprint</h2>
+  <p>Find a term, a difference, a ratio or a small sum in your head. Your best streak is kept for this visit.</p>
+  <div class="cls" id="spBox"></div>
+</section>
+
+<section class="tool" id="match" data-t="match">
+  <h2>Which kind is it?</h2>
+  <p>A graph of the first six terms. Decide whether the sequence is arithmetic, geometric or neither.</p>
+  <div class="cls" id="gmBox"></div>
+</section>
+
+<section class="tool" id="cards" data-t="cards">
+  <h2>Flashcards</h2>
+  <p>Say the answer before you flip. "Again" sends the card to the back of the pile; "Got it" removes it.</p>
+  <div id="fc"></div>
+</section>
+
+<section class="tool" id="sheet" data-t="sheet">
+  <h2>Formulas to know</h2>
+  <p>We did not find a province-wide formula sheet for Math 20-1. Ask your teacher which of these you will be given and which you must memorize.</p>
+  <div class="sheet">
+    <div><span class="eq"><span class="m">t<sub>n</sub> = t<sub>1</sub> + (n − 1)d</span></span><small>Arithmetic term.</small></div>
+    <div><span class="eq"><span class="m">S<sub>n</sub> = <span class="fr"><i>n</i><span class="sr"> over </span><i>2</i></span>(t<sub>1</sub> + t<sub>n</sub>)</span></span><small>Arithmetic sum, last term known.</small></div>
+    <div><span class="eq"><span class="m">S<sub>n</sub> = <span class="fr"><i>n</i><span class="sr"> over </span><i>2</i></span>[2t<sub>1</sub> + (n − 1)d]</span></span><small>Arithmetic sum, difference known.</small></div>
+    <div><span class="eq"><span class="m">t<sub>n</sub> = t<sub>1</sub>r<sup>n − 1</sup></span></span><small>Geometric term.</small></div>
+    <div><span class="eq"><span class="m">S<sub>n</sub> = <span class="fr"><i>t<sub>1</sub>(r<sup>n</sup> − 1)</i><span class="sr"> over </span><i>r − 1</i></span></span></span><small>Geometric sum, n known. r is not 1.</small></div>
+    <div><span class="eq"><span class="m">S<sub>n</sub> = <span class="fr"><i>rt<sub>n</sub> − t<sub>1</sub></i><span class="sr"> over </span><i>r − 1</i></span></span></span><small>Geometric sum, last term known.</small></div>
+    <div><span class="eq"><span class="m">S<sub>∞</sub> = <span class="fr"><i>t<sub>1</sub></i><span class="sr"> over </span><i>1 − r</i></span></span></span><small>Infinite geometric sum, only for −1 &lt; r &lt; 1.</small></div>
+  </div>
+  <h3 style="margin:30px 0 8px;font-size:19px" id="sources">Sources</h3>
+  <p class="note" style="margin:0 0 8px">Built from the public outcomes. No teacher materials, textbooks or exam questions were used, and every question is original. The split into topics, the difficulty bars and the "watch out" mistakes are our own judgement, not Alberta Education's.</p>
+  <ul class="refs">
+    <li><a href="https://curriculum.learnalberta.ca/curriculum/en/pos/MAT_HS/MAT2791">LearnAlberta: Mathematics 20-1</a> (the official program of studies page. It could not be opened by our tools while this guide was written, so check it if a detail matters)</li>
+    <li><a href="https://ca.ixl.com/standards/alberta/math/grade-11">IXL: Alberta Grade 11 mathematics curriculum</a> (an unofficial copy of the outcomes, used for the outcome numbers and limits above)</li>
+  </ul>
+</section>
+
+<footer>
+  <p><b>Instant Prep</b> · Mathematics 20-1, Relations and Functions 9–10. Built from the public Alberta outcomes. Every question is original. Not affiliated with or endorsed by Alberta Education.</p>
+  <p>Your progress is saved only in this browser.</p>
+</footer>
+</main>
+</div>
+<script>
+/* [topic, question, [CORRECT, wrong, wrong, wrong], explanation] or [topic, question, {n, u}, explanation] for numerical response.
+   Every question is original. Formulas are written ^{…}, _{…}, \f{top}{bottom}, \r{root} and \c{cube root} (see the last script). */
+const Q = [
+/* Q1 Arithmetic sequences */
+["Q1", "What is the common difference of 20, 13, 6, −1, …?", ["−7", "7", "−1", "13/20"], "13 − 20 = −7. Take each term minus the one before it, in that order."],
+["Q1", "Find the 30th term of 4, 7, 10, …", {n:91,u:""}, "t_{30} = 4 + 29(3) = 91."],
+["Q1", "What is the general term of 9, 5, 1, −3, …?", ["t_{n} = 13 − 4n", "t_{n} = 9 − 4n", "t_{n} = 5 − 4n", "t_{n} = 4n + 5"], "t_{n} = 9 + (n − 1)(−4) = 13 − 4n. Check with n = 1: 13 − 4 = 9."],
+["Q1", "Which term of 6, 13, 20, … is equal to 286?", {n:41,u:""}, "6 + (n − 1)7 = 286, so n − 1 = 40 and n = 41."],
+["Q1", "An arithmetic sequence has t_{4} = 10 and t_{10} = 34. What is t_{1}?", ["−2", "4", "2", "−6"], "Six steps add 24, so d = 4. Then t_{1} = 10 − 3(4) = −2."],
+["Q1", "Which sequence is arithmetic?", ["0.5, 1.25, 2, 2.75, …", "1, 4, 9, 16, …", "2, 6, 18, 54, …", "1, 1/2, 1/3, 1/4, …"], "Only the first has a constant difference: 0.75 each time."],
+["Q1", "The numbers x, 2x + 1 and 13 are consecutive terms of an arithmetic sequence. What is x?", ["11/3", "4", "3", "14/3"], "Equal differences: (2x + 1) − x = 13 − (2x + 1), so x + 1 = 12 − 2x and x = 11/3."],
+["Q1", "How many multiples of 6 are there between 100 and 400?", {n:50,u:""}, "The first is 102 and the last is 396. n = (396 − 102)/6 + 1 = 50."],
+["Q1", "The points (n, t_{n}) of an arithmetic sequence are graphed. What does the common difference tell you?", ["The slope of the line through the points", "The y-intercept of the line through the points", "The number of points on the graph", "The x-intercept of the line through the points"], "Going 1 to the right changes the value by d, which is rise over run."],
+["Q1", "Is 200 a term of the sequence 5, 12, 19, …?", ["No, because n is not a whole number", "Yes, it is the 28th term", "Yes, it is the 29th term", "No, because 200 is even"], "5 + (n − 1)7 = 200 gives n − 1 = 195/7, which is not a whole number."],
+["Q1", "A plant is 14 cm tall in week 1 and grows 2.5 cm each week. How tall is it in week 9?", {n:34,u:"cm"}, "Week 9 is 8 steps after week 1: 14 + 8(2.5) = 34."],
+/* Q2 Arithmetic series */
+["Q2", "What is the sum of the first 20 terms of 3 + 7 + 11 + …? Give the nearest whole number.", {n:820,u:""}, "S_{20} = \\f{20}{2}[2(3) + 19(4)] = 10(82) = 820."],
+["Q2", "An arithmetic series has 12 terms. The first is 8 and the last is 41. What is the sum?", ["294", "588", "588/12", "49"], "S_{12} = \\f{12}{2}(8 + 41) = 6(49) = 294."],
+["Q2", "What is 1 + 2 + 3 + … + 100?", ["5050", "5000", "10 100", "4950"], "\\f{100}{2}(1 + 100) = 50(101) = 5050."],
+["Q2", "For an arithmetic series, S_{7} = 91 and S_{6} = 72. What is t_{7}?", {n:19,u:""}, "S_{7} − S_{6} leaves only the 7th term: 91 − 72 = 19."],
+["Q2", "A series has S_{n} = n² + 4n. What is the common difference?", ["2", "4", "5", "7"], "S_{1} = 5 and S_{2} = 12, so t_{2} = 7 and d = 7 − 5 = 2."],
+["Q2", "How many terms of 2 + 5 + 8 + … add up to 155?", {n:10,u:""}, "\\f{n}{2}[4 + 3(n − 1)] = 155 gives 3n² + n − 310 = 0, so n = 10. The other root is negative."],
+["Q2", "What is the sum of the series 50 + 46 + 42 + … + 2?", ["338", "364", "312", "676"], "n = (2 − 50)/(−4) + 1 = 13, so the sum is \\f{13}{2}(50 + 2) = 338."],
+["Q2", "The first term of an arithmetic series is 6 and S_{10} = 240. What is d?", {n:4,u:""}, "\\f{10}{2}[12 + 9d] = 240, so 12 + 9d = 48 and d = 4."],
+["Q2", "Logs are stacked with 24 in the bottom row, 23 in the next, and so on up to 9 in the top row. How many logs are there?", {n:264,u:"logs"}, "There are 24 − 9 + 1 = 16 rows, so the total is \\f{16}{2}(24 + 9) = 264."],
+["Q2", "What does S_{n} = \\f{n}{2}(t_{1} + t_{n}) say in words?", ["The average of the first and last terms, times how many there are", "The first term plus the last term, times how many there are", "Half of the last term, times how many there are", "The middle term, plus half the number of terms"], "(t_{1} + t_{n})/2 is the average of the first and last terms. Multiply it by n."],
+/* Q3 Geometric sequences */
+["Q3", "What is the common ratio of 81, −27, 9, −3, …?", ["−1/3", "1/3", "−3", "−108"], "−27 ÷ 81 = −1/3."],
+["Q3", "Find the 7th term of 5, 10, 20, …", {n:320,u:""}, "t_{7} = 5(2)^{6} = 5(64) = 320."],
+["Q3", "What is the general term of 2, 6, 18, 54, …?", ["t_{n} = 2(3)^{n − 1}", "t_{n} = 2(3)^{n}", "t_{n} = 3(2)^{n − 1}", "t_{n} = 6^{n − 1}"], "t_{1} = 2 and r = 3. At n = 1 the exponent must be 0 so that you get 2."],
+["Q3", "A geometric sequence has t_{2} = 12 and t_{4} = 108. What are the possible values of r?", ["3 and −3", "3 only", "9 only", "48 only"], "12r² = 108, so r² = 9 and r = ±3. Both work: 4, 12, 36, 108 and −4, 12, −36, 108."],
+["Q3", "A geometric sequence has t_{2} = 6 and t_{5} = 162. What is t_{1}?", {n:2,u:""}, "Three steps: 6r³ = 162, so r³ = 27 and r = 3. Then t_{1} = 6 ÷ 3 = 2."],
+["Q3", "Which term of 3, 6, 12, … is equal to 1536?", {n:10,u:""}, "2^{n − 1} = 1536 ÷ 3 = 512 = 2^{9}, so n = 10."],
+["Q3", "Which sequence is geometric?", ["8, 12, 18, 27, …", "8, 12, 16, 20, …", "1, 4, 9, 16, …", "2, 4, 12, 48, …"], "12/8 = 18/12 = 27/18 = 1.5. The last one multiplies by 2, then 3, then 4."],
+["Q3", "For which ratio do the terms of a geometric sequence alternate in sign and shrink towards zero?", ["r = −0.4", "r = 0.4", "r = −2.5", "r = 2.5"], "A negative ratio alternates the signs, and a size below 1 shrinks the terms."],
+["Q3", "A car is worth $32 000 new and loses 15% of its value each year. What is it worth after 4 years, to the nearest whole dollar?", {n:16704.2,u:"dollars"}, "85% is left each year: 32 000(0.85)^{4} ≈ 16 704."],
+["Q3", "The numbers 4, x and 25 are consecutive terms of a geometric sequence and x is positive. What is x?", {n:10,u:""}, "Equal ratios: x/4 = 25/x, so x² = 100 and x = 10."],
+["Q3", "For t_{n} = 6(\\f{1}{2})^{n − 1}, what is t_{4}?", ["3/4", "3/8", "27", "3/2"], "6(1/2)³ = 6/8 = 3/4."],
+/* Q4 Geometric series */
+["Q4", "Find the sum of the first 6 terms of 4 + 12 + 36 + … Give the nearest whole number.", {n:1456,u:""}, "S_{6} = \\f{4(3^{6} − 1)}{3 − 1} = 2(728) = 1456."],
+["Q4", "What is the sum of 7 + 14 + 28 + … + 896?", ["1785", "1792", "945", "889"], "Use the last term: \\f{2(896) − 7}{2 − 1} = 1785."],
+["Q4", "Find the sum of the first 5 terms of 2 − 6 + 18 − …", {n:122,u:""}, "r = −3: \\f{2((−3)^{5} − 1)}{−3 − 1} = \\f{2(−244)}{−4} = 122."],
+["Q4", "Which expression is the sum of the first 10 terms of 5 + 10 + 20 + …?", ["5(2^{10} − 1)", "5(2^{9} − 1)", "5(2)^{9}", "5(2)^{10}"], "The sum formula uses r^{n}, and dividing by r − 1 = 1 changes nothing."],
+["Q4", "Why can S_{n} = \\f{t_{1}(r^{n} − 1)}{r − 1} not be used when r = 1?", ["The denominator would be zero", "The numerator would be negative", "The terms would alternate in sign", "The series would have no first term"], "r − 1 = 0. When r = 1 all the terms are equal, so the sum is just n times t_{1}."],
+["Q4", "A geometric series has t_{1} = 3, r = 4 and S_{n} = 1023. What is n?", {n:5,u:""}, "\\f{3(4^{n} − 1)}{3} = 1023, so 4^{n} = 1024 = 4^{5}."],
+["Q4", "A geometric series has r = 2 and S_{5} = 155. What is the first term?", ["5", "31", "4.84", "10"], "t_{1}(2^{5} − 1) = 31t_{1} = 155, so t_{1} = 5."],
+["Q4", "Find the sum of the first 8 terms of 64 + 32 + 16 + …, to the nearest tenth.", {n:127.5,u:""}, "r = 1/2: S_{8} = \\f{64(1 − 1/256)}{1/2} = 128(255/256) = 127.5."],
+["Q4", "A rumour is told to 3 people on day 1. Each day, 3 times as many new people hear it as the day before. How many people have been told after 6 days, to the nearest whole number?", {n:1092,u:"people"}, "A total, so use S_{6} = \\f{3(3^{6} − 1)}{2} = 1092."],
+["Q4", "What happens if you multiply S = 1 + 5 + 25 + 125 by 5 and subtract S?", ["Only 625 − 1 is left", "Only 625 + 1 is left", "Only 125 − 1 is left", "Every term cancels"], "5S = 5 + 25 + 125 + 625. The middle terms cancel, leaving 4S = 625 − 1."],
+/* Q5 Infinite geometric series */
+["Q5", "Which geometric series converges?", ["9 − 6 + 4 − …", "4 − 6 + 9 − …", "5 + 5 + 5 + …", "1 + 1.1 + 1.21 + …"], "r = −2/3 is between −1 and 1. The others have r = −1.5, 1 and 1.1."],
+["Q5", "Find the sum of the infinite series 20 + 10 + 5 + …", {n:40,u:""}, "r = 1/2, so S_{∞} = \\f{20}{1 − 1/2} = 40."],
+["Q5", "Find the sum of the infinite series 18 − 6 + 2 − …", {n:13.5,u:""}, "r = −1/3, so S_{∞} = \\f{18}{1 + 1/3} = 18(3/4) = 13.5."],
+["Q5", "What is the sum of the infinite series 3 + 4.5 + 6.75 + …?", ["There is no sum: the series diverges", "−6", "6", "9"], "r = 1.5 is greater than 1. Putting it in the formula gives −6, which means nothing here."],
+["Q5", "An infinite geometric series has t_{1} = 12 and S_{∞} = 48. What is r?", ["3/4", "1/4", "4", "−3/4"], "12/(1 − r) = 48, so 1 − r = 1/4 and r = 3/4."],
+["Q5", "An infinite geometric series has r = 0.2 and a sum of 35. What is t_{1}?", {n:28,u:""}, "t_{1} = 35(1 − 0.2) = 28."],
+["Q5", "What is 0.454545… as a fraction in lowest terms?", ["5/11", "9/20", "45/100", "5/9"], "t_{1} = 0.45 and r = 0.01, so the sum is 0.45/0.99 = 45/99 = 5/11."],
+["Q5", "For which values of x does 1 + 2x + 4x² + 8x³ + … converge?", ["−1/2 < x < 1/2", "−1 < x < 1", "−2 < x < 2", "x < 1/2"], "The ratio is 2x, so you need −1 < 2x < 1."],
+["Q5", "As n grows, what happens to S_{n} for the series 8 + 4 + 2 + …?", ["It gets closer and closer to 16", "It gets closer and closer to 0", "It passes 16 and keeps growing", "It reaches exactly 16 when n = 5"], "The terms go to 0, but the sums go to 8/(1 − 1/2) = 16. No finite number of terms reaches it."],
+["Q5", "An artist paints a row of squares that never ends. The first has an area of 60 cm², and each one after that has 1/4 of the area of the one before. What is the total area of all the squares?", {n:80,u:"cm²"}, "S_{∞} = \\f{60}{1 − 1/4} = 80."],
+/* Q6 Choosing the right formula */
+["Q6", "A job pays $42 000 in year 1 with a raise of $1500 every year. What is the total pay over 8 years?", ["$378 000", "$52 500", "$336 000", "$420 000"], "Fixed raise, so arithmetic; total, so a sum: \\f{8}{2}[84 000 + 7(1500)] = 378 000."],
+["Q6", "A town of 6000 people grows 4% each year. Which expression gives the population after 10 years?", ["6000(1.04)^{10}", "6000(1.04)^{9}", "6000 + 10(0.04)", "6000(0.04)^{10}"], "If now is t_{1}, then after 10 years is t_{11}, and the exponent is 11 − 1 = 10."],
+["Q6", "A ball is dropped from 8 m and each bounce reaches half the height before. What is the total vertical distance before it stops?", {n:24,u:"m"}, "8 m down, then up and down 4, 2, 1, …: 8 + 2(\\f{4}{1 − 1/2}) = 8 + 16 = 24."],
+["Q6", "You save $5 in week 1, $8 in week 2, $11 in week 3, and so on. How much have you saved after 20 weeks?", {n:670,u:"dollars"}, "Arithmetic sum: \\f{20}{2}[10 + 19(3)] = 10(67) = 670."],
+["Q6", "A pendulum swings 50 cm, then 90% of that, then 90% of that, and so on. How far does it swing in total before it stops?", {n:500,u:"cm"}, "S_{∞} = \\f{50}{1 − 0.9} = 500."],
+["Q6", "Which situation is modelled by a geometric sequence?", ["A phone's value drops 20% every year", "A taxi charges $2.10 for every km", "A candle burns down 3 cm every hour", "A gym adds 12 members every month"], "A fixed percent means multiplying. The others add or subtract a fixed amount."],
+["Q6", "A runner does 3 km in week 1 and adds 0.5 km each week. In which week is the run first 10 km?", ["Week 15", "Week 14", "Week 16", "Week 20"], "3 + (n − 1)(0.5) = 10 gives n − 1 = 14, so n = 15."],
+["Q6", "A sheet of paper is 0.1 mm thick. How thick is it, in mm, after being folded in half 7 times? Answer to the nearest tenth.", {n:12.8,u:"mm"}, "Each fold doubles it: 0.1(2)^{7} = 12.8. Zero folds is t_{1}, so 7 folds is t_{8}."],
+["Q6", "A drug dose leaves 30% of itself in the body after each day. A patient takes 70 mg every day for a long time. What amount does the body level approach just after a dose?", ["100 mg", "91 mg", "233 mg", "70 mg"], "70 + 70(0.3) + 70(0.3)² + … = \\f{70}{1 − 0.3} = 100."],
+["Q6", "In a tournament with 64 players, half are knocked out each round. How many matches are played in total?", {n:63,u:"matches"}, "32 + 16 + 8 + 4 + 2 + 1 = 63. It also makes sense because 63 players must each lose once."],
+];
+
+const FC = [
+["Arithmetic sequence", "Adds the same number, d, every time."],
+["Geometric sequence", "Multiplies by the same number, r, every time."],
+["How to find d", "Any term minus the one before it."],
+["How to find r", "Any term divided by the one before it."],
+["t_{n}, arithmetic", "t_{1} + (n − 1)d"],
+["t_{n}, geometric", "t_{1}r^{n − 1}"],
+["S_{n}, arithmetic, last term known", "\\f{n}{2}(t_{1} + t_{n})"],
+["S_{n}, arithmetic, d known", "\\f{n}{2}[2t_{1} + (n − 1)d]"],
+["S_{n}, geometric, n known", "\\f{t_{1}(r^{n} − 1)}{r − 1}, r ≠ 1"],
+["S_{n}, geometric, last term known", "\\f{rt_{n} − t_{1}}{r − 1}, r ≠ 1"],
+["S_{∞}", "\\f{t_{1}}{1 − r}, only when −1 < r < 1"],
+["Converges", "The partial sums settle on one number. For a geometric series: −1 < r < 1."],
+["Diverges", "The partial sums never settle on a number."],
+["Sequence or series?", "A sequence is a list. A series is the list added up."],
+["S_{n} − S_{n − 1}", "t_{n}, the last term added."],
+["Graph of an arithmetic sequence", "Separate points on a line with slope d."],
+["Up 6% each year: r = ?", "1.06"],
+["Down 6% each year: r = ?", "0.94"],
+["n comes out as a fraction", "The number is not a term of the sequence."],
+["t_{3} and t_{5} are known, geometric", "Two steps apart, so r can be positive or negative."]
+];
+
+const GUIDE = "m20seq", DECK = "Sequences and series", TOPICS = {"Q1": "Arithmetic sequences", "Q2": "Arithmetic series", "Q3": "Geometric sequences", "Q4": "Geometric series", "Q5": "Infinite geometric series", "Q6": "Choosing and applying"};
+</script>
+<script>
+/* ---------- shared helpers for every simulation ---------- */
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe = document.createElement('span'); probe.style.display = 'none'; document.body.appendChild(probe);
+const COLS = {};
+function readCols() {
+  for (const k of ['ink', 'ink2', 'rule', 'bg', 'bg2', 'panel', 'v', 'p', 'F', 'E', 'ok', 'bad', 'tan', 'red', 'cup', 'broth', 'pos', 'neg', 'B', 'fld']) {
+    probe.style.color = `var(--${k})`; COLS[k] = getComputedStyle(probe).color;
+  }
+}
+readCols();
+const REDRAW = new Set();
+const recolor = () => { readCols(); REDRAW.forEach(f => f()); };
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolor);
+new MutationObserver(recolor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+function fmt(x, sig = 3) {
+  if (!isFinite(x)) return '—';
+  if (x === 0) return '0';
+  const a = Math.abs(x);
+  if (a >= 1e4 || a < 1e-2) {
+    const e = Math.floor(Math.log10(a)); const m = x / 10 ** e;
+    return `${m.toFixed(sig - 1).replace('-', '−')} × 10${String(e).replace(/-/g, '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d])}`;
+  }
+  const d = Math.max(0, sig - 1 - Math.floor(Math.log10(a)));
+  return Number(Number(x.toPrecision(sig)).toFixed(Math.min(d, 6))).toLocaleString('en-CA', { minimumFractionDigits: Math.min(d, 6), maximumFractionDigits: Math.min(d, 6) }).replace('-', '−');
+}
+function setupCanvas(cv, draw) {
+  const ctx = cv.getContext('2d');
+  const size = () => {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw(r.width, r.height);
+  };
+  const ro = new ResizeObserver(size); ro.observe(cv);
+  REDRAW.add(() => { const r = cv.getBoundingClientRect(); draw(r.width, r.height); });
+  return { ctx, redraw: () => { const r = cv.getBoundingClientRect(); draw(r.width, r.height); } };
+}
+function arrow(ctx, x1, y1, x2, y2, col, w = 3, dash) {
+  const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
+  if (L < 1) return;
+  const h = Math.min(12, L * 0.45), ux = dx / L, uy = dy / L;
+  ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round';
+  if (dash) ctx.setLineDash(dash);
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - ux * h * .8, y2 - uy * h * .8); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - ux * h - uy * h * .55, y2 - uy * h + ux * h * .55); ctx.lineTo(x2 - ux * h + uy * h * .55, y2 - uy * h - ux * h * .55); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function label(ctx, txt, x, y, col, size = 13, align = 'left', weight = 700) {
+  ctx.save(); ctx.font = `${weight} ${size}px "Atkinson Hyperlegible Next", system-ui, sans-serif`; ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = 'middle';
+  ctx.fillText(txt, x, y); ctx.restore();
+}
+function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
+const $d = id => document.getElementById(id);
+
+
+/* shared: alpha version of a computed rgb colour */
+const alpha = (col, a) => col.replace('rgb(', 'rgba(').replace(')', `, ${a})`);
+/* shared: drag helper. pick(x,y) returns a handle or null; move(h,x,y) updates it */
+function draggable(cv, pick, move, done) {
+  let h = null;
+  cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); h = pick(e.clientX - r.left, e.clientY - r.top); if (h) { cv.setPointerCapture(e.pointerId); e.preventDefault(); cv.style.cursor = 'grabbing'; } });
+  cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; if (h) move(h, x, y); else cv.style.cursor = pick(x, y) ? 'grab' : 'default'; });
+  const end = () => { if (h) { h = null; cv.style.cursor = 'default'; done && done(); } };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+}
+
+/* Math 20-1 sequences and series: interactive models */
+const ctrlHTML = (id, label, min, max, step, val) => `<label class="rg"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><output id="${id}-o"></output></label>`;
+const segHTML = (name, opts, cur) => `<div class="seg" role="group" aria-label="${name}">${opts.map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`;
+function segOn(el, cb) { el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); cb(b.dataset.k); }); }
+const TAU = Math.PI * 2;
+const nf = (x, d = 3) => (Math.abs(x) < 5e-10 ? 0 : x).toFixed(d).replace('-', '−');
+/* a number without trailing zeros, at most d decimals */
+const sn = (x, d = 3) => String(+(+x).toFixed(d)).replace('-', '−');
+function axes(c, ox, oy, x0, x1, y0, y1, col) { c.strokeStyle = col; c.lineWidth = 1.3; c.beginPath(); c.moveTo(x0, oy); c.lineTo(x1, oy); c.moveTo(ox, y0); c.lineTo(ox, y1); c.stroke(); }
+function dot(c, x, y, col, r = 6, ring) { c.beginPath(); c.arc(x, y, r, 0, TAU); c.fillStyle = col; c.fill(); if (ring) { c.strokeStyle = ring; c.lineWidth = 2; c.stroke(); } }
+function dash(c, x1, y1, x2, y2, col, w = 1.5) { c.save(); c.setLineDash([5, 5]); c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); c.restore(); }
+/* a grid with integer labels; returns the two scales */
+function grid(c, W, H, x0, x1, y0, y1, sx = 1, sy = 1, lx = 2, ly = 2) {
+  const X = x => 8 + (x - x0) / (x1 - x0) * (W - 16), Y = y => H - 8 - (y - y0) / (y1 - y0) * (H - 16);
+  c.strokeStyle = alpha(COLS.rule, .7); c.lineWidth = 1; c.beginPath();
+  for (let x = Math.ceil(x0 / sx) * sx; x <= x1 + 1e-9; x += sx) { c.moveTo(X(x), 8); c.lineTo(X(x), H - 8); }
+  for (let y = Math.ceil(y0 / sy) * sy; y <= y1 + 1e-9; y += sy) { c.moveTo(8, Y(y)); c.lineTo(W - 8, Y(y)); }
+  c.stroke(); axes(c, X(0), Y(0), 8, W - 8, 8, H - 8, COLS.ink2);
+  for (let x = Math.ceil(x0 / lx) * lx; x < x1 - 1e-9; x += lx) if (Math.abs(x) > 1e-9 && x > x0) label(c, sn(x), X(x), Math.min(H - 10, Y(0) + 12), COLS.ink2, 11.5, 'center', 600);
+  for (let y = Math.ceil(y0 / ly) * ly; y < y1 - 1e-9; y += ly) if (Math.abs(y) > 1e-9 && y > y0) label(c, sn(y), X(0) - 5, Y(y), COLS.ink2, 11.5, 'right', 600);
+  return { X, Y };
+}
+/* draw y = f(x), clipped to the figure; f may return NaN */
+function curve(c, f, X, Y, x0, x1, H, col, w = 3, dashed) {
+  c.save(); c.beginPath(); c.rect(0, 4, 1e4, H - 8); c.clip(); c.strokeStyle = col; c.lineWidth = w; c.lineJoin = 'round'; if (dashed) c.setLineDash([3, 4]);
+  c.beginPath(); let on = false; for (let i = 0; i <= 900; i++) { const x = x0 + (x1 - x0) * i / 900, y = f(x); if (!isFinite(y)) { on = false; continue; } const yy = Math.max(-3000, Math.min(3000, Y(y))); on ? c.lineTo(X(x), yy) : c.moveTo(X(x), yy); on = true; } c.stroke(); c.restore();
+}
+/* "x − 3", "x + 2" or "x" */
+const shiftTxt = c => c === 0 ? 'x' : `x ${c > 0 ? '−' : '+'} ${Math.abs(c)}`;
+const tailTxt = d => d ? ` ${d > 0 ? '+' : '−'} ${Math.abs(d)}` : '';
+
+/* ---------- one small frame for every model on this page ----------
+   o.segs   {name: [label, [[key, text], …], current]}   buttons above the figure
+   o.ctrls  {name: [label, min, max, step, value]}       sliders below it
+   o.draw(c, W, H, v)   draws the figure from the current values
+   o.out(v)             returns { eq, cells: [[label, value]], note }
+   o.on(name, v, set)   optional, runs after a button press; set(name, {min, max, value}) moves a slider
+   o.drag(x, y, v, set) optional, runs while the figure is dragged */
+function lab(key, o) {
+  const root = document.querySelector(`[data-${key}]`); if (!root) return;
+  const v = {}, segs = o.segs || {}, ctrls = o.ctrls || {};
+  root.innerHTML = Object.entries(segs).map(([k, [name, opts, cur]]) => { v[k] = cur; return `<div class="ctrl" style="margin:0 0 10px" data-seg="${k}">${segHTML(name, opts, cur)}</div>`; }).join('')
+    + `<div class="fig" style="height:${o.h || 270}px"><canvas role="img" aria-label="${o.label}"></canvas></div><p class="eqline" aria-live="polite"></p>`
+    + `<div class="ctrl">${Object.entries(ctrls).map(([k, a]) => ctrlHTML(`${key}-${k}`, ...a)).join('')}</div><div class="readout" aria-live="polite"></div><p class="note"></p>`;
+  const el = k => root.querySelector(`#${key}-${k}`), cv = root.querySelector('canvas'), put = (s, h) => { const e = root.querySelector(s); e.innerHTML = h || ''; e.hidden = !h; };
+  const read = () => { for (const k in ctrls) v[k] = +el(k).value; };
+  const set = (k, a) => { const e = el(k); for (const p of ['min', 'max', 'value']) if (a[p] !== undefined) e[p] = a[p]; read(); };
+  read();
+  const { redraw } = setupCanvas(cv, (W, H) => { const c = cv.getContext('2d'); c.clearRect(0, 0, W, H); o.draw(c, W, H, v); });
+  function out() {
+    read(); if (o.fix) o.fix(v, set);
+    for (const k in ctrls) el(k + '-o').textContent = o.show && o.show[k] ? o.show[k](v[k], v) : sn(v[k]);
+    const r = o.out(v); put('.eqline', r.eq); put('.readout', (r.cells || []).map(([a, b]) => `<div>${a}<b>${b}</b></div>`).join('')); put('.note', r.note); redraw();
+  }
+  for (const k in segs) segOn(root.querySelector(`[data-seg="${k}"] .seg`), x => { v[k] = x; if (o.on) o.on(k, v, set); out(); });
+  for (const k in ctrls) el(k).addEventListener('input', out);
+  if (o.drag) draggable(cv, () => 1, (h, x, y) => { const r = cv.getBoundingClientRect(); o.drag(x, y, v, set, r.width, r.height); out(); });
+  out();
+}
+const mth = s => `<span class="m">${s}</span>`;
+/* the graph value under a point of a figure drawn with grid() */
+const atX = (x, W, x0, x1) => x0 + (x - 8) / (W - 16) * (x1 - x0), atY = (y, H, y0, y1) => y0 + (H - 8 - y) / (H - 16) * (y1 - y0);
+/* signed terms: term(-3, 'x') is " − 3x", lead(-1, 'x²') is "−x²" */
+const term = (k, s = '') => k === 0 ? '' : ` ${k < 0 ? '−' : '+'} ${s && Math.abs(k) === 1 ? '' : sn(Math.abs(k), 2)}${s}`;
+const lead = (k, s = '') => `${k < 0 ? '−' : ''}${s && Math.abs(k) === 1 ? '' : sn(Math.abs(k), 2)}${s}`;
+/* a curve with vertical asymptotes: draw each piece on its own */
+function pieces(c, f, X, Y, x0, x1, H, col, w, cuts) { const p = [x0, ...cuts.filter(a => a > x0 && a < x1).sort((a, b) => a - b), x1]; for (let i = 0; i < p.length - 1; i++) curve(c, f, X, Y, p[i] + 1e-4, p[i + 1] - 1e-4, H, col, w); }
+
+/* bars for a list of terms */
+function bars(c, W, H, a, col, mark, labels) {
+  const hi = Math.max(0, ...a), lo = Math.min(0, ...a), L = 12, T = 24, B = 24, Y = v => H - B - (v - lo) / ((hi - lo) || 1) * (H - T - B), w = (W - 2 * L) / a.length;
+  a.forEach((t, i) => { const x = L + i * w + w * .12, y = Y(Math.max(0, t)), h = Math.max(1.5, Math.abs(Y(t) - Y(0))); c.fillStyle = i === mark ? COLS.E : alpha(col, .75); c.fillRect(x, y, w * .76, h); if (labels !== false && w > 26) label(c, Math.abs(t) >= 1e4 ? fmt(t, 2) : sn(t, 1), x + w * .38, t >= 0 ? y - 9 : y + h + 9, COLS.ink, 11, 'center'); });
+  c.strokeStyle = COLS.ink2; c.lineWidth = 1.3; c.beginPath(); c.moveTo(L, Y(0)); c.lineTo(W - L, Y(0)); c.stroke();
+  if (lo === 0) a.forEach((t, i) => label(c, String(i + 1), L + i * w + w / 2, H - 11, COLS.ink2, 11.5, 'center'));
+  return Y;
+}
+const list = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+
+lab('hero', { h: 300, label: 'An arithmetic and a geometric sequence with the same start, drawn as bars side by side',
+  ctrls: { s: ['Start', 1, 5, 1, 2], k: ['Add or multiply by', 1.5, 3, .5, 2], n: ['Terms', 3, 8, 1, 6] },
+  draw(c, W, H, v) { const A = list(v.n, i => v.s + v.k * i), G = list(v.n, i => v.s * v.k ** i), hi = Math.max(...A, ...G), w = (W - 24) / v.n, Y = t => H - 26 - t / hi * (H - 56);
+    A.forEach((t, i) => { const x = 12 + i * w; c.fillStyle = alpha(COLS.red, .8); c.fillRect(x + w * .1, Y(t), w * .36, Y(0) - Y(t)); c.fillStyle = alpha(COLS.v, .8); c.fillRect(x + w * .52, Y(G[i]), w * .36, Y(0) - Y(G[i])); label(c, String(i + 1), x + w / 2, H - 12, COLS.ink2, 12, 'center'); });
+    label(c, 'adding', 14, 14, COLS.red, 13); label(c, 'multiplying', 66, 14, COLS.v, 13); },
+  out: v => ({ cells: [[`Add ${sn(v.k)} each time`, sn(v.s + v.k * (v.n - 1))], [`Multiply by ${sn(v.k)}`, sn(v.s * v.k ** (v.n - 1), 1)]], note: `Term ${v.n} of each sequence. Same start, same number, very different growth.` }) });
+
+lab('arith', { label: 'Bars showing the terms of an arithmetic sequence', ctrls: { a: ['First term', -10, 20, 1, 3], d: ['Difference d', -5, 5, .5, 2], n: ['Which term n', 1, 12, 1, 6] },
+  draw(c, W, H, v) { bars(c, W, H, list(12, i => v.a + v.d * i), COLS.red, v.n - 1); },
+  out: v => ({ eq: mth(`t<sub>${v.n}</sub> = ${sn(v.a)} + (${v.n} − 1)(${sn(v.d)}) = ${sn(v.a + (v.n - 1) * v.d)}`), cells: [['Steps from term 1', v.n - 1], ['General term', v.d === 0 ? `t<sub>n</sub> = ${sn(v.a)}` : `t<sub>n</sub> = ${lead(v.d, 'n')}${term(v.a - v.d)}`]], note: 'The gold bar is term n. The tops of the bars always lie on a line with slope d.' }) });
+
+lab('pair', { label: 'Two copies of an arithmetic series fitted together into a rectangle', h: 250, ctrls: { a: ['First term', 1, 8, 1, 2], d: ['Difference d', 0, 4, 1, 2], n: ['Terms n', 2, 12, 1, 6] },
+  draw(c, W, H, v) { const T = list(v.n, i => v.a + v.d * i), tot = T[0] + T[v.n - 1], w = Math.min(46, (W - 24) / v.n), k = (H - 50) / tot, x0 = (W - w * v.n) / 2, y = H - 24;
+    T.forEach((t, i) => { const r = tot - t; c.fillStyle = alpha(COLS.red, .75); c.fillRect(x0 + i * w + 1, y - t * k, w - 2, t * k); c.fillStyle = alpha(COLS.E, .45); c.fillRect(x0 + i * w + 1, y - tot * k, w - 2, r * k - 1.5); if (w > 20) { label(c, String(t), x0 + (i + .5) * w, y - t * k / 2, COLS.ink, 12, 'center'); label(c, String(r), x0 + (i + .5) * w, y - tot * k + r * k / 2, COLS.ink, 12, 'center'); } });
+    label(c, 'the series, with a reversed copy on top', W / 2, 14, COLS.ink2, 12, 'center', 600); label(c, `${v.n} columns, each ${tot} high`, W / 2, H - 9, COLS.ink2, 12, 'center', 600); },
+  out(v) { const l = v.a + v.d * (v.n - 1), s = v.n * (v.a + l) / 2; return { eq: mth(`S<sub>${v.n}</sub> = ${v.n}(${v.a} + ${l}) ÷ 2 = ${s}`), cells: [['Every column adds to', v.a + l], ['Both copies', v.n * (v.a + l)], ['One copy', s]] }; } });
+
+lab('geo', { label: 'Bars showing the terms of a geometric sequence', ctrls: { a: ['First term', 1, 10, 1, 4], r: ['Ratio r', -2, 2, .1, 1.5], n: ['Which term n', 1, 8, 1, 5] },
+  draw(c, W, H, v) { bars(c, W, H, list(8, i => v.a * v.r ** i), COLS.v, v.n - 1); },
+  out: v => { const r = Math.abs(v.r) < 1e-9 ? 0 : v.r; return { eq: mth(`t<sub>${v.n}</sub> = ${v.a}(${sn(r)})<sup>${v.n - 1}</sup> ${Math.abs(+(v.a * r ** (v.n - 1)).toFixed(3) - v.a * r ** (v.n - 1)) < 1e-9 ? '=' : '≈'} ${sn(v.a * r ** (v.n - 1))}`), cells: [['Pattern', r === 0 ? 'not geometric' : r === 1 ? 'constant' : r === -1 ? 'flips sign, same size' : `${r < 0 ? 'alternates, ' : ''}${Math.abs(r) > 1 ? 'grows in size' : 'shrinks to 0'}`]], note: 'Slide r past 1, below 1 and below 0 to see all the behaviours.' }; } });
+
+lab('gsum', { label: 'Bars showing the partial sums of a geometric series', ctrls: { a: ['First term', 1, 6, 1, 3], r: ['Ratio r', -2, 3, .5, 2], n: ['Terms n', 1, 8, 1, 5] },
+  fix(v, set) { if (v.r === 1 || v.r === 0) set('r', { value: v.r + .5 }); },
+  draw(c, W, H, v) { const S = list(8, i => v.a * (v.r ** (i + 1) - 1) / (v.r - 1)); bars(c, W, H, S, COLS.v, v.n - 1); label(c, 'partial sums S₁ to S₈', 12, 12, COLS.ink2, 12); },
+  out(v) { const s = v.a * (v.r ** v.n - 1) / (v.r - 1), t = list(Math.min(v.n, 4), i => sn(v.a * v.r ** i)); return { eq: mth(`${t.map((x, i) => i ? (x[0] === '−' ? ` − ${x.slice(1)}` : ` + ${x}`) : x).join('')}${v.n > 4 ? ' + …' : ''} = ${sn(s)}`).replace('class="m"', 'class="m w"'), cells: [['Last term added', sn(v.a * v.r ** (v.n - 1))], ['r<sup>n</sup>', sn(v.r ** v.n)], [`S<sub>${v.n}</sub>`, sn(s)]], note: 'The sums skip r = 0 and r = 1, where the formula does not apply.' }; } });
+
+lab('inf', { label: 'The partial sums of an infinite geometric series, with the limit as a dashed line', h: 260, segs: { r: ['Ratio', [['0.5', 'r = 1/2'], ['0.75', 'r = 3/4'], ['-0.5', 'r = −1/2'], ['1.2', 'r = 1.2']], '0.5'] }, ctrls: { n: ['Terms added', 1, 12, 1, 3] },
+  draw(c, W, H, v) { const r = +v.r, S = list(12, i => (r ** (i + 1) - 1) / (r - 1)), lim = Math.abs(r) < 1 ? 1 / (1 - r) : NaN, hi = Math.abs(r) < 1 ? Math.max(1, lim) * 1.15 : S[11] * 1.05, X = i => 34 + i * (W - 50) / 11, Y = s => H - 26 - s / hi * (H - 46);
+    axes(c, 24, Y(0), 24, W - 8, 8, Y(0), COLS.ink2); if (isFinite(lim)) { dash(c, 24, Y(lim), W - 8, Y(lim), COLS.E, 2); label(c, `limit ${sn(lim)}`, W - 12, Y(lim) - 10, COLS.E, 12.5, 'right'); }
+    S.forEach((s, i) => { dot(c, X(i), Y(s), i < v.n ? COLS.v : alpha(COLS.ink2, .3), i === v.n - 1 ? 8 : 5); label(c, String(i + 1), X(i), H - 12, COLS.ink2, 11.5, 'center'); }); },
+  out(v) { const r = +v.r, s = (r ** v.n - 1) / (r - 1), ok = Math.abs(r) < 1; return { cells: [['Next term, r<sup>n</sup>', sn(r ** v.n, 4)], [`S<sub>${v.n}</sub>`, sn(s, 4)], ['Infinite sum', ok ? `1 ÷ (1 − (${sn(r)})) = ${sn(1 / (1 - r))}` : 'none: it diverges']], note: ok ? 'Each new term closes only part of the gap to the limit, so the sums never jump past it for good.' : 'The terms grow, so the sums run off the top. No formula can fix that.' }; } });
+
+lab('offer', { label: 'Total pay from two job offers, one with a fixed raise and one with a percent raise', ctrls: { d: ['Offer A raise ($)', 500, 4000, 250, 2000], p: ['Offer B raise (%)', 1, 10, .5, 4], n: ['Years', 1, 20, 1, 10] },
+  draw(c, W, H, v) { const A = list(20, i => 40000 + v.d * i), B = list(20, i => 40000 * (1 + v.p / 100) ** i), hi = Math.max(A[19], B[19]) * 1.05, lo = 35000, X = i => 44 + i * (W - 60) / 19, Y = t => H - 26 - (t - lo) / (hi - lo) * (H - 44);
+    axes(c, 38, Y(lo), 38, W - 8, 8, Y(lo), COLS.ink2); [40000, 60000, 80000, 100000, 150000, 200000].filter(t => t < hi).forEach(t => label(c, `${t / 1000}k`, 34, Y(t), COLS.ink2, 11, 'right')); [1, 5, 10, 15, 20].forEach(i => label(c, String(i), X(i - 1), H - 12, COLS.ink2, 11.5, 'center'));
+    A.forEach((t, i) => { dot(c, X(i), Y(t), i === v.n - 1 ? COLS.E : COLS.red, i === v.n - 1 ? 7 : 4, i === v.n - 1 ? COLS.red : 0); dot(c, X(i), Y(B[i]), i === v.n - 1 ? COLS.E : COLS.v, i === v.n - 1 ? 7 : 4, i === v.n - 1 ? COLS.v : 0); }); },
+  out(v) { const r = 1 + v.p / 100, m = x => '$' + Math.round(x).toLocaleString('en-CA'), a = v.n * (80000 + (v.n - 1) * v.d) / 2, b = 40000 * (r ** v.n - 1) / (r - 1); return { cells: [[`A: pay in year ${v.n}`, m(40000 + v.d * (v.n - 1))], [`B: pay in year ${v.n}`, m(40000 * r ** (v.n - 1))], ['A: total so far', m(a)], ['B: total so far', m(b)]], note: `Both start at $40 000. A is arithmetic, B is geometric with r = ${sn(r)}. ${Math.abs(a - b) < 1 ? 'The totals are equal.' : `Offer ${a > b ? 'A' : 'B'} has paid more in total by year ${v.n}.`}` }; } });
+</script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const icon = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const TNAME = TOPICS;
+
+/* storage (optional) */
+const KEY = 'instantprep-' + GUIDE + '-v1';
+let S = { v: {}, qc: {}, test: null, tools: {} };
+try { const r = localStorage.getItem(KEY); if (r) S = Object.assign(S, JSON.parse(r)); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+function paint() {
+  for (const a of $$('.plan a[data-t]')) {
+    const t = a.dataset.t, d = $('.dot', a), sc = $('.sc', a);
+    const done = S.qc[t] || S.tools[t];
+    d.className = 'dot' + (done ? ' d' : S.v[t] ? ' v' : '') + (S.qc[t] && S.qc[t][0] === S.qc[t][1] ? ' p' : '');
+    if (sc) sc.textContent = S.qc[t] ? `${S.qc[t][0]}/${S.qc[t][1]}` : t === 'test' && S.test != null ? `${S.test}%` : '';
+  }
+  const tb = $('#testBest'); if (tb) tb.textContent = S.test != null ? `Best so far: ${S.test}%` : '';
+}
+
+/* notes get icons */
+$$('.trap>b:first-child').forEach(b => b.insertAdjacentHTML('afterbegin', icon('warn')));
+
+/* recall mode */
+const covers = $$('.cv'); let recall = false;
+function setRecall(on) {
+  recall = on; document.body.classList.toggle('recall', on);
+  $$('[data-recall]').forEach(b => b.setAttribute('aria-pressed', on));
+  covers.forEach(c => { c.classList.remove('shown'); if (on) { c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-label', 'Covered answer. Press to uncover.'); } else { c.removeAttribute('tabindex'); c.removeAttribute('role'); c.removeAttribute('aria-label'); } });
+}
+const uncover = c => { c.classList.add('shown'); c.removeAttribute('tabindex'); c.removeAttribute('role'); c.removeAttribute('aria-label'); };
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-recall]')) return setRecall(!recall);
+  if (recall) { const c = e.target.closest('.cv:not(.shown)'); if (c) { e.preventDefault(); uncover(c); } }
+});
+document.addEventListener('keydown', e => { if (!recall) return; const c = e.target.closest && e.target.closest('.cv:not(.shown)'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); uncover(c); } });
+
+/* drawer */
+const rail = $('#rail'), scrim = $('#scrim'), mb = $('#menuBtn');
+const drawer = on => { rail.classList.toggle('open', on); scrim.classList.toggle('on', on); mb.setAttribute('aria-expanded', on); };
+mb.addEventListener('click', () => drawer(!rail.classList.contains('open')));
+scrim.addEventListener('click', () => drawer(false));
+rail.addEventListener('click', e => { if (e.target.closest('a') && matchMedia('(max-width:900px)').matches) drawer(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && rail.classList.contains('open')) { drawer(false); mb.focus(); } });
+
+/* where am I */
+const secs = $$('[data-t]').filter(x => x.matches('section'));
+const io = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting) {
+    const t = e.target.dataset.t;
+    if (!S.v[t]) { S.v[t] = 1; save(); paint(); }
+    $$('.plan a').forEach(a => a.setAttribute('aria-current', a.dataset.t === t));
+  }
+}, { rootMargin: '-40% 0px -55% 0px' });
+secs.forEach(s => io.observe(s));
+
+/* worked examples, one step at a time */
+for (const w of $$('.work')) {
+  const steps = $$('ol li', w); let n = 0;
+  steps.forEach(li => li.hidden = true);
+  const sb = $('[data-step]', w), ab = $('[data-all]', w);
+  const show = k => { n = k; steps.forEach((li, i) => li.hidden = i >= n); w.classList.toggle('done', n >= steps.length); sb.textContent = n >= steps.length ? 'Hide steps' : n ? 'Next step' : 'Show first step'; ab.hidden = n >= steps.length; };
+  sb.addEventListener('click', () => { show(n >= steps.length ? 0 : n + 1); if (n) steps[n - 1].setAttribute('tabindex', '-1'), steps[n - 1].focus({ preventScroll: true }); });
+  ab.addEventListener('click', () => show(steps.length));
+  show(0);
+}
+
+/* search */
+const idx = [];
+let k = 0;
+for (const s of secs) {
+  const h = $('h2', s); if (!h) continue;
+  const tag = TOPICS[s.dataset.t] ? `Topic ${s.dataset.t}` : 'Study hall';
+  idx.push({ t: h.textContent, s: tag, id: s.id, b: s.textContent });
+  for (const el of $$('.bite, .work, .trap, .tip, .fix, tbody tr', s)) {
+    const title = $('b, h4, th', el); if (!title) continue;
+    if (!el.id) el.id = 'x' + (++k);
+    idx.push({ t: title.textContent.replace(/^Worked/, '').trim(), s: `${tag} · ${h.textContent}`, id: el.id, b: el.textContent });
+  }
+}
+const qi = $('#q'), res = $('#results');
+qi.addEventListener('input', () => {
+  const q = qi.value.trim().toLowerCase();
+  if (q.length < 2) { res.innerHTML = ''; return; }
+  const hits = idx.map(x => ({ x, s: x.t.toLowerCase().includes(q) ? 2 : x.b.toLowerCase().includes(q) ? 1 : 0 })).filter(o => o.s).sort((a, b) => b.s - a.s).slice(0, 8);
+  res.innerHTML = hits.length ? hits.map(({ x }) => `<li><a href="#${x.id}" data-j="${x.id}">${esc(x.t)}<small>${esc(x.s)}</small></a></li>`).join('') : `<li class="none">Nothing found for "${esc(qi.value.trim())}".</li>`;
+});
+res.addEventListener('click', e => { const a = e.target.closest('[data-j]'); if (!a) return; const t = document.getElementById(a.dataset.j); if (t) setTimeout(() => { t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); }, 350); });
+
+/* question rendering shared by quick checks and the test */
+const isNR = q => !Array.isArray(q[2]);
+function qHTML(q, i) {
+  if (isNR(q)) return `<div class="q" data-i="${i}"><p class="qq" id="qq${i}-${uid}">${esc(q[1])}</p><form class="nr" data-nr><label class="sr" for="nr${i}-${uid}">Your answer</label><input id="nr${i}-${uid}" inputmode="decimal" autocomplete="off" placeholder="e.g. 4.32 or 4.32e3"><span class="u">${esc(q[2].u)}</span><button class="btn sm" type="submit">Check</button></form></div>`;
+  return `<div class="q" data-i="${i}"><p class="qq" id="qq${i}-${uid}">${esc(q[1])}</p><div class="opts" role="group" aria-labelledby="qq${i}-${uid}">${shuffle([0, 1, 2, 3]).map((o, n) => `<button class="opt" type="button" data-o="${o}"><span class="k">${'ABCD'[n]}</span><span>${esc(q[2][o])}</span><span class="mk"></span></button>`).join('')}</div></div>`;
+}
+let uid = 0;
+const parseNum = s => { s = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/[×x*]10\^?/i, 'e').replace(/−/g, '-'); return s === '' ? NaN : Number(s); };
+/* significant digits the student typed: 13 -> 2, 0.0114 -> 3, 1.1e-2 -> 2 */
+const sigFigs = s => { const m = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/−/g, '-').split(/[eE]|[×x*]10/)[0].replace(/^[-+]/, ''); const d = m.replace('.', '').replace(/^0+/, ''); return m.includes('.') ? d.length : d.replace(/0+$/, '').length || 1; };
+/* "to the nearest tenth" and similar: how many decimal places the question asks for, or null */
+const places = q => { const m = /nearest (whole|tenth|hundredth|thousandth)/i.exec(q[1]); return m ? { whole: 0, tenth: 1, hundredth: 2, thousandth: 3 }[m[1].toLowerCase()] : null; };
+const roundTo = (x, d) => Math.round(x * 10 ** d + (x >= 0 ? 1e-9 : -1e-9)) / 10 ** d;
+const ansText = q => { const d = places(q); return (d == null ? fmt(q[2].n, 3) : roundTo(q[2].n, d).toFixed(d).replace('-', '−')) + (q[2].u ? ' ' + q[2].u : ''); };
+function grade(box, q, ans) {
+  let ok;
+  if (isNR(q)) {
+    const x = parseNum(ans), sf = sigFigs(ans), n = q[2].n, d = places(q);
+    ok = isFinite(x) && (d != null
+      ? Math.abs(roundTo(x, d) - roundTo(n, d)) < 10 ** -d / 2
+      : Math.abs(x - n) <= Math.max(Math.abs(n) * 0.01, 1e-9) || (sf >= 2 && Math.abs(Number(n.toPrecision(sf)) - x) <= Math.abs(x) * 1e-9));
+    const f = $('form', box); f.classList.add(ok ? 'ok' : 'no'); $$('input,button', f).forEach(el => el.disabled = true);
+    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : `Not quite. The answer is ${esc(ansText(q))}.`}</b> ${esc(q[3])}</p>`);
+  } else {
+    ok = ans === 0;
+    $$('.opt', box).forEach(b => { b.disabled = true; const o = +b.dataset.o; if (o === 0) { b.classList.add('ok'); $('.mk', b).innerHTML = icon('check'); } else if (o === ans) { b.classList.add('no'); $('.mk', b).innerHTML = icon('x'); } else b.classList.add('dim'); });
+    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(q[3])}</p>`);
+  }
+  return ok;
+}
+function answerFrom(e, box) {
+  const b = e.target.closest('.opt'); if (b && !b.disabled) return +b.dataset.o;
+  return null;
+}
+
+/* quick checks */
+for (const host of $$('.qc')) {
+  const t = host.dataset.t, pool = Q.filter(q => q[0] === t);
+  const draw = () => {
+    uid++;
+    const mc = shuffle(pool.filter(q => !isNR(q))).slice(0, 3), nr = shuffle(pool.filter(isNR)).slice(0, 1);
+    const set = shuffle(mc.concat(nr)); let n = 0, right = 0;
+    host.innerHTML = `<div class="qbox"><div class="qhead"><h3>Quick check</h3><span>${set.length} questions from a pool of ${pool.length}</span></div>${set.map(qHTML).join('')}<div class="qfoot" aria-live="polite">Answer all ${set.length} to see your score.</div></div>`;
+    const done = () => {
+      if (++n < set.length) return;
+      const prev = S.qc[t]; if (!prev || right / set.length >= prev[0] / prev[1]) S.qc[t] = [right, set.length]; save(); paint();
+      $('.qfoot', host).innerHTML = `<span>You got ${right} of ${set.length}.</span><span>${right === set.length ? 'All right. On to the next topic.' : 'Reread the cards above with Recall mode on, then try a new set.'}</span><button class="btn sm" type="button" data-again>Try a new set</button>`;
+    };
+    host.onclick = e => {
+      if (e.target.closest('[data-again]')) { draw(); $('.opt, input', host).focus(); return; }
+      const o = answerFrom(e); if (o == null) return;
+      const box = e.target.closest('.q'); if (grade(box, set[+box.dataset.i], o)) right++; done();
+    };
+    host.onsubmit = e => { e.preventDefault(); const box = e.target.closest('.q'); const inp = $('input', box); if (inp.disabled || !inp.value.trim()) return; if (grade(box, set[+box.dataset.i], inp.value)) right++; done(); };
+  };
+  draw();
+}
+
+/* practice test */
+{
+  const setup = $('#testSetup'), run = $('#testRun'); let len = 20, T = null;
+  $('#bankn').textContent = Q.length;
+  setup.addEventListener('click', e => { const c = e.target.closest('[data-len]'); if (c) { len = +c.dataset.len; $$('[data-len]', setup).forEach(x => x.setAttribute('aria-pressed', x === c)); } });
+  const start = (list, full) => { T = { list, i: 0, ans: [], full }; run.hidden = false; show(); run.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  $('#testGo').addEventListener('click', () => {
+    const nr = shuffle(Q.filter(isNR)), mc = shuffle(Q.filter(q => !isNR(q)));
+    /* about 28% numerical response, but never fewer questions than chosen when a bank has few NR items */
+    const nNR = Math.min(nr.length, Math.round(len * 0.28)), list = nr.slice(0, nNR).concat(mc.slice(0, len - nNR));
+    start(shuffle(list), true);
+  });
+  function show() {
+    uid++;
+    const q = T.list[T.i];
+    run.innerHTML = `<div class="ebar"><span>Question ${T.i + 1} of ${T.list.length}</span><span>Topic ${q[0]} · ${TNAME[q[0]]}</span><span class="sp"></span><span>${isNR(q) ? 'Numerical response' : 'Multiple choice'}</span></div><div class="prog"><span style="width:${T.i / T.list.length * 100}%"></span></div>${qHTML(q, 0).replace('class="q"', 'class="q tq"')}<div class="qfoot" id="tnav"></div>`;
+    const f = $('.opt, input', run); if (f) f.focus({ preventScroll: true });
+  }
+  const after = ok => {
+    T.ans[T.i] = ok;
+    $('#tnav', run).innerHTML = `<button class="btn pri" type="button" data-next>${T.i === T.list.length - 1 ? 'See my results' : 'Next question'} ${icon('arrow')}</button>`;
+    $('[data-next]', run).focus({ preventScroll: true });
+  };
+  run.addEventListener('click', e => {
+    if (e.target.closest('[data-next]')) { if (++T.i < T.list.length) show(); else results(); return; }
+    if (e.target.closest('[data-retry]')) return start(shuffle(T.missed), false);
+    if (e.target.closest('[data-new]')) return $('#testGo').click();
+    const o = answerFrom(e); if (o == null || T.ans[T.i] != null) return;
+    T.pick = o; after(grade($('.q', run), T.list[T.i], o));
+  });
+  run.addEventListener('submit', e => { e.preventDefault(); const inp = $('input', run); if (inp.disabled || !inp.value.trim()) return; T.pick = inp.value; after(grade($('.q', run), T.list[T.i], inp.value)); });
+  function results() {
+    const n = T.list.length, r = T.ans.filter(Boolean).length, pct = Math.round(r / n * 100);
+    if (T.full) S.test = Math.max(S.test || 0, pct); S.tools.test = 1; save(); paint();
+    const by = {}; T.list.forEach((q, i) => { by[q[0]] = by[q[0]] || [0, 0]; by[q[0]][1]++; if (T.ans[i]) by[q[0]][0]++; });
+    const miss = T.list.filter((q, i) => !T.ans[i]); T.missed = miss;
+    run.innerHTML = `<div class="big">${r}<small> / ${n}</small></div><p style="font-weight:700;margin:10px 0 4px">${T.full ? '' : 'Retry of missed questions (doesn\'t change your best score). '}${pct}%. ${pct >= 80 ? 'Strong. Review any misses and you are ready.' : pct >= 60 ? 'Getting there. Revisit the weakest topic below, then retry your misses.' : 'Go back to the topics with the shortest bars, use Recall mode, then try again.'}</p>
+      <div class="bars">${Object.keys(by).sort().map(t => `<div><span>${t} · ${TNAME[t]}</span><span class="tr"><span style="width:${by[t][0] / by[t][1] * 100}%"></span></span><b>${by[t][0]}/${by[t][1]}</b></div>`).join('')}</div>
+      <div class="btns">${miss.length ? '<button class="btn pri" type="button" data-retry>Retry the ones I missed</button>' : ''}<button class="btn" type="button" data-new>New test</button></div>
+      ${miss.length ? `<h3 style="margin:22px 0 10px;font-size:19px">Review (${miss.length})</h3><ol class="miss">${miss.map(q => `<li><p class="mq">${esc(q[1])}</p><p class="rt">${icon('check')} ${isNR(q) ? esc(ansText(q)) : esc(q[2][0])}</p><p>${esc(q[3])}</p></li>`).join('')}</ol>` : ''}`;
+    run.scrollIntoView({ block: 'start' });
+  }
+}
+
+/* flashcards */
+{
+  const host = $('#fc'); let q = shuffle(FC), got = 0, flip = false;
+  function draw() {
+    if (!q.length) { S.tools.cards = 1; save(); paint(); host.innerHTML = `<div class="tip" style="max-width:760px"><b>Deck finished</b>Every card sorted into "Got it".<div class="btns" style="margin-top:10px"><button class="btn pri" type="button" data-re>Shuffle and go again</button></div></div>`; return; }
+    const c = q[0];
+    host.innerHTML = `<div class="card-wrap"><button class="card${flip ? ' flip' : ''}" type="button" aria-label="${flip ? 'Answer: ' + esc(c[1]) : 'Term: ' + esc(c[0]) + '. Press to flip.'}"><span class="face front"><span class="fg"><span>${esc(DECK)}</span><span>${q.length} left</span></span><strong>${esc(c[0])}</strong><span class="hint">Click or press Space to flip</span></span><span class="face back"><span class="fg"><span>${esc(c[0])}</span><span>${q.length} left</span></span><p>${esc(c[1])}</p></span></button></div>
+      <div class="fcbar"><button class="btn" type="button" data-ag>Again</button><button class="btn pri" type="button" data-got>Got it</button><span class="sp"></span><span class="note" style="margin:0">${got} got it · ${q.length} to go</span></div>`;
+  }
+  host.addEventListener('click', e => {
+    if (e.target.closest('[data-re]')) { q = shuffle(FC); got = 0; flip = false; draw(); return; }
+    if (e.target.closest('.card')) { flip = !flip; const c = $('.card', host); c.classList.toggle('flip', flip); c.setAttribute('aria-label', flip ? 'Answer: ' + q[0][1] : 'Term: ' + q[0][0] + '. Press to flip.'); return; }
+    if (e.target.closest('[data-got]')) { q.shift(); got++; flip = false; draw(); const c = $('.card', host); if (c) c.focus(); return; }
+    if (e.target.closest('[data-ag]')) { q.push(q.shift()); flip = false; draw(); $('.card', host).focus(); }
+  });
+  draw();
+}
+
+/* step sorter */
+if (typeof STEPS !== 'undefined' && document.getElementById('ord')) {
+  const host = $('#ord'); let order;
+  const fresh = () => { do order = shuffle(STEPS.map((_, i) => i)); while (order.every((v, i) => v === i)); draw(); };
+  const okAt = (i) => { const v = order[i]; if (v === i) return true; return SWAPS.some(([a, b]) => (i === a && v === b && order[b] === a) || (i === b && v === a && order[a] === b)); };
+  function draw(msg = '', marks = false) {
+    host.innerHTML = `<p class="msg" aria-live="polite">${msg}</p><ol class="olist">${order.map((v, i) => `<li class="orow${marks ? okAt(i) ? ' ok' : ' no' : ''}"><span class="pos">${i + 1}</span><span>${esc(STEPS[v])}</span><span class="mv"><button class="ib" type="button" data-up aria-label="Move earlier: ${esc(STEPS[v])}" ${i ? '' : 'disabled'}>${icon('up')}</button><button class="ib" type="button" data-dn aria-label="Move later: ${esc(STEPS[v])}" ${i < order.length - 1 ? '' : 'disabled'}>${icon('down')}</button></span></li>`).join('')}</ol>
+      <div class="btns"><button class="btn pri" type="button" data-chk>Check my order</button><button class="btn" type="button" data-sol>Show a correct order</button><button class="btn" type="button" data-new>Shuffle</button></div>`;
+  }
+  host.addEventListener('click', e => {
+    const row = e.target.closest('.orow'), i = row ? $$('.orow', host).indexOf(row) : -1;
+    if (e.target.closest('[data-up]') && i > 0) { [order[i - 1], order[i]] = [order[i], order[i - 1]]; draw(); $$('.orow', host)[i - 1].querySelector(i - 1 ? '[data-up]' : '[data-dn]').focus(); return; }
+    if (e.target.closest('[data-dn]') && i < order.length - 1) { [order[i + 1], order[i]] = [order[i], order[i + 1]]; draw(); $$('.orow', host)[i + 1].querySelector(i + 1 < order.length - 1 ? '[data-dn]' : '[data-up]').focus(); return; }
+    if (e.target.closest('[data-chk]')) { const n = order.filter((_, i) => okAt(i)).length; S.tools.order = 1; save(); paint(); draw(n === order.length ? 'That order works.' : `${n} of ${order.length} steps are in a working position. Red ones need to move.`, true); return; }
+    if (e.target.closest('[data-sol]')) { order = STEPS.map((_, i) => i); draw(typeof STEPS_NOTE !== 'undefined' ? STEPS_NOTE : 'One correct order.', true); return; }
+    if (e.target.closest('[data-new]')) fresh();
+  });
+  fresh();
+}
+
+window.IP = { $, $$, esc, icon, shuffle, save, paint, get S() { return S; } };
+paint();
+}
+
+</script>
+<script>
+/* Study hall drills. A maker returns { q, a, w: tempting wrong answers, why }, or { q, a, opts: fixed choices, why }.
+   With a figure, it also returns draw(c, W, H). */
+{
+const { $, $$, esc, icon, shuffle, save, paint } = IP, S = IP.S;
+function drill(box, make, tool, goal, label) {
+  const host = $(box); if (!host) return;
+  let cur, n = 0, right = 0, streak = 0, best = 0, redraw = () => {};
+  host.innerHTML = label ? `<div class="gm-grid"><div class="fig" style="height:290px"><canvas role="img" aria-label="${label}"></canvas></div><div class="dr"></div></div>` : '<div class="dr"></div>';
+  const area = $('.dr', host);
+  if (label) { const cv = $('canvas', host); redraw = setupCanvas(cv, (W, H) => { const c = cv.getContext('2d'); c.clearRect(0, 0, W, H); if (cur) cur.draw(c, W, H); }).redraw; }
+  function next() {
+    let c; do c = make[Math.floor(Math.random() * make.length)](); while (cur && c.q === cur.q && !label); cur = c;
+    let opts = c.opts;
+    if (!opts) { const s = new Set([c.a]); for (const w of shuffle(c.w)) if (s.size < 4) s.add(w); opts = shuffle([...s]); }
+    area.innerHTML = `<p class="qq" style="font-size:${label ? 18 : 21}px">${esc(c.q)}</p><div class="opts"${label || opts.some(o => o.length > 16) ? ' style="grid-template-columns:1fr"' : ''}>${opts.map((o, i) => `<button class="opt" type="button" data-k="${esc(o)}"><span class="k">${i + 1}</span><span>${esc(o)}</span><span class="mk"></span></button>`).join('')}</div><div class="sp-out"></div>`;
+    redraw();
+  }
+  host.addEventListener('click', e => {
+    if (e.target.closest('[data-more]')) { next(); $('.opt', area).focus({ preventScroll: true }); return; }
+    const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+    const ok = b.dataset.k === cur.a; n++; if (ok) { right++; best = Math.max(best, ++streak); } else streak = 0;
+    $$('.opt', area).forEach(x => { x.disabled = true; if (x.dataset.k === cur.a) { x.classList.add('ok'); $('.mk', x).innerHTML = icon('check'); } else if (x === b) { x.classList.add('no'); $('.mk', x).innerHTML = icon('x'); } else x.classList.add('dim'); });
+    $('.sp-out', area).innerHTML = `<p class="why" role="status"><b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(cur.why)}</p><div class="qfoot"><span>${right} of ${n} · streak ${streak} · best ${best}</span><button class="btn pri sm" type="button" data-more>Next</button></div>`;
+    if (n >= goal) { S.tools[tool] = 1; save(); paint(); }
+    $('[data-more]', area).focus({ preventScroll: true });
+  });
+  next();
+}
+const pick = a => a[Math.floor(Math.random() * a.length)], ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), M = x => String(x).replace('-', '−');
+const nz = (a, b) => { let k; do k = ri(a, b); while (!k); return k; };
+const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
+/* a fraction in lowest terms */
+const fr = (n, d) => { const k = (gcd(n, d) || 1) * (d < 0 ? -1 : 1); n /= k; d /= k; return `${n < 0 ? '−' : ''}${Math.abs(n)}${d === 1 ? '' : '/' + d}`; };
+drill('#spBox', [
+  () => { const a = ri(-5, 12), d = nz(-6, 9), n = pick([5, 6, 10, 11, 21]), t = a + (n - 1) * d; return { q: `Arithmetic: t_{1} = ${M(a)}, d = ${M(d)}. What is t_{${n}}?`, a: M(t), w: [M(a + n * d), M(t - d), M(-t || d), M(t + 2 * d), M(t + 1)], why: `${n - 1} steps of ${M(d)} from ${M(a)} gives ${M(t)}.` }; },
+  () => { const a = ri(1, 5), r = pick([2, 3, -2]), n = pick([4, 5]), t = a * r ** (n - 1); return { q: `Geometric: t_{1} = ${a}, r = ${M(r)}. What is t_{${n}}?`, a: M(t), w: [M(t * r), M(-t), M(a + (n - 1) * r), M(t / r), M(t + r)], why: `${a}(${M(r)})^{${n - 1}} = ${M(t)}. The exponent is n − 1.` }; },
+  () => { const a = ri(-9, 20), d = nz(-8, 8); return { q: `What is d for ${[0, 1, 2, 3].map(i => M(a + i * d)).join(', ')}, …?`, a: M(d), w: [M(-d), M(d + 1), M(d - 1), M(2 * d)], why: `Second minus first: ${M(a + d)} − ${a < 0 ? `(${M(a)})` : a} = ${M(d)}.` }; },
+  () => { const [n, d] = pick([[1, 2], [2, 3], [-1, 2], [3, 2], [-3, 1], [4, 1], [1, 3]]), a = d ** 3 * pick([1, 2, 3]), t = i => a * n ** i / d ** i; return { q: `What is r for ${[0, 1, 2, 3].map(i => M(t(i))).join(', ')}, …?`, a: fr(n, d), w: [fr(d, n), fr(-n, d), M(t(1) - t(0)), fr(n + 2 * d, d), fr(-d, n)], why: `Second divided by first: ${M(t(1))} ÷ ${M(a)} = ${fr(n, d)}.` }; },
+  () => { const a = ri(1, 9), n = pick([4, 6, 10, 20]), l = a + (n - 1) * pick([1, 2, 3]), s = n * (a + l) / 2; return { q: `Arithmetic series: ${n} terms, first ${a}, last ${l}. What is the sum?`, a: M(s), w: [M(2 * s), M(s + a), M(s - l), M(n * l), M(s + n)], why: `${n}/2 × (${a} + ${l}) = ${s}.` }; },
+  () => { const [n, d] = pick([[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [-1, 2], [1, 5]]), s = pick([4, 5, 6, 10]) * d, a = s * (d - n) / d; return { q: `Infinite geometric series: t_{1} = ${a}, r = ${fr(n, d)}. What is the sum?`, a: M(s), w: [fr(a * n, d), M(s + a), fr(a * d, d + n), M(2 * s), 'no sum'], why: `${a} ÷ (1 − ${n < 0 ? `(${fr(n, d)})` : fr(n, d)}) = ${s}.` }; },
+  () => { const s = ri(20, 60), t = ri(3, 15), n = ri(4, 12); return { q: `S_{${n}} = ${s + t} and S_{${n - 1}} = ${s}. What is t_{${n}}?`, a: M(t), w: [M(2 * s + t), M(t + 1), M(-t), M(s), M(t + n)], why: `Taking away S_{${n - 1}} leaves only the last term: ${s + t} − ${s} = ${t}.` }; }
+], 'sprint', 10);
+
+const KIND = ['Arithmetic', 'Geometric', 'Neither'];
+drill('#gmBox', [
+  () => { const a = ri(1, 14), d = nz(-3, 3); return { t: [0, 1, 2, 3, 4, 5].map(i => a + d * i), a: 'Arithmetic', why: `Every step changes the value by ${M(d)}, so the points lie on a line.` }; },
+  () => { const [a, r] = pick([[1, 2], [32, .5], [2, 1.5], [16, .75], [1, -2], [24, -.5], [3, 1.4]]); return { t: [0, 1, 2, 3, 4, 5].map(i => a * r ** i), a: 'Geometric', why: `Every term is ${M(r)} times the one before.` }; },
+  () => { const f = pick([[i => i * i, 'the square numbers. The steps are 3, 5, 7, …, so they are not equal'], [i => 24 / i, '24, 12, 8, 6, …. Neither the steps nor the ratios are equal'], [i => [1, 1, 2, 3, 5, 8][i - 1], '1, 1, 2, 3, 5, 8: each term adds the two before it'], [i => i * (i + 1) / 2, '1, 3, 6, 10, …: the step grows by 1 each time'], [i => 12 - (i - 3) ** 2, 'values that rise and then fall. Neither the steps nor the ratios are equal']]); return { t: [1, 2, 3, 4, 5, 6].map(f[0]), a: 'Neither', why: `These are ${f[1]}.` }; }
+].map(m => () => { const o = m(); return { ...o, q: `Terms: ${o.t.map(x => M(+x.toFixed(2))).join(', ')}`, opts: KIND, draw(c, W, H) { const hi = Math.max(0, ...o.t) * 1.12 || 1, lo = Math.min(0, ...o.t) * 1.12, X = i => 34 + i * (W - 60) / 5, Y = v => H - 30 - (v - lo) / (hi - lo) * (H - 50); axes(c, 18, Y(0), 18, W - 8, 8, H - 20, COLS.ink2); o.t.forEach((v, i) => { dash(c, X(i), Y(0), X(i), Y(v), COLS.ink2); dot(c, X(i), Y(v), COLS.F, 7); label(c, String(i + 1), X(i), H - 11, COLS.ink2, 12, 'center'); }); } }; }), 'match', 5, 'The first six terms of a sequence plotted as points');
+}
+
+/* Maths layout. The shared quiz engine escapes question text, so formulas are written in the question bank as
+   ^{power}, _{subscript}, \f{top}{bottom}, \r{square root} and \c{cube root}, and laid out here after rendering. */
+{
+  const OPEN = /([\^_]|\\[frc])\{/;
+  const group = (s, i) => { let d = 1, j = i; while (j < s.length && d) { if (s[j] === '{') d++; else if (s[j] === '}') d--; j++; } return [s.slice(i, j - 1), j]; };
+  const node = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids); return e; };
+  function build(s) {
+    const f = document.createDocumentFragment();
+    for (let m; (m = OPEN.exec(s));) {
+      f.append(s.slice(0, m.index)); let [a, j] = group(s, m.index + m[0].length); const k = m[1];
+      if (k === '^' || k === '_') f.append(node(k === '^' ? 'sup' : 'sub', '', build(a)));
+      else if (k === '\\f') { const [b, e] = group(s, j + 1); j = e; f.append(node('span', 'fr', node('i', '', build(a)), node('span', 'sr', ' over '), node('i', '', build(b)))); }
+      else f.append(node('span', 'rw', k === '\\r' ? '√' : '∛', node('span', 'rad', build(a))));
+      s = s.slice(j);
+    }
+    f.append(s); return f;
+  }
+  function spoken(s) { for (let m; (m = OPEN.exec(s));) { let [a, j] = group(s, m.index + m[0].length), t; const k = m[1]; if (k === '\\f') { const [b, e] = group(s, j + 1); j = e; t = `(${a}) over (${b})`; } else t = { '^': ` to the power ${a}`, '_': ` sub ${a}`, '\\r': `the square root of (${a})`, '\\c': `the cube root of (${a})` }[k]; s = s.slice(0, m.index) + t + s.slice(j); } return s; }
+  function typeset(host) {
+    const w = document.createTreeWalker(host, NodeFilter.SHOW_TEXT), list = [];
+    while (w.nextNode()) if (OPEN.test(w.currentNode.data)) list.push(w.currentNode);
+    for (const t of list) t.replaceWith(build(t.data));
+    for (const e of host.querySelectorAll('[aria-label*="{"]')) e.setAttribute('aria-label', spoken(e.getAttribute('aria-label')));
+  }
+  const hosts = [...document.querySelectorAll('.qc, #testRun, #spBox, #gmBox, #fc')];
+  const mo = new MutationObserver(() => hosts.forEach(typeset));
+  hosts.forEach(h => { typeset(h); mo.observe(h, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-label'] }); });
+}
+</script>
+</body>
+</html>
