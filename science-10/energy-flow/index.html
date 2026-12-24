@@ -1147,10 +1147,12 @@ const line = (c, x1, y1, x2, y2, col, w = 2, dash) => { c.save(); c.strokeStyle 
 function sliders(root, defs, cb) { const get = {}; for (const [id, f] of Object.entries(defs)) { const el = root.querySelector('#' + id), o = root.querySelector('#' + id + '-o'); get[id] = () => +el.value; el.addEventListener('input', () => { o.textContent = f(+el.value); cb(); }); o.textContent = f(+el.value); get[id].set = v => { el.value = v; o.textContent = f(+el.value); }; } return get; }
 const cells = o => Object.entries(o).map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join('');
 
+/* thick arrow whose head grows with its width */
+const fat = (c, x1, y1, x2, y2, col, w) => { const L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L, h = Math.min(L * 0.55, 8 + w * 0.7), r = 5 + w * 0.8, X = x2 - ux * h, Y = y2 - uy * h; line(c, x1, y1, X, Y, col, w); c.beginPath(); c.moveTo(x2, y2); c.lineTo(X - uy * r, Y + ux * r); c.lineTo(X + uy * r, Y - ux * r); c.closePath(); c.fillStyle = col; c.fill(); };
 const curve = (c, f, a, b, col, w = 3) => { c.beginPath(); for (let x = a; x <= b; x++) c[x > a ? 'lineTo' : 'moveTo'](x, f(x)); c.strokeStyle = col; c.lineWidth = w; c.stroke(); };
 /* axes box: returns x and y mappers */
 function axes(c, W, H, xm, ym, xl, yl, xs, ys) {
-  const L = 44, B = 34, T = 18, R = 12, X = v => L + (W - L - R) * v / xm, Y = v => T + (H - T - B) * (1 - v / ym);
+  const L = 44, B = 34, T = 28, R = 12, X = v => L + (W - L - R) * v / xm, Y = v => T + (H - T - B) * (1 - v / ym);
   for (let v = 0; v <= xm + 1e-9; v += xs) { line(c, X(v), Y(0), X(v), Y(ym), COLS.rule, 1); label(c, String(+v.toFixed(1)), X(v), Y(0) + 12, COLS.ink2, 11, 'center'); }
   for (let v = 0; v <= ym + 1e-9; v += ys) { line(c, X(0), Y(v), X(xm), Y(v), COLS.rule, 1); label(c, String(+v.toFixed(1)), L - 6, Y(v), COLS.ink2, 11, 'right'); }
   line(c, X(0), Y(0), X(xm), Y(0), COLS.ink, 2); line(c, X(0), Y(0), X(0), Y(ym), COLS.ink, 2); label(c, xl, W - R, H - 8, COLS.ink2, 11.5, 'right'); label(c, yl, 4, 8, COLS.ink2, 11.5); return { X, Y };
@@ -1257,7 +1259,7 @@ function axes(c, W, H, xm, ym, xl, yl, xs, ys) {
       box(8, m === 'e' ? 'HOT (burning fuel)' : 'WARM (inside the house)', COLS.pos); box(H - 54, m === 'e' ? 'COLD (surroundings)' : 'COLD (outside air)', COLS.neg);
       c.beginPath(); c.arc(x, H / 2, 38, 0, 7); c.fillStyle = COLS.tan; c.fill(); c.strokeStyle = COLS.ink; c.stroke(); label(c, m === 'e' ? 'engine' : 'pump', x, H / 2, '#1d1712', 14, 'center');
       const S = 30, t = m === 'e' ? [58, H / 2 - 42] : [H / 2 - 42, 58], b = m === 'e' ? [H / 2 + 42, H - 58] : [H - 58, H / 2 + 42];
-      arrow(c, x, t[0], x, t[1], COLS.bad, S * 0.8); arrow(c, x, b[0], x, b[1], COLS.bad, Math.max(3, S * 0.8 * (1 - e))); m === 'e' ? arrow(c, x + 42, H / 2, W - 10, H / 2, COLS.F, Math.max(3, S * 0.8 * e)) : arrow(c, W - 10, H / 2, x + 42, H / 2, COLS.F, S * 0.8 * e); label(c, m === 'e' ? 'work out' : 'work in', W - 8, H / 2 - 22, COLS.F, 13, 'right');
+      fat(c, x, t[0], x, t[1], COLS.bad, S * 0.8); fat(c, x, b[0], x, b[1], COLS.bad, Math.max(3, S * 0.8 * (1 - e))); m === 'e' ? fat(c, x + 42, H / 2, W - 10, H / 2, COLS.F, Math.max(3, S * 0.8 * e)) : fat(c, W - 10, H / 2, x + 42, H / 2, COLS.F, S * 0.8 * e); label(c, m === 'e' ? 'work out' : 'work in', W - 8, H / 2 - 22, COLS.F, 13, 'right');
     });
     function up() {
       const e = eff(), W = 1000 * e; root.querySelector('#en-c').hidden = m === 'p'; root.querySelector('#en-c').style.display = m === 'p' ? 'none' : '';
