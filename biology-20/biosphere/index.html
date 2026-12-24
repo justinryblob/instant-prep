@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Energy and Matter in the Biosphere · Instant Prep</title>
+<meta name="description" content="Biology 20 Unit A study guide: energy flow, food webs, ecological pyramids, water, the carbon, oxygen, nitrogen and phosphorus cycles, and productivity, with live models and practice questions.">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Instant Prep">
+<meta property="og:title" content="Energy and Matter in the Biosphere · Instant Prep">
+<meta property="og:description" content="Biology 20 Unit A study guide: energy flow, food webs, ecological pyramids, water, the carbon, oxygen, nitrogen and phosphorus cycles, and productivity, with live models and practice questions.">
+<meta property="og:url" content="https://justinryblob.github.io/instant-prep/biology-20/biosphere/">
+<meta property="og:image" content="https://justinryblob.github.io/instant-prep/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..600&display=swap">
+<style>
+/*
+VOICE: a friendly older student who is good at biology: short sentences, exact words, warns you before the trap.
+IDEA: the Instant Prep cup on a biology lab bench: the tan-and-red sleeve frames the unit, each topic is a bite with a working experiment beside it.
+PICTURE: one live model in the hero, then a diagram or model per topic; colours keep one meaning inside a guide.
+COLOUR and TYPE: logo palette (ink, sleeve tan, sleeve red, broth, cup grey) plus fixed vector colours; Bungee for loud lines, Atkinson Hyperlegible Next for reading.
+LAYOUT: sticky floor-plan rail of topics with progress dots, topics as notes beside a sticky demo, study hall at the end.
+*/
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#161514);
+  --bg2:light-dark(#f4f4f2,#201f1d);
+  --panel:light-dark(#ffffff,#2a2826);
+  --ink:light-dark(#1d1712,#f2f1ee);
+  --ink2:light-dark(#5f5b57,#a9a59f);
+  --rule:light-dark(#e4e2de,#3a3835);
+  --tan:#f4b266; --red:light-dark(#b23a26,#c2452f); --red-d:light-dark(#b23a26,#f08a74); --broth:#ce7249; --cup:#d8d8d8;
+  --tan-soft:light-dark(#fbefdd,#2a2418);
+  --sheet:light-dark(#d4d2cd,#3b3b3b); --sheet2:light-dark(#c6c4be,#474747);
+  /* diagram colours, fixed meaning inside a guide (see the legend) */
+  --v:light-dark(#1f5fa8,#7db4f2);
+  --p:light-dark(#b9501a,#f29a62);
+  --F:light-dark(#7a3fb0,#c49af0);
+  --E:light-dark(#8a6a00,#e6c24e);
+  --pos:light-dark(#c62f3b,#ff6b74);
+  --neg:light-dark(#1d5fd8,#72a3ff);
+  --B:light-dark(#0f766e,#5ad1c4);
+  --fld:light-dark(#4b5563,#aab3c0);
+  --ok:light-dark(#2f6b4a,#6fc293); --ok-bg:light-dark(#f1f7f2,#17291f);
+  --bad:light-dark(#b23a26,#f08a74); --bad-bg:light-dark(#fbf0ee,#2e1a17);
+  --loud:"Bungee","Arial Black",Impact,sans-serif;
+  --sans:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,"Segoe UI",Arial,sans-serif;
+  --math:"Cambria Math","STIX Two Math","Times New Roman",serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+::selection{background:var(--tan);color:#111}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--broth);outline-offset:2px}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+p{margin:0 0 12px}
+sub,sup{line-height:0}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:60;background:#111;color:#fff;padding:10px 14px}
+.skip:focus{top:12px}
+.eq{font-family:var(--math);font-style:italic;font-size:1.08em;white-space:nowrap}
+.eqb{display:block;font-family:var(--math);font-size:22px;text-align:center;padding:12px 10px;margin:12px 0;background:var(--bg2);border-radius:12px;overflow-x:auto;white-space:nowrap}
+.cv-v{color:var(--v);font-weight:700}.pos{color:var(--pos);font-weight:800}.neg{color:var(--neg);font-weight:800}.cv-p{color:var(--p);font-weight:700}.cv-F{color:var(--F);font-weight:700}.cv-E{color:var(--E);font-weight:700}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top-in{display:flex;align-items:center;gap:14px;height:62px;padding:0 18px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;flex:none}
+.brand img{width:36px;height:auto}
+.brand span{font:18px/1 var(--loud)}
+.crumb{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink2);white-space:nowrap;overflow:hidden}
+.crumb b{color:var(--ink)}
+.top .sp{flex:1}
+.menu-btn{display:none}
+.rc{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:6px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--panel);font-weight:700;font-size:15px;cursor:pointer}
+.rc .sw{width:34px;height:20px;border-radius:10px;border:2px solid currentColor;position:relative}
+.rc .sw::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:currentColor;transition:transform .25s var(--ease)}
+.rc[aria-pressed=true]{background:var(--tan);color:#111;border-color:#111}
+.rc[aria-pressed=true] .sw::after{transform:translateX(14px)}
+
+/* frame */
+.site{display:grid;grid-template-columns:280px minmax(0,1fr)}
+.rail{position:sticky;top:62px;height:calc(100vh - 62px);overflow:auto;border-right:1px solid var(--rule);background:var(--bg2);padding:18px 14px 30px;z-index:20}
+.rail h2{font:15px/1.2 var(--loud);margin:0 6px 10px}
+.search{position:relative;margin-bottom:16px}
+.search input{width:100%;height:44px;padding:0 12px 0 38px;border:2px solid var(--rule);border-radius:10px;background:var(--panel);font-size:16px}
+.search input:focus{border-color:var(--ink)}
+.search svg{position:absolute;left:11px;top:12px;color:var(--ink2)}
+.results{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
+.results a{display:block;padding:7px 10px;border-radius:8px;text-decoration:none;font-size:14.5px;line-height:1.3;background:var(--panel)}
+.results a:hover,.results a:focus-visible{background:var(--tan);color:#111}
+.results small{display:block;color:var(--ink2);font-size:12.5px}
+.results .none{font-size:14px;color:var(--ink2);padding:4px}
+.plan{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.plan a{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 8px;border-radius:10px;text-decoration:none;font-size:15px;line-height:1.25}
+.plan a:hover{background:var(--panel)}
+.plan a[aria-current=true]{background:var(--panel);box-shadow:inset 0 0 0 2px var(--ink)}
+.plan .n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font:13px/1 var(--loud)}
+.plan .hall .n{background:var(--tan);color:#111}
+.plan .st{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink2)}
+.dot.v{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 30%,transparent)}
+.dot.d{border-color:var(--ink);background:var(--ink)}
+.dot.p{border-color:var(--ok);background:var(--ok)}
+.plan-sep{margin:14px 8px 6px;font-size:13px;font-weight:700;color:var(--ink2)}
+.legend{margin:20px 6px 0;padding-top:14px;border-top:1px solid var(--rule);display:grid;gap:6px;font-size:13.5px}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend b{width:24px;height:4px;border-radius:2px;display:inline-block}
+.scrim{display:none}
+
+/* hero sleeve */
+.sleeve{background:var(--tan);color:#111;border-block:18px solid var(--red)}
+.sleeve-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,3vw,40px);align-items:center;padding:clamp(26px,3vw,40px) clamp(18px,3.4vw,48px)}
+.course{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:#111;color:#fff;font-weight:700;font-size:14px}
+.sleeve h1{font:clamp(34px,4.4vw,58px)/1.02 var(--loud);margin:14px 0 12px}
+.sleeve .lede{font-size:17.5px;max-width:52ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.chips>span{padding:6px 12px;border-radius:10px;background:rgb(255 255 255/.55);font-size:14.5px;font-weight:600}
+.chips .eq{font-size:16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:10px 18px;border:2px solid var(--ink);border-radius:12px;background:var(--panel);color:var(--ink);font-weight:750;font-size:15.5px;text-decoration:none;cursor:pointer;transition:transform .15s var(--ease),background .15s}
+.btn:hover{background:var(--bg2)}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:#111;color:#fff;border-color:#111}
+.btn.pri:hover{background:#2b2b2b}
+.sleeve .btn{border-color:#111;color:#111;background:rgb(255 255 255/.4)}
+.sleeve .btn.pri{background:#111;color:#fff}
+.btn.sm{min-height:40px;padding:7px 13px;font-size:14.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero-lab{background:var(--panel);color:var(--ink);border:2px solid #111;border-radius:18px;padding:12px}
+
+/* topics */
+.topic{padding:clamp(34px,4.5vw,64px) clamp(18px,3.4vw,48px);border-bottom:1px solid var(--rule)}
+.topic:nth-of-type(even){background:var(--bg2)}
+.topic:nth-of-type(even) .demo,.topic:nth-of-type(even) .work,.topic:nth-of-type(even) .qbox{background:var(--panel)}
+.thead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:12px}
+.thead .n{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;font:19px/1 var(--loud);flex:none}
+.thead h2{font:clamp(26px,3vw,38px)/1.05 var(--loud)}
+.meter{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--ink2);margin-left:auto}
+.meter i{width:10px;height:16px;border-radius:3px;background:var(--rule)}
+.meter i.on{background:var(--ink)}
+.meter.hot i.on{background:var(--red)}
+.out{font-size:14px;color:var(--ink2);margin:0 0 6px}
+.intro{font-size:18.5px;max-width:68ch;margin-bottom:22px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(22px,3vw,44px);align-items:start}
+@media(min-width:1000px){.cols>.stick{position:sticky;top:80px}}
+.notes h3{font-size:21px;font-weight:800;margin:24px 0 8px}
+.notes h3:first-child{margin-top:0}
+.notes ul,.notes ol{padding-left:1.25em;margin:0 0 14px}
+.notes li{margin-bottom:6px}
+.notes li::marker{color:var(--red)}
+
+/* bites: key fact cards, coverable */
+.bites{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin:8px 0 18px}
+.bite{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:13px 15px}
+.bite>b{display:block;font-weight:800;font-size:16.5px;margin-bottom:3px}
+.bite p{margin:0;font-size:15.5px;line-height:1.5}
+.trap,.tip,.fix{border-radius:14px;padding:13px 16px;margin:14px 0;font-size:16px}
+.trap{background:var(--tan-soft);border:2px solid var(--tan)}
+.tip{background:var(--panel);border:2px solid var(--rule)}
+.fix{background:light-dark(#e8f0f8,#17222c);border:2px solid light-dark(#9db8d2,#34506a)}
+.trap>b:first-child,.tip>b:first-child,.fix>b:first-child{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:4px}
+.trap>b:first-child svg{color:var(--red-d)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;background:var(--panel);border-radius:12px;overflow:hidden}
+th,td{padding:9px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+thead th{background:var(--bg2);font-weight:800;font-size:14.5px}
+tbody tr:last-child>*{border-bottom:0}
+.tw{overflow-x:auto;margin:10px 0 16px;border:2px solid var(--rule);border-radius:14px}
+
+/* demos */
+.demo{background:var(--bg2);border:2px solid var(--rule);border-radius:18px;padding:12px}
+.demo h3{font-size:18px;font-weight:800;margin:2px 4px 10px}
+.fig{position:relative;border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--rule)}
+.fig canvas{display:block;width:100%;height:100%;touch-action:none}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:10px}
+.rg{display:grid;grid-template-columns:7.6em minmax(0,1fr) 6.6em;align-items:center;gap:8px;width:100%;font-size:14.5px}
+.rg output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--broth);height:28px;margin:0}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;border-right:1px solid var(--rule);background:transparent;min-height:40px;padding:6px 12px;font-size:14.5px;font-weight:650;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:#111;color:#fff}
+:root[data-theme=dark] .seg button[aria-pressed=true]{background:var(--tan);color:#111}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .seg button[aria-pressed=true]{background:var(--tan);color:#111}}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;margin-top:10px}
+.readout div{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:7px 10px;font-size:13px;color:var(--ink2);line-height:1.35}
+.readout b{display:block;font-size:16.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+.note{font-size:14.5px;color:var(--ink2);margin:10px 4px 2px}
+.warn{color:var(--bad);font-weight:700}
+
+/* worked examples */
+.work{background:var(--bg2);border:2px solid var(--ink);border-radius:16px;padding:16px 18px 18px;margin:18px 0}
+.work h4{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;margin-bottom:6px}
+.work h4 span{font:12.5px/1 var(--loud);background:var(--tan);color:#111;padding:6px 9px;border-radius:8px}
+.work .prob{font-size:16.5px;margin-bottom:10px}
+.work ol{margin:0 0 10px;padding-left:1.35em}
+.work li{margin-bottom:6px;font-size:16px}
+.work li[hidden]{display:none}
+.work li::marker{font-weight:800}
+.work .ans{display:none;background:var(--panel);border:2px solid var(--ok);border-radius:10px;padding:9px 12px;font-weight:750}
+.work.done .ans{display:block}
+.work .wb{display:flex;gap:8px;flex-wrap:wrap}
+
+/* recall */
+.recall .cv:not(.shown){color:transparent;background:var(--sheet);border-radius:6px;cursor:pointer;user-select:none;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.recall .cv:not(.shown) *{color:transparent!important;border-color:transparent!important}
+.recall .cv:not(.shown):hover{background:var(--sheet2)}
+.cv.shown{animation:unc .5s var(--ease)}
+@keyframes unc{from{background:color-mix(in srgb,var(--tan) 70%,transparent)}to{background:transparent}}
+
+/* quick check + test */
+.qbox{background:var(--bg2);border:2px solid var(--ink);border-radius:18px;padding:18px 20px 20px;margin-top:22px;max-width:860px}
+.qhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px}
+.qhead h3{font:20px/1.2 var(--loud)}
+.qhead span{font-size:14px;color:var(--ink2)}
+.q{padding-top:14px;margin-top:14px;border-top:1px solid var(--rule)}
+.qhead+.q{border-top:0;margin-top:4px}
+.qq{font-weight:750;font-size:17px;line-height:1.45;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:30px minmax(0,1fr) 22px;align-items:center;gap:10px;width:100%;min-height:48px;padding:9px 12px;border:2px solid var(--rule);border-radius:12px;background:var(--panel);text-align:left;font-size:16px;line-height:1.4;cursor:pointer;transition:border-color .15s,background .15s}
+.opt .k{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--bg2);font-weight:800;font-size:13.5px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.ok .k{background:var(--ok);color:var(--panel)}
+.opt.no{border-color:var(--bad);background:var(--bad-bg)}
+.opt.no .k{background:var(--bad);color:var(--panel)}
+.opt.dim{opacity:.55}
+.opt .mk svg{width:20px;height:20px}
+.opt.ok .mk{color:var(--ok)}.opt.no .mk{color:var(--bad)}
+.nr{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nr input{width:11em;height:48px;padding:0 12px;border:2px solid var(--rule);border-radius:12px;background:var(--panel);font-size:17px;font-variant-numeric:tabular-nums}
+.nr input:focus{border-color:var(--ink)}
+.nr .u{font-weight:700}
+.nr.ok input{border-color:var(--ok);background:var(--ok-bg)}
+.nr.no input{border-color:var(--bad);background:var(--bad-bg)}
+.why{margin:12px 0 0;padding:11px 14px;border-radius:10px;background:var(--panel);border:1px solid var(--rule);font-size:15.5px}
+.qfoot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);font-weight:700}
+
+/* study hall */
+.hall-band{background:var(--tan);color:#111;border-top:18px solid var(--red);padding:clamp(30px,4vw,52px) clamp(18px,3.4vw,48px)}
+.hall-band h2{font:clamp(30px,3.6vw,46px)/1.04 var(--loud)}
+.hall-band p{max-width:62ch;font-size:18px;margin:10px 0 0}
+.tool{padding:clamp(30px,4vw,52px) clamp(18px,3.4vw,48px);border-bottom:1px solid var(--rule)}
+.tool:nth-of-type(even){background:var(--bg2)}
+.tool>h2{font:clamp(24px,2.6vw,32px)/1.1 var(--loud);margin-bottom:8px}
+.tool>p{max-width:68ch;color:var(--ink2)}
+.setup{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0}
+.run{max-width:860px;background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:20px 22px 22px}
+.ebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-weight:650;font-size:14.5px;color:var(--ink2);margin-bottom:8px}
+.ebar .sp{flex:1}
+.prog{height:8px;border-radius:4px;background:var(--bg2);margin-bottom:18px;overflow:hidden}
+.prog span{display:block;height:100%;background:var(--red);transition:width .4s var(--ease)}
+.big{font:clamp(44px,6vw,72px)/1 var(--loud);font-variant-numeric:tabular-nums}
+.big small{font-size:.45em;color:var(--ink2)}
+.bars{display:grid;gap:8px;margin:12px 0 20px}
+.bars div{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 54px;gap:12px;align-items:center;font-size:14.5px}
+.bars .tr{height:14px;border-radius:7px;background:var(--bg2);overflow:hidden;border:1px solid var(--rule)}
+.bars .tr span{display:block;height:100%;background:var(--red)}
+.bars b{text-align:right;font-variant-numeric:tabular-nums}
+.miss{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.miss li{background:var(--bg2);border-radius:12px;padding:12px 14px}
+.miss p{margin:0 0 5px;font-size:15.5px}
+.miss .mq{font-weight:750}
+.miss .yo{color:var(--bad);font-weight:700}.miss .rt{color:var(--ok);font-weight:700}
+.chipset{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:6px 13px;border:2px solid var(--rule);border-radius:999px;background:var(--panel);font-weight:650;font-size:14.5px;cursor:pointer}
+.chip[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:var(--tan);color:#111;border-color:var(--tan)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true]{background:var(--tan);color:#111;border-color:var(--tan)}}
+/* flashcards */
+.card-wrap{perspective:1400px;max-width:760px;margin-top:14px}
+.card{position:relative;display:block;width:100%;height:280px;border:0;padding:0;background:none;cursor:pointer;color:var(--ink);transform-style:preserve-3d;transition:transform .55s var(--ease)}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:26px 30px;border-radius:18px;border:2px solid var(--ink);background:var(--panel);text-align:left}
+.face .fg{position:absolute;top:14px;left:30px;right:30px;display:flex;justify-content:space-between;font-size:13.5px;color:var(--ink2)}
+.face strong{font:clamp(26px,3.4vw,40px)/1.08 var(--loud)}
+.face.back{transform:rotateY(180deg);background:var(--tan-soft)}
+.face.back p{margin:0;font-size:clamp(18px,1.9vw,22px);line-height:1.5}
+.face .hint{position:absolute;bottom:14px;left:30px;font-size:13px;color:var(--ink2)}
+.fcbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;max-width:760px}
+.fcbar .sp{flex:1}
+/* classifier */
+.cls{max-width:860px;background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:18px 20px 20px}
+.cls table{margin:6px 0 12px}
+.cls td,.cls th{font-variant-numeric:tabular-nums}
+/* order steps */
+.olist{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:6px;max-width:860px}
+.orow{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:52px;padding:6px 8px 6px 10px;background:var(--panel);border:2px solid var(--rule);border-radius:12px;font-size:15.5px;line-height:1.35}
+.orow .pos{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--bg2);font-weight:800;font-size:13.5px}
+.orow.ok{border-color:var(--ok);background:var(--ok-bg)}
+.orow.no{border-color:var(--bad);background:var(--bad-bg)}
+.mv{display:flex;gap:4px}
+.ib{display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--rule);border-radius:10px;background:var(--bg2);cursor:pointer}
+.ib:hover{border-color:var(--ink)}
+.ib:disabled{opacity:.35;cursor:default}
+.msg{font-weight:700;min-height:26px;margin:6px 0}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;max-width:1000px}
+.sheet div{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:12px 14px}
+.sheet .eq{font-size:21px}
+.sheet small{display:block;color:var(--ink2);font-size:14px;margin-top:4px}
+.refs{max-width:860px;font-size:15px}
+.refs li{margin-bottom:4px}
+footer{background:#111;color:#d8d8d8;padding:30px clamp(18px,3.4vw,48px) 40px;font-size:14.5px}
+footer p{margin:0 0 6px;max-width:80ch}
+.flash{animation:fl 1.6s var(--ease)}
+@keyframes fl{0%,30%{box-shadow:0 0 0 4px var(--broth)}100%{box-shadow:0 0 0 12px transparent}}
+
+@media (max-width:1100px){
+  .sleeve-in{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:1000px){
+  .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:900px){
+  .site{grid-template-columns:minmax(0,1fr)}
+  .menu-btn{display:grid}
+  .crumb{display:none}
+  .rail{position:fixed;top:0;left:0;bottom:0;height:100vh;width:min(320px,86vw);transform:translateX(-102%);transition:transform .35s var(--ease);box-shadow:0 0 40px rgb(0 0 0/.3);z-index:50}
+  .rail.open{transform:none}
+  .scrim{display:block;position:fixed;inset:0;background:rgb(0 0 0/.4);z-index:45;opacity:0;pointer-events:none;transition:opacity .3s}
+  .scrim.on{opacity:1;pointer-events:auto}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .top-in{padding:0 10px;gap:8px}
+  .brand span{display:none}
+  .rc{padding:6px 9px}
+  .rc .lbl{display:none}
+  .rg{grid-template-columns:6.2em minmax(0,1fr) 5.6em;font-size:13.5px}
+  .meter{margin-left:0;width:100%}
+  .bars div{grid-template-columns:minmax(0,1fr) 54px}
+  .bars .tr{grid-column:1/-1;grid-row:2}
+  .card{height:320px}
+  .face{padding:24px 20px}
+  .face .fg,.face .hint{left:20px;right:20px}
+  .eqb{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .card.flip{transform:none}.card .back{transform:none;opacity:0}.card.flip .back{opacity:1}.card.flip .front{opacity:0}
+}
+
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:14.5px;font-weight:600}
+.chk input{width:20px;height:20px;accent-color:var(--broth)}
+.demo-in .fig{margin-bottom:0}
+.hero-lab .fig{border:0}
+.step-cap{font-weight:700;margin:10px 4px 0;min-height:48px}
+/* ---------- Cup & Ink (December 2026 redesign) ----------
+   Calm grounds, ink text; chili for the main action and wrong answers, scallion for correct,
+   noodle gold for highlights. The tan-and-red sleeve no longer sits behind reading;
+   diagram vector colours above are unchanged. */
+:root{--rule2:light-dark(#d3d0cb,#4a4743);--action:light-dark(#b23a26,#c2452f);--shadow:light-dark(#1d1712,#000000)}
+::selection{color:#1d1712}
+.skip{background:var(--ink);color:var(--bg)}
+.sleeve{background:var(--bg2);color:var(--ink);border-block:0;border-bottom:1px solid var(--rule)}
+.course{background:var(--ink);color:var(--bg);border-radius:6px}
+.btn{border-width:1.5px;border-radius:8px}
+.sleeve .btn{border-color:var(--ink);color:var(--ink);background:var(--panel)}
+.btn.pri,.sleeve .btn.pri{background:var(--action);color:#fff;border-color:var(--shadow);box-shadow:3px 3px 0 var(--shadow);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+.btn.pri:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow)}
+.btn.pri:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.hero-lab{border:1.5px solid var(--rule2);border-radius:12px}
+.hall-band{background:var(--bg2);color:var(--ink);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.chips>span{background:var(--panel);border:1px solid var(--rule);border-radius:6px}
+.rc[aria-pressed=true]{color:#1d1712;border-color:#1d1712}
+.qbox,.run,.cls,.work{border:1.5px solid var(--rule2);border-radius:12px}
+.demo,.face{border-radius:12px}
+.bite,.trap,.tip,.fix,.tw,.case,.sheet div{border-radius:10px}
+.opt,.orow,.seg,.chip{border-radius:8px}
+.succ-p{background:var(--ink);color:var(--bg)}
+footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
+.cols>.stick.tall{position:static}
+/* ---------- biology diagrams ---------- */
+.dg{background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:6px}
+.dg svg{display:block;width:100%;height:auto;max-height:470px;font-family:var(--sans)}
+.dg text{fill:var(--ink);font-weight:700}
+.dg [data-p]{cursor:pointer;transition:opacity .2s}
+.dg.sel [data-p]:not(.on):not(:has(.on)){opacity:.5}
+.ctrl[hidden]{display:none}
+.dg [data-p]:focus-visible{outline:3px solid var(--broth)}
+.ex-out{min-height:92px;margin:10px 4px 0;font-size:15.5px;line-height:1.5}
+.ex-out b{display:block;font-size:17px}
+.parts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.parts .chip{min-height:36px;padding:4px 11px;font-size:14px}
+.st-bar{display:flex;align-items:center;gap:10px;margin-top:10px}
+.st-bar .sp{flex:1}
+.st-cap{min-height:104px;margin:10px 4px 0;font-size:15.5px;line-height:1.5}
+.st-cap b{display:block;font-size:17px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 10 6 6 6-6"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5 2.8 19.5h18.4Z"/><path d="M12 10v4.2M12 17.2v.1"/></symbol>
+
+</svg>
+<header class="top">
+  <div class="top-in">
+    <button class="ib menu-btn" id="menuBtn" type="button" aria-controls="rail" aria-expanded="false" aria-label="Open the topic list"><svg class="i"><use href="#i-menu"/></svg></button>
+    <a class="brand" href="../../"><img src="data:image/png;base64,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" alt=""><span>Instant Prep</span></a>
+    <span class="crumb">Biology 20 › <b>Unit A: Energy and matter in the biosphere</b></span>
+    <span class="sp"></span>
+    <button class="rc" type="button" data-recall aria-pressed="false"><span class="lbl">Recall mode</span><span class="sr">Recall mode</span><span class="sw" aria-hidden="true"></span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="site">
+<aside class="rail" id="rail" aria-label="Topics">
+  <div class="search" role="search">
+    <label class="sr" for="q">Search this unit</label>
+    <svg class="i"><use href="#i-search"/></svg>
+    <input id="q" type="search" placeholder="Search: nitrogen, pyramid…" autocomplete="off">
+    <ul class="results" id="results" aria-live="polite"></ul>
+  </div>
+  <h2>Topics</h2>
+  <ol class="plan">
+    <li><a href="#a1" data-t="A1"><span class="n">A1</span><span>Energy flow</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#a2" data-t="A2"><span class="n">A2</span><span>Trophic levels &amp; food webs</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#a3" data-t="A3"><span class="n">A3</span><span>Ecological pyramids</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#a4" data-t="A4"><span class="n">A4</span><span>Water</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#a5" data-t="A5"><span class="n">A5</span><span>Carbon &amp; oxygen cycles</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#a6" data-t="A6"><span class="n">A6</span><span>Nitrogen &amp; phosphorus cycles</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#a7" data-t="A7"><span class="n">A7</span><span>Productivity &amp; the atmosphere</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+  </ol>
+  <p class="plan-sep">Study hall</p>
+  <ol class="plan">
+    <li class="hall"><a href="#test" data-t="test"><span class="n">T</span><span>Practice test</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#gym" data-t="gym"><span class="n">G</span><span>Problem gym</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#sort" data-t="sort"><span class="n">S</span><span>Which cycle?</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#cards" data-t="cards"><span class="n">F</span><span>Flashcards</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#sheet" data-t="sheet"><span class="n">D</span><span>Unit on a page</span><span class="st"><i class="dot"></i></span></a></li>
+  </ol>
+  <div class="legend" aria-label="Colours used in the diagrams"><span><b style="background:var(--E)"></b>Energy</span><span><b style="background:var(--ok)"></b>Producers</span><span><b style="background:var(--p)"></b>Consumers</span><span><b style="background:var(--F)"></b>Decomposers and bacteria</span><span><b style="background:var(--v)"></b>Water</span></div>
+</aside>
+<main id="main">
+<div class="sleeve" id="top">
+  <div class="sleeve-in">
+    <div>
+      <span class="course">Biology 20 · Unit A</span>
+      <h1>Energy and matter in the biosphere</h1>
+      <p class="lede">Energy passes through living things once and leaves as heat. Matter goes round and round. Seven bite-sized topics, live models, an endless problem gym and a practice test that explains every answer.</p>
+      <div class="chips"><span>Energy flows, matter cycles</span><span>About 10% passes up each level</span><span>C, O, N and P cycles</span></div>
+      <div class="btns"><a class="btn pri" href="#a1">Start with topic 1</a><a class="btn" href="#test">Take the practice test</a></div>
+    </div>
+    <div class="hero-lab">
+      <div class="demo-in" data-pyr></div>
+    </div>
+  </div>
+</div>
+
+<!-- A1 -->
+<section class="topic" id="a1" data-t="A1">
+  <div class="thead"><span class="n">A1</span><h2>Energy flows one way</h2><span class="meter" aria-label="Difficulty 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+  <p class="out">Outcomes 20–A1.1k and A1.2k: the one-way flow of energy through the biosphere and its loss as heat; the balance of photosynthesis and chemosynthesis with cellular respiration.</p>
+  <p class="intro">Almost everything you eat is stored sunlight. That energy is used once on its way through you, then it leaves as heat and never comes back.</p>
+  <div class="cols">
+    <div class="notes">
+      <h3>The two laws behind it</h3>
+      <div class="bites">
+        <div class="bite"><b>First law of thermodynamics</b><p class="cv">Energy can change form but is never created or destroyed.</p></div>
+        <div class="bite"><b>Second law of thermodynamics</b><p class="cv">Every energy change loses some useful energy, mostly as <b>heat</b>.</p></div>
+        <div class="bite"><b>Open system</b><p class="cv">Earth takes in sunlight and gives off heat. It exchanges very little matter, so matter must be reused.</p></div>
+        <div class="bite"><b>Biosphere</b><p class="cv">All the parts of Earth where life exists: in the air, on land and in water.</p></div>
+      </div>
+      <h3>How energy gets in</h3>
+      <div class="tw"><table><thead><tr><th></th><th>Photosynthesis</th><th>Chemosynthesis</th></tr></thead><tbody>
+        <tr><th scope="row">Energy source</th><td class="cv">Sunlight</td><td class="cv">Inorganic chemicals such as hydrogen sulfide</td></tr>
+        <tr><th scope="row">Who does it</th><td class="cv">Plants, algae, cyanobacteria</td><td class="cv">Some bacteria and archaea</td></tr>
+        <tr><th scope="row">Where</th><td class="cv">Sunlit land and water</td><td class="cv">Deep-sea vents, some caves and soils</td></tr>
+        <tr><th scope="row">Makes</th><td class="cv">Glucose from CO₂ and water</td><td class="cv">Organic molecules from CO₂</td></tr>
+      </tbody></table></div>
+      <h3>How it is used</h3>
+      <p>Every organism, plants included, releases the energy in glucose by <b>cellular respiration</b>. Some of it does work in the cell. The rest is heat.</p>
+      <span class="eqb">6CO₂ + 6H₂O + energy ⇌ C₆H₁₂O₆ + 6O₂</span>
+      <p>Reading left to right is photosynthesis. Reading right to left is respiration.</p>
+      <div class="trap"><b>Watch out: plants respire too</b>Plants photosynthesize only in light, but their cells carry out cellular respiration <b>all day and all night</b>.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Follow 10 000 kJ of sunlight</h3>
+        <div class="demo-in" data-flow></div>
+      </div>
+      <div class="tip"><b>Life without sunlight</b>At deep-sea vents, bacteria use hydrogen sulfide from the hot water as their energy source. Tube worms, clams and crabs all depend on them. The food web is ordinary; only the first step is different.</div>
+    </div>
+  </div>
+  <div class="qc" data-t="A1"></div>
+</section>
+
+<!-- A2 -->
+<section class="topic" id="a2" data-t="A2">
+  <div class="thead"><span class="n">A2</span><h2>Trophic levels &amp; food webs</h2><span class="meter" aria-label="Difficulty 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+  <p class="out">Outcome 20–A1.3k: explain the structure of trophic levels using food chains and food webs.</p>
+  <p class="intro">"Who eats whom" is really a map of where energy goes. The arrows always point the way the energy moves: from the food to the eater.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="tw"><table><thead><tr><th>Level</th><th>Name</th><th>Prairie example</th></tr></thead><tbody>
+        <tr><th scope="row">1st trophic level</th><td class="cv">Producer (autotroph)</td><td class="cv">Grass</td></tr>
+        <tr><th scope="row">2nd</th><td class="cv">Primary consumer (herbivore)</td><td class="cv">Grasshopper</td></tr>
+        <tr><th scope="row">3rd</th><td class="cv">Secondary consumer</td><td class="cv">Frog</td></tr>
+        <tr><th scope="row">4th</th><td class="cv">Tertiary consumer</td><td class="cv">Garter snake</td></tr>
+        <tr><th scope="row">5th</th><td class="cv">Quaternary consumer</td><td class="cv">Hawk</td></tr>
+      </tbody></table></div>
+      <div class="bites">
+        <div class="bite"><b>Autotroph</b><p class="cv">Makes its own food from inorganic molecules.</p></div>
+        <div class="bite"><b>Heterotroph</b><p class="cv">Gets energy by eating other organisms.</p></div>
+        <div class="bite"><b>Decomposer</b><p class="cv">Bacteria and fungi that break down dead matter and return nutrients to the soil and water.</p></div>
+        <div class="bite"><b>Detritivore</b><p class="cv">An animal, such as an earthworm, that eats dead bits and waste.</p></div>
+        <div class="bite"><b>Food chain</b><p class="cv">One single path of energy.</p></div>
+        <div class="bite"><b>Food web</b><p class="cv">Many linked chains: closer to real life.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Which trophic level?</h4>
+        <p class="prob">In the chain algae → insect larva → minnow → pike → osprey, what trophic level and consumer level is the pike?</p>
+        <ol>
+          <li>Algae is the producer: 1st trophic level.</li>
+          <li>Larva is 2nd, minnow is 3rd, pike is 4th.</li>
+          <li>Consumer number is always one less than the trophic level: 4 − 1 = 3.</li>
+        </ol>
+        <div class="ans">4th trophic level; tertiary consumer</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: trophic level and consumer number are different</b>The <b>second</b> trophic level holds the <b>primary</b> consumers. Mixing the two is an easy mark to lose.</div>
+      <p>A web with many paths is usually more stable. If one food source drops, consumers can switch to another.</p>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Parkland food web</h3>
+        <div class="demo-in" data-web></div>
+      </div>
+      <div class="tip"><b>One animal, several levels</b>A coyote eating berries is a primary consumer. The same coyote eating a mouse is at least a secondary consumer.</div>
+    </div>
+  </div>
+  <div class="qc" data-t="A2"></div>
+</section>
+
+<!-- A3 -->
+<section class="topic" id="a3" data-t="A3">
+  <div class="thead"><span class="n">A3</span><h2>Ecological pyramids</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <p class="out">Outcome 20–A1.4k: explain, quantitatively, the flow of energy and exchange of matter using pyramids of numbers, biomass and energy.</p>
+  <p class="intro">On average only about a tenth of the energy at one trophic level ends up in the bodies of the next. That single fact explains why eagles are rare and grass is not.</p>
+  <div class="cols">
+    <div class="notes">
+      <h3>Where does the other 90% go?</h3>
+      <ul><li>Used in cellular respiration and lost as <b>heat</b></li><li>Lost in <b>waste</b> such as feces</li><li>In parts that were <b>never eaten</b>, like roots and bones</li></ul>
+      <p>Energy lost as heat is gone. Energy in waste and dead bodies goes to decomposers.</p>
+      <div class="tw"><table><thead><tr><th>Pyramid</th><th>Counts</th><th>Can it be upside down?</th></tr></thead><tbody>
+        <tr><th scope="row">Numbers</th><td class="cv">Organisms at each level</td><td class="cv">Yes: one tree can feed thousands of insects</td></tr>
+        <tr><th scope="row">Biomass</th><td class="cv">Total dry mass at each level</td><td class="cv">Sometimes: in open ocean, fast-growing phytoplankton can weigh less than the zooplankton eating them</td></tr>
+        <tr><th scope="row">Energy</th><td class="cv">Energy passing through each level</td><td class="cv"><b>Never</b>: energy is lost at every step</td></tr>
+      </tbody></table></div>
+      <div class="work">
+        <h4><span>Worked</span>Up the pyramid</h4>
+        <p class="prob">Producers in a meadow store 45 000 kJ. If 10% is passed on at each step, how much energy is available to secondary consumers?</p>
+        <ol>
+          <li>Producers: 45 000 kJ.</li>
+          <li>Primary consumers: 45 000 × 0.10 = 4500 kJ.</li>
+          <li>Secondary consumers: 4500 × 0.10 = 450 kJ.</li>
+        </ol>
+        <div class="ans">450 kJ</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Find the efficiency</h4>
+        <p class="prob">Herbivores take 8200 kJ into their tissues. The carnivores that eat them store 1070 kJ. What percentage was passed on?</p>
+        <ol>
+          <li>Efficiency = energy at the higher level ÷ energy at the lower level × 100%.</li>
+          <li>= 1070 ÷ 8200 × 100%.</li>
+          <li>= 13.0%.</li>
+        </ol>
+        <div class="ans">13.0%</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: 10% is an average, not a law</b>Real transfers are often between about 5% and 20%. Use the numbers in the question if you are given them.</div>
+    </div>
+    <div class="stick">
+      <div class="tip"><b>Try the pyramid at the top of the page</b>Raise the efficiency from 10% to 20% and watch the top level: it doesn't double, it grows <b>eight</b> times, because the change is applied at three steps.</div>
+      <div class="tip"><b>Why it matters on your plate</b>Eating grain directly feeds many more people than feeding the grain to cattle, because it skips a transfer.</div>
+      <div class="fix"><b>Biomagnification runs the other way</b>Poisons that don't break down, such as mercury or DDT, stay in body fat or tissue. Each level eats many of the level below, so the concentration <b>rises</b> up the chain while energy falls.</div>
+    </div>
+  </div>
+  <div class="qc" data-t="A3"></div>
+</section>
+
+<!-- A4 -->
+<section class="topic" id="a4" data-t="A4">
+  <div class="thead"><span class="n">A4</span><h2>Water, the odd molecule</h2><span class="meter" aria-label="Difficulty 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+  <p class="out">Outcome 20–A2.2k: explain water's primary role in the biogeochemical cycles, given its chemical and physical properties.</p>
+  <p class="intro">Water carries nutrients through every other cycle. It can do that because its molecules are slightly lopsided and cling to each other.</p>
+  <div class="cols">
+    <div class="notes">
+      <h3>Why water sticks</h3>
+      <p>Oxygen pulls the shared electrons more strongly than hydrogen does. The oxygen end becomes slightly negative (δ−) and the hydrogen ends slightly positive (δ+), so water is <b>polar</b>. The attraction between one molecule's hydrogen and another's oxygen is a <b>hydrogen bond</b>.</p>
+      <div class="tw"><table><thead><tr><th>Property</th><th>Why it matters</th></tr></thead><tbody>
+        <tr><th scope="row">Universal solvent</th><td class="cv">Dissolves ions and polar molecules, so it carries nutrients through soil, cells and rivers</td></tr>
+        <tr><th scope="row">Cohesion</th><td class="cv">Water clings to water: surface tension, and unbroken columns of water in tall trees</td></tr>
+        <tr><th scope="row">Adhesion</th><td class="cv">Water clings to other surfaces: helps it climb thin tubes and soil gaps</td></tr>
+        <tr><th scope="row">High specific heat capacity</th><td class="cv">Warms and cools slowly, so oceans and lakes keep climates steady</td></tr>
+        <tr><th scope="row">High heat of vaporization</th><td class="cv">Evaporating sweat or water from leaves removes a lot of heat</td></tr>
+        <tr><th scope="row">Ice is less dense than water</th><td class="cv">Ice floats and insulates, so lakes don't freeze solid</td></tr>
+      </tbody></table></div>
+      <h3>The water cycle</h3>
+      <div class="bites">
+        <div class="bite"><b>Evaporation</b><p class="cv">Liquid water becomes vapour from oceans, lakes and soil.</p></div>
+        <div class="bite"><b>Transpiration</b><p class="cv">Water vapour leaves plants through their leaves.</p></div>
+        <div class="bite"><b>Condensation and precipitation</b><p class="cv">Vapour cools into clouds, then falls as rain or snow.</p></div>
+        <div class="bite"><b>Percolation</b><p class="cv">Water soaks down through soil to become groundwater.</p></div>
+        <div class="bite"><b>Leaching</b><p class="cv">Water carries dissolved nutrients down and away.</p></div>
+      </div>
+      <div class="trap"><b>Watch out: two different bonds</b><b>Covalent</b> bonds hold the atoms inside one water molecule. <b>Hydrogen</b> bonds act between molecules and are much weaker. Boiling water breaks hydrogen bonds, not covalent ones.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Inside a drop of water</h3>
+        <div class="demo-in" data-h2o></div>
+      </div>
+      <div class="tip"><b>Alberta example</b>In late fall a prairie lake's surface cools to 4 °C, when water is densest, and sinks. Colder water stays on top and freezes there. Fish survive the winter in the 4 °C water below the ice.</div>
+    </div>
+  </div>
+  <div class="qc" data-t="A4"></div>
+</section>
+
+<!-- A5 -->
+<section class="topic" id="a5" data-t="A5">
+  <div class="thead"><span class="n">A5</span><h2>Carbon &amp; oxygen cycles</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <p class="out">Outcome 20–A2.1k: explain the biogeochemical cycling of carbon and oxygen, and matter reuse in general.</p>
+  <p class="intro">The carbon in your breath has been in oceans, trees and probably dinosaurs. Photosynthesis pulls it out of the air; respiration and burning put it back.</p>
+  <div class="cols">
+    <div class="notes">
+      <h3>Fast and slow carbon</h3>
+      <div class="bites">
+        <div class="bite"><b>Rapid cycling</b><p class="cv">Photosynthesis, feeding, respiration and decay move carbon in days to years.</p></div>
+        <div class="bite"><b>Slow cycling</b><p class="cv">Carbon locked in fossil fuels, limestone and deep ocean can stay there for millions of years.</p></div>
+        <div class="bite"><b>Reservoirs (sinks)</b><p class="cv">Oceans, rocks, fossil fuels, soil and forests all store carbon.</p></div>
+        <div class="bite"><b>Where oxygen fits</b><p class="cv">Photosynthesis releases O₂. Respiration and combustion use it.</p></div>
+      </div>
+      <div class="tw"><table><thead><tr><th>Process</th><th>CO₂ in the air</th></tr></thead><tbody>
+        <tr><th scope="row">Photosynthesis</th><td class="cv">Goes down</td></tr>
+        <tr><th scope="row">Cellular respiration</th><td class="cv">Goes up</td></tr>
+        <tr><th scope="row">Decomposition</th><td class="cv">Goes up</td></tr>
+        <tr><th scope="row">Combustion of wood or fossil fuels</th><td class="cv">Goes up</td></tr>
+        <tr><th scope="row">Dissolving in the ocean</th><td class="cv">Goes down</td></tr>
+        <tr><th scope="row">Volcanic eruption</th><td class="cv">Goes up</td></tr>
+      </tbody></table></div>
+      <h3>What people have changed</h3>
+      <ul><li>Burning coal, oil and gas moves carbon from slow storage into the air.</li><li>Clearing forests removes a carbon sink, and burning or rotting the wood releases more.</li><li>Extra CO₂ dissolving in the ocean forms carbonic acid, which makes it harder for corals and shellfish to build shells.</li></ul>
+      <div class="trap"><b>Watch out: decomposers release CO₂ too</b>They are living things, so they respire. If decay is slowed by cold, acid or lack of oxygen, as in northern Alberta's peat bogs, carbon builds up in the ground.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Carbon cycle</h3>
+        <div class="demo-in" data-carb></div>
+      </div>
+      <div class="tip"><b>Peat and muskeg</b>Wet, cold, oxygen-poor muskeg stores a huge amount of carbon. Draining it lets decomposers finish the job and releases CO₂.</div>
+    </div>
+  </div>
+  <div class="qc" data-t="A5"></div>
+</section>
+
+<!-- A6 -->
+<section class="topic" id="a6" data-t="A6">
+  <div class="thead"><span class="n">A6</span><h2>Nitrogen &amp; phosphorus cycles</h2><span class="meter hot" aria-label="Difficulty 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+  <p class="out">Outcome 20–A2.1k: explain the biogeochemical cycling of nitrogen and phosphorus.</p>
+  <p class="intro">The air is about 78% nitrogen, but you can't use a single breath of it. You depend on bacteria that can.</p>
+  <div class="cols">
+    <div class="notes">
+      <h3>Nitrogen, step by step</h3>
+      <div class="tw"><table><thead><tr><th>Step</th><th>What happens</th><th>Done by</th></tr></thead><tbody>
+        <tr><th scope="row">Nitrogen fixation</th><td class="cv">N₂ → ammonium, NH₄⁺</td><td class="cv">Bacteria in soil and in legume root nodules (lightning and fertilizer factories also fix nitrogen)</td></tr>
+        <tr><th scope="row">Nitrification</th><td class="cv">NH₄⁺ → nitrite, NO₂⁻ → nitrate, NO₃⁻</td><td class="cv">Nitrifying bacteria, with oxygen</td></tr>
+        <tr><th scope="row">Assimilation</th><td class="cv">Plants take in NO₃⁻ and NH₄⁺ to build amino acids; animals eat them</td><td class="cv">Plants, then consumers</td></tr>
+        <tr><th scope="row">Ammonification</th><td class="cv">Wastes and dead matter → NH₄⁺</td><td class="cv">Decomposers</td></tr>
+        <tr><th scope="row">Denitrification</th><td class="cv">NO₃⁻ → N₂, back to the air</td><td class="cv">Denitrifying bacteria, without oxygen</td></tr>
+      </tbody></table></div>
+      <p>Living things need nitrogen for <b>proteins</b> and <b>nucleic acids</b> (DNA and RNA).</p>
+      <h3>Phosphorus is different</h3>
+      <div class="bites">
+        <div class="bite"><b>No gas stage</b><p class="cv">Phosphorus cycles through rock, soil, water and living things, not the air.</p></div>
+        <div class="bite"><b>Source</b><p class="cv">Weathering of rock releases phosphate, PO₄³⁻, slowly.</p></div>
+        <div class="bite"><b>Needed for</b><p class="cv">DNA, RNA, ATP, cell membranes, bones and teeth.</p></div>
+        <div class="bite"><b>Way back</b><p class="cv">Decomposers return it to soil; some settles in water and becomes rock.</p></div>
+      </div>
+      <h3>Too much of a good thing</h3>
+      <ol><li>Fertilizer or sewage washes extra nitrogen and phosphorus into a lake.</li><li>Algae grow quickly: an <b>algal bloom</b>.</li><li>The algae die and decomposers multiply.</li><li>Decomposers use up the dissolved oxygen by respiration.</li><li>Fish and other animals suffocate. The whole process is <b>eutrophication</b>.</li></ol>
+      <div class="trap"><b>Watch out: the algae don't directly use up the oxygen that kills the fish</b>Most of it is used by <b>decomposers</b> breaking down dead algae.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Nitrogen cycle</h3>
+        <div class="demo-in" data-nit></div>
+      </div>
+      <div class="tip"><b>Farmers use this</b>Alberta farmers plant peas, lentils, clover or alfalfa in rotation. Bacteria in their roots fix nitrogen, so the next crop needs less fertilizer. Aerating wet soil slows denitrification.</div>
+    </div>
+  </div>
+  <div class="qc" data-t="A6"></div>
+</section>
+
+<!-- A7 -->
+<section class="topic" id="a7" data-t="A7">
+  <div class="thead"><span class="n">A7</span><h2>Productivity &amp; the atmosphere</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <p class="out">Outcomes 20–A3.1k to A3.3k: energy, matter and productivity in different ecosystems; how gas exchange keeps the atmosphere in balance; geologic evidence of past change.</p>
+  <p class="intro">A square metre of rainforest captures about sixteen times as much energy as a square metre of tundra. And every breath of oxygen you take is there because of life.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="bites">
+        <div class="bite"><b>Productivity</b><p class="cv">The rate at which an ecosystem's producers capture and store energy, often in J/(m²·a) or g/(m²·a).</p></div>
+        <div class="bite"><b>What raises it</b><p class="cv">Light, warmth, water, nutrients and more producers.</p></div>
+        <div class="bite"><b>Gross and net</b><p class="cv">Net = gross production minus what the producers use in respiration.</p></div>
+        <div class="bite"><b>Open ocean</b><p class="cv">Low per square metre, but so large that its total is about the same as all tropical rainforests.</p></div>
+      </div>
+      <h3>How the atmosphere got its oxygen</h3>
+      <ol><li>Earth's early atmosphere had almost no free oxygen and much more CO₂.</li><li>Around 3 billion years ago or earlier, cyanobacteria began to photosynthesize and release O₂.</li><li>At first the O₂ reacted with iron in the oceans, leaving <b>banded iron formations</b>.</li><li>About 2.4 billion years ago O₂ began to build up in the air.</li><li>Later an <b>ozone layer</b> formed, blocking UV and making life on land easier.</li></ol>
+      <div class="bites">
+        <div class="bite"><b>Stromatolites</b><p class="cv">Layered rocks built by mats of cyanobacteria. Fossil ones are evidence of ancient photosynthesis; a few still grow today, for example in Shark Bay, Australia.</p></div>
+        <div class="bite"><b>Balance</b><p class="cv">Photosynthesis removes CO₂ and adds O₂. Respiration does the opposite. When they match, the atmosphere stays steady.</p></div>
+        <div class="bite"><b>Biosphere 2</b><p class="cv">A sealed glass building in Arizona. Soil microbes respired more than expected, so oxygen fell from about 21% to about 14%.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Net productivity</h4>
+        <p class="prob">A field's producers capture 21 500 kJ/(m²·a) and use 9400 kJ/(m²·a) in respiration. What is the net productivity?</p>
+        <ol>
+          <li>Net = gross − respiration.</li>
+          <li>= 21 500 − 9400.</li>
+        </ol>
+        <div class="ans">12 100 kJ/(m²·a)</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: productivity is a rate</b>A forest can hold a lot of <b>biomass</b> and still have low productivity if it grows slowly. The taiga is a good example.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Compare ecosystems</h3>
+        <div class="demo-in" data-prod></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="A7"></div>
+</section>
+
+<!-- STUDY HALL -->
+<div class="hall-band" id="hall">
+  <h2>Study hall</h2>
+  <p>A practice test, an endless problem gym, a "which cycle?" sorting drill and flashcards.</p>
+</div>
+
+<section class="tool" id="test" data-t="test">
+  <h2>Practice test</h2>
+  <p>Questions drawn at random from a bank of <span id="bankn">0</span>, multiple choice and numerical response, all explained. Give numerical answers to three significant digits unless the question says otherwise.</p>
+  <div class="setup" id="testSetup">
+    <span class="chipset" role="group" aria-label="Length"><button class="chip" type="button" data-len="10" aria-pressed="false">10 questions</button><button class="chip" type="button" data-len="20" aria-pressed="true">20 questions</button><button class="chip" type="button" data-len="40" aria-pressed="false">40 questions</button></span>
+    <button class="btn pri" type="button" id="testGo">Start the test</button>
+    <span class="note" id="testBest"></span>
+  </div>
+  <div class="run" id="testRun" hidden></div>
+</section>
+
+<section class="tool" id="gym" data-t="gym">
+  <h2>Problem gym</h2>
+  <p>Fresh pyramids, efficiencies and food chains every time. Pick a type or mix them all. Numerical answers within 1.5% are accepted.</p>
+  <div class="cls" id="gymBox"></div>
+</section>
+
+<section class="tool" id="sort" data-t="sort">
+  <h2>Which cycle?</h2>
+  <p>Match each process to the cycle it belongs to.</p>
+  <div class="cls" id="sortBox"></div>
+</section>
+
+<section class="tool" id="cards" data-t="cards">
+  <h2>Flashcards</h2>
+  <p>Say the answer before you flip. "Again" sends the card to the back; "Got it" removes it.</p>
+  <div id="fc"></div>
+</section>
+
+<section class="tool" id="sheet" data-t="sheet">
+  <h2>The unit on one page</h2>
+  <p>Biology 20 has no provincial data sheet, so here are the relationships worth knowing by heart.</p>
+  <div class="sheet">
+    <div><b>Efficiency = higher level ÷ lower level × 100%</b><small>Energy passed between two trophic levels.</small></div>
+    <div><b>Next level ≈ 10% of this one</b><small>An average. Use the question's own numbers first.</small></div>
+    <div><b>Consumer number = trophic level − 1</b><small>A 4th-level organism is a tertiary consumer.</small></div>
+    <div><b>Net = gross − respiration</b><small>Productivity left over for growth and for consumers.</small></div>
+    <div><b>6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂</b><small>Photosynthesis. Respiration is the reverse overall.</small></div>
+    <div><b>N₂ → NH₄⁺ → NO₂⁻ → NO₃⁻ → N₂</b><small>Fixation, nitrification (two steps), denitrification.</small></div>
+    <div><b>Phosphorus: rock → soil → life → soil</b><small>No gas stage.</small></div>
+    <div><b>Energy pyramid</b><small>Never upside down. Numbers and biomass sometimes are.</small></div>
+  </div>
+  <h3 style="margin:26px 0 8px;font-size:19px">Notes on this first version</h3>
+  <ul class="refs">
+    <li>Energy transfer of 10% is a classroom average. Measured values vary a lot between ecosystems.</li>
+    <li>Productivity numbers in the chart are rounded, widely quoted estimates (Whittaker and Likens, 1975). Newer estimates differ, but the ranking is similar.</li>
+    <li>Dates for early photosynthesis and rising oxygen are approximate and still being researched. The date of the first photosynthesis is the least certain.</li>
+    <li>The food web and cycle diagrams leave out many species and pathways.</li>
+  </ul>
+  <h3 style="margin:26px 0 8px;font-size:19px">Sources</h3>
+  <ul class="refs">
+    <li><a href="https://open.alberta.ca/publications/3950373-updated-2014">Alberta Education: Biology 20–30 Program of Studies (2007, updated 2014)</a> (Unit A outcomes)</li>
+    <li><a href="https://open.alberta.ca/dataset/61c50ea2-386e-4cf1-a7ee-617245ad721a/resource/75b19b7b-60d8-4284-a8c1-a9df37e5da9d/download/bio203007-2014.pdf">The same program of studies as a PDF</a></li>
+  </ul>
+</section>
+
+<footer>
+  <p><b>Instant Prep</b> · Biology 20, Unit A (outcomes A1 to A3). Built from the public Alberta Biology 20–30 program of studies. All questions are original. Not affiliated with or endorsed by Alberta Education.</p>
+  <p>Your progress is saved only in this browser.</p>
+</footer>
+</main>
+</div>
+<script>
+/* [topic, question, [CORRECT, wrong, wrong, wrong], explanation] or [topic, question, {n, u}, explanation]. */
+const Q = [
+/* A1 */
+["A1","Which statement about energy and matter in the biosphere is correct?",["Energy flows through once; matter is recycled","Matter flows through once; energy is recycled","Both energy and matter are recycled","Both energy and matter pass through once"],"Energy leaves as heat and must be replaced by sunlight. Atoms are used over and over."],
+["A1","Why can energy never be passed on with 100% efficiency?",["Some becomes heat in every energy change","Some is destroyed in every energy change","Producers keep all the energy they absorb","Consumers can't digest any plant tissue"],"That's the second law of thermodynamics. The first law says energy is never destroyed."],
+["A1","Bacteria at a deep-sea vent make organic molecules using energy from hydrogen sulfide. This is…",["chemosynthesis","photosynthesis","cellular respiration","decomposition"],"The energy comes from an inorganic chemical, not light."],
+["A1","When does a plant carry out cellular respiration?",["All day and all night","Only at night","Only in bright light","Never: plants photosynthesize instead"],"Its cells always need ATP. Photosynthesis needs light; respiration doesn't."],
+["A1","A sealed jar with a plant is kept in the dark. The amount of CO₂ in the jar will…",["rise","fall","stay the same","fall and then stay at zero"],"No photosynthesis, but the plant still respires and releases CO₂."],
+["A1","Which organisms play the same role at a deep-sea vent that grass plays on the prairie?",["Chemosynthetic bacteria","Tube worms","Vent crabs","Decomposing fungi"],"Both are producers: they bring energy into the food web."],
+["A1","In terms of energy and matter, Earth is best described as a system that exchanges…",["energy but very little matter with space","matter but very little energy with space","large amounts of both with space","neither energy nor matter with space"],"Sunlight comes in and heat goes out, but hardly any matter enters or leaves."],
+["A1","A leaf absorbs 2500 kJ of light energy and stores 35.0 kJ in glucose. What percentage of the light energy was stored?",{n:1.4,u:"%"},"35.0 ÷ 2500 × 100% = 1.40%. The rest leaves mainly as heat."],
+/* A2 */
+["A2","In a food web, what does an arrow show?",["The direction energy moves","The direction a predator moves","Which organism is bigger","Which organism lives longer"],"It points from the food to the eater."],
+["A2","In the chain grass → vole → weasel → owl, the weasel is a…",["secondary consumer","primary consumer","tertiary consumer","producer"],"Vole is primary, weasel is secondary, owl is tertiary."],
+["A2","In grass → grasshopper → frog → snake, which trophic level is the frog in?",["Third","Second","First","Fourth"],"Grass 1st, grasshopper 2nd, frog 3rd. It is a secondary consumer."],
+["A2","What would happen if all decomposers disappeared?",["Nutrients would stay locked in dead matter","Producers would grow faster and faster","Energy would begin to be recycled","Consumers would become producers"],"Without them, matter would not return to soil, air and water for producers."],
+["A2","A bear eats berries and salmon. A bear is…",["a heterotroph that feeds at more than one level","an autotroph that feeds at more than one level","a decomposer, because its diet is mixed","always in the second trophic level"],"With berries it is a primary consumer. With salmon it is much higher up."],
+["A2","Which ecosystem is likely to cope best with the loss of one species?",["One with a complex food web","One with a single food chain","One with only two producers","One with a single herbivore"],"More paths mean that consumers have other food to turn to."],
+["A2","A disease wipes out the hares in a web where coyotes eat hares and voles. The first likely effect is…",["fewer voles, because coyotes eat more of them","more voles, because coyotes eat fewer of them","more coyotes, because there is less competition","no change to voles, as they are not hares"],"Coyotes switch to the food that is left."],
+["A2","How many trophic levels are in the chain phytoplankton → zooplankton → minnow → perch → pike?",{n:5,u:"levels"},"Each organism is one level, starting with the producer."],
+/* A3 */
+["A3","Which ecological pyramid can never be upside down?",["Energy","Numbers","Biomass","All three can be"],"Energy is lost at every step, so each level always has less than the one below."],
+["A3","One spruce tree feeds 5000 budworms, which feed 40 birds. The pyramid of numbers is…",["narrow at the base and wide in the middle","widest at the base, as for every pyramid","widest at the very top","the same width at every level"],"There is only one producer, so the base is tiny."],
+["A3","Why do most food chains have only four or five levels?",["Too little energy is left to support more","Large animals don't eat other large animals","Decomposers eat everything above that","There are not enough kinds of species"],"After four transfers of 10%, only one ten-thousandth is left."],
+["A3","Which of these explains some of the 90% of energy that isn't passed on?",["Heat released by cellular respiration","Heat absorbed during photosynthesis","Energy destroyed when food is chewed","Energy stored in the muscles eaten"],"The rest is in waste and parts that are not eaten."],
+["A3","A long-lasting pesticide enters a lake. Which organism will have the highest concentration in its body?",["An osprey that eats large fish","Phytoplankton in the open water","Zooplankton that eat phytoplankton","Minnows that eat zooplankton"],"Biomagnification: concentration rises with each trophic level."],
+["A3","Producers store 86 000 kJ and 10% is passed on at each step. How much energy reaches the tertiary consumers?",{n:86,u:"kJ"},"Three transfers: 86 000 × 0.10³ = 86.0 kJ."],
+["A3","Producers hold 24 000 kJ and primary consumers hold 3120 kJ. What percentage was passed on?",{n:13,u:"%"},"3120 ÷ 24 000 × 100% = 13.0%."],
+["A3","A hawk needs 640 kJ stored at its level. If 8.00% is passed on at each step, how much energy must be stored in the level just below it?",{n:8000,u:"kJ"},"640 ÷ 0.0800 = 8.00 × 10³ kJ."],
+["A3","In a pond, secondary consumers store 52.0 kJ. If the efficiency is 10% at each step, how much did the producers store?",{n:5200,u:"kJ"},"Go down two steps: 52.0 ÷ 0.10 ÷ 0.10 = 5.20 × 10³ kJ."],
+/* A4 */
+["A4","Why is a water molecule polar?",["Oxygen pulls shared electrons harder than hydrogen","Hydrogen pulls shared electrons harder than oxygen","It has gained one extra electron from the air","Its atoms are joined by hydrogen bonds"],"That leaves the oxygen end slightly negative and the hydrogen ends slightly positive."],
+["A4","Hydrogen bonds in water form between…",["the oxygen of one molecule and a hydrogen of another","the oxygen and hydrogen inside one molecule","two oxygen atoms in neighbouring molecules","two hydrogen atoms in neighbouring molecules"],"Opposite partial charges attract. Inside one molecule the bonds are covalent."],
+["A4","Why does ice float?",["Its molecules are held farther apart than in liquid water","Its molecules are held closer together than in liquid water","It contains large amounts of trapped oxygen gas","Its molecules are lighter than those in liquid water"],"Hydrogen bonds hold ice in an open pattern, so it is less dense."],
+["A4","Coastal cities have milder winters than prairie cities mainly because water has a high…",["specific heat capacity","density as a solid","surface tension","salt content"],"The ocean releases a lot of heat while cooling only a little."],
+["A4","An insect walks on a pond without sinking. This is an effect of…",["cohesion","adhesion","leaching","transpiration"],"Water molecules cling to each other, giving surface tension."],
+["A4","Water carries nitrate down through the soil, out of reach of roots. This is called…",["leaching","transpiration","condensation","nitrification"],"Nitrate dissolves easily, so heavy rain or irrigation can wash it away."],
+["A4","Water vapour leaves a plant through its leaves. This is…",["transpiration","precipitation","percolation","respiration"],"It also pulls more water up from the roots."],
+["A4","Why does sweating cool you?",["Evaporating water takes heat from your skin","Water is always colder than your skin","Salt in sweat absorbs heat from the air","Sweat blocks heat from reaching your skin"],"It takes a lot of energy to break the hydrogen bonds and turn water into vapour."],
+/* A5 */
+["A5","Which process removes CO₂ from the atmosphere?",["Photosynthesis","Decomposition","Combustion","Cellular respiration"],"The other three all release it."],
+["A5","Why does burning fossil fuels raise atmospheric CO₂ when a forest's own respiration does not?",["It adds carbon that had been stored for millions of years","It makes a different kind of CO₂ that plants can't use","It removes nitrogen, leaving more room for CO₂","It creates new carbon atoms in the flame"],"A forest's respiration returns carbon it recently took in. Fossil carbon has been out of circulation."],
+["A5","Peat builds up in northern bogs because…",["decomposition is slow in cold, wet, low-oxygen soil","photosynthesis is faster there than anywhere else","bogs contain no carbon dioxide or water","animals bury plants there every winter"],"Plants grow slowly there, but they rot even more slowly."],
+["A5","Which of these is a long-term store of carbon?",["Limestone","A blade of grass","Air in a leaf","A living mouse"],"Limestone forms from shells and can hold carbon for millions of years."],
+["A5","Extra CO₂ dissolving in the oceans causes the water to become…",["more acidic","less acidic","saltier","richer in oxygen"],"It forms carbonic acid, which makes it harder to build shells."],
+["A5","How do animals get their carbon?",["By eating other organisms","By breathing in CO₂","By drinking water","By absorbing it through skin"],"Only autotrophs can build organic molecules from CO₂."],
+["A5","Which pair of processes adds oxygen to the air and then removes it?",["Photosynthesis, then respiration","Respiration, then photosynthesis","Combustion, then photosynthesis","Decomposition, then combustion"],"Photosynthesis releases O₂. Respiration, decay and burning use it."],
+/* A6 */
+["A6","Which organisms can use nitrogen gas from the air directly?",["Certain bacteria","All green plants","Most animals","Mosses and fungi"],"Nitrogen-fixing bacteria break the strong bond in N₂."],
+["A6","Clover plants improve poor soil because…",["bacteria in their roots fix nitrogen","their leaves absorb nitrogen gas","their flowers release nitrates","their roots destroy denitrifying bacteria"],"Legumes house nitrogen-fixing bacteria in root nodules."],
+["A6","Turning ammonium into nitrite and then nitrate is called…",["nitrification","nitrogen fixation","denitrification","ammonification"],"Nitrifying bacteria do this in soil that has oxygen."],
+["A6","A field stays flooded for weeks. Its soil loses nitrate mainly because…",["denitrifying bacteria thrive without oxygen","nitrifying bacteria thrive without oxygen","plants release all their nitrogen as gas","lightning can't reach the soil surface"],"They turn nitrate back into N₂ gas."],
+["A6","How is the phosphorus cycle different from the others in this unit?",["It has no important gas stage","It does not involve living things","It needs nitrogen-fixing bacteria","It happens only in the ocean"],"Phosphorus moves through rock, soil, water and organisms."],
+["A6","Fish die some time after an algal bloom, mostly because…",["decomposers use up the dissolved oxygen","living algae poison them with nitrogen","the algae eat the fish eggs","fertilizer removes water from the lake"],"Dead algae feed decomposers, whose respiration uses the oxygen."],
+["A6","Which molecules need nitrogen?",["Proteins and nucleic acids","Glucose and starch","Fats and oils","Cellulose and glycogen"],"Amino acids and nitrogenous bases contain nitrogen. Carbohydrates and most fats do not."],
+["A6","How does phosphorus first enter food webs from rock?",["Weathering releases phosphate, which plants absorb","Volcanoes release phosphate gas, which animals breathe","Bacteria fix phosphorus gas from the atmosphere","Animals eat rock and pass it to plants"],"It is slow, which is why phosphorus often limits growth."],
+/* A7 */
+["A7","Which place has the highest productivity per square metre?",["Tropical rainforest","Open ocean","Arctic tundra","Taiga"],"It has plenty of warmth, water and light all year."],
+["A7","The open ocean has low productivity per square metre mainly because surface water is short of…",["nutrients","water","carbon dioxide","sunlight"],"Nutrients sink out of the sunlit layer."],
+["A7","Fossil stromatolites are evidence for…",["early photosynthesis by cyanobacteria","the first plants to live on land","ancient forests that became coal","the extinction of the dinosaurs"],"They are layered rocks built by mats of cyanobacteria."],
+["A7","Bands of iron oxide in very old ocean rock are evidence that…",["oxygen was being released into the water","the oceans were once completely frozen","plants were already living on land","the atmosphere held no nitrogen"],"The iron reacted with oxygen from photosynthesis."],
+["A7","In a sealed ecosystem the oxygen level slowly falls. This means that…",["respiration is faster than photosynthesis","photosynthesis is faster than respiration","both processes have completely stopped","producers are making too much glucose"],"More O₂ is being used than made. This happened in Biosphere 2."],
+["A7","Two forests have the same biomass, but one grows twice as fast. The faster one has higher…",["productivity","trophic level","biomass","respiration only"],"Productivity is a rate; biomass is an amount."],
+["A7","Producers in a marsh capture 36 400 kJ/(m²·a) and use 15 900 kJ/(m²·a) in respiration. What is the net productivity?",{n:20500,u:"kJ/(m²·a)"},"36 400 − 15 900 = 2.05 × 10⁴ kJ/(m²·a)."],
+["A7","A grassland stores 600 g/(m²·a) of dry mass. How many kilograms does 250 m² store in a year?",{n:150,u:"kg"},"600 × 250 = 150 000 g = 150 kg."]
+];
+
+const FC = [
+["First law of thermodynamics","Energy is never created or destroyed, only changed in form."],["Second law of thermodynamics","Every energy change loses some useful energy as heat."],["Chemosynthesis","Making organic molecules with energy from inorganic chemicals."],["Autotroph","Makes its own food; a producer."],["Heterotroph","Gets energy by eating other organisms."],["Decomposer","Bacterium or fungus that breaks down dead matter and waste."],["Primary consumer","Eats producers. 2nd trophic level."],["Tertiary consumer","4th trophic level."],["10% rule","On average, about a tenth of the energy moves up each trophic level."],["Pyramid that never inverts","Energy."],["Biomagnification","A lasting toxin gets more concentrated at each trophic level."],["Polar molecule","Has slightly positive and slightly negative ends."],["Hydrogen bond","Weak attraction between δ+ hydrogen and a δ− atom on another molecule."],["Cohesion and adhesion","Water sticking to water; water sticking to something else."],["Transpiration","Water vapour leaving a plant's leaves."],["Leaching","Water washing dissolved nutrients down through soil."],["Carbon sinks","Oceans, forests, soil, peat, fossil fuels, limestone."],["Nitrogen fixation","N₂ to ammonium, by bacteria, lightning or industry."],["Nitrification","Ammonium to nitrite to nitrate. Needs oxygen."],["Denitrification","Nitrate back to N₂ gas. Happens without oxygen."],["Ammonification","Decomposers turn waste and dead matter into ammonium."],["Phosphorus cycle","Rock, soil, water and life. No gas stage."],["Eutrophication","Extra nutrients, algal bloom, decay, oxygen loss, dead fish."],["Productivity","Rate at which producers capture and store energy."],["Net productivity","Gross productivity minus producers' respiration."],["Stromatolite","Layered rock made by cyanobacteria: evidence of early photosynthesis."],["Banded iron formations","Iron oxide layers made when early oxygen reacted with iron in the sea."]
+];
+
+const SORT_NAMES = { c: 'Carbon and oxygen', n: 'Nitrogen', p: 'Phosphorus', w: 'Water' };
+const SORT = [
+["Bacteria in pea roots change a gas into ammonium","n","This is nitrogen fixation."],["Combustion of coal releases a gas","c","Burning releases CO₂ and uses O₂."],["Weathering of rock is the main natural source","p","It has no gas stage, so rock is the supply."],["Vapour leaves the leaves of a poplar","w","That's transpiration."],["Bacteria in flooded soil return a gas to the air","n","Denitrification: nitrate to N₂."],["Producers take in a gas to build glucose","c","Photosynthesis takes in CO₂ and gives off O₂."],["Shells pile up and become limestone","c","Shells are calcium carbonate, a long-term carbon store."],["The element is needed for ATP and bones","p","ATP has three phosphate groups; bones contain calcium phosphate."],["Clouds form when a gas cools","w","Condensation."],["Ammonium becomes nitrite, then nitrate","n","Nitrification."],["The element passes from soil to plant to animal to soil, never as a gas","p","Only phosphorus lacks a gas stage."],["Rain percolates down to groundwater","w","Percolation refills groundwater."]
+];
+
+/* problem gym: every problem is generated, and its answer is calculated from the same numbers */
+const pick = a => a[Math.floor(Math.random() * a.length)], rint = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const LV = ['producers', 'primary consumers', 'secondary consumers', 'tertiary consumers'], sp = x => x.toLocaleString('en-CA').replace(/,/g, ' ');
+const CHAINS = [['grass', 'grasshopper', 'frog', 'snake', 'hawk'], ['algae', 'mayfly larva', 'minnow', 'trout', 'osprey'], ['phytoplankton', 'krill', 'cod', 'seal', 'killer whale'], ['willow', 'hare', 'lynx'], ['clover', 'vole', 'weasel', 'owl'], ['wheat', 'mouse', 'fox']];
+const GYM = {
+  up: ['Up the pyramid', () => { const P = rint(12, 98) * 1000, e = pick([5, 8, 10, 10, 10, 12, 15]), k = rint(1, 3), n = P * (e / 100) ** k; return { q: `Producers store ${sp(P)} kJ. If ${e}% is passed on at each step, how much energy is stored by the ${LV[k]}?`, n, u: 'kJ', why: `${k} transfer${k > 1 ? 's' : ''}: ${sp(P)} × ${e / 100}${k > 1 ? (k === 2 ? '²' : '³') : ''} = ${fmt(n)} kJ.` }; }],
+  down: ['Down the pyramid', () => { const E = rint(15, 95), e = pick([5, 10, 10, 20]), k = rint(1, 3), n = E / (e / 100) ** k; return { q: `The ${LV[k]} in an ecosystem store ${E}.0 kJ. If ${e}% is passed on at each step, how much energy did the producers store?`, n, u: 'kJ', why: `Divide by ${e / 100} once for each step down (${k}): ${fmt(n)} kJ.` }; }],
+  eff: ['Efficiency', () => { const a = rint(40, 900) * 10, p = rint(50, 200) / 10, b = Math.round(a * p / 100), n = b / a * 100, i = rint(0, 2); return { q: `The ${LV[i]} store ${sp(a)} kJ and the ${LV[i + 1]} store ${sp(b)} kJ. What percentage of the energy was passed on?`, n, u: '%', why: `${sp(b)} ÷ ${sp(a)} × 100% = ${fmt(n)}%.` }; }],
+  level: ['Trophic levels', () => { const c = pick(CHAINS), i = rint(1, c.length - 1), N = ['producer', 'primary consumer', 'secondary consumer', 'tertiary consumer', 'quaternary consumer'], O = ['1st', '2nd', '3rd', '4th', '5th'], f = k => `${N[k]}, ${O[k]} trophic level`; const w = [`${N[i]}, ${O[i - 1]} trophic level`, i === 4 ? f(2) : f(i + 1), f(i - 1)]; return { q: `In the food chain ${c.join(' → ')}, what is the ${c[i]}?`, opts: [f(i), ...w], why: `Count from the producer: ${c.slice(0, i + 1).join(', ')}. That's ${O[i]}. The consumer number is always one less.` }; }],
+  net: ['Productivity', () => { const g = rint(80, 400) * 100, r = Math.round(g * rint(30, 65) / 100 / 100) * 100; return pick([0, 1]) ? { q: `Producers capture ${sp(g)} kJ/(m²·a) and use ${sp(r)} kJ/(m²·a) in respiration. What is their net productivity?`, n: g - r, u: 'kJ/(m²·a)', why: `Net = gross − respiration = ${sp(g - r)} kJ/(m²·a).` } : { q: `An ecosystem's net productivity is ${sp(g - r)} kJ/(m²·a) and its producers respire ${sp(r)} kJ/(m²·a). What is the gross productivity?`, n: g, u: 'kJ/(m²·a)', why: `Gross = net + respiration = ${sp(g)} kJ/(m²·a).` }; }]
+};
+
+const GUIDE = "b20a", DECK = "Energy and matter in the biosphere", TOPICS = {"A1":"Energy flow","A2":"Trophic levels & food webs","A3":"Ecological pyramids","A4":"Water","A5":"Carbon & oxygen cycles","A6":"Nitrogen & phosphorus cycles","A7":"Productivity & the atmosphere"};
+</script>
+<script>
+/* ---------- shared helpers for every simulation ---------- */
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe = document.createElement('span'); probe.style.display = 'none'; document.body.appendChild(probe);
+const COLS = {};
+function readCols() {
+  for (const k of ['ink', 'ink2', 'rule', 'bg', 'bg2', 'panel', 'v', 'p', 'F', 'E', 'ok', 'bad', 'tan', 'red', 'cup', 'broth', 'pos', 'neg', 'B', 'fld']) {
+    probe.style.color = `var(--${k})`; COLS[k] = getComputedStyle(probe).color;
+  }
+}
+readCols();
+const REDRAW = new Set();
+const recolor = () => { readCols(); REDRAW.forEach(f => f()); };
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolor);
+new MutationObserver(recolor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+function fmt(x, sig = 3) {
+  if (!isFinite(x)) return '—';
+  if (x === 0) return '0';
+  const a = Math.abs(x);
+  if (a >= 1e4 || a < 1e-2) {
+    const e = Math.floor(Math.log10(a)); const m = x / 10 ** e;
+    return `${m.toFixed(sig - 1).replace('-', '−')} × 10${String(e).replace(/-/g, '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d])}`;
+  }
+  const d = Math.max(0, sig - 1 - Math.floor(Math.log10(a)));
+  return Number(Number(x.toPrecision(sig)).toFixed(Math.min(d, 6))).toLocaleString('en-CA', { minimumFractionDigits: Math.min(d, 6), maximumFractionDigits: Math.min(d, 6) }).replace('-', '−');
+}
+function setupCanvas(cv, draw) {
+  const ctx = cv.getContext('2d');
+  const size = () => {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw(r.width, r.height);
+  };
+  const ro = new ResizeObserver(size); ro.observe(cv);
+  REDRAW.add(() => { const r = cv.getBoundingClientRect(); draw(r.width, r.height); });
+  return { ctx, redraw: () => { const r = cv.getBoundingClientRect(); draw(r.width, r.height); } };
+}
+function arrow(ctx, x1, y1, x2, y2, col, w = 3, dash) {
+  const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
+  if (L < 1) return;
+  const h = Math.min(12, L * 0.45), ux = dx / L, uy = dy / L;
+  ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round';
+  if (dash) ctx.setLineDash(dash);
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - ux * h * .8, y2 - uy * h * .8); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - ux * h - uy * h * .55, y2 - uy * h + ux * h * .55); ctx.lineTo(x2 - ux * h + uy * h * .55, y2 - uy * h - ux * h * .55); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function label(ctx, txt, x, y, col, size = 13, align = 'left', weight = 700) {
+  ctx.save(); ctx.font = `${weight} ${size}px "Atkinson Hyperlegible Next", system-ui, sans-serif`; ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = 'middle';
+  ctx.fillText(txt, x, y); ctx.restore();
+}
+function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
+const $d = id => document.getElementById(id);
+
+
+/* shared: alpha version of a computed rgb colour */
+const alpha = (col, a) => col.replace('rgb(', 'rgba(').replace(')', `, ${a})`);
+/* shared: drag helper. pick(x,y) returns a handle or null; move(h,x,y) updates it */
+function draggable(cv, pick, move, done) {
+  let h = null;
+  cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); h = pick(e.clientX - r.left, e.clientY - r.top); if (h) { cv.setPointerCapture(e.pointerId); e.preventDefault(); cv.style.cursor = 'grabbing'; } });
+  cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; if (h) move(h, x, y); else cv.style.cursor = pick(x, y) ? 'grab' : 'default'; });
+  const end = () => { if (h) { h = null; cv.style.cursor = 'default'; done && done(); } };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+}
+/* shared: format a direction from x (east) and y (north) components */
+function compass(x, y) { if (Math.abs(y) < 1e-12 && Math.abs(x) < 1e-12) return '—'; if (Math.abs(y) < 1e-9 * Math.abs(x)) return x > 0 ? 'east' : 'west'; if (Math.abs(x) < 1e-9 * Math.abs(y)) return y > 0 ? 'north' : 'south'; return `${fmt(Math.atan(Math.abs(y) / Math.abs(x)) * 180 / Math.PI, 3)}° ${y > 0 ? 'N' : 'S'} of ${x > 0 ? 'E' : 'W'}`; }
+const ctrlHTML = (id, label, min, max, step, val) => `<label class="rg"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><output id="${id}-o"></output></label>`;
+const segHTML = (name, opts, cur) => `<div class="seg" role="group" aria-label="${name}">${opts.map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`;
+function segOn(el, cb) { el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); cb(b.dataset.k); }); }
+const line = (c, x1, y1, x2, y2, col, w = 2, dash) => { c.save(); c.strokeStyle = col; c.lineWidth = w; if (dash) c.setLineDash(dash); c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); c.restore(); };
+function sliders(root, defs, cb) { const get = {}; for (const [id, f] of Object.entries(defs)) { const el = root.querySelector('#' + id), o = root.querySelector('#' + id + '-o'); get[id] = () => +el.value; el.addEventListener('input', () => { o.textContent = f(+el.value); cb(); }); o.textContent = f(+el.value); get[id].set = v => { el.value = v; o.textContent = f(+el.value); }; } return get; }
+const cells = o => Object.entries(o).map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join('');
+
+/* shared: a labelled diagram. parts = { key: [name, text] }; shapes in the svg carry data-p="key" */
+function explorer(key, { svg, parts, start, quiz = true }) {
+  const root = document.querySelector(`[data-${key}]`); if (!root) return;
+  const ks = Object.keys(parts); let ask = null, bag = [], hit = 0, seen = 0;
+  root.innerHTML = `<div class="ctrl" style="margin:0 0 10px"${quiz ? '' : ' hidden'}>${segHTML('Mode', [['look', 'Explore'], ['quiz', 'Quiz me']], 'look')}</div><div class="dg">${svg}</div><div class="parts">${ks.map(k => `<button class="chip" type="button" data-p="${k}" aria-pressed="false">${parts[k][0]}</button>`).join('')}</div><div class="ex-out" aria-live="polite"></div>`;
+  const dg = root.querySelector('.dg'), out = root.querySelector('.ex-out'), chips = root.querySelector('.parts');
+  const mark = k => { dg.classList.toggle('sel', !!k); root.querySelectorAll('[data-p]').forEach(e => { e.classList.toggle('on', e.dataset.p === k); if (e.matches('.chip')) e.setAttribute('aria-pressed', e.dataset.p === k); }); };
+  const look = k => { mark(k); out.innerHTML = `<b>${parts[k][0]}</b>${parts[k][1]}`; };
+  const next = pre => { if (!bag.length) bag = ks.filter(k => dg.querySelector(`[data-p="${k}"]`)).sort(() => Math.random() - 0.5); ask = bag.pop(); mark(null); out.innerHTML = `${pre || ''}<b>Click on the diagram: ${parts[ask][0]}</b>${seen ? `${hit} of ${seen} right so far.` : 'Part names are hidden while you play.'}`; };
+  segOn(root.querySelector('.seg'), m => { const q = m === 'quiz'; chips.hidden = q; chips.style.display = q ? 'none' : ''; dg.querySelectorAll('[data-name]').forEach(t => t.style.visibility = q ? 'hidden' : ''); if (q) { hit = seen = 0; bag = []; next(); } else { ask = null; look(start || ks[0]); } });
+  root.addEventListener('click', e => { const p = e.target.closest('[data-p]'); if (!p) return; const k = p.dataset.p; if (!ask) return look(k); seen++; if (k === ask) { hit++; next('<span style="color:var(--ok);font-weight:700">Yes. </span>'); } else { const w = ask; seen && next(`<span class="warn">That was ${parts[k][0].toLowerCase()}, not ${parts[w][0].toLowerCase()}. </span>`); } });
+  look(start || ks[0]);
+}
+/* shared: a process, one step at a time. frames = [[title, text, svg]] */
+function stepper(key, frames, loop) {
+  const root = document.querySelector(`[data-${key}]`); if (!root) return; let i = 0;
+  root.innerHTML = `<div class="dg"></div><div class="st-cap" aria-live="polite"></div><div class="st-bar"><button class="btn sm" type="button" data-b="-1">Back</button><button class="btn sm" type="button" data-b="1">Next step</button><span class="sp"></span><span class="note" style="margin:0"></span></div>`;
+  const [dg, cap, n] = ['.dg', '.st-cap', '.note'].map(s => root.querySelector(s)), [bk, fw] = root.querySelectorAll('[data-b]');
+  const show = () => { const f = frames[i]; dg.innerHTML = f[2]; cap.innerHTML = `<b>${f[0]}</b>${f[1]}`; n.textContent = `${i + 1} of ${frames.length}`; bk.disabled = !i; fw.textContent = i === frames.length - 1 ? (loop || 'Start again') : 'Next step'; };
+  root.addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (!b) return; i = (i + +b.dataset.b + frames.length) % frames.length; show(); }); show();
+}
+/* shared: a canvas model with sliders. draw(c, W, H, g, mode); read and note return text for the values */
+function lab(key, { h = 280, aria, seg, sl = {}, btn, draw, read, note }) {
+  const root = document.querySelector(`[data-${key}]`); if (!root) return; let mode = seg ? seg[2] : null;
+  root.innerHTML = `<div class="fig" style="height:${h}px"><canvas role="img" aria-label="${aria}"></canvas></div>${seg ? `<div class="ctrl">${segHTML(...seg)}</div>` : ''}<div class="ctrl">${Object.entries(sl).map(([k, s]) => ctrlHTML(key + '-' + k, ...s.slice(0, 5))).join('')}${btn ? `<button class="btn sm" type="button" data-go>${btn[0]}</button>` : ''}</div><div class="readout"></div><p class="note" aria-live="polite"></p>`;
+  const cv = root.querySelector('canvas'), g = {}, raw = sliders(root, Object.fromEntries(Object.entries(sl).map(([k, s]) => [key + '-' + k, s[5]])), () => up());
+  for (const k in sl) Object.defineProperty(g, k, { get: () => raw[key + '-' + k]() });
+  const { redraw } = setupCanvas(cv, (W, H) => { const c = cv.getContext('2d'); c.clearRect(0, 0, W, H); draw(c, W, H, g, mode); });
+  const up = () => { root.querySelector('.readout').innerHTML = read ? cells(read(g, mode)) : ''; root.querySelector('.note').textContent = note ? note(g, mode) : ''; redraw(); };
+  if (seg) segOn(root.querySelector('.seg'), k => { mode = k; up(); });
+  if (btn) root.querySelector('[data-go]').addEventListener('click', () => { btn[1](g, mode); up(); });
+  up();
+}
+/* shared: graph axes. Returns the two scale functions */
+function axes(c, W, H, { x: [x0, x1], y: [y0, y1], xt = [], yt = [], xl = '', yl = '', l = 46 }) {
+  const X = v => l + (W - l - 14) * (v - x0) / (x1 - x0), Y = v => H - 40 - (H - 66) * (v - y0) / (y1 - y0);
+  line(c, l, 18, l, H - 40, COLS.ink, 1.6); line(c, l, H - 40, W - 8, H - 40, COLS.ink, 1.6);
+  for (const t of xt) { const [v, s] = Array.isArray(t) ? t : [t, t]; label(c, String(s), X(v), H - 28, COLS.ink2, 11, 'center'); }
+  for (const t of yt) { const [v, s] = Array.isArray(t) ? t : [t, t]; label(c, String(s), l - 6, Y(v), COLS.ink2, 11, 'right'); line(c, l, Y(v), W - 10, Y(v), COLS.rule, 1); }
+  label(c, xl, W - 10, H - 10, COLS.ink2, 11.5, 'right'); label(c, yl, l + 6, 10, COLS.ink2, 11.5);
+  return { X, Y };
+}
+const curve = (c, X, Y, f, a, b, col, w = 3, n = 160, dash) => { c.save(); c.strokeStyle = col; c.lineWidth = w; if (dash) c.setLineDash(dash); c.beginPath(); for (let i = 0; i <= n; i++) { const v = a + (b - a) * i / n; c[i ? 'lineTo' : 'moveTo'](X(v), Y(f(v))); } c.stroke(); c.restore(); };
+const blob = (c, x, y, r, col) => { c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = col; c.fill(); };
+/* shared: small svg pieces */
+const vb = (w, h, s) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Diagram"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="context-stroke"/></marker></defs>${s}</svg>`;
+const tx = (x, y, s, o = '') => `<text x="${x}" y="${y}" font-size="14" text-anchor="middle" ${o}>${s}</text>`;
+const nm = (x, y, s, o = '') => tx(x, y, s, 'data-name ' + o);
+const ar = (d, col = 'ink2', o = '') => `<path d="${d}" fill="none" stroke="var(--${col})" stroke-width="3" marker-end="url(#ah)" ${o}/>`;
+const bx = (x, y, w, h, s, col = 'panel', o = '') => `<g ${o}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="var(--${col})" stroke="var(--ink)" stroke-width="2"/>${s.split('|').map((t, i, a) => tx(x + w / 2, y + h / 2 + 5 + (i - (a.length - 1) / 2) * 17, t)).join('')}</g>`;
+
+/* ---------- energy pyramid (hero) ---------- */
+lab('pyr', { h: 270, aria: 'Pyramid of energy with four trophic levels', sl: { p: ['Producers', 1000, 50000, 1000, 20000, v => `${v.toLocaleString('en-CA')} kJ`], e: ['Passed on', 5, 20, 1, 10, v => v + '%'] },
+  draw(c, W, H, g) {
+    const nms = ['Producers', 'Primary consumers', 'Secondary consumers', 'Tertiary consumers'], col = [COLS.ok, COLS.E, COLS.p, COLS.red];
+    nms.forEach((n, i) => { const E = g.p * (g.e / 100) ** i, w = Math.max(3, (W - 24) * Math.sqrt(E / 50000)), y = H - 58 - i * 64; c.fillStyle = col[i]; rrect(c, (W - w) / 2, y, w, 34, 6); c.fill(); label(c, `${n}: ${fmt(E)} kJ`, W / 2, y - 11, COLS.ink, 13.5, 'center'); });
+  },
+  read: g => ({ 'Reaches the top': fmt(g.p * (g.e / 100) ** 3) + ' kJ', 'Share of the start': fmt((g.e / 100) ** 3 * 100, 2) + '%' }),
+  note: () => 'Slide the efficiency and watch the top level. Bar widths are squashed (square-root scale) so you can still see the small ones.' });
+
+/* ---------- following sunlight (A1) ---------- */
+{
+  const F = (k, big, out) => vb(420, 210, bx(20, 70, 110, 64, k, 'panel') + ar('M134 102H196', 'E') + bx(202, 70, 200, 64, big, 'tan-soft') + (out ? ar('M302 66C302 40 330 34 360 24', 'red') + tx(240, 34, out, 'style="fill:var(--red-d)"') : '') + tx(210, 176, 'Energy in  →  energy out: always equal'));
+  stepper('flow', [
+    ['Sunlight arrives', '10 000 kJ of light lands on a patch of leaves. Most is reflected, passes through or is the wrong colour.', F('Sun|10 000 kJ', 'Leaves absorb some', 'mostly reflected or heat')],
+    ['Photosynthesis', 'Only about 1% is stored in glucose: roughly 100 kJ here.', F('Leaves', 'Glucose|about 100 kJ stored', 'rest leaves as heat')],
+    ['The plant spends some', 'The plant respires to stay alive. Around half of the stored energy may be used this way and becomes heat.', F('Glucose|100 kJ', 'Plant tissue|about 50 kJ', 'about 50 kJ of heat')],
+    ['A deer eats the plant', 'About a tenth is built into the deer. The rest is heat from respiration, or waste.', F('Plant|50 kJ', 'Deer tissue|about 5 kJ', 'heat and waste')],
+    ['Decomposers finish', 'Bacteria and fungi respire what is left in waste and dead bodies. In the end all 10 000 kJ has left as heat. The atoms, though, are still here to be used again.', F('Waste and|dead matter', 'Decomposers|0 kJ left over', 'everything as heat')]
+  ]);
+}
+
+/* ---------- food web (A2) ---------- */
+{
+  const N = { grass: [90, 300, 'Grasses', 'ok'], berry: [320, 300, 'Berry shrubs', 'ok'], hop: [60, 205, 'Grasshopper', 'E'], vole: [205, 205, 'Vole', 'E'], hare: [350, 205, 'Hare', 'E'], frog: [70, 110, 'Frog', 'p'], coy: [350, 40, 'Coyote', 'red'], hawk: [150, 40, 'Hawk', 'red'], fungi: [205, 372, 'Fungi and bacteria', 'F'] };
+  const E = [['grass', 'hop'], ['grass', 'vole'], ['grass', 'hare'], ['berry', 'hare'], ['berry', 'vole'], ['hop', 'frog'], ['frog', 'hawk'], ['vole', 'hawk'], ['vole', 'coy'], ['hare', 'coy'], ['hare', 'hawk'], ['berry', 'coy']];
+  const svg = vb(420, 400, E.map(([a, b]) => { const [x1, y1] = N[a], [x2, y2] = N[b], L = Math.hypot(x2 - x1, y2 - y1), u = (x2 - x1) / L, v = (y2 - y1) / L; return ar(b === 'coy' && a === 'berry' ? 'M374 296C416 220 416 120 392 62' : `M${x1 + u * 22} ${y1 + v * 20}L${x2 - u * 26} ${y2 - v * 22}`); }).join('') + Object.entries(N).map(([k, [x, y, n, c]]) => { const w = k === 'fungi' ? 160 : k === 'berry' ? 104 : 90; return `<g data-p="${k}"><rect x="${x - w / 2}" y="${y - 17}" width="${w}" height="34" rx="17" fill="var(--panel)" stroke="var(--${c})" stroke-width="3"/>${nm(x, y + 5, n)}</g>`; }).join(''));
+  explorer('web', { svg, quiz: false, start: 'vole', parts: {
+    grass: ['Grasses', 'Producer, 1st trophic level. Remove it and grasshoppers go first, then frogs; voles and hares lose half their food.'],
+    berry: ['Berry shrubs', 'Producer, 1st trophic level. Feeds hares, voles and, in fall, coyotes.'],
+    hop: ['Grasshopper', 'Primary consumer, 2nd trophic level. The only food shown here for frogs.'],
+    vole: ['Vole', 'Primary consumer, 2nd trophic level. Remove it and hawks and coyotes hunt more hares.'],
+    hare: ['Hare', 'Primary consumer, 2nd trophic level. If hares crash, coyotes eat more voles and berries.'],
+    frog: ['Frog', 'Secondary consumer, 3rd trophic level: grass → grasshopper → frog.'],
+    hawk: ['Hawk', 'Secondary consumer when it eats a vole or hare (3rd level) and tertiary consumer when it eats a frog (4th level).'],
+    coy: ['Coyote', 'Primary consumer of berries, secondary consumer of voles and hares.'],
+    fungi: ['Fungi and bacteria', 'Decomposers. They feed on dead matter and waste from every level, so an arrow from each organism could point here.'] } });
+}
+
+/* ---------- water molecules (A4) ---------- */
+{
+  const mol = (x, y, r, m) => `<g transform="translate(${x} ${y}) rotate(${r})"><g ${m ? 'data-p="cov"' : ''}><path d="M0 0L-34 34M0 0L34 34" stroke="var(--ink)" stroke-width="9"/></g><g ${m ? 'data-p="o"' : ''}><circle r="28" fill="var(--neg)"/></g><g ${m ? 'data-p="h"' : ''}><circle cx="-36" cy="36" r="17" fill="var(--pos)"/><circle cx="36" cy="36" r="17" fill="var(--pos)"/></g></g>`;
+  const t = (x, y, s) => `<text x="${x}" y="${y}" font-size="15" text-anchor="middle" style="fill:var(--panel);pointer-events:none">${s}</text>`;
+  explorer('h2o', { start: 'o', svg: vb(420, 300, '<g data-p="hb"><path d="M154 146L100 208M266 146L318 208M210 34V58" stroke="var(--B)" stroke-width="6" stroke-dasharray="3 9" stroke-linecap="round"/><path d="M154 146L100 208M266 146L318 208" stroke="transparent" stroke-width="24"/></g>' + mol(210, 88, 0, true) + mol(82, 236, 0) + mol(336, 236, 0) + t(210, 93, 'O δ−') + t(174, 129, 'δ+') + t(246, 129, 'δ+') + t(82, 241, 'O') + t(336, 241, 'O')), parts: {
+    o: ['Oxygen end (δ−)', 'Oxygen holds the shared electrons closer, so this side is slightly negative.'],
+    h: ['Hydrogen end (δ+)', 'The hydrogens are left slightly positive. They are drawn to the oxygen of a neighbouring molecule.'],
+    cov: ['Covalent bond', 'Shared electrons hold the atoms together inside one molecule. Strong: boiling water does not break it.'],
+    hb: ['Hydrogen bond', 'A weak attraction <b>between</b> molecules. Each one is weak, but there are so many that water resists warming, clings together and pulls ions apart.'] } });
+}
+
+/* ---------- carbon cycle (A5) ---------- */
+explorer('carb', { start: 'ps', svg: vb(420, 370, '<rect x="0" y="250" width="210" height="120" fill="var(--tan-soft)"/><rect x="210" y="250" width="210" height="120" fill="color-mix(in srgb,var(--v) 18%,var(--bg))"/>' + bx(120, 12, 180, 38, 'CO₂ in the air') + bx(16, 200, 90, 38, 'Plants') + bx(140, 200, 90, 38, 'Animals') + bx(80, 262, 120, 36, 'Decomposers') + bx(20, 322, 140, 36, 'Fossil fuels') + bx(276, 270, 130, 36, 'Ocean')
+  + `<g data-p="ps">${ar('M150 54C100 90 66 130 60 194', 'ok', 'stroke-width="6"')}</g><g data-p="eat">${ar('M108 220H134', 'p')}<rect x="104" y="206" width="36" height="28" fill="transparent"/></g><g data-p="resp">${ar('M182 196C184 150 190 100 196 56', 'red')}${ar('M92 196C110 140 150 90 172 56', 'red')}</g><g data-p="dec">${ar('M204 280C250 240 246 120 226 56', 'F')}</g><g data-p="burn">${ar('M164 344C300 330 280 150 262 56', 'red', 'stroke-dasharray="8 5"')}</g><g data-p="sea">${ar('M296 54C340 110 350 190 344 264', 'v')}${ar('M366 264C376 180 360 90 304 36', 'v')}</g><g data-p="foss">${ar('M100 300V318', 'ink')}<rect x="84" y="298" width="32" height="24" fill="transparent"/></g>`), parts: {
+  ps: ['Photosynthesis', 'Producers take CO₂ out of the air (or water) and build it into glucose.'], eat: ['Feeding', 'Carbon moves along the food chain in carbohydrates, fats and proteins.'], resp: ['Cellular respiration', 'Plants and animals break down glucose for energy and release CO₂.'], dec: ['Decomposition', 'Bacteria and fungi respire as they break down dead matter, releasing CO₂.'],
+  burn: ['Combustion', 'Burning fossil fuels or wood quickly releases carbon that took a long time to store.'], sea: ['Ocean exchange', 'CO₂ dissolves in seawater and escapes again. Cold water holds more. Some ends up in shells and, later, limestone.'], foss: ['Burial', 'Dead matter that is buried before it decays can become coal, oil or gas over millions of years.'] } });
+
+/* ---------- nitrogen cycle (A6) ---------- */
+explorer('nit', { start: 'fix', svg: vb(420, 350, '<rect x="0" y="180" width="420" height="170" fill="var(--tan-soft)"/>' + bx(130, 12, 160, 38, 'N₂ in the air') + bx(16, 120, 130, 38, 'Plants, animals') + bx(24, 290, 110, 38, 'NH₄⁺') + bx(166, 290, 90, 38, 'NO₂⁻') + bx(290, 290, 110, 38, 'NO₃⁻')
+  + `<g data-p="fix">${ar('M200 54C196 150 150 230 104 284', 'ok')}</g><g data-p="nitr">${ar('M138 309H160', 'F')}${ar('M260 309H284', 'F')}<rect x="134" y="292" width="32" height="34" fill="transparent"/><rect x="256" y="292" width="34" height="34" fill="transparent"/></g><g data-p="ass">${ar('M330 284C300 200 230 150 152 144', 'p')}</g><g data-p="amm">${ar('M64 162C56 200 56 240 66 284', 'E')}</g><g data-p="den">${ar('M364 284C384 180 360 70 296 34', 'red')}</g>`), parts: {
+  fix: ['Nitrogen fixation', 'Bacteria in soil and legume roots turn N₂ into ammonium. Lightning and fertilizer factories fix some too.'], nitr: ['Nitrification', 'Two kinds of bacteria change ammonium to nitrite, then nitrite to nitrate. They need oxygen.'], ass: ['Assimilation', 'Plants absorb nitrate (and ammonium) and make amino acids and nucleic acids. Animals get theirs by eating.'], amm: ['Ammonification', 'Decomposers turn waste and dead bodies back into ammonium.'], den: ['Denitrification', 'In waterlogged soil without oxygen, bacteria turn nitrate back into N₂ gas.'] } });
+
+/* ---------- productivity (A7) ---------- */
+{
+  const D = [['Tropical rainforest', 2200, 37.4], ['Estuary', 1500, 2.1], ['Temperate forest', 1200, 8.4], ['Taiga (boreal forest)', 800, 9.6], ['Temperate grassland', 600, 5.4], ['Tundra', 140, 1.1], ['Open ocean', 125, 41.5], ['Desert scrub', 90, 1.6]];
+  lab('prod', { h: 320, aria: 'Bar chart of productivity in eight ecosystems', seg: ['Show', [['m', 'Per square metre'], ['t', 'World total']], 'm'],
+    draw(c, W, H, g, m) { const k = m === 'm' ? 1 : 2, mx = Math.max(...D.map(d => d[k])); D.forEach((d, i) => { const y = 8 + i * (H - 12) / 8, w = (W - 90) * d[k] / mx; label(c, d[0], 8, y + 9, COLS.ink, 13); c.fillStyle = /ocean|Estuary/.test(d[0]) ? COLS.v : COLS.ok; rrect(c, 8, y + 18, Math.max(2, w), 13, 4); c.fill(); label(c, d[k].toLocaleString('en-CA'), 16 + w, y + 25, COLS.ink2, 12); }); },
+    note: (g, m) => m === 'm' ? 'Net production in grams of dry mass per square metre per year (rounded estimates). Warm, wet places win.' : 'Total for all of that ecosystem on Earth, in billions of tonnes per year. The open ocean is nearly a desert per square metre, but it is enormous.' });
+}
+</script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const icon = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const TNAME = TOPICS;
+
+/* storage (optional) */
+const KEY = 'instantprep-' + GUIDE + '-v1';
+let S = { v: {}, qc: {}, test: null, tools: {} };
+try { const r = localStorage.getItem(KEY); if (r) S = Object.assign(S, JSON.parse(r)); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+function paint() {
+  for (const a of $$('.plan a[data-t]')) {
+    const t = a.dataset.t, d = $('.dot', a), sc = $('.sc', a);
+    const done = S.qc[t] || S.tools[t];
+    d.className = 'dot' + (done ? ' d' : S.v[t] ? ' v' : '') + (S.qc[t] && S.qc[t][0] === S.qc[t][1] ? ' p' : '');
+    if (sc) sc.textContent = S.qc[t] ? `${S.qc[t][0]}/${S.qc[t][1]}` : t === 'test' && S.test != null ? `${S.test}%` : '';
+  }
+  const tb = $('#testBest'); if (tb) tb.textContent = S.test != null ? `Best so far: ${S.test}%` : '';
+}
+
+/* notes get icons */
+$$('.trap>b:first-child').forEach(b => b.insertAdjacentHTML('afterbegin', icon('warn')));
+
+/* recall mode */
+const covers = $$('.cv'); let recall = false;
+function setRecall(on) {
+  recall = on; document.body.classList.toggle('recall', on);
+  $$('[data-recall]').forEach(b => b.setAttribute('aria-pressed', on));
+  covers.forEach(c => { c.classList.remove('shown'); if (on) { c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-label', 'Covered answer. Press to uncover.'); } else { c.removeAttribute('tabindex'); c.removeAttribute('role'); c.removeAttribute('aria-label'); } });
+}
+const uncover = c => { c.classList.add('shown'); c.removeAttribute('tabindex'); c.removeAttribute('role'); c.removeAttribute('aria-label'); };
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-recall]')) return setRecall(!recall);
+  if (recall) { const c = e.target.closest('.cv:not(.shown)'); if (c) { e.preventDefault(); uncover(c); } }
+});
+document.addEventListener('keydown', e => { if (!recall) return; const c = e.target.closest && e.target.closest('.cv:not(.shown)'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); uncover(c); } });
+
+/* drawer */
+const rail = $('#rail'), scrim = $('#scrim'), mb = $('#menuBtn');
+const drawer = on => { rail.classList.toggle('open', on); scrim.classList.toggle('on', on); mb.setAttribute('aria-expanded', on); };
+mb.addEventListener('click', () => drawer(!rail.classList.contains('open')));
+scrim.addEventListener('click', () => drawer(false));
+rail.addEventListener('click', e => { if (e.target.closest('a') && matchMedia('(max-width:900px)').matches) drawer(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && rail.classList.contains('open')) { drawer(false); mb.focus(); } });
+
+/* where am I */
+const secs = $$('[data-t]').filter(x => x.matches('section'));
+const io = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting) {
+    const t = e.target.dataset.t;
+    if (!S.v[t]) { S.v[t] = 1; save(); paint(); }
+    $$('.plan a').forEach(a => a.setAttribute('aria-current', a.dataset.t === t));
+  }
+}, { rootMargin: '-40% 0px -55% 0px' });
+secs.forEach(s => io.observe(s));
+
+/* worked examples, one step at a time */
+for (const w of $$('.work')) {
+  const steps = $$('ol li', w); let n = 0;
+  steps.forEach(li => li.hidden = true);
+  const sb = $('[data-step]', w), ab = $('[data-all]', w);
+  const show = k => { n = k; steps.forEach((li, i) => li.hidden = i >= n); w.classList.toggle('done', n >= steps.length); sb.textContent = n >= steps.length ? 'Hide steps' : n ? 'Next step' : 'Show first step'; ab.hidden = n >= steps.length; };
+  sb.addEventListener('click', () => { show(n >= steps.length ? 0 : n + 1); if (n) steps[n - 1].setAttribute('tabindex', '-1'), steps[n - 1].focus({ preventScroll: true }); });
+  ab.addEventListener('click', () => show(steps.length));
+  show(0);
+}
+
+/* search */
+const idx = [];
+let k = 0;
+for (const s of secs) {
+  const h = $('h2', s); if (!h) continue;
+  const tag = TOPICS[s.dataset.t] ? `Topic ${s.dataset.t}` : 'Study hall';
+  idx.push({ t: h.textContent, s: tag, id: s.id, b: s.textContent });
+  for (const el of $$('.bite, .work, .trap, .tip, .fix, tbody tr', s)) {
+    const title = $('b, h4, th', el); if (!title) continue;
+    if (!el.id) el.id = 'x' + (++k);
+    idx.push({ t: title.textContent.replace(/^Worked/, '').trim(), s: `${tag} · ${h.textContent}`, id: el.id, b: el.textContent });
+  }
+}
+const qi = $('#q'), res = $('#results');
+qi.addEventListener('input', () => {
+  const q = qi.value.trim().toLowerCase();
+  if (q.length < 2) { res.innerHTML = ''; return; }
+  const hits = idx.map(x => ({ x, s: x.t.toLowerCase().includes(q) ? 2 : x.b.toLowerCase().includes(q) ? 1 : 0 })).filter(o => o.s).sort((a, b) => b.s - a.s).slice(0, 8);
+  res.innerHTML = hits.length ? hits.map(({ x }) => `<li><a href="#${x.id}" data-j="${x.id}">${esc(x.t)}<small>${esc(x.s)}</small></a></li>`).join('') : `<li class="none">Nothing found for "${esc(qi.value.trim())}".</li>`;
+});
+res.addEventListener('click', e => { const a = e.target.closest('[data-j]'); if (!a) return; const t = document.getElementById(a.dataset.j); if (t) setTimeout(() => { t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); }, 350); });
+
+/* question rendering shared by quick checks and the test */
+const isNR = q => !Array.isArray(q[2]);
+function qHTML(q, i) {
+  if (isNR(q)) return `<div class="q" data-i="${i}"><p class="qq" id="qq${i}-${uid}">${esc(q[1])}</p><form class="nr" data-nr><label class="sr" for="nr${i}-${uid}">Your answer</label><input id="nr${i}-${uid}" inputmode="decimal" autocomplete="off" placeholder="e.g. 4.32 or 4.32e3"><span class="u">${esc(q[2].u)}</span><button class="btn sm" type="submit">Check</button></form></div>`;
+  return `<div class="q" data-i="${i}"><p class="qq" id="qq${i}-${uid}">${esc(q[1])}</p><div class="opts" role="group" aria-labelledby="qq${i}-${uid}">${shuffle([0, 1, 2, 3]).map((o, n) => `<button class="opt" type="button" data-o="${o}"><span class="k">${'ABCD'[n]}</span><span>${esc(q[2][o])}</span><span class="mk"></span></button>`).join('')}</div></div>`;
+}
+let uid = 0;
+const parseNum = s => { s = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/[×x*]10\^?/i, 'e').replace(/−/g, '-'); return s === '' ? NaN : Number(s); };
+/* significant digits the student typed: 13 -> 2, 0.0114 -> 3, 1.1e-2 -> 2 */
+const sigFigs = s => { const m = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/−/g, '-').split(/[eE]|[×x*]10/)[0].replace(/^[-+]/, ''); const d = m.replace('.', '').replace(/^0+/, ''); return m.includes('.') ? d.length : d.replace(/0+$/, '').length || 1; };
+/* "to the nearest tenth" and similar: how many decimal places the question asks for, or null */
+const places = q => { const m = /nearest (whole|tenth|hundredth|thousandth)/i.exec(q[1]); return m ? { whole: 0, tenth: 1, hundredth: 2, thousandth: 3 }[m[1].toLowerCase()] : null; };
+const roundTo = (x, d) => Math.round(x * 10 ** d + (x >= 0 ? 1e-9 : -1e-9)) / 10 ** d;
+const ansText = q => { const d = places(q); return (d == null ? fmt(q[2].n, 3) : roundTo(q[2].n, d).toFixed(d).replace('-', '−')) + (q[2].u ? ' ' + q[2].u : ''); };
+function grade(box, q, ans) {
+  let ok;
+  if (isNR(q)) {
+    const x = parseNum(ans), sf = sigFigs(ans), n = q[2].n, d = places(q);
+    ok = isFinite(x) && (d != null
+      ? Math.abs(roundTo(x, d) - roundTo(n, d)) < 10 ** -d / 2
+      : Math.abs(x - n) <= Math.max(Math.abs(n) * 0.01, 1e-9) || (sf >= 2 && Math.abs(Number(n.toPrecision(sf)) - x) <= Math.abs(x) * 1e-9));
+    const f = $('form', box); f.classList.add(ok ? 'ok' : 'no'); $$('input,button', f).forEach(el => el.disabled = true);
+    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : `Not quite. The answer is ${esc(ansText(q))}.`}</b> ${esc(q[3])}</p>`);
+  } else {
+    ok = ans === 0;
+    $$('.opt', box).forEach(b => { b.disabled = true; const o = +b.dataset.o; if (o === 0) { b.classList.add('ok'); $('.mk', b).innerHTML = icon('check'); } else if (o === ans) { b.classList.add('no'); $('.mk', b).innerHTML = icon('x'); } else b.classList.add('dim'); });
+    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(q[3])}</p>`);
+  }
+  return ok;
+}
+function answerFrom(e, box) {
+  const b = e.target.closest('.opt'); if (b && !b.disabled) return +b.dataset.o;
+  return null;
+}
+
+/* quick checks */
+for (const host of $$('.qc')) {
+  const t = host.dataset.t, pool = Q.filter(q => q[0] === t);
+  const draw = () => {
+    uid++;
+    const mc = shuffle(pool.filter(q => !isNR(q))).slice(0, 3), nr = shuffle(pool.filter(isNR)).slice(0, 1);
+    const set = shuffle(mc.concat(nr)); let n = 0, right = 0;
+    host.innerHTML = `<div class="qbox"><div class="qhead"><h3>Quick check</h3><span>${set.length} questions from a pool of ${pool.length}</span></div>${set.map(qHTML).join('')}<div class="qfoot" aria-live="polite">Answer all ${set.length} to see your score.</div></div>`;
+    const done = () => {
+      if (++n < set.length) return;
+      const prev = S.qc[t]; if (!prev || right / set.length >= prev[0] / prev[1]) S.qc[t] = [right, set.length]; save(); paint();
+      $('.qfoot', host).innerHTML = `<span>You got ${right} of ${set.length}.</span><span>${right === set.length ? 'All right. On to the next topic.' : 'Reread the cards above with Recall mode on, then try a new set.'}</span><button class="btn sm" type="button" data-again>Try a new set</button>`;
+    };
+    host.onclick = e => {
+      if (e.target.closest('[data-again]')) { draw(); $('.opt, input', host).focus(); return; }
+      const o = answerFrom(e); if (o == null) return;
+      const box = e.target.closest('.q'); if (grade(box, set[+box.dataset.i], o)) right++; done();
+    };
+    host.onsubmit = e => { e.preventDefault(); const box = e.target.closest('.q'); const inp = $('input', box); if (inp.disabled || !inp.value.trim()) return; if (grade(box, set[+box.dataset.i], inp.value)) right++; done(); };
+  };
+  draw();
+}
+
+/* practice test */
+{
+  const setup = $('#testSetup'), run = $('#testRun'); let len = 20, T = null;
+  $('#bankn').textContent = Q.length;
+  setup.addEventListener('click', e => { const c = e.target.closest('[data-len]'); if (c) { len = +c.dataset.len; $$('[data-len]', setup).forEach(x => x.setAttribute('aria-pressed', x === c)); } });
+  const start = (list, full) => { T = { list, i: 0, ans: [], full }; run.hidden = false; show(); run.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  $('#testGo').addEventListener('click', () => {
+    const nr = shuffle(Q.filter(isNR)), mc = shuffle(Q.filter(q => !isNR(q)));
+    /* about 28% numerical response, but never fewer questions than chosen when a bank has few NR items */
+    const nNR = Math.min(nr.length, Math.round(len * 0.28)), list = nr.slice(0, nNR).concat(mc.slice(0, len - nNR));
+    start(shuffle(list), true);
+  });
+  function show() {
+    uid++;
+    const q = T.list[T.i];
+    run.innerHTML = `<div class="ebar"><span>Question ${T.i + 1} of ${T.list.length}</span><span>Topic ${q[0]} · ${TNAME[q[0]]}</span><span class="sp"></span><span>${isNR(q) ? 'Numerical response' : 'Multiple choice'}</span></div><div class="prog"><span style="width:${T.i / T.list.length * 100}%"></span></div>${qHTML(q, 0).replace('class="q"', 'class="q tq"')}<div class="qfoot" id="tnav"></div>`;
+    const f = $('.opt, input', run); if (f) f.focus({ preventScroll: true });
+  }
+  const after = ok => {
+    T.ans[T.i] = ok;
+    $('#tnav', run).innerHTML = `<button class="btn pri" type="button" data-next>${T.i === T.list.length - 1 ? 'See my results' : 'Next question'} ${icon('arrow')}</button>`;
+    $('[data-next]', run).focus({ preventScroll: true });
+  };
+  run.addEventListener('click', e => {
+    if (e.target.closest('[data-next]')) { if (++T.i < T.list.length) show(); else results(); return; }
+    if (e.target.closest('[data-retry]')) return start(shuffle(T.missed), false);
+    if (e.target.closest('[data-new]')) return $('#testGo').click();
+    const o = answerFrom(e); if (o == null || T.ans[T.i] != null) return;
+    T.pick = o; after(grade($('.q', run), T.list[T.i], o));
+  });
+  run.addEventListener('submit', e => { e.preventDefault(); const inp = $('input', run); if (inp.disabled || !inp.value.trim()) return; T.pick = inp.value; after(grade($('.q', run), T.list[T.i], inp.value)); });
+  function results() {
+    const n = T.list.length, r = T.ans.filter(Boolean).length, pct = Math.round(r / n * 100);
+    if (T.full) S.test = Math.max(S.test || 0, pct); S.tools.test = 1; save(); paint();
+    const by = {}; T.list.forEach((q, i) => { by[q[0]] = by[q[0]] || [0, 0]; by[q[0]][1]++; if (T.ans[i]) by[q[0]][0]++; });
+    const miss = T.list.filter((q, i) => !T.ans[i]); T.missed = miss;
+    run.innerHTML = `<div class="big">${r}<small> / ${n}</small></div><p style="font-weight:700;margin:10px 0 4px">${T.full ? '' : 'Retry of missed questions (doesn\'t change your best score). '}${pct}%. ${pct >= 80 ? 'Strong. Review any misses and you are ready.' : pct >= 60 ? 'Getting there. Revisit the weakest topic below, then retry your misses.' : 'Go back to the topics with the shortest bars, use Recall mode, then try again.'}</p>
+      <div class="bars">${Object.keys(by).sort().map(t => `<div><span>${t} · ${TNAME[t]}</span><span class="tr"><span style="width:${by[t][0] / by[t][1] * 100}%"></span></span><b>${by[t][0]}/${by[t][1]}</b></div>`).join('')}</div>
+      <div class="btns">${miss.length ? '<button class="btn pri" type="button" data-retry>Retry the ones I missed</button>' : ''}<button class="btn" type="button" data-new>New test</button></div>
+      ${miss.length ? `<h3 style="margin:22px 0 10px;font-size:19px">Review (${miss.length})</h3><ol class="miss">${miss.map(q => `<li><p class="mq">${esc(q[1])}</p><p class="rt">${icon('check')} ${isNR(q) ? esc(ansText(q)) : esc(q[2][0])}</p><p>${esc(q[3])}</p></li>`).join('')}</ol>` : ''}`;
+    run.scrollIntoView({ block: 'start' });
+  }
+}
+
+/* flashcards */
+{
+  const host = $('#fc'); let q = shuffle(FC), got = 0, flip = false;
+  function draw() {
+    if (!q.length) { S.tools.cards = 1; save(); paint(); host.innerHTML = `<div class="tip" style="max-width:760px"><b>Deck finished</b>Every card sorted into "Got it".<div class="btns" style="margin-top:10px"><button class="btn pri" type="button" data-re>Shuffle and go again</button></div></div>`; return; }
+    const c = q[0];
+    host.innerHTML = `<div class="card-wrap"><button class="card${flip ? ' flip' : ''}" type="button" aria-label="${flip ? 'Answer: ' + esc(c[1]) : 'Term: ' + esc(c[0]) + '. Press to flip.'}"><span class="face front"><span class="fg"><span>${esc(DECK)}</span><span>${q.length} left</span></span><strong>${esc(c[0])}</strong><span class="hint">Click or press Space to flip</span></span><span class="face back"><span class="fg"><span>${esc(c[0])}</span><span>${q.length} left</span></span><p>${esc(c[1])}</p></span></button></div>
+      <div class="fcbar"><button class="btn" type="button" data-ag>Again</button><button class="btn pri" type="button" data-got>Got it</button><span class="sp"></span><span class="note" style="margin:0">${got} got it · ${q.length} to go</span></div>`;
+  }
+  host.addEventListener('click', e => {
+    if (e.target.closest('[data-re]')) { q = shuffle(FC); got = 0; flip = false; draw(); return; }
+    if (e.target.closest('.card')) { flip = !flip; const c = $('.card', host); c.classList.toggle('flip', flip); c.setAttribute('aria-label', flip ? 'Answer: ' + q[0][1] : 'Term: ' + q[0][0] + '. Press to flip.'); return; }
+    if (e.target.closest('[data-got]')) { q.shift(); got++; flip = false; draw(); const c = $('.card', host); if (c) c.focus(); return; }
+    if (e.target.closest('[data-ag]')) { q.push(q.shift()); flip = false; draw(); $('.card', host).focus(); }
+  });
+  draw();
+}
+
+/* step sorter */
+if (typeof STEPS !== 'undefined' && document.getElementById('ord')) {
+  const host = $('#ord'); let order;
+  const fresh = () => { do order = shuffle(STEPS.map((_, i) => i)); while (order.every((v, i) => v === i)); draw(); };
+  const okAt = (i) => { const v = order[i]; if (v === i) return true; return SWAPS.some(([a, b]) => (i === a && v === b && order[b] === a) || (i === b && v === a && order[a] === b)); };
+  function draw(msg = '', marks = false) {
+    host.innerHTML = `<p class="msg" aria-live="polite">${msg}</p><ol class="olist">${order.map((v, i) => `<li class="orow${marks ? okAt(i) ? ' ok' : ' no' : ''}"><span class="pos">${i + 1}</span><span>${esc(STEPS[v])}</span><span class="mv"><button class="ib" type="button" data-up aria-label="Move earlier: ${esc(STEPS[v])}" ${i ? '' : 'disabled'}>${icon('up')}</button><button class="ib" type="button" data-dn aria-label="Move later: ${esc(STEPS[v])}" ${i < order.length - 1 ? '' : 'disabled'}>${icon('down')}</button></span></li>`).join('')}</ol>
+      <div class="btns"><button class="btn pri" type="button" data-chk>Check my order</button><button class="btn" type="button" data-sol>Show a correct order</button><button class="btn" type="button" data-new>Shuffle</button></div>`;
+  }
+  host.addEventListener('click', e => {
+    const row = e.target.closest('.orow'), i = row ? $$('.orow', host).indexOf(row) : -1;
+    if (e.target.closest('[data-up]') && i > 0) { [order[i - 1], order[i]] = [order[i], order[i - 1]]; draw(); $$('.orow', host)[i - 1].querySelector(i - 1 ? '[data-up]' : '[data-dn]').focus(); return; }
+    if (e.target.closest('[data-dn]') && i < order.length - 1) { [order[i + 1], order[i]] = [order[i], order[i + 1]]; draw(); $$('.orow', host)[i + 1].querySelector(i + 1 < order.length - 1 ? '[data-dn]' : '[data-up]').focus(); return; }
+    if (e.target.closest('[data-chk]')) { const n = order.filter((_, i) => okAt(i)).length; S.tools.order = 1; save(); paint(); draw(n === order.length ? 'That order works.' : `${n} of ${order.length} steps are in a working position. Red ones need to move.`, true); return; }
+    if (e.target.closest('[data-sol]')) { order = STEPS.map((_, i) => i); draw(typeof STEPS_NOTE !== 'undefined' ? STEPS_NOTE : 'One correct order.', true); return; }
+    if (e.target.closest('[data-new]')) fresh();
+  });
+  fresh();
+}
+
+window.IP = { $, $$, esc, icon, shuffle, save, paint, get S() { return S; } };
+paint();
+}
+
+</script>
+<script>
+{
+const { $, $$, esc, icon, shuffle, save, paint } = IP; const S = IP.S;
+
+/* ---------- sorting drill ---------- */
+{
+const box = $('#sortBox'), KEYS = Object.keys(SORT_NAMES);
+let deck, i, right;
+function start() { deck = shuffle(SORT); i = 0; right = 0; show(); }
+function show() {
+  if (i >= deck.length) {
+    S.tools.sort = 1; save(); paint();
+    box.innerHTML = `<div class="tip" style="max-width:760px"><b>${right} of ${deck.length} sorted correctly</b>${right === deck.length ? 'A clean sweep.' : 'Go round again and watch the ones that tripped you up.'}<div class="btns" style="margin-top:10px"><button class="btn pri" type="button" data-re>Shuffle and go again</button></div></div>`;
+    return;
+  }
+  box.innerHTML = `<p class="note" style="margin:0 2px 6px">Statement ${i + 1} of ${deck.length}</p><p class="qq">${esc(deck[i][0])}</p>
+    <div class="opts" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))">${KEYS.map((k, n) => `<button class="opt" type="button" data-k="${k}"><span class="k">${n + 1}</span><span>${SORT_NAMES[k]}</span><span class="mk"></span></button>`).join('')}</div><div class="so-out" aria-live="polite"></div>`;
+}
+box.addEventListener('click', e => {
+  if (e.target.closest('[data-re]')) { start(); $('.opt', box).focus(); return; }
+  if (e.target.closest('[data-more]')) { i++; show(); const f = $('.opt', box) || $('[data-re]', box); f && f.focus(); return; }
+  const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+  const [, ans, why] = deck[i], ok = b.dataset.k === ans; if (ok) right++;
+  $$('.opt', box).forEach(x => { x.disabled = true; if (x.dataset.k === ans) { x.classList.add('ok'); $('.mk', x).innerHTML = icon('check'); } else if (x === b) { x.classList.add('no'); $('.mk', x).innerHTML = icon('x'); } else x.classList.add('dim'); });
+  $('.so-out', box).innerHTML = `<p class="why"><b>${ok ? 'Correct.' : `It's "${SORT_NAMES[ans]}".`}</b> ${esc(why)}</p><div class="qfoot"><span>${right} of ${i + 1} right</span><button class="btn pri sm" type="button" data-more>${i + 1 < deck.length ? 'Next statement' : 'See your score'}</button></div>`;
+  $('[data-more]', box).focus({ preventScroll: true });
+});
+start();
+}
+
+/* ---------- problem gym: GYM = { key: [label, generator] }; a generator returns { q, n, u, why } or { q, opts: [correct, ...wrong], why } ---------- */
+{
+const box = $('#gymBox'); let kind = 'mix', cur, streak = 0, best = 0;
+box.innerHTML = `${segHTML('Problem type', [['mix', 'Mix'], ...Object.entries(GYM).map(([k, v]) => [k, v[0]])], 'mix')}<div class="gy-q" style="margin-top:14px"></div>`;
+const host = $('.gy-q', box);
+function next() {
+  const ks = Object.keys(GYM), k = kind === 'mix' ? ks[Math.floor(Math.random() * ks.length)] : kind;
+  cur = GYM[k][1]();
+  host.innerHTML = `<p class="qq">${esc(cur.q)}</p>` + (cur.opts
+    ? `<div class="opts">${shuffle(cur.opts.map((_, i) => i)).map((o, n) => `<button class="opt" type="button" data-o="${o}"><span class="k">${'ABCD'[n]}</span><span>${esc(cur.opts[o])}</span><span class="mk"></span></button>`).join('')}</div>`
+    : `<form class="nr"><label class="sr" for="gyIn">Your answer</label><input id="gyIn" inputmode="decimal" autocomplete="off" placeholder="e.g. 4.32 or 4.32e3"><span class="u">${esc(cur.u)}</span><button class="btn sm" type="submit">Check</button></form>`) + '<div class="gy-out" aria-live="polite"></div>';
+}
+function finish(ok) {
+  streak = ok ? streak + 1 : 0; best = Math.max(best, streak); S.tools.gym = 1; save(); paint();
+  $('.gy-out', host).innerHTML = `<p class="why"><b>${ok ? 'Correct.' : cur.opts ? 'Not quite.' : `Not quite. The answer is ${esc(fmt(cur.n) + (cur.u ? ' ' + cur.u : ''))}.`}</b> ${esc(cur.why)}</p><div class="qfoot"><span>Streak: ${streak} · best ${best}</span><button class="btn pri sm" type="button" data-more>Next problem</button></div>`;
+  $('[data-more]', host).focus({ preventScroll: true });
+}
+segOn($('.seg', box), k => { kind = k; next(); });
+host.addEventListener('click', e => {
+  if (e.target.closest('[data-more]')) { next(); const f = $('.opt, input', host); f && f.focus({ preventScroll: true }); return; }
+  const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+  $$('.opt', host).forEach(x => { x.disabled = true; if (x.dataset.o === '0') { x.classList.add('ok'); $('.mk', x).innerHTML = icon('check'); } else if (x === b) { x.classList.add('no'); $('.mk', x).innerHTML = icon('x'); } else x.classList.add('dim'); });
+  finish(b.dataset.o === '0');
+});
+host.addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target, inp = $('input', f); if (inp.disabled || !inp.value.trim()) return;
+  const x = Number(inp.value.replace(/[\s,]/g, '').replace(/[×x*]10\^?/i, 'e').replace(/−/g, '-'));
+  const ok = isFinite(x) && Math.abs(x - cur.n) <= Math.abs(cur.n) * 0.015;
+  f.classList.add(ok ? 'ok' : 'no'); $$('input,button', f).forEach(el => el.disabled = true); finish(ok);
+});
+next();
+}
+}
+</script>
+</body>
+</html>

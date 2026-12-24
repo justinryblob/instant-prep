@@ -259,6 +259,7 @@ footer p{margin:8px 0 0;max-width:62ch}
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5S9.5 6.1 12 3.5Z"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5c2.8-1 5.5-.8 8 1 2.5-1.8 5.2-2 8-1v13c-2.8-1-5.5-.8-8 1-2.5-1.8-5.2-2-8-1z"/><path d="M12 6.5v13"/></symbol>
   <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9.5 3.5h5M10 3.5v5.5L4.8 18a1.6 1.6 0 0 0 1.4 2.5h11.6a1.6 1.6 0 0 0 1.4-2.5L14 9V3.5"/><path d="M7.3 14.5h9.4"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C3.5 10 9 4.5 20 4c.5 11-5 16.5-13 14.5"/><path d="M4 20.5C7 15 10.5 11.5 15 9"/></symbol>
   <symbol id="i-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(-60 12 12)"/></symbol>
   <symbol id="i-sigma" viewBox="0 0 24 24"><path d="M17.5 5.5h-11l6 6.5-6 6.5h11"/></symbol>
 </svg>
@@ -400,6 +401,9 @@ const ELE = 'physics-30/electrostatics/';
 const P30A = 'physics-30/momentum/';
 const M30U = 'math-30-1/unit-circle/';
 const M30E = 'math-30-1/equations-identities/';
+const M30T = 'math-30-1/transformations/';
+const M30P = 'math-30-1/polynomial-radical-rational/';
+const M30C = 'math-30-1/permutations-combinations/';
 const M30L = 'math-30-1/exponents-logarithms/';
 const M = [
  {s:'Social Studies', ic:'globe', c:[
@@ -410,15 +414,18 @@ const M = [
   {n:'ELA 10-1', t:'Reading and writing skills', u:[['Reading closely','ela-10-1/reading-closely/'],['Personal response to texts','ela-10-1/personal-response/'],['Critical/analytical response','ela-10-1/critical-analytical-response/'],['Visuals and poetry','ela-10-1/visuals-and-poetry/']]},
   {n:'ELA 20-1', t:'Reading and writing skills', u:[['Literary devices that matter','ela-20-1/literary-devices/'],['Personal response to texts','ela-20-1/personal-response/'],['Critical/analytical response','ela-20-1/critical-analytical-response/'],['Shakespeare and drama','ela-20-1/shakespeare-and-drama/']]},
   {n:'ELA 30-1', t:'Diploma preparation', u:[['Personal response to texts','ela-30-1/personal-response/'],['Critical/analytical response','ela-30-1/critical-analytical-response/'],['Reading comprehension','ela-30-1/reading-comprehension/'],['Timed writing practice','ela-30-1/timed-writing/']]}]},
+ {s:'Biology', ic:'leaf', c:[
+  {n:'Biology 20', t:'Ecosystems and human systems', u:[['Energy and matter in the biosphere','biology-20/biosphere/'],['Ecosystems and population change','biology-20/ecosystems/'],['Photosynthesis and cellular respiration','biology-20/photosynthesis-respiration/'],['Human systems','biology-20/human-systems/']]},
+  {n:'Biology 30', t:'Control, reproduction and genetics', u:['Nervous and endocrine systems','Reproduction and development','Cell division, genetics and molecular biology','Population and community dynamics']}]},
  {s:'Chemistry', ic:'flask', c:[
-  {n:'Chemistry 20', t:'Matter and change', u:['Chemical bonding','Gases','Solutions, acids and bases','Stoichiometry']},
+  {n:'Chemistry 20', t:'Matter and change', u:[['Chemical bonding','chemistry-20/chemical-bonding/'],['Gases','chemistry-20/gases/'],['Solutions, acids and bases','chemistry-20/solutions-acids-bases/'],['Stoichiometry','chemistry-20/stoichiometry/']]},
   {n:'Chemistry 30', t:'Energy and equilibrium', u:['Thermochemical changes','Electrochemical changes','Organic chemistry','Equilibrium and acid-base systems']}]},
  {s:'Physics', ic:'atom', c:[
-  {n:'Physics 20', t:'Motion and waves', u:['Kinematics','Dynamics','Circular motion, work and energy','Oscillations and mechanical waves']},
+  {n:'Physics 20', t:'Motion and waves', u:[['Kinematics','physics-20/kinematics/'],['Dynamics','physics-20/dynamics/'],['Circular motion, work and energy','physics-20/circular-motion-work-energy/'],['Oscillations and mechanical waves','physics-20/oscillations-waves/']]},
   {n:'Physics 30', t:'Fields, light and atoms', u:[['Momentum and impulse',P30A],['Forces and fields: electrostatics',ELE],['Forces and fields: magnetism',MAG],['Electromagnetic radiation',EMR],['Atomic physics',ATM]]}]},
  {s:'Mathematics', ic:'sigma', c:[
-  {n:'Math 20-1', t:'Functions and algebra', u:['Sequences and series','Trigonometry','Quadratic functions and equations','Radical and rational expressions','Absolute value and reciprocal functions','Systems of equations and inequalities']},
-  {n:'Math 30-1', t:'Advanced functions', u:['Transformations of functions',['Trigonometry: unit circle and graphs',M30U],['Trigonometry: equations and identities',M30E],['Exponents and logarithms',M30L],'Polynomial, radical and rational functions','Permutations and combinations']}]}
+  {n:'Math 20-1', t:'Functions and algebra', u:[['Sequences and series','math-20-1/sequences-series/'],['Trigonometry','math-20-1/trigonometry/'],['Quadratic functions and equations','math-20-1/quadratics/'],['Radical and rational expressions','math-20-1/radical-rational/'],['Absolute value and reciprocal functions','math-20-1/absolute-reciprocal/'],['Systems of equations and inequalities','math-20-1/systems-inequalities/']]},
+  {n:'Math 30-1', t:'Advanced functions', u:[['Transformations of functions',M30T],['Trigonometry: unit circle and graphs',M30U],['Trigonometry: equations and identities',M30E],['Exponents and logarithms',M30L],['Polynomial, radical and rational functions',M30P],['Permutations and combinations',M30C]]}]}
 ];
 const ready = M.reduce((n, s) => n + s.c.reduce((m, c) => m + c.u.filter(Array.isArray).length, 0), 0);
 let cur = 0;

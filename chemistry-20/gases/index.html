@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gases · Instant Prep</title>
+<meta name="description" content="Chemistry 20 Unit B study guide: kinetic molecular theory, pressure and kelvin, Boyle's and Charles's laws, the combined gas law, combining volumes, the ideal gas law and real gases, with live labs and practice questions.">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Instant Prep">
+<meta property="og:title" content="Gases · Instant Prep">
+<meta property="og:description" content="Chemistry 20 Unit B study guide: kinetic molecular theory, pressure and kelvin, Boyle's and Charles's laws, the combined gas law, combining volumes, the ideal gas law and real gases, with live labs and practice questions.">
+<meta property="og:url" content="https://justinryblob.github.io/instant-prep/chemistry-20/gases/">
+<meta property="og:image" content="https://justinryblob.github.io/instant-prep/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..600&display=swap">
+<style>
+/*
+VOICE: a friendly older student who is good at chemistry: short sentences, exact numbers, warns you before the trap.
+IDEA: the Instant Prep cup on a lab bench: the tan-and-red sleeve frames the unit, each topic is a bite with a working experiment beside it.
+PICTURE: a live lab in the hero, then one adjustable model per topic; vector colours stay fixed across every diagram.
+COLOUR and TYPE: logo palette (ink, sleeve tan, sleeve red, broth, cup grey) plus fixed vector colours; Bungee for loud lines, Atkinson Hyperlegible Next for reading.
+LAYOUT: sticky floor-plan rail of topics with progress dots, topics as notes beside a sticky demo, study hall at the end.
+*/
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#161514);
+  --bg2:light-dark(#f4f4f2,#201f1d);
+  --panel:light-dark(#ffffff,#2a2826);
+  --ink:light-dark(#1d1712,#f2f1ee);
+  --ink2:light-dark(#5f5b57,#a9a59f);
+  --rule:light-dark(#e4e2de,#3a3835);
+  --tan:#f4b266; --red:light-dark(#b23a26,#c2452f); --red-d:light-dark(#b23a26,#f08a74); --broth:#ce7249; --cup:#d8d8d8;
+  --tan-soft:light-dark(#fbefdd,#2a2418);
+  --sheet:light-dark(#d4d2cd,#3b3b3b); --sheet2:light-dark(#c6c4be,#474747);
+  /* vector colours, fixed meaning in every diagram */
+  --v:light-dark(#1f5fa8,#7db4f2);
+  --p:light-dark(#b9501a,#f29a62);
+  --F:light-dark(#7a3fb0,#c49af0);
+  --E:light-dark(#8a6a00,#e6c24e);
+  --pos:light-dark(#c62f3b,#ff6b74);
+  --neg:light-dark(#1d5fd8,#72a3ff);
+  --B:light-dark(#0f766e,#5ad1c4);
+  --fld:light-dark(#4b5563,#aab3c0);
+  --ok:light-dark(#2f6b4a,#6fc293); --ok-bg:light-dark(#f1f7f2,#17291f);
+  --bad:light-dark(#b23a26,#f08a74); --bad-bg:light-dark(#fbf0ee,#2e1a17);
+  --loud:"Bungee","Arial Black",Impact,sans-serif;
+  --sans:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,"Segoe UI",Arial,sans-serif;
+  --math:"Cambria Math","STIX Two Math","Times New Roman",serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+::selection{background:var(--tan);color:#111}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--broth);outline-offset:2px}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+p{margin:0 0 12px}
+sub,sup{line-height:0}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:60;background:#111;color:#fff;padding:10px 14px}
+.skip:focus{top:12px}
+.eq{font-family:var(--math);font-style:italic;font-size:1.08em;white-space:nowrap}
+.eqb{display:block;font-family:var(--math);font-size:22px;text-align:center;padding:12px 10px;margin:12px 0;background:var(--bg2);border-radius:12px;overflow-x:auto;white-space:nowrap}
+.cv-v{color:var(--v);font-weight:700}.pos{color:var(--pos);font-weight:800}.neg{color:var(--neg);font-weight:800}.cv-p{color:var(--p);font-weight:700}.cv-F{color:var(--F);font-weight:700}.cv-E{color:var(--E);font-weight:700}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top-in{display:flex;align-items:center;gap:14px;height:62px;padding:0 18px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;flex:none}
+.brand img{width:36px;height:auto}
+.brand span{font:18px/1 var(--loud)}
+.crumb{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink2);white-space:nowrap;overflow:hidden}
+.crumb b{color:var(--ink)}
+.top .sp{flex:1}
+.menu-btn{display:none}
+.rc{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:6px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--panel);font-weight:700;font-size:15px;cursor:pointer}
+.rc .sw{width:34px;height:20px;border-radius:10px;border:2px solid currentColor;position:relative}
+.rc .sw::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:currentColor;transition:transform .25s var(--ease)}
+.rc[aria-pressed=true]{background:var(--tan);color:#111;border-color:#111}
+.rc[aria-pressed=true] .sw::after{transform:translateX(14px)}
+
+/* frame */
+.site{display:grid;grid-template-columns:280px minmax(0,1fr)}
+.rail{position:sticky;top:62px;height:calc(100vh - 62px);overflow:auto;border-right:1px solid var(--rule);background:var(--bg2);padding:18px 14px 30px;z-index:20}
+.rail h2{font:15px/1.2 var(--loud);margin:0 6px 10px}
+.search{position:relative;margin-bottom:16px}
+.search input{width:100%;height:44px;padding:0 12px 0 38px;border:2px solid var(--rule);border-radius:10px;background:var(--panel);font-size:16px}
+.search input:focus{border-color:var(--ink)}
+.search svg{position:absolute;left:11px;top:12px;color:var(--ink2)}
+.results{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
+.results a{display:block;padding:7px 10px;border-radius:8px;text-decoration:none;font-size:14.5px;line-height:1.3;background:var(--panel)}
+.results a:hover,.results a:focus-visible{background:var(--tan);color:#111}
+.results small{display:block;color:var(--ink2);font-size:12.5px}
+.results .none{font-size:14px;color:var(--ink2);padding:4px}
+.plan{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.plan a{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 8px;border-radius:10px;text-decoration:none;font-size:15px;line-height:1.25}
+.plan a:hover{background:var(--panel)}
+.plan a[aria-current=true]{background:var(--panel);box-shadow:inset 0 0 0 2px var(--ink)}
+.plan .n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font:13px/1 var(--loud)}
+.plan .hall .n{background:var(--tan);color:#111}
+.plan .st{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink2)}
+.dot.v{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 30%,transparent)}
+.dot.d{border-color:var(--ink);background:var(--ink)}
+.dot.p{border-color:var(--ok);background:var(--ok)}
+.plan-sep{margin:14px 8px 6px;font-size:13px;font-weight:700;color:var(--ink2)}
+.legend{margin:20px 6px 0;padding-top:14px;border-top:1px solid var(--rule);display:grid;gap:6px;font-size:13.5px}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend b{width:24px;height:4px;border-radius:2px;display:inline-block}
+.scrim{display:none}
+
+/* hero sleeve */
+.sleeve{background:var(--tan);color:#111;border-block:18px solid var(--red)}
+.sleeve-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,3vw,40px);align-items:center;padding:clamp(26px,3vw,40px) clamp(18px,3.4vw,48px)}
+.course{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:#111;color:#fff;font-weight:700;font-size:14px}
+.sleeve h1{font:clamp(34px,4.4vw,58px)/1.02 var(--loud);margin:14px 0 12px}
+.sleeve .lede{font-size:17.5px;max-width:52ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.chips>span{padding:6px 12px;border-radius:10px;background:rgb(255 255 255/.55);font-size:14.5px;font-weight:600}
+.chips .eq{font-size:16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:10px 18px;border:2px solid var(--ink);border-radius:12px;background:var(--panel);color:var(--ink);font-weight:750;font-size:15.5px;text-decoration:none;cursor:pointer;transition:transform .15s var(--ease),background .15s}
+.btn:hover{background:var(--bg2)}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:#111;color:#fff;border-color:#111}
+.btn.pri:hover{background:#2b2b2b}
+.sleeve .btn{border-color:#111;color:#111;background:rgb(255 255 255/.4)}
+.sleeve .btn.pri{background:#111;color:#fff}
+.btn.sm{min-height:40px;padding:7px 13px;font-size:14.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero-lab{background:var(--panel);color:var(--ink);border:2px solid #111;border-radius:18px;padding:12px}
+
+/* topics */
+.topic{padding:clamp(34px,4.5vw,64px) clamp(18px,3.4vw,48px);border-bottom:1px solid var(--rule)}
+.topic:nth-of-type(even){background:var(--bg2)}
+.topic:nth-of-type(even) .demo,.topic:nth-of-type(even) .work,.topic:nth-of-type(even) .qbox{background:var(--panel)}
+.thead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:12px}
+.thead .n{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;font:19px/1 var(--loud);flex:none}
+.thead h2{font:clamp(26px,3vw,38px)/1.05 var(--loud)}
+.meter{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--ink2);margin-left:auto}
+.meter i{width:10px;height:16px;border-radius:3px;background:var(--rule)}
+.meter i.on{background:var(--ink)}
+.meter.hot i.on{background:var(--red)}
+.out{font-size:14px;color:var(--ink2);margin:0 0 6px}
+.intro{font-size:18.5px;max-width:68ch;margin-bottom:22px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(22px,3vw,44px);align-items:start}
+@media(min-width:1000px){.cols>.stick{position:sticky;top:80px}}
+.notes h3{font-size:21px;font-weight:800;margin:24px 0 8px}
+.notes h3:first-child{margin-top:0}
+.notes ul,.notes ol{padding-left:1.25em;margin:0 0 14px}
+.notes li{margin-bottom:6px}
+.notes li::marker{color:var(--red)}
+
+/* bites: key fact cards, coverable */
+.bites{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin:8px 0 18px}
+.bite{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:13px 15px}
+.bite>b{display:block;font-weight:800;font-size:16.5px;margin-bottom:3px}
+.bite p{margin:0;font-size:15.5px;line-height:1.5}
+.trap,.tip,.fix{border-radius:14px;padding:13px 16px;margin:14px 0;font-size:16px}
+.trap{background:var(--tan-soft);border:2px solid var(--tan)}
+.tip{background:var(--panel);border:2px solid var(--rule)}
+.fix{background:light-dark(#e8f0f8,#17222c);border:2px solid light-dark(#9db8d2,#34506a)}
+.trap>b:first-child,.tip>b:first-child,.fix>b:first-child{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:4px}
+.trap>b:first-child svg{color:var(--red-d)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;background:var(--panel);border-radius:12px;overflow:hidden}
+th,td{padding:9px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+thead th{background:var(--bg2);font-weight:800;font-size:14.5px}
+tbody tr:last-child>*{border-bottom:0}
+.tw{overflow-x:auto;margin:10px 0 16px;border:2px solid var(--rule);border-radius:14px}
+
+/* demos */
+.demo{background:var(--bg2);border:2px solid var(--rule);border-radius:18px;padding:12px}
+.demo h3{font-size:18px;font-weight:800;margin:2px 4px 10px}
+.fig{position:relative;border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--rule)}
+.fig canvas{display:block;width:100%;height:100%;touch-action:none}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:10px}
+.rg{display:grid;grid-template-columns:7.6em minmax(0,1fr) 6.6em;align-items:center;gap:8px;width:100%;font-size:14.5px}
+.rg output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--broth);height:28px;margin:0}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;border-right:1px solid var(--rule);background:transparent;min-height:40px;padding:6px 12px;font-size:14.5px;font-weight:650;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:#111;color:#fff}
+:root[data-theme=dark] .seg button[aria-pressed=true]{background:var(--tan);color:#111}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .seg button[aria-pressed=true]{background:var(--tan);color:#111}}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;margin-top:10px}
+.readout div{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:7px 10px;font-size:13px;color:var(--ink2);line-height:1.35}
+.readout b{display:block;font-size:16.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+.note{font-size:14.5px;color:var(--ink2);margin:10px 4px 2px}
+.warn{color:var(--bad);font-weight:700}
+
+/* worked examples */
+.work{background:var(--bg2);border:2px solid var(--ink);border-radius:16px;padding:16px 18px 18px;margin:18px 0}
+.work h4{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;margin-bottom:6px}
+.work h4 span{font:12.5px/1 var(--loud);background:var(--tan);color:#111;padding:6px 9px;border-radius:8px}
+.work .prob{font-size:16.5px;margin-bottom:10px}
+.work ol{margin:0 0 10px;padding-left:1.35em}
+.work li{margin-bottom:6px;font-size:16px}
+.work li[hidden]{display:none}
+.work li::marker{font-weight:800}
+.work .ans{display:none;background:var(--panel);border:2px solid var(--ok);border-radius:10px;padding:9px 12px;font-weight:750}
+.work.done .ans{display:block}
+.work .wb{display:flex;gap:8px;flex-wrap:wrap}
+
+/* recall */
+.recall .cv:not(.shown){color:transparent;background:var(--sheet);border-radius:6px;cursor:pointer;user-select:none;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.recall .cv:not(.shown) *{color:transparent!important;border-color:transparent!important}
+.recall .cv:not(.shown):hover{background:var(--sheet2)}
+.cv.shown{animation:unc .5s var(--ease)}
+@keyframes unc{from{background:color-mix(in srgb,var(--tan) 70%,transparent)}to{background:transparent}}
+
+/* quick check + test */
+.qbox{background:var(--bg2);border:2px solid var(--ink);border-radius:18px;padding:18px 20px 20px;margin-top:22px;max-width:860px}
+.qhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px}
+.qhead h3{font:20px/1.2 var(--loud)}
+.qhead span{font-size:14px;color:var(--ink2)}
+.q{padding-top:14px;margin-top:14px;border-top:1px solid var(--rule)}
+.qhead+.q{border-top:0;margin-top:4px}
+.qq{font-weight:750;font-size:17px;line-height:1.45;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:30px minmax(0,1fr) 22px;align-items:center;gap:10px;width:100%;min-height:48px;padding:9px 12px;border:2px solid var(--rule);border-radius:12px;background:var(--panel);text-align:left;font-size:16px;line-height:1.4;cursor:pointer;transition:border-color .15s,background .15s}
+.opt .k{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--bg2);font-weight:800;font-size:13.5px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.ok .k{background:var(--ok);color:var(--panel)}
+.opt.no{border-color:var(--bad);background:var(--bad-bg)}
+.opt.no .k{background:var(--bad);color:var(--panel)}
+.opt.dim{opacity:.55}
+.opt .mk svg{width:20px;height:20px}
+.opt.ok .mk{color:var(--ok)}.opt.no .mk{color:var(--bad)}
+.nr{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nr input{width:11em;height:48px;padding:0 12px;border:2px solid var(--rule);border-radius:12px;background:var(--panel);font-size:17px;font-variant-numeric:tabular-nums}
+.nr input:focus{border-color:var(--ink)}
+.nr .u{font-weight:700}
+.nr.ok input{border-color:var(--ok);background:var(--ok-bg)}
+.nr.no input{border-color:var(--bad);background:var(--bad-bg)}
+.why{margin:12px 0 0;padding:11px 14px;border-radius:10px;background:var(--panel);border:1px solid var(--rule);font-size:15.5px}
+.qfoot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);font-weight:700}
+
+/* study hall */
+.hall-band{background:var(--tan);color:#111;border-top:18px solid var(--red);padding:clamp(30px,4vw,52px) clamp(18px,3.4vw,48px)}
+.hall-band h2{font:clamp(30px,3.6vw,46px)/1.04 var(--loud)}
+.hall-band p{max-width:62ch;font-size:18px;margin:10px 0 0}
+.tool{padding:clamp(30px,4vw,52px) clamp(18px,3.4vw,48px);border-bottom:1px solid var(--rule)}
+.tool:nth-of-type(even){background:var(--bg2)}
+.tool>h2{font:clamp(24px,2.6vw,32px)/1.1 var(--loud);margin-bottom:8px}
+.tool>p{max-width:68ch;color:var(--ink2)}
+.setup{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0}
+.run{max-width:860px;background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:20px 22px 22px}
+.ebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-weight:650;font-size:14.5px;color:var(--ink2);margin-bottom:8px}
+.ebar .sp{flex:1}
+.prog{height:8px;border-radius:4px;background:var(--bg2);margin-bottom:18px;overflow:hidden}
+.prog span{display:block;height:100%;background:var(--red);transition:width .4s var(--ease)}
+.big{font:clamp(44px,6vw,72px)/1 var(--loud);font-variant-numeric:tabular-nums}
+.big small{font-size:.45em;color:var(--ink2)}
+.bars{display:grid;gap:8px;margin:12px 0 20px}
+.bars div{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 54px;gap:12px;align-items:center;font-size:14.5px}
+.bars .tr{height:14px;border-radius:7px;background:var(--bg2);overflow:hidden;border:1px solid var(--rule)}
+.bars .tr span{display:block;height:100%;background:var(--red)}
+.bars b{text-align:right;font-variant-numeric:tabular-nums}
+.miss{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.miss li{background:var(--bg2);border-radius:12px;padding:12px 14px}
+.miss p{margin:0 0 5px;font-size:15.5px}
+.miss .mq{font-weight:750}
+.miss .yo{color:var(--bad);font-weight:700}.miss .rt{color:var(--ok);font-weight:700}
+.chipset{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:6px 13px;border:2px solid var(--rule);border-radius:999px;background:var(--panel);font-weight:650;font-size:14.5px;cursor:pointer}
+.chip[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:var(--tan);color:#111;border-color:var(--tan)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true]{background:var(--tan);color:#111;border-color:var(--tan)}}
+/* flashcards */
+.card-wrap{perspective:1400px;max-width:760px;margin-top:14px}
+.card{position:relative;display:block;width:100%;height:280px;border:0;padding:0;background:none;cursor:pointer;color:var(--ink);transform-style:preserve-3d;transition:transform .55s var(--ease)}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:26px 30px;border-radius:18px;border:2px solid var(--ink);background:var(--panel);text-align:left}
+.face .fg{position:absolute;top:14px;left:30px;right:30px;display:flex;justify-content:space-between;font-size:13.5px;color:var(--ink2)}
+.face strong{font:clamp(26px,3.4vw,40px)/1.08 var(--loud)}
+.face.back{transform:rotateY(180deg);background:var(--tan-soft)}
+.face.back p{margin:0;font-size:clamp(18px,1.9vw,22px);line-height:1.5}
+.face .hint{position:absolute;bottom:14px;left:30px;font-size:13px;color:var(--ink2)}
+.fcbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;max-width:760px}
+.fcbar .sp{flex:1}
+/* classifier */
+.cls{max-width:860px;background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:18px 20px 20px}
+.cls table{margin:6px 0 12px}
+.cls td,.cls th{font-variant-numeric:tabular-nums}
+/* order steps */
+.olist{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:6px;max-width:860px}
+.orow{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:52px;padding:6px 8px 6px 10px;background:var(--panel);border:2px solid var(--rule);border-radius:12px;font-size:15.5px;line-height:1.35}
+.orow .pos{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--bg2);font-weight:800;font-size:13.5px}
+.orow.ok{border-color:var(--ok);background:var(--ok-bg)}
+.orow.no{border-color:var(--bad);background:var(--bad-bg)}
+.mv{display:flex;gap:4px}
+.ib{display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--rule);border-radius:10px;background:var(--bg2);cursor:pointer}
+.ib:hover{border-color:var(--ink)}
+.ib:disabled{opacity:.35;cursor:default}
+.msg{font-weight:700;min-height:26px;margin:6px 0}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;max-width:1000px}
+.sheet div{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:12px 14px}
+.sheet .eq{font-size:21px}
+.sheet small{display:block;color:var(--ink2);font-size:14px;margin-top:4px}
+.refs{max-width:860px;font-size:15px}
+.refs li{margin-bottom:4px}
+footer{background:#111;color:#d8d8d8;padding:30px clamp(18px,3.4vw,48px) 40px;font-size:14.5px}
+footer p{margin:0 0 6px;max-width:80ch}
+.flash{animation:fl 1.6s var(--ease)}
+@keyframes fl{0%,30%{box-shadow:0 0 0 4px var(--broth)}100%{box-shadow:0 0 0 12px transparent}}
+
+@media (max-width:1100px){
+  .sleeve-in{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:1000px){
+  .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:900px){
+  .site{grid-template-columns:minmax(0,1fr)}
+  .menu-btn{display:grid}
+  .crumb{display:none}
+  .rail{position:fixed;top:0;left:0;bottom:0;height:100vh;width:min(320px,86vw);transform:translateX(-102%);transition:transform .35s var(--ease);box-shadow:0 0 40px rgb(0 0 0/.3);z-index:50}
+  .rail.open{transform:none}
+  .scrim{display:block;position:fixed;inset:0;background:rgb(0 0 0/.4);z-index:45;opacity:0;pointer-events:none;transition:opacity .3s}
+  .scrim.on{opacity:1;pointer-events:auto}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .top-in{padding:0 10px;gap:8px}
+  .brand span{display:none}
+  .rc{padding:6px 9px}
+  .rc .lbl{display:none}
+  .rg{grid-template-columns:6.2em minmax(0,1fr) 5.6em;font-size:13.5px}
+  .meter{margin-left:0;width:100%}
+  .bars div{grid-template-columns:minmax(0,1fr) 54px}
+  .bars .tr{grid-column:1/-1;grid-row:2}
+  .card{height:320px}
+  .face{padding:24px 20px}
+  .face .fg,.face .hint{left:20px;right:20px}
+  .eqb{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .card.flip{transform:none}.card .back{transform:none;opacity:0}.card.flip .back{opacity:1}.card.flip .front{opacity:0}
+}
+
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:14.5px;font-weight:600}
+.chk input{width:20px;height:20px;accent-color:var(--broth)}
+.demo-in .fig{margin-bottom:0}
+.hero-lab .fig{border:0}
+.step-cap{font-weight:700;margin:10px 4px 0;min-height:48px}
+/* ---------- Cup & Ink (December 2026 redesign) ----------
+   Calm grounds, ink text; chili for the main action and wrong answers, scallion for correct,
+   noodle gold for highlights. The tan-and-red sleeve no longer sits behind reading;
+   diagram vector colours above are unchanged. */
+:root{--rule2:light-dark(#d3d0cb,#4a4743);--action:light-dark(#b23a26,#c2452f);--shadow:light-dark(#1d1712,#000000)}
+::selection{color:#1d1712}
+.skip{background:var(--ink);color:var(--bg)}
+.sleeve{background:var(--bg2);color:var(--ink);border-block:0;border-bottom:1px solid var(--rule)}
+.course{background:var(--ink);color:var(--bg);border-radius:6px}
+.btn{border-width:1.5px;border-radius:8px}
+.sleeve .btn{border-color:var(--ink);color:var(--ink);background:var(--panel)}
+.btn.pri,.sleeve .btn.pri{background:var(--action);color:#fff;border-color:var(--shadow);box-shadow:3px 3px 0 var(--shadow);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+.btn.pri:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow)}
+.btn.pri:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.hero-lab{border:1.5px solid var(--rule2);border-radius:12px}
+.hall-band{background:var(--bg2);color:var(--ink);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.chips>span{background:var(--panel);border:1px solid var(--rule);border-radius:6px}
+.rc[aria-pressed=true]{color:#1d1712;border-color:#1d1712}
+.qbox,.run,.cls,.work{border:1.5px solid var(--rule2);border-radius:12px}
+.demo,.face{border-radius:12px}
+.bite,.trap,.tip,.fix,.tw,.case,.sheet div{border-radius:10px}
+.opt,.orow,.seg,.chip{border-radius:8px}
+.succ-p{background:var(--ink);color:var(--bg)}
+footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
+.cols>.stick.tall{position:static}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 10 6 6 6-6"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5 2.8 19.5h18.4Z"/><path d="M12 10v4.2M12 17.2v.1"/></symbol>
+
+</svg>
+<header class="top">
+  <div class="top-in">
+    <button class="ib menu-btn" id="menuBtn" type="button" aria-controls="rail" aria-expanded="false" aria-label="Open the topic list"><svg class="i"><use href="#i-menu"/></svg></button>
+    <a class="brand" href="../../"><img src="data:image/png;base64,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" alt=""><span>Instant Prep</span></a>
+    <span class="crumb">Chemistry 20 › <b>Unit B: Gases</b></span>
+    <span class="sp"></span>
+    <button class="rc" type="button" data-recall aria-pressed="false"><span class="lbl">Recall mode</span><span class="sr">Recall mode</span><span class="sw" aria-hidden="true"></span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="site">
+<aside class="rail" id="rail" aria-label="Topics">
+  <div class="search" role="search">
+    <label class="sr" for="q">Search this unit</label>
+    <svg class="i"><use href="#i-search"/></svg>
+    <input id="q" type="search" placeholder="Search: Boyle, molar volume…" autocomplete="off">
+    <ul class="results" id="results" aria-live="polite"></ul>
+  </div>
+  <h2>Topics</h2>
+  <ol class="plan">
+    <li><a href="#g1" data-t="G1"><span class="n">G1</span><span>Kinetic molecular theory</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#g2" data-t="G2"><span class="n">G2</span><span>Pressure &amp; kelvin</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#g3" data-t="G3"><span class="n">G3</span><span>Boyle's law</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#g4" data-t="G4"><span class="n">G4</span><span>Charles's law</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#g5" data-t="G5"><span class="n">G5</span><span>Combined gas law</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#g6" data-t="G6"><span class="n">G6</span><span>Combining volumes</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#g7" data-t="G7"><span class="n">G7</span><span>Ideal gas law</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#g8" data-t="G8"><span class="n">G8</span><span>Real gases</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+  </ol>
+  <p class="plan-sep">Study hall</p>
+  <ol class="plan">
+    <li class="hall"><a href="#test" data-t="test"><span class="n">T</span><span>Practice test</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#gym" data-t="gym"><span class="n">G</span><span>Problem gym</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#sort" data-t="sort"><span class="n">S</span><span>Which law is it?</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#cards" data-t="cards"><span class="n">F</span><span>Flashcards</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#sheet" data-t="sheet"><span class="n">D</span><span>Data sheet</span><span class="st"><i class="dot"></i></span></a></li>
+  </ol>
+  <div class="legend" aria-label="Colours used in every diagram"><span><b style="background:var(--v)"></b>Volume</span><span><b style="background:var(--red)"></b>Pressure</span><span><b style="background:var(--E)"></b>Temperature</span><span><b style="background:var(--B)"></b>Amount of gas</span></div>
+</aside>
+<main id="main">
+<div class="sleeve" id="top">
+  <div class="sleeve-in">
+    <div>
+      <span class="course">Chemistry 20 · Unit B</span>
+      <h1>Gases</h1>
+      <p class="lede">A gas is mostly empty space with fast particles bouncing around in it. That one picture explains every law in this unit. Eight bite-sized topics, live labs, an endless problem gym and a practice test that explains every answer.</p>
+      <div class="chips"><span>Unit B of Chemistry 20</span><span><span class="eq">PV = nRT</span></span><span>Always use kelvin</span></div>
+      <div class="btns"><a class="btn pri" href="#g1">Start with topic 1</a><a class="btn" href="#test">Take the practice test</a></div>
+    </div>
+    <div class="hero-lab">
+      <div class="demo-in" data-kmt></div>
+    </div>
+  </div>
+</div>
+
+<!-- G1 -->
+<section class="topic" id="g1" data-t="G1">
+  <div class="thead"><span class="n">G1</span><h2>Kinetic molecular theory</h2><span class="meter" aria-label="Difficulty 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+  <p class="out">Outcome 20–B1.1k: describe gas behaviour using kinetic molecular theory.</p>
+  <p class="intro">Why does a balloon push back when you squeeze it? Tiny particles are hitting the inside of it, all the time, from every direction. Watch them in the lab at the top of the page.</p>
+  <div class="cols">
+    <div class="notes">
+      <h3>The model</h3>
+      <ul>
+        <li>Gas particles are <b>very far apart</b> compared with their size.</li>
+        <li>They move constantly, in <b>straight lines</b>, in random directions.</li>
+        <li>Collisions are <b>elastic</b>: no kinetic energy is lost overall.</li>
+        <li>They do not attract or repel each other.</li>
+        <li>Their <b>average kinetic energy</b> depends only on the kelvin temperature.</li>
+      </ul>
+      <h3>What the model explains</h3>
+      <div class="tw"><table><thead><tr><th>What we see</th><th>Why</th></tr></thead><tbody>
+        <tr><th scope="row">Gases can be squeezed</th><td class="cv">There is a lot of empty space between particles</td></tr>
+        <tr><th scope="row">Gases fill their container</th><td class="cv">Nothing holds the particles together, so they spread</td></tr>
+        <tr><th scope="row">Gases exert pressure</th><td class="cv">Particles collide with the walls</td></tr>
+        <tr><th scope="row">Gases mix on their own (diffusion)</th><td class="cv">Particles move randomly into the spaces between others</td></tr>
+        <tr><th scope="row">Hotter gas, more pressure</th><td class="cv">Faster particles hit harder and more often</td></tr>
+      </tbody></table></div>
+      <div class="bites">
+        <div class="bite"><b>Pressure</b><p class="cv">Force on each unit of <b>area</b>, from particles hitting the walls.</p></div>
+        <div class="bite"><b>Temperature</b><p class="cv">A measure of the particles' average <b>kinetic energy</b>.</p></div>
+        <div class="bite"><b>Same temperature, different gases</b><p class="cv">Same average kinetic energy, so the <b>lighter</b> particles move faster.</p></div>
+        <div class="bite"><b>Ideal gas</b><p class="cv">An imaginary gas that follows this model perfectly.</p></div>
+      </div>
+      <div class="trap"><b>Watch out: heating does not make the particles bigger</b>In a hot balloon the particles are the same size. They move faster and spread farther apart.</div>
+    </div>
+    <div class="stick">
+      <div class="tip"><b>Try it in the lab at the top</b>Halve the volume and watch the pressure double. Then double the kelvin temperature. Which change did the same thing?</div>
+      <div class="tip"><b>Which is faster?</b>At 25 °C, hydrogen molecules average close to 2 km/s. Oxygen molecules, 16 times heavier, go about a quarter as fast.</div>
+    </div>
+  </div>
+  <div class="qc" data-t="G1"></div>
+</section>
+
+<!-- G2 -->
+<section class="topic" id="g2" data-t="G2">
+  <div class="thead"><span class="n">G2</span><h2>Pressure &amp; temperature units</h2><span class="meter" aria-label="Difficulty 1 of 5"><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
+  <p class="out">Outcomes 20–B1.2k and B1.4k: convert between Celsius and kelvin; express pressure in kilopascals, atmospheres and millimetres of mercury.</p>
+  <p class="intro">Gas laws only work if zero really means zero. Zero degrees Celsius is just where water freezes. Zero kelvin is where particle motion is at its minimum.</p>
+  <div class="cols">
+    <div class="notes">
+      <span class="eqb">T = t + 273.15</span>
+      <div class="bites">
+        <div class="bite"><b>Absolute zero</b><p class="cv">0 K, which is <b>−273.15 °C</b>. Nothing can be colder.</p></div>
+        <div class="bite"><b>Size of a step</b><p class="cv">A change of 1 K is <b>the same</b> as a change of 1 °C.</p></div>
+        <div class="bite"><b>Standard pressure</b><p class="cv">1 atm = <b>101.325 kPa</b> = <b>760 mmHg</b></p></div>
+        <div class="bite"><b>mmHg</b><p class="cv">How high the air can push a column of <b>mercury</b> in a tube.</p></div>
+      </div>
+      <div class="tw"><table><thead><tr><th>Conditions</th><th>Temperature</th><th>Pressure</th><th>Molar volume</th></tr></thead><tbody>
+        <tr><th scope="row">STP</th><td class="cv">0 °C (273.15 K)</td><td class="cv">101.325 kPa</td><td class="cv">22.4 L/mol</td></tr>
+        <tr><th scope="row">SATP</th><td class="cv">25 °C (298.15 K)</td><td class="cv">100 kPa</td><td class="cv">24.8 L/mol</td></tr>
+      </tbody></table></div>
+      <div class="work">
+        <h4><span>Worked</span>Converting pressure</h4>
+        <p class="prob">A barometer in Calgary reads 667 mmHg. What is that in kilopascals?</p>
+        <ol>
+          <li>760 mmHg is the same pressure as 101.325 kPa.</li>
+          <li>667 × 101.325 ÷ 760 = 88.9 kPa.</li>
+          <li>Lower than 101.325 kPa makes sense: Calgary is more than 1000 m above sea level.</li>
+        </ol>
+        <div class="ans">88.9 kPa</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: never put Celsius into a gas law</b>20 °C is <b>not</b> twice as hot as 10 °C. In kelvin that is 293 K and 283 K, a rise of only 3.5%.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Unit converter</h3>
+        <div class="demo-in" data-conv></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="G2"></div>
+</section>
+
+<!-- G3 -->
+<section class="topic" id="g3" data-t="G3">
+  <div class="thead"><span class="n">G3</span><h2>Boyle's law</h2><span class="meter" aria-label="Difficulty 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+  <p class="out">Outcome 20–B1.4k: Boyle's law, for a fixed amount of gas at constant temperature.</p>
+  <p class="intro">Push on a plugged syringe and it gets harder and harder. Half the space means twice as many hits on the walls each second.</p>
+  <div class="cols">
+    <div class="notes">
+      <span class="eqb">P₁V₁ = P₂V₂</span>
+      <div class="bites">
+        <div class="bite"><b>In words</b><p class="cv">At constant temperature, volume is <b>inversely proportional</b> to pressure.</p></div>
+        <div class="bite"><b>Held constant</b><p class="cv"><b>Temperature</b> and <b>amount</b> of gas.</p></div>
+        <div class="bite"><b>Shape of P against V</b><p class="cv">A <b>curve</b> that falls and never touches either axis.</p></div>
+        <div class="bite"><b>How to test data</b><p class="cv">Multiply <span class="eq">P</span> × <span class="eq">V</span> for each pair. If Boyle's law holds, the product is <b>constant</b>.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Scuba tank air</h4>
+        <p class="prob">A 2.50 L balloon at 101 kPa is taken underwater, where the pressure is 303 kPa. The temperature stays the same. What is its new volume?</p>
+        <ol>
+          <li>Temperature is constant, so use <span class="eq">P₁V₁ = P₂V₂</span>.</li>
+          <li><span class="eq">V₂ = P₁V₁/P₂</span> = (101)(2.50) ÷ 303.</li>
+          <li><span class="eq">V₂</span> = 0.833 L. Three times the pressure, one third of the volume.</li>
+        </ol>
+        <div class="ans">0.833 L</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="tip"><b>Any units, as long as they match</b>Boyle's law works in kPa, atm or mmHg. Just use the same one on both sides.</div>
+      <div class="trap"><b>Watch out: check the direction first</b>Pressure went up, so the volume must go <b>down</b>. If your answer went up, you flipped the fraction.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Piston lab</h3>
+        <div class="demo-in" data-boyle></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="G3"></div>
+</section>
+
+<!-- G4 -->
+<section class="topic" id="g4" data-t="G4">
+  <div class="thead"><span class="n">G4</span><h2>Charles's law</h2><span class="meter" aria-label="Difficulty 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+  <p class="out">Outcomes 20–B1.2k and B1.4k: Charles's law, for a fixed amount of gas at constant pressure.</p>
+  <p class="intro">Leave a balloon in a cold car overnight and it goes soft. No gas escaped. The particles slowed down, so they need less room to keep the same pressure.</p>
+  <div class="cols">
+    <div class="notes">
+      <span class="eqb">V₁/T₁ = V₂/T₂</span>
+      <div class="bites">
+        <div class="bite"><b>In words</b><p class="cv">At constant pressure, volume is <b>directly proportional</b> to the kelvin temperature.</p></div>
+        <div class="bite"><b>Held constant</b><p class="cv"><b>Pressure</b> and <b>amount</b> of gas.</p></div>
+        <div class="bite"><b>Shape of V against T</b><p class="cv">A <b>straight line</b>. In kelvin, it points to the origin.</p></div>
+        <div class="bite"><b>Extrapolation</b><p class="cv">Extend the line to zero volume and every gas points to <b>−273 °C</b>: absolute zero.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>A cold balloon</h4>
+        <p class="prob">A balloon holds 3.00 L at 22.0 °C. What is its volume outside at −25.0 °C, if the pressure is the same?</p>
+        <ol>
+          <li>Convert first: 22.0 + 273.15 = 295.15 K and −25.0 + 273.15 = 248.15 K.</li>
+          <li><span class="eq">V₂ = V₁T₂/T₁</span> = (3.00)(248.15) ÷ 295.15.</li>
+          <li><span class="eq">V₂</span> = 2.52 L. Colder, so smaller.</li>
+        </ol>
+        <div class="ans">2.52 L</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: doubling the Celsius temperature does not double the volume</b>Going from 20 °C to 40 °C is 293 K to 313 K. The volume grows by only about 7%.</div>
+      <div class="tip"><b>Real gases never get there</b>Every real gas turns into a liquid before it reaches absolute zero. The dashed part of the line is a prediction, not data.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Heating a gas</h3>
+        <div class="demo-in" data-charles></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="G4"></div>
+</section>
+
+<!-- G5 -->
+<section class="topic" id="g5" data-t="G5">
+  <div class="thead"><span class="n">G5</span><h2>Combined gas law</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <p class="out">Outcome 20–B1.4k: Boyle's and Charles's laws combined.</p>
+  <p class="intro">In real life, pressure and temperature usually change together. One equation covers it, and it contains the other two laws.</p>
+  <div class="cols">
+    <div class="notes">
+      <span class="eqb">P₁V₁/T₁ = P₂V₂/T₂</span>
+      <div class="bites">
+        <div class="bite"><b>If T is constant</b><p class="cv">The <span class="eq">T</span>s cancel and you get <b>Boyle's law</b>.</p></div>
+        <div class="bite"><b>If P is constant</b><p class="cv">The <span class="eq">P</span>s cancel and you get <b>Charles's law</b>.</p></div>
+        <div class="bite"><b>If V is constant</b><p class="cv"><span class="eq">P₁/T₁ = P₂/T₂</span>: pressure rises in step with <b>kelvin temperature</b>. Think of a sealed can.</p></div>
+        <div class="bite"><b>What must not change</b><p class="cv">The <b>amount</b> of gas.</p></div>
+      </div>
+      <h3>A routine that prevents mistakes</h3>
+      <ol>
+        <li>List all six values, with a "?" for the unknown.</li>
+        <li>Convert temperatures to kelvin.</li>
+        <li>Check that both pressures share a unit, and both volumes too.</li>
+        <li>Rearrange, then substitute.</li>
+        <li>Ask: does the direction of the change make sense?</li>
+      </ol>
+      <div class="work">
+        <h4><span>Worked</span>Weather balloon</h4>
+        <p class="prob">A balloon holds 50.0 L of helium at 95.0 kPa and 18.0 °C. High in the atmosphere it is at 25.0 kPa and −45.0 °C. What is its volume there?</p>
+        <ol>
+          <li><span class="eq">T₁</span> = 18.0 + 273.15 = 291.15 K. <span class="eq">T₂</span> = −45.0 + 273.15 = 228.15 K.</li>
+          <li><span class="eq">V₂ = P₁V₁T₂/(T₁P₂)</span> = (95.0)(50.0)(228.15) ÷ [(291.15)(25.0)].</li>
+          <li><span class="eq">V₂</span> = 149 L. The pressure drop wins over the cooling, so it swells.</li>
+        </ol>
+        <div class="ans">149 L</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Heating a sealed can</h4>
+        <p class="prob">A sealed aerosol can is at 310 kPa and 20.0 °C. What is the pressure inside at 400 °C, if it does not burst?</p>
+        <ol>
+          <li>The volume is constant, so <span class="eq">P₁/T₁ = P₂/T₂</span>.</li>
+          <li>20.0 + 273.15 = 293.15 K and 400 + 273.15 = 673.15 K.</li>
+          <li><span class="eq">P₂</span> = (310)(673.15) ÷ 293.15 = 712 kPa.</li>
+        </ol>
+        <div class="ans">712 kPa</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: zero degrees Celsius is not zero</b>Putting 0 °C on the bottom of the fraction would divide by zero. It is 273.15 K.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Change two things at once</h3>
+        <div class="demo-in" data-comb></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="G5"></div>
+</section>
+
+<!-- G6 -->
+<section class="topic" id="g6" data-t="G6">
+  <div class="thead"><span class="n">G6</span><h2>Combining volumes &amp; molar volume</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <p class="out">Outcomes 20–B1.3k and B1.4k: explain the law of combining volumes; calculations at STP and SATP.</p>
+  <p class="intro">Two litres of hydrogen react with exactly one litre of oxygen. Gas volumes react in simple whole numbers, and that was one of the best early clues that molecules exist.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="bites">
+        <div class="bite"><b>Law of combining volumes</b><p class="cv">Measured at the same temperature and pressure, reacting gas volumes are in <b>simple whole-number ratios</b>.</p></div>
+        <div class="bite"><b>Avogadro's idea</b><p class="cv">Equal volumes of gases at the same temperature and pressure contain <b>equal numbers of molecules</b>.</p></div>
+        <div class="bite"><b>So…</b><p class="cv">Volume ratios of gases match the <b>coefficients</b> in the balanced equation.</p></div>
+        <div class="bite"><b>Molar volume</b><p class="cv">The volume of <b>one mole</b> of any gas: 22.4 L at STP, 24.8 L at SATP.</p></div>
+      </div>
+      <span class="eqb">n = V/V<sub>m</sub></span>
+      <div class="work">
+        <h4><span>Worked</span>Burning propane</h4>
+        <p class="prob">C₃H₈(g) + 5 O₂(g) → 3 CO₂(g) + 4 H₂O(g). What volume of oxygen reacts with 12.0 L of propane, at the same temperature and pressure?</p>
+        <ol>
+          <li>Same conditions, so volumes follow the coefficients: 1 propane to 5 oxygen.</li>
+          <li><span class="eq">V</span> = 12.0 × 5 ÷ 1 = 60.0 L.</li>
+        </ol>
+        <div class="ans">60.0 L</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Using molar volume</h4>
+        <p class="prob">What amount of gas is in a 6.20 L sample at SATP? What is its mass if the gas is oxygen?</p>
+        <ol>
+          <li><span class="eq">n</span> = 6.20 ÷ 24.8 = 0.250 mol.</li>
+          <li><span class="eq">m = nM</span> = 0.250 × 32.00 = 8.00 g.</li>
+        </ol>
+        <div class="ans">0.250 mol; 8.00 g</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: this only works for gases</b>A liquid or solid in the equation does not follow the volume ratio. And 22.4 and 24.8 apply <b>only</b> at STP and SATP. Anything else needs <span class="eq">PV = nRT</span>.</div>
+      <div class="tip"><b>Volumes do not have to add up</b>2 L of hydrogen and 1 L of oxygen make 2 L of water vapour, not 3 L. Molecules and volume are not conserved. Atoms and mass are.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Reacting volumes</h3>
+        <div class="demo-in" data-volumes></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="G6"></div>
+</section>
+
+<!-- G7 -->
+<section class="topic" id="g7" data-t="G7">
+  <div class="thead"><span class="n">G7</span><h2>Ideal gas law</h2><span class="meter hot" aria-label="Difficulty 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+  <p class="out">Outcome 20–B1.4k: relate the gas laws to the ideal gas law, PV = nRT.</p>
+  <p class="intro">The combined law compares a before and an after. The ideal gas law needs only one snapshot. Know any three of pressure, volume, amount and temperature, and you can find the fourth.</p>
+  <div class="cols">
+    <div class="notes">
+      <span class="eqb">PV = nRT</span>
+      <div class="tw"><table><thead><tr><th>Symbol</th><th>Meaning</th><th>Unit with this R</th></tr></thead><tbody>
+        <tr><th scope="row">P</th><td class="cv">Pressure</td><td class="cv">kPa</td></tr>
+        <tr><th scope="row">V</th><td class="cv">Volume</td><td class="cv">L</td></tr>
+        <tr><th scope="row">n</th><td class="cv">Amount</td><td class="cv">mol</td></tr>
+        <tr><th scope="row">R</th><td class="cv">Universal gas constant</td><td class="cv">8.314 L·kPa/(mol·K)</td></tr>
+        <tr><th scope="row">T</th><td class="cv">Temperature</td><td class="cv">K</td></tr>
+      </tbody></table></div>
+      <div class="work">
+        <h4><span>Worked</span>How much gas?</h4>
+        <p class="prob">A 50.0 L cylinder holds nitrogen at 1500 kPa and 21.0 °C. What mass of N₂ is inside?</p>
+        <ol>
+          <li><span class="eq">T</span> = 21.0 + 273.15 = 294.15 K.</li>
+          <li><span class="eq">n = PV/(RT)</span> = (1500)(50.0) ÷ [(8.314)(294.15)] = 30.7 mol.</li>
+          <li><span class="eq">m</span> = 30.668 × 28.02 = 859 g.</li>
+        </ol>
+        <div class="ans">859 g</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Identify a gas</h4>
+        <p class="prob">A 1.25 g sample of a gas fills 0.700 L at 99.0 kPa and 24.0 °C. What is its molar mass?</p>
+        <ol>
+          <li><span class="eq">T</span> = 24.0 + 273.15 = 297.15 K.</li>
+          <li><span class="eq">n = PV/(RT)</span> = (99.0)(0.700) ÷ [(8.314)(297.15)] = 0.0281 mol.</li>
+          <li><span class="eq">M = m/n</span> = 1.25 ÷ 0.02805 = 44.6 g/mol. That is close to CO₂ (44.01 g/mol).</li>
+        </ol>
+        <div class="ans">44.6 g/mol</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="tip"><b>Which law do I use?</b>One set of conditions, or the question mentions moles, grams or molar mass: <span class="eq">PV = nRT</span>. Two sets of conditions for the same sample: the combined law.</div>
+      <div class="trap"><b>Watch out: watch the units</b>With <span class="eq">R</span> = 8.314, volume must be in <b>litres</b> and pressure in <b>kilopascals</b>. Convert mL, atm and mmHg before you start.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Ideal gas calculator</h3>
+        <div class="demo-in" data-ideal></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="G7"></div>
+</section>
+
+<!-- G8 -->
+<section class="topic" id="g8" data-t="G8">
+  <div class="thead"><span class="n">G8</span><h2>Real gases</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <p class="out">Outcome 20–B1.1k: describe and compare the behaviour of real and ideal gases.</p>
+  <p class="intro">If gases were truly ideal, you could never make liquid nitrogen. Real particles take up space and attract each other, and sometimes that matters.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="tw"><table><thead><tr><th>Ideal gas</th><th>Real gas</th></tr></thead><tbody>
+        <tr><th scope="row">Particles have no volume of their own</th><td class="cv">Particles take up a little space</td></tr>
+        <tr><th scope="row">No attraction between particles</th><td class="cv">London, dipole or hydrogen-bonding attractions</td></tr>
+        <tr><th scope="row">Never condenses</th><td class="cv">Turns into a liquid if cold or squeezed enough</td></tr>
+        <tr><th scope="row">Follows PV = nRT exactly</th><td class="cv">Follows it closely under ordinary conditions</td></tr>
+      </tbody></table></div>
+      <div class="bites">
+        <div class="bite"><b>Most ideal when…</b><p class="cv"><b>High temperature</b> and <b>low pressure</b>: fast particles, far apart.</p></div>
+        <div class="bite"><b>Least ideal when…</b><p class="cv"><b>Low temperature</b> and <b>high pressure</b>: slow particles, crowded together.</p></div>
+        <div class="bite"><b>Attractions make…</b><p class="cv">the volume or pressure a little <b>lower</b> than predicted.</p></div>
+        <div class="bite"><b>Particle size makes…</b><p class="cv">the volume a little <b>higher</b> than predicted, at very high pressure.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Which is closest to ideal?</h4>
+        <p class="prob">At 25 °C and 100 kPa, which behaves most like an ideal gas: He, CO₂ or NH₃?</p>
+        <ol>
+          <li>Look at the attractions between particles.</li>
+          <li>NH₃ hydrogen bonds, and CO₂ has 22 electrons, so moderate London forces.</li>
+          <li>He has only 2 electrons, so its attractions are extremely weak. It is also tiny.</li>
+        </ol>
+        <div class="ans">Helium</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: "ideal" does not mean "noble"</b>Any gas can act nearly ideally if it is hot and spread out. Any gas stops acting ideally if it is cold and crowded.</div>
+      <div class="tip"><b>How big is the error?</b>At SATP the ideal gas law is usually within about 1% for common gases. That is why we can use it so freely.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>How ideal is it?</h3>
+        <div class="demo-in" data-real></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="G8"></div>
+</section>
+
+<!-- STUDY HALL -->
+<div class="hall-band" id="hall">
+  <h2>Study hall</h2>
+  <p>A practice test, an endless problem gym, a "which law is it?" sorting drill and flashcards.</p>
+</div>
+
+<section class="tool" id="test" data-t="test">
+  <h2>Practice test</h2>
+  <p>Questions drawn at random from a bank of <span id="bankn">0</span>, multiple choice and numerical response, all explained. Use <span class="eq">R</span> = 8.314 L·kPa/(mol·K) and <span class="eq">T</span> = <span class="eq">t</span> + 273.15. Give numerical answers to three significant digits.</p>
+  <div class="setup" id="testSetup">
+    <span class="chipset" role="group" aria-label="Length"><button class="chip" type="button" data-len="10" aria-pressed="false">10 questions</button><button class="chip" type="button" data-len="20" aria-pressed="true">20 questions</button><button class="chip" type="button" data-len="40" aria-pressed="false">40 questions</button></span>
+    <button class="btn pri" type="button" id="testGo">Start the test</button>
+    <span class="note" id="testBest"></span>
+  </div>
+  <div class="run" id="testRun" hidden></div>
+</section>
+
+<section class="tool" id="gym" data-t="gym">
+  <h2>Problem gym</h2>
+  <p>Fresh gas-law problems every time. Pick a type or mix them all. Numerical answers within 1.5% are accepted.</p>
+  <div class="cls" id="gymBox"></div>
+</section>
+
+<section class="tool" id="sort" data-t="sort">
+  <h2>Which law is it?</h2>
+  <p>Read what changes and what stays the same, then choose the law that solves it.</p>
+  <div class="cls" id="sortBox"></div>
+</section>
+
+<section class="tool" id="cards" data-t="cards">
+  <h2>Flashcards</h2>
+  <p>Say the answer before you flip. "Again" sends the card to the back; "Got it" removes it.</p>
+  <div id="fc"></div>
+</section>
+
+<section class="tool" id="sheet" data-t="sheet">
+  <h2>Your data sheet, decoded</h2>
+  <p>The relationships and constants this unit uses.</p>
+  <div class="sheet">
+    <div><span class="eq">P₁V₁ = P₂V₂</span><small>Boyle's law. Temperature and amount stay the same.</small></div>
+    <div><span class="eq">V₁/T₁ = V₂/T₂</span><small>Charles's law. Pressure and amount stay the same. Kelvin only.</small></div>
+    <div><span class="eq">P₁V₁/T₁ = P₂V₂/T₂</span><small>Combined gas law. Amount stays the same.</small></div>
+    <div><span class="eq">PV = nRT</span><small>Ideal gas law. One set of conditions, any of the four unknown.</small></div>
+    <div><span class="eq">R = 8.314 L·kPa/(mol·K)</span><small>Use kPa, L, mol and K with this value.</small></div>
+    <div><span class="eq">T = t + 273.15</span><small>Celsius to kelvin.</small></div>
+    <div><span class="eq">STP: 0 °C and 101.325 kPa</span><small>Molar volume 22.4 L/mol.</small></div>
+    <div><span class="eq">SATP: 25 °C and 100 kPa</span><small>Molar volume 24.8 L/mol.</small></div>
+    <div><span class="eq">1 atm = 101.325 kPa = 760 mmHg</span><small>Three ways to write the same pressure.</small></div>
+    <div><span class="eq">n = m/M</span><small>Amount from mass and molar mass.</small></div>
+  </div>
+  <h3 style="margin:26px 0 8px;font-size:19px">Notes on this first version</h3>
+  <ul class="refs">
+    <li>This guide uses STP as 0 °C and 101.325 kPa, the value used in Alberta high school chemistry. IUPAC has used 100 kPa for STP since 1982, so other sources may give 22.7 L/mol.</li>
+    <li>Some classes use 273 instead of 273.15. The answers here accept either.</li>
+    <li>The particle lab has 2D particles that do not bump into each other. Its pressure reading comes from the ideal gas law, not from counting hits.</li>
+    <li>The real gas lab uses the van der Waals equation, an approximation that goes beyond this course. It shows the right trend, not exact measured values.</li>
+  </ul>
+  <h3 style="margin:26px 0 8px;font-size:19px">Sources</h3>
+  <ul class="refs">
+    <li><a href="https://education.alberta.ca/media/159730/chem2030_07.pdf">Alberta Education: Chemistry 20–30 Program of Studies</a> (Unit B outcomes)</li>
+    <li>Van der Waals constants and gas properties: standard published reference values, rounded</li>
+  </ul>
+</section>
+
+<footer>
+  <p><b>Instant Prep</b> · Chemistry 20, Unit B (outcomes B1). Built from the public Alberta Chemistry 20–30 program of studies. All questions are original. Not affiliated with or endorsed by Alberta Education.</p>
+  <p>Your progress is saved only in this browser.</p>
+</footer>
+</main>
+</div>
+<script>
+/* [topic, question, [CORRECT, wrong, wrong, wrong], explanation] or [topic, question, {n, u}, explanation]. */
+const Q = [
+/* G1 */
+["G1", "According to kinetic molecular theory, gas pressure is caused by…", ["particles colliding with the container walls", "particles pushing each other apart constantly", "particles expanding as they get warmer", "the weight of the particles resting on the floor"], "Each hit pushes on the wall. Many hits per second add up to a steady pressure."],
+["G1", "Two different gases are at the same temperature. Their particles have the same…", ["average kinetic energy", "average speed", "mass", "number of electrons"], "Temperature measures average kinetic energy. The lighter particles must move faster to have the same amount."],
+["G1", "At the same temperature, which molecules move the fastest on average?", ["H₂", "N₂", "O₂", "CO₂"], "Hydrogen has the smallest mass."],
+["G1", "Why are gases easy to compress?", ["There is a lot of empty space between the particles", "The particles themselves are soft and squash easily", "The particles stop moving when they are squeezed", "The particles attract each other very strongly"], "Squeezing removes empty space. The particles do not change size."],
+["G1", "In an elastic collision between gas particles…", ["the total kinetic energy stays the same", "the particles stick together afterward", "all the kinetic energy turns into heat", "both particles stop moving completely"], "Energy can pass from one to the other, but none is lost."],
+["G1", "A sealed steel tank of gas is heated. The pressure rises because the particles…", ["move faster and hit the walls harder and more often", "become larger and press against the walls all the time", "increase in number as the temperature goes up", "move farther apart as the tank gets bigger"], "The tank's volume and the number of particles stay the same."],
+["G1", "Perfume opened in one corner is soon smelled across the room. This is an example of…", ["diffusion", "compression", "condensation", "combustion"], "Particles spread out through random motion."],
+["G1", "Which statement is NOT part of the ideal gas model?", ["Particles attract each other strongly", "Particles move in random straight lines", "Particles are far apart for their size", "Collisions between particles are elastic"], "An ideal gas has no attractions between particles."],
+/* G2 */
+["G2", "What is absolute zero in degrees Celsius?", ["−273.15 °C", "0 °C", "−100 °C", "273.15 °C"], "0 K = −273.15 °C."],
+["G2", "Which temperature is not possible?", ["−5 K", "5 K", "−200 °C", "0.01 K"], "The kelvin scale starts at zero, so negative values do not exist."],
+["G2", "A gas warms by 15 °C. By how many kelvins does it warm?", ["15 K", "288 K", "−258 K", "1.5 K"], "The steps are the same size. Only the starting point differs."],
+["G2", "Which conditions are SATP?", ["25 °C and 100 kPa", "0 °C and 101.325 kPa", "0 °C and 100 atm", "25 °C and 760 kPa"], "Standard ambient temperature and pressure: close to a normal room."],
+["G2", "Convert 37.0 °C to kelvins.", {"n": 310.15, "u": "K"}, "37.0 + 273.15 = 310.15 K, or 310 K."],
+["G2", "Convert 77 K, the boiling point of nitrogen, to degrees Celsius.", {"n": -196.15, "u": "°C"}, "77 − 273.15 = −196 °C."],
+["G2", "Convert 2.50 atm to kilopascals.", {"n": 253.3125, "u": "kPa"}, "2.50 × 101.325 = 253 kPa."],
+["G2", "Convert 700 mmHg to kilopascals.", {"n": 93.3256579, "u": "kPa"}, "700 × 101.325 ÷ 760 = 93.3 kPa."],
+["G2", "Convert 88.0 kPa to atmospheres.", {"n": 0.868492475, "u": "atm"}, "88.0 ÷ 101.325 = 0.868 atm."],
+/* G3 */
+["G3", "At constant temperature, the pressure on a gas is tripled. Its volume becomes…", ["one third as large", "three times as large", "nine times as large", "unchanged"], "Volume is inversely proportional to pressure."],
+["G3", "Which quantities stay the same in Boyle's law?", ["Temperature and amount of gas", "Pressure and temperature", "Volume and amount of gas", "Pressure and volume"], "Only pressure and volume change."],
+["G3", "Which data pair follows Boyle's law with 100 kPa and 6.0 L?", ["200 kPa and 3.0 L", "200 kPa and 12.0 L", "50 kPa and 3.0 L", "300 kPa and 18.0 L"], "100 × 6.0 = 600, and 200 × 3.0 = 600."],
+["G3", "A graph of pressure against volume at constant temperature is…", ["a curve that falls and never reaches zero", "a straight line through the origin", "a straight line that falls to zero", "a horizontal line"], "This is an inverse relationship."],
+["G3", "A diver's air bubble rises to the surface. The bubble grows because…", ["the pressure on it decreases", "the water gets much colder", "air particles get larger", "new air particles are created"], "Less water above means less pressure, so more volume."],
+["G3", "A gas fills 4.00 L at 120 kPa. What volume does it fill at 300 kPa and the same temperature?", {"n": 1.6, "u": "L"}, "V₂ = (120)(4.00) ÷ 300 = 1.60 L."],
+["G3", "A gas is squeezed from 750 mL to 200 mL at constant temperature. It started at 98.0 kPa. What is the new pressure?", {"n": 367.5, "u": "kPa"}, "P₂ = (98.0)(750) ÷ 200 = 368 kPa."],
+["G3", "A 12.0 L tank of air at 20.0 atm is let out into a large bag at 1.00 atm, at the same temperature. What volume would all of the air fill?", {"n": 240.0, "u": "L"}, "V₂ = (20.0)(12.0) ÷ 1.00 = 240 L."],
+/* G4 */
+["G4", "At constant pressure, the kelvin temperature of a gas doubles. Its volume…", ["doubles", "halves", "stays the same", "becomes four times larger"], "Volume is directly proportional to kelvin temperature."],
+["G4", "A gas warms from 20 °C to 40 °C at constant pressure. Its volume…", ["increases by about 7%", "doubles", "increases by about 50%", "stays the same"], "313 ÷ 293 = 1.07. Celsius values cannot be compared this way."],
+["G4", "On a graph of volume against temperature, lines for different gases all point back to…", ["−273 °C", "0 °C", "−100 °C", "100 °C"], "That is absolute zero, where the predicted volume is zero."],
+["G4", "Why does a hot air balloon rise?", ["The heated air expands and becomes less dense", "The heated air particles lose most of their mass", "The heated air is squeezed and becomes denser", "The heated air particles become much larger"], "The same mass of air in a larger volume has a lower density."],
+["G4", "A balloon shrinks in a freezer because its particles…", ["slow down and need less space at the same pressure", "get smaller as they lose their thermal energy", "leave the balloon through its thin rubber skin", "stop moving and settle to the bottom"], "The pressure inside still has to match the pressure outside."],
+["G4", "A gas fills 2.00 L at 300 K. What volume does it fill at 450 K and the same pressure?", {"n": 3.0, "u": "L"}, "V₂ = (2.00)(450) ÷ 300 = 3.00 L."],
+["G4", "A balloon holds 5.00 L at 25.0 °C. What is its volume at 4.0 °C and the same pressure?", {"n": 4.64782827, "u": "L"}, "V₂ = (5.00)(277.15) ÷ 298.15 = 4.65 L."],
+["G4", "A gas fills 250 mL at 20.0 °C. At what temperature, in degrees Celsius, does it fill 300 mL at the same pressure?", {"n": 78.63, "u": "°C"}, "T₂ = (300)(293.15) ÷ 250 = 351.78 K. Then 351.78 − 273.15 = 78.6 °C."],
+/* G5 */
+["G5", "In the combined gas law, which quantity must stay constant?", ["The amount of gas", "The pressure", "The volume", "The temperature"], "If gas is added or escapes, the law no longer applies."],
+["G5", "The pressure on a gas doubles and its kelvin temperature doubles. Its volume…", ["stays the same", "doubles", "becomes four times larger", "becomes half as large"], "The two effects cancel: 2 ÷ 2 = 1."],
+["G5", "Which change certainly makes the volume of a gas sample larger?", ["Lower pressure and higher temperature", "Higher pressure and lower temperature", "Higher pressure and higher temperature", "Lower pressure and lower temperature"], "Both changes push the volume the same way. In the last two options they compete."],
+["G5", "A car tire's pressure rises on a hot highway. Treating the tire's volume as constant, this follows…", ["P₁/T₁ = P₂/T₂", "P₁V₁ = P₂V₂", "V₁/T₁ = V₂/T₂", "P₁T₁ = P₂T₂"], "Volume cancels out of the combined law."],
+["G5", "A gas fills 3.00 L at 100 kPa and 300 K. What volume does it fill at 150 kPa and 400 K?", {"n": 2.66666667, "u": "L"}, "V₂ = (100)(3.00)(400) ÷ [(300)(150)] = 2.67 L."],
+["G5", "A gas fills 10.0 L at 98.0 kPa and 22.0 °C. What volume does it fill at STP?", {"n": 8.95092422, "u": "L"}, "V₂ = (98.0)(10.0)(273.15) ÷ [(295.15)(101.325)] = 8.95 L."],
+["G5", "A sealed container is at 105 kPa and 20.0 °C. What is the pressure at 150 °C, if the volume stays the same?", {"n": 151.563193, "u": "kPa"}, "P₂ = (105)(423.15) ÷ 293.15 = 152 kPa."],
+["G5", "A 2.00 L gas sample at 95.0 kPa and 15.0 °C is squeezed to 0.500 L and warms to 60.0 °C. What is its new pressure?", {"n": 439.344092, "u": "kPa"}, "P₂ = (95.0)(2.00)(333.15) ÷ [(288.15)(0.500)] = 439 kPa."],
+/* G6 */
+["G6", "Equal volumes of oxygen and hydrogen at the same temperature and pressure contain the same…", ["number of molecules", "mass", "number of electrons", "average speed"], "This is Avogadro's idea. The masses are very different."],
+["G6", "N₂(g) + 3 H₂(g) → 2 NH₃(g). At constant temperature and pressure, 1 L of nitrogen reacts with…", ["3 L of hydrogen", "1 L of hydrogen", "2 L of hydrogen", "6 L of hydrogen"], "Gas volumes follow the coefficients: 1 to 3."],
+["G6", "Which of these has the greatest volume at STP?", ["1.0 mol of any gas; they are all the same", "1.0 mol of CO₂, because it is the heaviest", "1.0 mol of H₂, because it is the lightest", "1.0 mol of O₂, because it is diatomic"], "Molar volume does not depend on which gas it is, as long as it is close to ideal."],
+["G6", "For the law of combining volumes to work, the gases must be measured at the same…", ["temperature and pressure", "mass and density", "volume and pressure", "temperature and mass"], "Otherwise equal volumes do not hold equal numbers of molecules."],
+["G6", "CH₄(g) + 2 O₂(g) → CO₂(g) + 2 H₂O(l). Why can't you use the volume ratio for the water here?", ["It is a liquid, not a gas", "It is a product, not a reactant", "Its coefficient is not equal to 1", "It contains no carbon atoms"], "The law of combining volumes applies only to gases."],
+["G6", "2 CO(g) + O₂(g) → 2 CO₂(g). What volume of oxygen reacts with 7.00 L of carbon monoxide at the same conditions?", {"n": 3.5, "u": "L"}, "7.00 × 1 ÷ 2 = 3.50 L."],
+["G6", "What is the volume of 0.750 mol of gas at STP?", {"n": 16.8, "u": "L"}, "0.750 × 22.4 = 16.8 L."],
+["G6", "What amount of gas, in moles, is in 5.00 L at SATP?", {"n": 0.201612903, "u": "mol"}, "5.00 ÷ 24.8 = 0.202 mol."],
+["G6", "What is the mass of 11.2 L of methane, CH₄ (16.05 g/mol), at STP?", {"n": 8.025, "u": "g"}, "n = 11.2 ÷ 22.4 = 0.500 mol. m = 0.500 × 16.05 = 8.03 g."],
+/* G7 */
+["G7", "In PV = nRT with R = 8.314 L·kPa/(mol·K), volume must be in…", ["litres", "millilitres", "cubic metres", "any unit"], "The units must match those inside R."],
+["G7", "When is PV = nRT a better choice than the combined gas law?", ["When only one set of conditions is given and you need moles", "When the same sample is described before and after a change", "When the temperature is given in degrees Celsius", "When the pressure and the temperature both change"], "The combined law compares two sets of conditions."],
+["G7", "Gas is pumped into a rigid tank at constant temperature until the amount doubles. The pressure…", ["doubles", "halves", "stays the same", "becomes four times larger"], "P = nRT/V, and only n changed."],
+["G7", "A gas has a molar mass near 28 g/mol. It could be…", ["N₂", "O₂", "H₂", "CO₂"], "2 × 14.01 = 28.02 g/mol. (CO is also close, at 28.01 g/mol.)"],
+["G7", "What volume does 2.00 mol of gas fill at 110 kPa and 25.0 °C?", {"n": 45.0694382, "u": "L"}, "V = (2.00)(8.314)(298.15) ÷ 110 = 45.1 L."],
+["G7", "What amount of gas, in moles, is in a 10.0 L tank at 450 kPa and 20.0 °C?", {"n": 1.8463439, "u": "mol"}, "n = (450)(10.0) ÷ [(8.314)(293.15)] = 1.85 mol."],
+["G7", "What is the pressure of 0.500 mol of gas in a 4.00 L container at 30.0 °C?", {"n": 315.048637, "u": "kPa"}, "P = (0.500)(8.314)(303.15) ÷ 4.00 = 315 kPa."],
+["G7", "At what temperature, in kelvins, does 1.50 mol of gas fill 30.0 L at 125 kPa?", {"n": 300.697618, "u": "K"}, "T = (125)(30.0) ÷ [(1.50)(8.314)] = 301 K."],
+["G7", "A 2.00 g sample of gas fills 1.10 L at 101 kPa and 22.0 °C. What is its molar mass?", {"n": 44.1742052, "u": "g/mol"}, "n = (101)(1.10) ÷ [(8.314)(295.15)] = 0.04528 mol. M = 2.00 ÷ 0.04528 = 44.2 g/mol."],
+["G7", "What mass of helium (4.00 g/mol) fills a 15.0 L balloon at 98.0 kPa and 21.0 °C?", {"n": 2.40435424, "u": "g"}, "n = (98.0)(15.0) ÷ [(8.314)(294.15)] = 0.6011 mol. m = 0.6011 × 4.00 = 2.40 g."],
+/* G8 */
+["G8", "A real gas behaves most like an ideal gas at…", ["high temperature and low pressure", "low temperature and high pressure", "low temperature and low pressure", "high temperature and high pressure"], "Fast, widely spaced particles hardly notice each other."],
+["G8", "Which gas would you expect to be the least ideal at 25 °C and 100 kPa?", ["NH₃", "He", "H₂", "Ne"], "Ammonia molecules hydrogen bond, so they attract each other the most."],
+["G8", "Which assumption about ideal gases is false for real gases?", ["The particles have no volume and no attractions", "The particles move in random directions", "The particles collide with the container walls", "The particles move faster when they are heated"], "Real particles take up space and attract each other."],
+["G8", "Why can a real gas be turned into a liquid?", ["Its particles attract each other when slow and close", "Its particles grow larger when the gas is cooled", "Its particles stop colliding with the container walls", "Its particles have no attraction for each other at all"], "An ideal gas would never condense."],
+["G8", "At very high pressure, a real gas takes up more space than the ideal gas law predicts. The reason is that…", ["the particles themselves take up space", "the particles lose all their kinetic energy", "the particles attract each other more", "the particles break apart into atoms"], "At extreme crowding the particles' own volume can no longer be ignored."],
+["G8", "When attractions between particles matter, the measured pressure is slightly lower than predicted because the particles…", ["are pulled back and hit the walls less strongly", "have less mass than the model assumes", "move faster than the model assumes", "take up more space than predicted"], "A particle about to hit the wall is tugged back by its neighbours."]
+];
+
+const FC = [
+["Kinetic molecular theory", "Gas particles are far apart, move randomly in straight lines, collide elastically and do not attract."],
+["Pressure of a gas", "Force per unit area from particles hitting the walls."],
+["Temperature", "A measure of average kinetic energy."],
+["Same temperature, lighter gas", "Same average kinetic energy, so the particles move faster."],
+["Celsius to kelvin", "T = t + 273.15"],
+["Absolute zero", "0 K or −273.15 °C."],
+["1 atm", "101.325 kPa or 760 mmHg."],
+["STP", "0 °C and 101.325 kPa. Molar volume 22.4 L/mol."],
+["SATP", "25 °C and 100 kPa. Molar volume 24.8 L/mol."],
+["Boyle's law", "P₁V₁ = P₂V₂, at constant temperature and amount."],
+["Graph for Boyle's law", "P against V is a falling curve. P × V is constant."],
+["Charles's law", "V₁/T₁ = V₂/T₂, at constant pressure and amount. Kelvin only."],
+["Graph for Charles's law", "V against T is a straight line pointing to −273 °C."],
+["Combined gas law", "P₁V₁/T₁ = P₂V₂/T₂, at constant amount."],
+["Pressure and temperature in a rigid container", "P₁/T₁ = P₂/T₂"],
+["Law of combining volumes", "Gases at the same T and P react in simple whole-number volume ratios."],
+["Avogadro's idea", "Equal volumes of gases at the same T and P hold equal numbers of molecules."],
+["Molar volume", "The volume of one mole of gas at stated conditions."],
+["Ideal gas law", "PV = nRT"],
+["R", "8.314 L·kPa/(mol·K). Needs kPa, L, mol and K."],
+["Molar mass from gas data", "Find n = PV/(RT), then M = m/n."],
+["Combined law or ideal gas law?", "Two sets of conditions: combined. One set, or moles involved: ideal."],
+["Ideal gas", "An imaginary gas whose particles have no volume and no attractions."],
+["When real gases act ideally", "High temperature and low pressure."],
+["Why real gases deviate", "Their particles take up space and attract each other."]
+];
+
+const SORT_NAMES = {"b": "Boyle's law", "c": "Charles's law", "k": "Combined gas law", "i": "Ideal gas law"};
+const SORT = [
+["A syringe is plugged and pushed in slowly. The temperature stays the same. Find the new pressure.", "b", "Only P and V change."],
+["A balloon at constant pressure moves from a warm room to a freezer. Find the new volume.", "c", "Only V and T change."],
+["Find the mass of propane in a tank from its volume, pressure and temperature.", "i", "One set of conditions, and you need moles to get mass."],
+["A weather balloon rises to where it is colder and the pressure is lower. Find its volume.", "k", "P, V and T all change for the same sample."],
+["Find the molar mass of an unknown gas from its mass, volume, temperature and pressure.", "i", "Get n from PV = nRT, then M = m/n."],
+["An air bubble rises from the bottom of a lake where the water is the same temperature all the way up.", "b", "Constant temperature, falling pressure."],
+["A gas collected at 22 °C and 94 kPa is corrected to its volume at STP.", "k", "Both P and T change to reach STP."],
+["A piston moves freely, so its pressure is constant, while the gas inside is heated.", "c", "V grows in step with kelvin temperature."],
+["What volume does 3.0 mol of gas fill at 35 °C and 120 kPa?", "i", "Moles are given, with only one set of conditions."],
+["Data from an experiment show that P × V is the same for every trial.", "b", "A constant product is the test for Boyle's law."],
+["A line on a graph of volume against temperature is extended back to −273 °C.", "c", "That is how absolute zero was first estimated."],
+["A gas is squeezed to half its volume and heats up as it is squeezed. Find the new pressure.", "k", "P, V and T all change, but the amount does not."],
+["How many moles of air are in this classroom?", "i", "Measure P, V and T once, then solve for n."],
+["Compressed air at 20 atm fills balloons at 1 atm. The temperature does not change.", "b", "P and V change; T is constant."]
+];
+
+/* problem gym: every problem is generated, and its answer is calculated from the same numbers */
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const between = (lo, hi, sig = 3) => Number((lo + Math.random() * (hi - lo)).toPrecision(sig));
+const R = 8.314, KEL = 273.15, sg = x => String(x).replace('-', '−'), s3 = x => { const p = Number(x).toPrecision(3); return p.includes('e') ? String(+p) : p; };
+const GAS = [['H₂', 2.02], ['He', 4.00], ['CH₄', 16.05], ['N₂', 28.02], ['O₂', 32.00], ['Ar', 39.95], ['CO₂', 44.01], ['C₃H₈', 44.11], ['SO₂', 64.07], ['Cl₂', 70.90]];
+const RXN = [['N₂(g) + 3 H₂(g) → 2 NH₃(g)', { 'N₂': 1, 'H₂': 3, 'NH₃': 2 }], ['2 H₂(g) + O₂(g) → 2 H₂O(g)', { 'H₂': 2, 'O₂': 1, 'H₂O': 2 }], ['CH₄(g) + 2 O₂(g) → CO₂(g) + 2 H₂O(g)', { 'CH₄': 1, 'O₂': 2, 'CO₂': 1, 'H₂O': 2 }], ['C₃H₈(g) + 5 O₂(g) → 3 CO₂(g) + 4 H₂O(g)', { 'C₃H₈': 1, 'O₂': 5, 'CO₂': 3, 'H₂O': 4 }], ['2 SO₂(g) + O₂(g) → 2 SO₃(g)', { 'SO₂': 2, 'O₂': 1, 'SO₃': 2 }], ['4 NH₃(g) + 5 O₂(g) → 4 NO(g) + 6 H₂O(g)', { 'NH₃': 4, 'O₂': 5, 'NO': 4, 'H₂O': 6 }]];
+const GYM = {
+  boyle: ["Boyle's law", () => {
+    const P1 = between(90, 250), V1 = between(1, 12), P2 = between(260, 700);
+    if (Math.random() < 0.5) return { q: `A gas fills ${s3(V1)} L at ${P1} kPa. What volume does it fill at ${P2} kPa and the same temperature?`, n: P1 * V1 / P2, u: 'L', why: `V₂ = P₁V₁/P₂ = (${P1})(${s3(V1)}) ÷ ${P2} = ${fmt(P1 * V1 / P2)} L.` };
+    const V2 = Number((V1 * between(0.2, 0.8, 2)).toPrecision(3)); return { q: `A gas at ${P1} kPa is squeezed from ${s3(V1)} L to ${s3(V2)} L at constant temperature. What is the new pressure?`, n: P1 * V1 / V2, u: 'kPa', why: `P₂ = P₁V₁/V₂ = (${P1})(${s3(V1)}) ÷ ${s3(V2)} = ${fmt(P1 * V1 / V2)} kPa.` };
+  }],
+  charles: ["Charles's law", () => {
+    const t1 = Math.round(between(10, 40)), t2 = pick([Math.round(between(60, 250)), -Math.round(between(10, 80))]), V = between(1, 9), T1 = t1 + KEL, T2 = t2 + KEL;
+    if (Math.random() < 0.65) return { q: `A balloon holds ${s3(V)} L at ${t1} °C. What is its volume at ${sg(t2)} °C and the same pressure?`, n: V * T2 / T1, u: 'L', why: `Kelvin first: ${T1.toFixed(2)} K and ${T2.toFixed(2)} K. V₂ = (${s3(V)})(${T2.toFixed(2)}) ÷ ${T1.toFixed(2)} = ${fmt(V * T2 / T1)} L.` };
+    const V2 = Number((V * between(1.1, 1.8, 2)).toPrecision(3)), T = V2 * T1 / V; return { q: `A gas fills ${s3(V)} L at ${t1} °C. At what kelvin temperature does it fill ${s3(V2)} L at the same pressure?`, n: T, u: 'K', why: `T₂ = V₂T₁/V₁ = (${s3(V2)})(${T1.toFixed(2)}) ÷ ${s3(V)} = ${fmt(T)} K.` };
+  }],
+  comb: ['Combined law', () => {
+    const P1 = between(85, 200), V1 = between(1, 20), t1 = Math.round(between(10, 40)), P2 = between(30, 400), t2 = pick([Math.round(between(50, 200)), -Math.round(between(5, 60))]), T1 = t1 + KEL, T2 = t2 + KEL, V2 = P1 * V1 * T2 / (T1 * P2);
+    return { q: `A gas fills ${s3(V1)} L at ${s3(P1)} kPa and ${t1} °C. What volume does it fill at ${s3(P2)} kPa and ${sg(t2)} °C?`, n: V2, u: 'L', why: `V₂ = P₁V₁T₂/(T₁P₂) = (${s3(P1)})(${s3(V1)})(${T2.toFixed(2)}) ÷ [(${T1.toFixed(2)})(${s3(P2)})] = ${fmt(V2)} L.` };
+  }],
+  ideal: ['Ideal gas law', () => {
+    const n = between(0.1, 5), t = Math.round(between(5, 90)), T = t + KEL, V = between(2, 60), P = n * R * T / V, k = pick(['P', 'V', 'n']), p = Number(P.toPrecision(3));
+    if (k === 'P') return { q: `What is the pressure of ${s3(n)} mol of gas in a ${s3(V)} L container at ${t} °C?`, n: P, u: 'kPa', why: `P = nRT/V = (${s3(n)})(8.314)(${T.toFixed(2)}) ÷ ${s3(V)} = ${fmt(P)} kPa.` };
+    if (k === 'V') return { q: `What volume does ${s3(n)} mol of gas fill at ${s3(p)} kPa and ${t} °C?`, n: n * R * T / p, u: 'L', why: `V = nRT/P = (${s3(n)})(8.314)(${T.toFixed(2)}) ÷ ${s3(p)} = ${fmt(n * R * T / p)} L.` };
+    return { q: `What amount of gas is in a ${s3(V)} L container at ${s3(p)} kPa and ${t} °C?`, n: p * V / (R * T), u: 'mol', why: `n = PV/(RT) = (${s3(p)})(${s3(V)}) ÷ [(8.314)(${T.toFixed(2)})] = ${fmt(p * V / (R * T))} mol.` };
+  }],
+  molar: ['Molar volume & mass', () => {
+    const [f, M] = pick(GAS), [cn, Vm] = pick([['STP', 22.4], ['SATP', 24.8]]), V = between(0.5, 40);
+    if (Math.random() < 0.6) return { q: `What is the mass of ${s3(V)} L of ${f} (${M.toFixed(2)} g/mol) at ${cn}?`, n: V / Vm * M, u: 'g', why: `n = ${s3(V)} ÷ ${Vm} = ${fmt(V / Vm)} mol. m = nM = ${fmt(V / Vm * M)} g.` };
+    const m = between(0.5, 30); return { q: `What volume does ${s3(m)} g of ${f} (${M.toFixed(2)} g/mol) fill at ${cn}?`, n: m / M * Vm, u: 'L', why: `n = ${s3(m)} ÷ ${M.toFixed(2)} = ${fmt(m / M)} mol. V = n × ${Vm} = ${fmt(m / M * Vm)} L.` };
+  }],
+  volumes: ['Combining volumes', () => {
+    const [eq, c] = pick(RXN), a = pick(Object.keys(c)), b = pick(Object.keys(c).filter(k => k !== a)), V = between(1, 50), L = eq.split('→')[0].includes(b), La = eq.split('→')[0].includes(a);
+    const ask = L ? La ? `What volume of ${b} reacts with ${s3(V)} L of ${a}` : `What volume of ${b} is needed to make ${s3(V)} L of ${a}` : La ? `What volume of ${b} forms when ${s3(V)} L of ${a} reacts` : `What volume of ${b} forms along with ${s3(V)} L of ${a}`;
+    return { q: `${eq}. ${ask}, all at the same temperature and pressure?`, n: V * c[b] / c[a], u: 'L', why: `The volumes follow the coefficients: ${s3(V)} × ${c[b]} ÷ ${c[a]} = ${fmt(V * c[b] / c[a])} L.` };
+  }],
+  units: ['Unit conversions', () => {
+    const k = pick([0, 1, 2, 3, 4]);
+    if (k === 0) { const t = Math.round(between(-150, 300)); return { q: `Convert ${sg(t)} °C to kelvins.`, n: t + KEL, u: 'K', why: `${sg(t)} + 273.15 = ${(t + KEL).toFixed(2)} K.` }; }
+    if (k === 1) { const T = Math.round(between(20, 250)); return { q: `Convert ${T} K to degrees Celsius.`, n: T - KEL, u: '°C', why: `${T} − 273.15 = ${sg((T - KEL).toFixed(2))} °C.` }; }
+    if (k === 2) { const p = between(0.4, 6); return { q: `Convert ${s3(p)} atm to kilopascals.`, n: p * 101.325, u: 'kPa', why: `${s3(p)} × 101.325 = ${fmt(p * 101.325)} kPa.` }; }
+    if (k === 3) { const p = Math.round(between(500, 900)); return { q: `Convert ${p} mmHg to kilopascals.`, n: p * 101.325 / 760, u: 'kPa', why: `${p} × 101.325 ÷ 760 = ${fmt(p * 101.325 / 760)} kPa.` }; }
+    const p = between(60, 300); return { q: `Convert ${s3(p)} kPa to atmospheres.`, n: p / 101.325, u: 'atm', why: `${s3(p)} ÷ 101.325 = ${fmt(p / 101.325)} atm.` };
+  }]
+};
+
+const GUIDE = "c20b", DECK = "Gases", TOPICS = {"G1": "Kinetic molecular theory", "G2": "Pressure & kelvin", "G3": "Boyle's law", "G4": "Charles's law", "G5": "Combined gas law", "G6": "Combining volumes", "G7": "Ideal gas law", "G8": "Real gases"};
+</script>
+<script>
+/* ---------- shared helpers for every simulation ---------- */
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe = document.createElement('span'); probe.style.display = 'none'; document.body.appendChild(probe);
+const COLS = {};
+function readCols() {
+  for (const k of ['ink', 'ink2', 'rule', 'bg', 'bg2', 'panel', 'v', 'p', 'F', 'E', 'ok', 'bad', 'tan', 'red', 'cup', 'broth', 'pos', 'neg', 'B', 'fld']) {
+    probe.style.color = `var(--${k})`; COLS[k] = getComputedStyle(probe).color;
+  }
+}
+readCols();
+const REDRAW = new Set();
+const recolor = () => { readCols(); REDRAW.forEach(f => f()); };
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolor);
+new MutationObserver(recolor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+function fmt(x, sig = 3) {
+  if (!isFinite(x)) return '—';
+  if (x === 0) return '0';
+  const a = Math.abs(x);
+  if (a >= 1e4 || a < 1e-2) {
+    const e = Math.floor(Math.log10(a)); const m = x / 10 ** e;
+    return `${m.toFixed(sig - 1).replace('-', '−')} × 10${String(e).replace(/-/g, '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d])}`;
+  }
+  const d = Math.max(0, sig - 1 - Math.floor(Math.log10(a)));
+  return Number(Number(x.toPrecision(sig)).toFixed(Math.min(d, 6))).toLocaleString('en-CA', { minimumFractionDigits: Math.min(d, 6), maximumFractionDigits: Math.min(d, 6) }).replace('-', '−');
+}
+function setupCanvas(cv, draw) {
+  const ctx = cv.getContext('2d');
+  const size = () => {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw(r.width, r.height);
+  };
+  const ro = new ResizeObserver(size); ro.observe(cv);
+  REDRAW.add(() => { const r = cv.getBoundingClientRect(); draw(r.width, r.height); });
+  return { ctx, redraw: () => { const r = cv.getBoundingClientRect(); draw(r.width, r.height); } };
+}
+function arrow(ctx, x1, y1, x2, y2, col, w = 3, dash) {
+  const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
+  if (L < 1) return;
+  const h = Math.min(12, L * 0.45), ux = dx / L, uy = dy / L;
+  ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round';
+  if (dash) ctx.setLineDash(dash);
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - ux * h * .8, y2 - uy * h * .8); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - ux * h - uy * h * .55, y2 - uy * h + ux * h * .55); ctx.lineTo(x2 - ux * h + uy * h * .55, y2 - uy * h - ux * h * .55); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function label(ctx, txt, x, y, col, size = 13, align = 'left', weight = 700) {
+  ctx.save(); ctx.font = `${weight} ${size}px "Atkinson Hyperlegible Next", system-ui, sans-serif`; ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = 'middle';
+  ctx.fillText(txt, x, y); ctx.restore();
+}
+function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
+const $d = id => document.getElementById(id);
+
+
+/* shared: alpha version of a computed rgb colour */
+const alpha = (col, a) => col.replace('rgb(', 'rgba(').replace(')', `, ${a})`);
+/* shared: drag helper. pick(x,y) returns a handle or null; move(h,x,y) updates it */
+function draggable(cv, pick, move, done) {
+  let h = null;
+  cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); h = pick(e.clientX - r.left, e.clientY - r.top); if (h) { cv.setPointerCapture(e.pointerId); e.preventDefault(); cv.style.cursor = 'grabbing'; } });
+  cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; if (h) move(h, x, y); else cv.style.cursor = pick(x, y) ? 'grab' : 'default'; });
+  const end = () => { if (h) { h = null; cv.style.cursor = 'default'; done && done(); } };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+}
+
+const ctrlHTML = (id, label, min, max, step, val) => `<label class="rg"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><output id="${id}-o"></output></label>`;
+const segHTML = (name, opts, cur) => `<div class="seg" role="group" aria-label="${name}">${opts.map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`;
+function segOn(el, cb) { el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); cb(b.dataset.k); }); }
+const logMap = (s, lo, hi) => lo * (hi / lo) ** s, logInv = (v, lo, hi) => Math.log(v / lo) / Math.log(hi / lo);
+
+const line = (c, x1, y1, x2, y2, col, w = 2, dash) => { c.save(); c.strokeStyle = col; c.lineWidth = w; if (dash) c.setLineDash(dash); c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); c.restore(); };
+/* shared: wire up sliders. Each id shows text from its formatter and calls back on change */
+function sliders(root, defs, cb) { const get = {}; for (const [id, f] of Object.entries(defs)) { const el = root.querySelector('#' + id), o = root.querySelector('#' + id + '-o'); get[id] = () => +el.value; el.addEventListener('input', () => { o.textContent = f(+el.value); cb(); }); o.textContent = f(+el.value); get[id].set = v => { el.value = v; o.textContent = f(+el.value); }; } return get; }
+const cells = o => Object.entries(o).map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join('');
+
+/* shared: axes for a graph. Returns the x and y scales */
+function axes(c, W, H, [x0, x1, xs], [y0, y1, ys], xl, yl, f = String) {
+  const L = 48, B = 42, X = v => L + (W - L - 16) * (v - x0) / (x1 - x0), Y = v => 24 + (H - B - 24) * (1 - (v - y0) / (y1 - y0));
+  line(c, L, 18, L, Y(y0), COLS.ink, 1.6); line(c, L, Y(y0), W - 10, Y(y0), COLS.ink, 1.6);
+  for (const v of xs) label(c, f(v).replace('-', '−'), X(v), Y(y0) + 13, COLS.ink2, 11, 'center'); for (const v of ys) label(c, String(v), L - 6, Y(v), COLS.ink2, 11, 'right');
+  label(c, xl, W - 12, H - 10, COLS.ink2, 11.5, 'right'); label(c, yl, L + 6, 10, COLS.ink2, 11.5); return [X, Y];
+}
+const dot = (c, x, y, r, col) => { c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = col; c.fill(); };
+/* shared: a syringe-style cylinder with a movable piston. frac is how full it is, 0 to 1 */
+function piston(c, x, y, w, h, frac, n, col, seed = 1) {
+  const top = y + h * (1 - frac); c.fillStyle = alpha(COLS.v, 0.1); c.fillRect(x, top, w, y + h - top);
+  for (let i = 0; i < n; i++) { const a = Math.sin((i + 1) * 78.233 * seed) * 43758.5453, b = Math.sin((i + 1) * 12.9898 * seed) * 23421.631; dot(c, x + 7 + (w - 14) * (a - Math.floor(a)), top + 7 + Math.max(0, y + h - top - 14) * (b - Math.floor(b)), 4, col); }
+  c.strokeStyle = COLS.ink; c.lineWidth = 2.5; c.beginPath(); c.moveTo(x, y - 6); c.lineTo(x, y + h); c.lineTo(x + w, y + h); c.lineTo(x + w, y - 6); c.stroke();
+  c.fillStyle = COLS.cup; c.fillRect(x + 2, top - 12, w - 4, 12); c.strokeRect(x + 2, top - 12, w - 4, 12); line(c, x + w / 2, top - 12, x + w / 2, Math.min(top - 12, y - 26), COLS.ink, 5);
+}
+
+/* ---------- particles in a box (hero) ---------- */
+{
+  const root = document.querySelector('[data-kmt]'); if (root) {
+    root.innerHTML = `<div class="fig" style="height:260px"><canvas aria-label="Gas particles bouncing inside a container with a pressure gauge"></canvas></div><div class="ctrl">${ctrlHTML('km-t', 'Temperature', 100, 600, 10, 300)}${ctrlHTML('km-v', 'Volume', 10, 50, 1, 25)}${ctrlHTML('km-n', 'Amount', 0.2, 2, 0.1, 1)}</div><div class="readout" id="km-r"></div><p class="note" id="km-n2" aria-live="polite"></p>`;
+    const cv = root.querySelector('canvas'), P = Array.from({ length: 80 }, () => { const a = Math.random() * 6.283; return { x: Math.random(), y: Math.random(), a, s: 0.7 + Math.random() * 0.6 }; });
+    const g = sliders(root, { 'km-t': v => `${v} K`, 'km-v': v => `${v} L`, 'km-n': v => `${v.toFixed(1)} mol` }, () => up()), Pk = () => g['km-n']() * R * g['km-t']() / g['km-v']();
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'), bw = (W - 116) * g['km-v']() / 50, x0 = 10, y0 = 14, h = H - 28; c.clearRect(0, 0, W, H); c.fillStyle = alpha(COLS.v, 0.09); c.fillRect(x0, y0, bw, h);
+      const hot = (g['km-t']() - 100) / 500, n = Math.round(g['km-n']() * 40); for (let i = 0; i < n; i++) { const p = P[i]; dot(c, x0 + 6 + p.x * (bw - 12), y0 + 6 + p.y * (h - 12), 4.5, `rgb(${Math.round(60 + 160 * hot)},${Math.round(110 - 45 * hot)},${Math.round(200 - 150 * hot)})`); }
+      c.strokeStyle = COLS.ink; c.lineWidth = 3; c.strokeRect(x0, y0, bw, h); c.fillStyle = COLS.cup; c.fillRect(x0 + bw, y0 - 4, 10, h + 8); c.strokeRect(x0 + bw, y0 - 4, 10, h + 8);
+      const gx = W - 48, gy = 60, a = (p => Math.PI * (0.8 + 1.4 * Math.min(1, p / 600)))(Pk()); c.beginPath(); c.arc(gx, gy, 36, Math.PI * 0.8, Math.PI * 2.2); c.strokeStyle = COLS.ink2; c.lineWidth = 5; c.stroke(); line(c, gx, gy, gx + 29 * Math.cos(a), gy + 29 * Math.sin(a), COLS.red, 3.5); dot(c, gx, gy, 5, COLS.ink); label(c, Pk() > 600 ? 'off the dial' : 'pressure', gx, gy + 42, COLS.ink2, 11.5, 'center');
+    });
+    let seen = false, last = 0; const tick = t => {
+      if (!seen) return; const dt = Math.min(0.04, (t - last) / 1000); last = t; const sp = 0.030 * Math.sqrt(g['km-t']()), bw = g['km-v']() / 50;
+      for (const p of P) { p.x += Math.cos(p.a) * p.s * sp * dt / bw * 0.5; p.y += Math.sin(p.a) * p.s * sp * dt; if (p.x < 0 || p.x > 1) { p.a = Math.PI - p.a; p.x = Math.max(0, Math.min(1, p.x)); } if (p.y < 0 || p.y > 1) { p.a = -p.a; p.y = Math.max(0, Math.min(1, p.y)); } }
+      redraw(); requestAnimationFrame(tick);
+    };
+    if (!REDUCE) new IntersectionObserver(e => { const was = seen; seen = e[0].isIntersecting; if (seen && !was) { last = performance.now(); requestAnimationFrame(tick); } }).observe(cv);
+    function up() { root.querySelector('#km-r').innerHTML = cells({ Pressure: fmt(Pk()) + ' kPa', 'Average kinetic energy': `${fmt(g['km-t']() / 300)} × that at 300 K`, 'P × V': fmt(Pk() * g['km-v']()) }); root.querySelector('#km-n2').textContent = 'Hotter: faster particles, harder hits. Smaller: less room, more hits. More gas: more particles, more hits. (Not to scale.)'; redraw(); }
+    up();
+  }
+}
+
+/* ---------- unit converter (G2) ---------- */
+{
+  const root = document.querySelector('[data-conv]'); if (root) {
+    root.innerHTML = `<div class="fig" style="height:250px"><canvas aria-label="A thermometer with Celsius and kelvin scales, and a pressure bar"></canvas></div><div class="ctrl">${ctrlHTML('cv-t', 'Temperature', -273, 127, 1, 25)}${ctrlHTML('cv-p', 'Pressure', 0, 200, 1, 100)}</div><div class="readout" id="cv-r"></div><p class="note" id="cv-n" aria-live="polite"></p>`;
+    const cv = root.querySelector('canvas'), m = v => String(v).replace('-', '−'), g = sliders(root, { 'cv-t': v => `${m(v)} °C`, 'cv-p': v => `${v} kPa` }, () => up());
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'), x = W * 0.3, top = 22, bot = H - 40, Y = t => bot - (bot - top) * (t + 273) / 400, t = g['cv-t'](); c.clearRect(0, 0, W, H);
+      rrect(c, x - 9, top - 8, 18, bot - top + 16, 9); c.fillStyle = COLS.cup; c.fill(); c.fillStyle = COLS.red; c.fillRect(x - 5, Y(t), 10, bot - Y(t) + 8); dot(c, x, bot + 12, 15, COLS.red);
+      for (const [v, n] of [[-273, 'absolute zero'], [-196, ''], [-78, ''], [0, 'water freezes'], [100, 'water boils']]) { line(c, x - 14, Y(v), x + 14, Y(v), COLS.ink, 1.4); label(c, `${m(v)} °C`, x - 20, Y(v), COLS.ink2, 11.5, 'right'); label(c, `${v + 273} K`, x + 20, Y(v), COLS.ink2, 11.5); }
+      const bx = W * 0.74, p = g['cv-p'](), PY = q => bot - (bot - top) * q / 200; c.strokeStyle = COLS.ink; c.lineWidth = 2; c.strokeRect(bx - 13, top, 26, bot - top); c.fillStyle = COLS.ink2; c.fillRect(bx - 12, PY(p), 24, bot - PY(p)); line(c, bx - 22, PY(101.325), bx + 22, PY(101.325), COLS.v, 2, [4, 3]); label(c, '1 atm', bx + 26, PY(101.325), COLS.v, 11.5); label(c, 'mercury column', bx, H - 20, COLS.ink2, 11.5, 'center');
+    });
+    function up() { const t = g['cv-t'](), p = g['cv-p'](); root.querySelector('#cv-r').innerHTML = cells({ Kelvin: (t + 273.15).toFixed(2) + ' K', Atmospheres: (p / 101.325).toFixed(3) + ' atm', 'mm of mercury': Math.round(p * 760 / 101.325) + ' mmHg' }); root.querySelector('#cv-n').textContent = t < -270 ? 'As cold as it gets: particle motion is at its minimum.' : t === 0 ? 'Zero on the Celsius scale, but the particles still have plenty of energy.' : 'Same thermometer, two scales. The steps are the same size; only the zero moves.'; redraw(); }
+    up();
+  }
+}
+
+/* ---------- Boyle's law (G3) ---------- */
+{
+  const root = document.querySelector('[data-boyle]'); if (root) {
+    root.innerHTML = `<div class="fig" style="height:300px"><canvas aria-label="A piston squeezing a gas, and a graph of pressure against volume"></canvas></div><div class="ctrl">${ctrlHTML('by-v', 'Volume', 1, 10, 0.1, 5)}</div><div class="ctrl"><button class="btn sm" type="button" data-a="add">Record this point</button><button class="btn sm" type="button" data-a="clr">Clear points</button></div><div class="readout" id="by-r"></div><p class="note">Temperature and amount are fixed. Record a few points, then check that P × V never changes.</p>`;
+    const cv = root.querySelector('canvas'), K = 500, g = sliders(root, { 'by-v': v => `${v.toFixed(1)} L` }, () => up()); let pts = [];
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'), v = g['by-v'](), pw = Math.min(110, W * 0.26); c.clearRect(0, 0, W, H); piston(c, 14, 50, pw - 14, H - 70, v / 10, 26, COLS.v);
+      c.save(); c.translate(pw + 8, 0); const [X, Y] = axes(c, W - pw - 8, H, [0, 10, [2, 4, 6, 8, 10]], [0, 500, [100, 200, 300, 400, 500]], 'volume (L)', 'pressure (kPa)'); c.strokeStyle = COLS.v; c.lineWidth = 2.5; c.beginPath(); for (let x = 1; x <= 10; x += 0.1) c[x === 1 ? 'moveTo' : 'lineTo'](X(x), Y(K / x)); c.stroke();
+      for (const x of pts) dot(c, X(x), Y(K / x), 5, COLS.ink); line(c, X(v), Y(0), X(v), Y(K / v), COLS.ink2, 1, [4, 4]); line(c, X(0), Y(K / v), X(v), Y(K / v), COLS.ink2, 1, [4, 4]); dot(c, X(v), Y(K / v), 7, COLS.red); c.restore();
+    });
+    function up() { const v = g['by-v'](); root.querySelector('#by-r').innerHTML = cells({ Pressure: fmt(K / v) + ' kPa', Volume: v.toFixed(1) + ' L', 'P × V': fmt(K) }); redraw(); }
+    root.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; if (b.dataset.a === 'add') pts.push(g['by-v']()); else pts = []; up(); }); up();
+  }
+}
+
+/* ---------- Charles's law (G4) ---------- */
+{
+  const root = document.querySelector('[data-charles]'); if (root) {
+    root.innerHTML = `<div class="fig" style="height:300px"><canvas aria-label="Graph of volume against temperature, extended back to absolute zero"></canvas></div><div class="ctrl">${ctrlHTML('ch-t', 'Temperature', -100, 200, 5, 25)}${ctrlHTML('ch-n', 'Amount', 0.05, 0.2, 0.05, 0.1)}</div><div class="ctrl">${segHTML('Scale', [['c', 'Celsius axis'], ['k', 'Kelvin axis']], 'c')}</div><div class="readout" id="ch-r"></div><p class="note" id="ch-m" aria-live="polite"></p>`;
+    const cv = root.querySelector('canvas'); let k = false; const g = sliders(root, { 'ch-t': v => `${v} °C`.replace('-', '−'), 'ch-n': v => `${v.toFixed(2)} mol` }, () => up()), V = (t, n = g['ch-n']()) => n * R * (t + KEL) / 100;
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'), o = k ? 273 : 0; c.clearRect(0, 0, W, H); const [X, Y] = axes(c, W, H, [-273, 200, k ? [-273, -173, -73, 27, 127] : [-273, -200, -100, 0, 100, 200]], [0, 8, [2, 4, 6, 8]], k ? 'temperature (K)' : 'temperature (°C)', 'volume (L)', v => String(v + o));
+      for (const n of [0.05, 0.1, 0.15, 0.2]) { const me = Math.abs(n - g['ch-n']()) < 0.01, col = me ? COLS.v : alpha(COLS.ink2, 0.45); line(c, X(-KEL), Y(0), X(-100), Y(V(-100, n)), col, me ? 2.5 : 1.3, [6, 5]); line(c, X(-100), Y(V(-100, n)), X(200), Y(V(200, n)), col, me ? 3 : 1.5); }
+      const t = g['ch-t'](); line(c, X(t), Y(0), X(t), Y(V(t)), COLS.ink2, 1, [4, 4]); dot(c, X(t), Y(V(t)), 7, COLS.red); dot(c, X(-KEL), Y(0), 5, COLS.ink); label(c, 'absolute zero', X(-KEL) + 8, Y(0) - 14, COLS.ink, 11.5);
+    });
+    function up() { const t = g['ch-t'](); root.querySelector('#ch-r').innerHTML = cells({ Volume: fmt(V(t)) + ' L', 'Kelvin temperature': (t + KEL).toFixed(0) + ' K', 'V ÷ T': fmt(V(t) / (t + KEL)) + ' L/K' }); root.querySelector('#ch-m').textContent = k ? 'In kelvin the line starts at the origin, so doubling T doubles V.' : 'Pressure is 100 kPa. Change the amount: the slope changes, but every line aims at the same temperature.'; redraw(); }
+    segOn(root.querySelector('.seg'), x => { k = x === 'k'; up(); }); up();
+  }
+}
+
+/* ---------- combined gas law (G5) ---------- */
+{
+  const root = document.querySelector('[data-comb]'); if (root) {
+    root.innerHTML = `<div class="fig" style="height:270px"><canvas aria-label="The same gas sample before and after a change"></canvas></div><div class="ctrl">${ctrlHTML('co-p', 'New pressure', 25, 300, 5, 100)}${ctrlHTML('co-t', 'New temperature', -100, 300, 1, 27)}</div><div class="ctrl"><button class="btn sm" type="button" data-s="200,27">Double P</button><button class="btn sm" type="button" data-s="100,300">Heat to 300 °C</button><button class="btn sm" type="button" data-s="25,-45">Send it up high</button></div><div class="readout" id="co-r"></div><p class="note" id="co-n" aria-live="polite"></p>`;
+    const cv = root.querySelector('canvas'), g = sliders(root, { 'co-p': v => `${v} kPa`, 'co-t': v => `${v} °C`.replace('-', '−') }, () => up()), V2 = () => 2 * (100 / g['co-p']()) * (g['co-t']() + KEL) / (27 + KEL);
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'), rad = v => Math.cbrt(v) * 37; c.clearRect(0, 0, W, H); const b = (x, v, t, s, col) => { const r = Math.min(rad(v), W * 0.23), y = H / 2 - 8; c.beginPath(); c.moveTo(x, y + r); c.lineTo(x - 7, y + r + 10); c.lineTo(x + 7, y + r + 10); c.closePath(); c.fillStyle = col; c.fill(); c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = alpha(col, 0.3); c.fill(); c.strokeStyle = col; c.lineWidth = 3; c.stroke(); label(c, fmt(v) + ' L', x, y, COLS.ink, 17, 'center', 800); label(c, t, x, H - 28, COLS.ink, 12.5, 'center'); label(c, s, x, H - 11, COLS.ink2, 11.5, 'center'); };
+      b(W * 0.25, 2, 'Before', '100 kPa, 27 °C', COLS.v); arrow(c, W * 0.44, 24, W * 0.56, 24, COLS.ink2, 3); b(W * 0.75, V2(), 'After', `${g['co-p']()} kPa, ${String(g['co-t']()).replace('-', '−')} °C`, COLS.red);
+    });
+    function up() { const p = 100 / g['co-p'](), t = (g['co-t']() + KEL) / (27 + KEL); root.querySelector('#co-r').innerHTML = cells({ 'Pressure effect': '× ' + fmt(p), 'Temperature effect': '× ' + fmt(t), 'New volume': fmt(V2()) + ' L' }); root.querySelector('#co-n').textContent = `2.00 L × ${fmt(p)} × ${fmt(t)} = ${fmt(V2())} L. ${(p - 1) * (t - 1) < 0 ? 'The two changes compete.' : (p - 1) * (t - 1) > 0 ? 'Both changes push the same way.' : 'Now change the other slider too.'}`; redraw(); }
+    root.addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; const [p, t] = b.dataset.s.split(','); g['co-p'].set(p); g['co-t'].set(t); up(); }); up();
+  }
+}
+
+/* ---------- combining volumes (G6) ---------- */
+{
+  const root = document.querySelector('[data-volumes]'); if (root) {
+    let k = 0; const D = [['Water vapour', [['H₂', 2], ['O₂', 1]], [['H₂O', 2]]], ['Ammonia', [['N₂', 1], ['H₂', 3]], [['NH₃', 2]]], ['Hydrogen chloride', [['H₂', 1], ['Cl₂', 1]], [['HCl', 2]]]];
+    root.innerHTML = `<div class="ctrl" style="margin:0 0 10px">${segHTML('Reaction', D.map((d, i) => [String(i), d[0]]), '0')}</div><div class="fig" style="height:240px"><canvas aria-label="One-litre boxes of reacting gases and their product"></canvas></div><div class="ctrl">${ctrlHTML('vo-v', 'Each box', 1, 20, 0.5, 1)}</div><div class="readout" id="vo-r"></div><p class="note">Every box is the same size, at the same temperature and pressure, so it holds the same number of molecules (4 are drawn).</p>`;
+    const cv = root.querySelector('canvas'), g = sliders(root, { 'vo-v': v => `${v.toFixed(1)} L` }, () => up());
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'), d = D[k], all = d[1].concat(d[2]), s = Math.min(74, (W - 90) / 3.3, (H - 40) / 3.1), cols = [COLS.v, COLS.red, COLS.B]; c.clearRect(0, 0, W, H); const xs = [W * 0.17, W * 0.47, W * 0.83];
+      all.forEach(([f, n], i) => { const y0 = (H - 26 - n * (s + 4)) / 2; for (let j = 0; j < n; j++) { const x = xs[i] - s / 2, y = y0 + j * (s + 4); c.strokeStyle = COLS.ink; c.lineWidth = 2; c.strokeRect(x, y, s, s); for (const [a, b] of [[0.28, 0.28], [0.72, 0.34], [0.3, 0.72], [0.74, 0.76]]) dot(c, x + a * s, y + b * s, s * 0.09, cols[i]); } label(c, `${n > 1 ? n + ' ' : ''}${f}`, xs[i], H - 14, cols[i], 15, 'center', 800); });
+      label(c, '+', W * 0.32, H / 2 - 13, COLS.ink, 24, 'center'); arrow(c, W * 0.61, H / 2 - 13, W * 0.69, H / 2 - 13, COLS.ink, 3);
+    });
+    function up() { const v = g['vo-v'](), d = D[k]; root.querySelector('#vo-r').innerHTML = cells(Object.fromEntries(d[1].map(([f, n]) => [`${f} used`, fmt(n * v) + ' L']).concat(d[2].map(([f, n]) => [`${f} made`, fmt(n * v) + ' L'])))); redraw(); }
+    segOn(root.querySelector('.seg'), x => { k = +x; up(); }); up();
+  }
+}
+
+/* ---------- ideal gas calculator (G7) ---------- */
+{
+  const root = document.querySelector('[data-ideal]'); if (root) {
+    let k = 'V'; const D = { P: ['Pressure', 10, 1000, 5, 100, 'kPa'], V: ['Volume', 1, 100, 0.5, 24.8, 'L'], n: ['Amount', 0.1, 10, 0.1, 1, 'mol'], T: ['Temperature', 100, 1000, 5, 300, 'K'] };
+    root.innerHTML = `<div class="ctrl" style="margin:0 0 10px"><span class="note" style="margin:0">Solve for</span>${segHTML('Solve for', Object.keys(D).map(x => [x, x]), 'V')}</div><div class="fig" style="height:190px"><canvas aria-label="Bars comparing P times V with n times R times T"></canvas></div><div class="ctrl">${Object.entries(D).map(([s, d]) => ctrlHTML('id-' + s, d[0], d[1], d[2], d[3], d[4])).join('')}</div><div class="readout" id="id-r" aria-live="polite"></div>`;
+    const cv = root.querySelector('canvas'), g = sliders(root, Object.fromEntries(Object.entries(D).map(([s, d]) => ['id-' + s, v => `${fmt(v)} ${d[5]}`])), () => up());
+    const val = () => { const v = Object.fromEntries(Object.keys(D).map(s => [s, g['id-' + s]()])); v[k] = { P: () => v.n * R * v.T / v.V, V: () => v.n * R * v.T / v.P, n: () => v.P * v.V / (R * v.T), T: () => v.P * v.V / (v.n * R) }[k](); return v; };
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'), v = val(), E = v.P * v.V, x0 = 58, L = (W - x0 - 14) * Math.min(1, Math.log10(1 + E) / 5); c.clearRect(0, 0, W, H);
+      for (const [t, y, col] of [['PV', 40, COLS.red], ['nRT', 100, COLS.B]]) { label(c, t, x0 - 10, y + 18, COLS.ink, 17, 'right', 800); rrect(c, x0, y, Math.max(4, L), 36, 6); c.fillStyle = col; c.fill(); }
+      label(c, `Both sides equal ${fmt(E)} kPa·L`, x0, 156, COLS.ink, 13); label(c, 'bar length uses a log scale', W - 10, H - 12, COLS.ink2, 11, 'right');
+    });
+    const EXP = { P: 'P = nRT/V', V: 'V = nRT/P', n: 'n = PV/(RT)', T: 'T = PV/(nR)' };
+    function up() { const v = val(); for (const s of Object.keys(D)) { const i = root.querySelector('#id-' + s); i.disabled = s === k; i.closest('label').style.opacity = s === k ? 0.45 : 1; root.querySelector(`#id-${s}-o`).textContent = s === k ? '?' : `${fmt(v[s])} ${D[s][5]}`; } root.querySelector('#id-r').innerHTML = cells({ [EXP[k]]: `${fmt(v[k])} ${D[k][5]}`, ...(k === 'T' ? { 'In Celsius': fmt(v.T - KEL) + ' °C' } : {}) }); redraw(); }
+    segOn(root.querySelector('.seg'), x => { k = x; up(); }); up();
+  }
+}
+
+/* ---------- real gases, van der Waals (G8) ---------- */
+{
+  const root = document.querySelector('[data-real]'); if (root) {
+    /* a in L²·bar/mol², b in L/mol */
+    const G = { He: ['He', 0.0346, 0.0238, 'E'], H2: ['H₂', 0.2453, 0.02651, 'v'], N2: ['N₂', 1.370, 0.0387, 'B'], CH4: ['CH₄', 2.303, 0.0431, 'F'], CO2: ['CO₂', 3.658, 0.0429, 'red'] }, Rb = 0.083145;
+    root.innerHTML = `<div class="fig" style="height:310px"><canvas aria-label="Graph comparing real gases with an ideal gas as pressure rises"></canvas></div><div class="ctrl">${ctrlHTML('re-t', 'Temperature', 320, 900, 10, 320)}${ctrlHTML('re-p', 'Pressure', 0.1, 40, 0.1, 10)}</div><div class="readout" id="re-r"></div><p class="note" id="re-n" aria-live="polite"></p>`;
+    const cv = root.querySelector('canvas'), g = sliders(root, { 're-t': v => `${v} K`, 're-p': v => `${v.toFixed(1)} MPa` }, () => up());
+    const pz = ([, a, b], V, T) => { const p = Rb * T / (V - b) - a / (V * V); return [p / 10, p * V / (Rb * T)]; }, zAt = (q, T, P) => { let lo = q[2] * 1.02, hi = 200; for (let i = 0; i < 80; i++) { const m = Math.sqrt(lo * hi); pz(q, m, T)[0] > P ? lo = m : hi = m; } return pz(q, lo, T)[1]; };
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'), T = g['re-t'](), P = g['re-p'](); c.clearRect(0, 0, W, H); const [X, Y] = axes(c, W, H, [0, 40, [0, 10, 20, 30, 40]], [0, 2, [0.5, 1, 1.5, 2]], 'pressure (MPa)', 'real volume ÷ ideal volume'); line(c, X(0), Y(1), X(40), Y(1), COLS.ink, 2, [6, 5]); label(c, 'ideal', X(40) - 4, Y(1) + 12, COLS.ink, 12, 'right');
+      Object.values(G).forEach((q, i) => { const col = COLS[q[3]]; c.strokeStyle = col; c.lineWidth = 2.5; c.beginPath(); for (let p = 0; p <= 40; p += 0.5) c[p ? 'lineTo' : 'moveTo'](X(p), Y(p ? zAt(q, T, p) : 1)); c.stroke(); label(c, q[0], X(0) + 14 + i * 46, 30, col, 13.5, 'left', 800); });
+      line(c, X(P), Y(0), X(P), Y(2) + 22, COLS.ink2, 1, [4, 4]);
+    });
+    function up() { const T = g['re-t'](), P = g['re-p'](), pc = z => `${z >= 1 ? '+' : '−'}${Math.abs((z - 1) * 100).toFixed(1)}%`; root.querySelector('#re-r').innerHTML = cells({ 'He is off by': pc(zAt(G.He, T, P)), 'N₂ is off by': pc(zAt(G.N2, T, P)), 'CO₂ is off by': pc(zAt(G.CO2, T, P)) }); root.querySelector('#re-n').textContent = P <= 0.5 ? 'Near everyday pressure (0.1 MPa is 100 kPa), every gas sits almost on the ideal line.' : 'Below the line: attractions pull the gas in. Above the line: the particles\' own size matters more. Raise the temperature and the dips shrink.'; redraw(); }
+    up();
+  }
+}
+</script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const icon = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const TNAME = TOPICS;
+
+/* storage (optional) */
+const KEY = 'instantprep-' + GUIDE + '-v1';
+let S = { v: {}, qc: {}, test: null, tools: {} };
+try { const r = localStorage.getItem(KEY); if (r) S = Object.assign(S, JSON.parse(r)); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+function paint() {
+  for (const a of $$('.plan a[data-t]')) {
+    const t = a.dataset.t, d = $('.dot', a), sc = $('.sc', a);
+    const done = S.qc[t] || S.tools[t];
+    d.className = 'dot' + (done ? ' d' : S.v[t] ? ' v' : '') + (S.qc[t] && S.qc[t][0] === S.qc[t][1] ? ' p' : '');
+    if (sc) sc.textContent = S.qc[t] ? `${S.qc[t][0]}/${S.qc[t][1]}` : t === 'test' && S.test != null ? `${S.test}%` : '';
+  }
+  const tb = $('#testBest'); if (tb) tb.textContent = S.test != null ? `Best so far: ${S.test}%` : '';
+}
+
+/* notes get icons */
+$$('.trap>b:first-child').forEach(b => b.insertAdjacentHTML('afterbegin', icon('warn')));
+
+/* recall mode */
+const covers = $$('.cv'); let recall = false;
+function setRecall(on) {
+  recall = on; document.body.classList.toggle('recall', on);
+  $$('[data-recall]').forEach(b => b.setAttribute('aria-pressed', on));
+  covers.forEach(c => { c.classList.remove('shown'); if (on) { c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-label', 'Covered answer. Press to uncover.'); } else { c.removeAttribute('tabindex'); c.removeAttribute('role'); c.removeAttribute('aria-label'); } });
+}
+const uncover = c => { c.classList.add('shown'); c.removeAttribute('tabindex'); c.removeAttribute('role'); c.removeAttribute('aria-label'); };
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-recall]')) return setRecall(!recall);
+  if (recall) { const c = e.target.closest('.cv:not(.shown)'); if (c) { e.preventDefault(); uncover(c); } }
+});
+document.addEventListener('keydown', e => { if (!recall) return; const c = e.target.closest && e.target.closest('.cv:not(.shown)'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); uncover(c); } });
+
+/* drawer */
+const rail = $('#rail'), scrim = $('#scrim'), mb = $('#menuBtn');
+const drawer = on => { rail.classList.toggle('open', on); scrim.classList.toggle('on', on); mb.setAttribute('aria-expanded', on); };
+mb.addEventListener('click', () => drawer(!rail.classList.contains('open')));
+scrim.addEventListener('click', () => drawer(false));
+rail.addEventListener('click', e => { if (e.target.closest('a') && matchMedia('(max-width:900px)').matches) drawer(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && rail.classList.contains('open')) { drawer(false); mb.focus(); } });
+
+/* where am I */
+const secs = $$('[data-t]').filter(x => x.matches('section'));
+const io = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting) {
+    const t = e.target.dataset.t;
+    if (!S.v[t]) { S.v[t] = 1; save(); paint(); }
+    $$('.plan a').forEach(a => a.setAttribute('aria-current', a.dataset.t === t));
+  }
+}, { rootMargin: '-40% 0px -55% 0px' });
+secs.forEach(s => io.observe(s));
+
+/* worked examples, one step at a time */
+for (const w of $$('.work')) {
+  const steps = $$('ol li', w); let n = 0;
+  steps.forEach(li => li.hidden = true);
+  const sb = $('[data-step]', w), ab = $('[data-all]', w);
+  const show = k => { n = k; steps.forEach((li, i) => li.hidden = i >= n); w.classList.toggle('done', n >= steps.length); sb.textContent = n >= steps.length ? 'Hide steps' : n ? 'Next step' : 'Show first step'; ab.hidden = n >= steps.length; };
+  sb.addEventListener('click', () => { show(n >= steps.length ? 0 : n + 1); if (n) steps[n - 1].setAttribute('tabindex', '-1'), steps[n - 1].focus({ preventScroll: true }); });
+  ab.addEventListener('click', () => show(steps.length));
+  show(0);
+}
+
+/* search */
+const idx = [];
+let k = 0;
+for (const s of secs) {
+  const h = $('h2', s); if (!h) continue;
+  const tag = TOPICS[s.dataset.t] ? `Topic ${s.dataset.t}` : 'Study hall';
+  idx.push({ t: h.textContent, s: tag, id: s.id, b: s.textContent });
+  for (const el of $$('.bite, .work, .trap, .tip, .fix, tbody tr', s)) {
+    const title = $('b, h4, th', el); if (!title) continue;
+    if (!el.id) el.id = 'x' + (++k);
+    idx.push({ t: title.textContent.replace(/^Worked/, '').trim(), s: `${tag} · ${h.textContent}`, id: el.id, b: el.textContent });
+  }
+}
+const qi = $('#q'), res = $('#results');
+qi.addEventListener('input', () => {
+  const q = qi.value.trim().toLowerCase();
+  if (q.length < 2) { res.innerHTML = ''; return; }
+  const hits = idx.map(x => ({ x, s: x.t.toLowerCase().includes(q) ? 2 : x.b.toLowerCase().includes(q) ? 1 : 0 })).filter(o => o.s).sort((a, b) => b.s - a.s).slice(0, 8);
+  res.innerHTML = hits.length ? hits.map(({ x }) => `<li><a href="#${x.id}" data-j="${x.id}">${esc(x.t)}<small>${esc(x.s)}</small></a></li>`).join('') : `<li class="none">Nothing found for "${esc(qi.value.trim())}".</li>`;
+});
+res.addEventListener('click', e => { const a = e.target.closest('[data-j]'); if (!a) return; const t = document.getElementById(a.dataset.j); if (t) setTimeout(() => { t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); }, 350); });
+
+/* question rendering shared by quick checks and the test */
+const isNR = q => !Array.isArray(q[2]);
+function qHTML(q, i) {
+  if (isNR(q)) return `<div class="q" data-i="${i}"><p class="qq" id="qq${i}-${uid}">${esc(q[1])}</p><form class="nr" data-nr><label class="sr" for="nr${i}-${uid}">Your answer</label><input id="nr${i}-${uid}" inputmode="decimal" autocomplete="off" placeholder="e.g. 4.32 or 4.32e3"><span class="u">${esc(q[2].u)}</span><button class="btn sm" type="submit">Check</button></form></div>`;
+  return `<div class="q" data-i="${i}"><p class="qq" id="qq${i}-${uid}">${esc(q[1])}</p><div class="opts" role="group" aria-labelledby="qq${i}-${uid}">${shuffle([0, 1, 2, 3]).map((o, n) => `<button class="opt" type="button" data-o="${o}"><span class="k">${'ABCD'[n]}</span><span>${esc(q[2][o])}</span><span class="mk"></span></button>`).join('')}</div></div>`;
+}
+let uid = 0;
+const parseNum = s => { s = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/[×x*]10\^?/i, 'e').replace(/−/g, '-'); return s === '' ? NaN : Number(s); };
+/* significant digits the student typed: 13 -> 2, 0.0114 -> 3, 1.1e-2 -> 2 */
+const sigFigs = s => { const m = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/−/g, '-').split(/[eE]|[×x*]10/)[0].replace(/^[-+]/, ''); const d = m.replace('.', '').replace(/^0+/, ''); return m.includes('.') ? d.length : d.replace(/0+$/, '').length || 1; };
+/* "to the nearest tenth" and similar: how many decimal places the question asks for, or null */
+const places = q => { const m = /nearest (whole|tenth|hundredth|thousandth)/i.exec(q[1]); return m ? { whole: 0, tenth: 1, hundredth: 2, thousandth: 3 }[m[1].toLowerCase()] : null; };
+const roundTo = (x, d) => Math.round(x * 10 ** d + (x >= 0 ? 1e-9 : -1e-9)) / 10 ** d;
+const ansText = q => { const d = places(q); return (d == null ? fmt(q[2].n, 3) : roundTo(q[2].n, d).toFixed(d).replace('-', '−')) + (q[2].u ? ' ' + q[2].u : ''); };
+function grade(box, q, ans) {
+  let ok;
+  if (isNR(q)) {
+    const x = parseNum(ans), sf = sigFigs(ans), n = q[2].n, d = places(q);
+    ok = isFinite(x) && (d != null
+      ? Math.abs(roundTo(x, d) - roundTo(n, d)) < 10 ** -d / 2
+      : Math.abs(x - n) <= Math.max(Math.abs(n) * 0.01, 1e-9) || (sf >= 2 && Math.abs(Number(n.toPrecision(sf)) - x) <= Math.abs(x) * 1e-9));
+    const f = $('form', box); f.classList.add(ok ? 'ok' : 'no'); $$('input,button', f).forEach(el => el.disabled = true);
+    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : `Not quite. The answer is ${esc(ansText(q))}.`}</b> ${esc(q[3])}</p>`);
+  } else {
+    ok = ans === 0;
+    $$('.opt', box).forEach(b => { b.disabled = true; const o = +b.dataset.o; if (o === 0) { b.classList.add('ok'); $('.mk', b).innerHTML = icon('check'); } else if (o === ans) { b.classList.add('no'); $('.mk', b).innerHTML = icon('x'); } else b.classList.add('dim'); });
+    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(q[3])}</p>`);
+  }
+  return ok;
+}
+function answerFrom(e, box) {
+  const b = e.target.closest('.opt'); if (b && !b.disabled) return +b.dataset.o;
+  return null;
+}
+
+/* quick checks */
+for (const host of $$('.qc')) {
+  const t = host.dataset.t, pool = Q.filter(q => q[0] === t);
+  const draw = () => {
+    uid++;
+    const mc = shuffle(pool.filter(q => !isNR(q))).slice(0, 3), nr = shuffle(pool.filter(isNR)).slice(0, 1);
+    const set = shuffle(mc.concat(nr)); let n = 0, right = 0;
+    host.innerHTML = `<div class="qbox"><div class="qhead"><h3>Quick check</h3><span>${set.length} questions from a pool of ${pool.length}</span></div>${set.map(qHTML).join('')}<div class="qfoot" aria-live="polite">Answer all ${set.length} to see your score.</div></div>`;
+    const done = () => {
+      if (++n < set.length) return;
+      const prev = S.qc[t]; if (!prev || right / set.length >= prev[0] / prev[1]) S.qc[t] = [right, set.length]; save(); paint();
+      $('.qfoot', host).innerHTML = `<span>You got ${right} of ${set.length}.</span><span>${right === set.length ? 'All right. On to the next topic.' : 'Reread the cards above with Recall mode on, then try a new set.'}</span><button class="btn sm" type="button" data-again>Try a new set</button>`;
+    };
+    host.onclick = e => {
+      if (e.target.closest('[data-again]')) { draw(); $('.opt, input', host).focus(); return; }
+      const o = answerFrom(e); if (o == null) return;
+      const box = e.target.closest('.q'); if (grade(box, set[+box.dataset.i], o)) right++; done();
+    };
+    host.onsubmit = e => { e.preventDefault(); const box = e.target.closest('.q'); const inp = $('input', box); if (inp.disabled || !inp.value.trim()) return; if (grade(box, set[+box.dataset.i], inp.value)) right++; done(); };
+  };
+  draw();
+}
+
+/* practice test */
+{
+  const setup = $('#testSetup'), run = $('#testRun'); let len = 20, T = null;
+  $('#bankn').textContent = Q.length;
+  setup.addEventListener('click', e => { const c = e.target.closest('[data-len]'); if (c) { len = +c.dataset.len; $$('[data-len]', setup).forEach(x => x.setAttribute('aria-pressed', x === c)); } });
+  const start = (list, full) => { T = { list, i: 0, ans: [], full }; run.hidden = false; show(); run.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  $('#testGo').addEventListener('click', () => {
+    const nr = shuffle(Q.filter(isNR)), mc = shuffle(Q.filter(q => !isNR(q)));
+    /* about 28% numerical response, but never fewer questions than chosen when a bank has few NR items */
+    const nNR = Math.min(nr.length, Math.round(len * 0.28)), list = nr.slice(0, nNR).concat(mc.slice(0, len - nNR));
+    start(shuffle(list), true);
+  });
+  function show() {
+    uid++;
+    const q = T.list[T.i];
+    run.innerHTML = `<div class="ebar"><span>Question ${T.i + 1} of ${T.list.length}</span><span>Topic ${q[0]} · ${TNAME[q[0]]}</span><span class="sp"></span><span>${isNR(q) ? 'Numerical response' : 'Multiple choice'}</span></div><div class="prog"><span style="width:${T.i / T.list.length * 100}%"></span></div>${qHTML(q, 0).replace('class="q"', 'class="q tq"')}<div class="qfoot" id="tnav"></div>`;
+    const f = $('.opt, input', run); if (f) f.focus({ preventScroll: true });
+  }
+  const after = ok => {
+    T.ans[T.i] = ok;
+    $('#tnav', run).innerHTML = `<button class="btn pri" type="button" data-next>${T.i === T.list.length - 1 ? 'See my results' : 'Next question'} ${icon('arrow')}</button>`;
+    $('[data-next]', run).focus({ preventScroll: true });
+  };
+  run.addEventListener('click', e => {
+    if (e.target.closest('[data-next]')) { if (++T.i < T.list.length) show(); else results(); return; }
+    if (e.target.closest('[data-retry]')) return start(shuffle(T.missed), false);
+    if (e.target.closest('[data-new]')) return $('#testGo').click();
+    const o = answerFrom(e); if (o == null || T.ans[T.i] != null) return;
+    T.pick = o; after(grade($('.q', run), T.list[T.i], o));
+  });
+  run.addEventListener('submit', e => { e.preventDefault(); const inp = $('input', run); if (inp.disabled || !inp.value.trim()) return; T.pick = inp.value; after(grade($('.q', run), T.list[T.i], inp.value)); });
+  function results() {
+    const n = T.list.length, r = T.ans.filter(Boolean).length, pct = Math.round(r / n * 100);
+    if (T.full) S.test = Math.max(S.test || 0, pct); S.tools.test = 1; save(); paint();
+    const by = {}; T.list.forEach((q, i) => { by[q[0]] = by[q[0]] || [0, 0]; by[q[0]][1]++; if (T.ans[i]) by[q[0]][0]++; });
+    const miss = T.list.filter((q, i) => !T.ans[i]); T.missed = miss;
+    run.innerHTML = `<div class="big">${r}<small> / ${n}</small></div><p style="font-weight:700;margin:10px 0 4px">${T.full ? '' : 'Retry of missed questions (doesn\'t change your best score). '}${pct}%. ${pct >= 80 ? 'Strong. Review any misses and you are ready.' : pct >= 60 ? 'Getting there. Revisit the weakest topic below, then retry your misses.' : 'Go back to the topics with the shortest bars, use Recall mode, then try again.'}</p>
+      <div class="bars">${Object.keys(by).sort().map(t => `<div><span>${t} · ${TNAME[t]}</span><span class="tr"><span style="width:${by[t][0] / by[t][1] * 100}%"></span></span><b>${by[t][0]}/${by[t][1]}</b></div>`).join('')}</div>
+      <div class="btns">${miss.length ? '<button class="btn pri" type="button" data-retry>Retry the ones I missed</button>' : ''}<button class="btn" type="button" data-new>New test</button></div>
+      ${miss.length ? `<h3 style="margin:22px 0 10px;font-size:19px">Review (${miss.length})</h3><ol class="miss">${miss.map(q => `<li><p class="mq">${esc(q[1])}</p><p class="rt">${icon('check')} ${isNR(q) ? esc(ansText(q)) : esc(q[2][0])}</p><p>${esc(q[3])}</p></li>`).join('')}</ol>` : ''}`;
+    run.scrollIntoView({ block: 'start' });
+  }
+}
+
+/* flashcards */
+{
+  const host = $('#fc'); let q = shuffle(FC), got = 0, flip = false;
+  function draw() {
+    if (!q.length) { S.tools.cards = 1; save(); paint(); host.innerHTML = `<div class="tip" style="max-width:760px"><b>Deck finished</b>Every card sorted into "Got it".<div class="btns" style="margin-top:10px"><button class="btn pri" type="button" data-re>Shuffle and go again</button></div></div>`; return; }
+    const c = q[0];
+    host.innerHTML = `<div class="card-wrap"><button class="card${flip ? ' flip' : ''}" type="button" aria-label="${flip ? 'Answer: ' + esc(c[1]) : 'Term: ' + esc(c[0]) + '. Press to flip.'}"><span class="face front"><span class="fg"><span>${esc(DECK)}</span><span>${q.length} left</span></span><strong>${esc(c[0])}</strong><span class="hint">Click or press Space to flip</span></span><span class="face back"><span class="fg"><span>${esc(c[0])}</span><span>${q.length} left</span></span><p>${esc(c[1])}</p></span></button></div>
+      <div class="fcbar"><button class="btn" type="button" data-ag>Again</button><button class="btn pri" type="button" data-got>Got it</button><span class="sp"></span><span class="note" style="margin:0">${got} got it · ${q.length} to go</span></div>`;
+  }
+  host.addEventListener('click', e => {
+    if (e.target.closest('[data-re]')) { q = shuffle(FC); got = 0; flip = false; draw(); return; }
+    if (e.target.closest('.card')) { flip = !flip; const c = $('.card', host); c.classList.toggle('flip', flip); c.setAttribute('aria-label', flip ? 'Answer: ' + q[0][1] : 'Term: ' + q[0][0] + '. Press to flip.'); return; }
+    if (e.target.closest('[data-got]')) { q.shift(); got++; flip = false; draw(); const c = $('.card', host); if (c) c.focus(); return; }
+    if (e.target.closest('[data-ag]')) { q.push(q.shift()); flip = false; draw(); $('.card', host).focus(); }
+  });
+  draw();
+}
+
+/* step sorter */
+if (typeof STEPS !== 'undefined' && document.getElementById('ord')) {
+  const host = $('#ord'); let order;
+  const fresh = () => { do order = shuffle(STEPS.map((_, i) => i)); while (order.every((v, i) => v === i)); draw(); };
+  const okAt = (i) => { const v = order[i]; if (v === i) return true; return SWAPS.some(([a, b]) => (i === a && v === b && order[b] === a) || (i === b && v === a && order[a] === b)); };
+  function draw(msg = '', marks = false) {
+    host.innerHTML = `<p class="msg" aria-live="polite">${msg}</p><ol class="olist">${order.map((v, i) => `<li class="orow${marks ? okAt(i) ? ' ok' : ' no' : ''}"><span class="pos">${i + 1}</span><span>${esc(STEPS[v])}</span><span class="mv"><button class="ib" type="button" data-up aria-label="Move earlier: ${esc(STEPS[v])}" ${i ? '' : 'disabled'}>${icon('up')}</button><button class="ib" type="button" data-dn aria-label="Move later: ${esc(STEPS[v])}" ${i < order.length - 1 ? '' : 'disabled'}>${icon('down')}</button></span></li>`).join('')}</ol>
+      <div class="btns"><button class="btn pri" type="button" data-chk>Check my order</button><button class="btn" type="button" data-sol>Show a correct order</button><button class="btn" type="button" data-new>Shuffle</button></div>`;
+  }
+  host.addEventListener('click', e => {
+    const row = e.target.closest('.orow'), i = row ? $$('.orow', host).indexOf(row) : -1;
+    if (e.target.closest('[data-up]') && i > 0) { [order[i - 1], order[i]] = [order[i], order[i - 1]]; draw(); $$('.orow', host)[i - 1].querySelector(i - 1 ? '[data-up]' : '[data-dn]').focus(); return; }
+    if (e.target.closest('[data-dn]') && i < order.length - 1) { [order[i + 1], order[i]] = [order[i], order[i + 1]]; draw(); $$('.orow', host)[i + 1].querySelector(i + 1 < order.length - 1 ? '[data-dn]' : '[data-up]').focus(); return; }
+    if (e.target.closest('[data-chk]')) { const n = order.filter((_, i) => okAt(i)).length; S.tools.order = 1; save(); paint(); draw(n === order.length ? 'That order works.' : `${n} of ${order.length} steps are in a working position. Red ones need to move.`, true); return; }
+    if (e.target.closest('[data-sol]')) { order = STEPS.map((_, i) => i); draw(typeof STEPS_NOTE !== 'undefined' ? STEPS_NOTE : 'One correct order.', true); return; }
+    if (e.target.closest('[data-new]')) fresh();
+  });
+  fresh();
+}
+
+window.IP = { $, $$, esc, icon, shuffle, save, paint, get S() { return S; } };
+paint();
+}
+
+</script>
+<script>
+{
+const { $, $$, esc, icon, shuffle, save, paint } = IP; const S = IP.S;
+
+/* ---------- sorting drill ---------- */
+{
+const box = $('#sortBox'), KEYS = Object.keys(SORT_NAMES);
+let deck, i, right;
+function start() { deck = shuffle(SORT); i = 0; right = 0; show(); }
+function show() {
+  if (i >= deck.length) {
+    S.tools.sort = 1; save(); paint();
+    box.innerHTML = `<div class="tip" style="max-width:760px"><b>${right} of ${deck.length} sorted correctly</b>${right === deck.length ? 'A clean sweep.' : 'Go round again and watch the ones that tripped you up.'}<div class="btns" style="margin-top:10px"><button class="btn pri" type="button" data-re>Shuffle and go again</button></div></div>`;
+    return;
+  }
+  box.innerHTML = `<p class="note" style="margin:0 2px 6px">Statement ${i + 1} of ${deck.length}</p><p class="qq">${esc(deck[i][0])}</p>
+    <div class="opts" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))">${KEYS.map((k, n) => `<button class="opt" type="button" data-k="${k}"><span class="k">${n + 1}</span><span>${SORT_NAMES[k]}</span><span class="mk"></span></button>`).join('')}</div><div class="so-out" aria-live="polite"></div>`;
+}
+box.addEventListener('click', e => {
+  if (e.target.closest('[data-re]')) { start(); $('.opt', box).focus(); return; }
+  if (e.target.closest('[data-more]')) { i++; show(); const f = $('.opt', box) || $('[data-re]', box); f && f.focus(); return; }
+  const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+  const [, ans, why] = deck[i], ok = b.dataset.k === ans; if (ok) right++;
+  $$('.opt', box).forEach(x => { x.disabled = true; if (x.dataset.k === ans) { x.classList.add('ok'); $('.mk', x).innerHTML = icon('check'); } else if (x === b) { x.classList.add('no'); $('.mk', x).innerHTML = icon('x'); } else x.classList.add('dim'); });
+  $('.so-out', box).innerHTML = `<p class="why"><b>${ok ? 'Correct.' : `It's "${SORT_NAMES[ans]}".`}</b> ${esc(why)}</p><div class="qfoot"><span>${right} of ${i + 1} right</span><button class="btn pri sm" type="button" data-more>${i + 1 < deck.length ? 'Next statement' : 'See your score'}</button></div>`;
+  $('[data-more]', box).focus({ preventScroll: true });
+});
+start();
+}
+
+/* ---------- problem gym: GYM = { key: [label, generator] }; a generator returns { q, n, u, why } or { q, opts: [correct, ...wrong], why } ---------- */
+{
+const box = $('#gymBox'); let kind = 'mix', cur, streak = 0, best = 0;
+box.innerHTML = `${segHTML('Problem type', [['mix', 'Mix'], ...Object.entries(GYM).map(([k, v]) => [k, v[0]])], 'mix')}<div class="gy-q" style="margin-top:14px"></div>`;
+const host = $('.gy-q', box);
+function next() {
+  const ks = Object.keys(GYM), k = kind === 'mix' ? ks[Math.floor(Math.random() * ks.length)] : kind;
+  cur = GYM[k][1]();
+  host.innerHTML = `<p class="qq">${esc(cur.q)}</p>` + (cur.opts
+    ? `<div class="opts">${shuffle(cur.opts.map((_, i) => i)).map((o, n) => `<button class="opt" type="button" data-o="${o}"><span class="k">${'ABCD'[n]}</span><span>${esc(cur.opts[o])}</span><span class="mk"></span></button>`).join('')}</div>`
+    : `<form class="nr"><label class="sr" for="gyIn">Your answer</label><input id="gyIn" inputmode="decimal" autocomplete="off" placeholder="e.g. 4.32 or 4.32e3"><span class="u">${esc(cur.u)}</span><button class="btn sm" type="submit">Check</button></form>`) + '<div class="gy-out" aria-live="polite"></div>';
+}
+function finish(ok) {
+  streak = ok ? streak + 1 : 0; best = Math.max(best, streak); S.tools.gym = 1; save(); paint();
+  $('.gy-out', host).innerHTML = `<p class="why"><b>${ok ? 'Correct.' : cur.opts ? 'Not quite.' : `Not quite. The answer is ${esc(fmt(cur.n) + (cur.u ? ' ' + cur.u : ''))}.`}</b> ${esc(cur.why)}</p><div class="qfoot"><span>Streak: ${streak} · best ${best}</span><button class="btn pri sm" type="button" data-more>Next problem</button></div>`;
+  $('[data-more]', host).focus({ preventScroll: true });
+}
+segOn($('.seg', box), k => { kind = k; next(); });
+host.addEventListener('click', e => {
+  if (e.target.closest('[data-more]')) { next(); const f = $('.opt, input', host); f && f.focus({ preventScroll: true }); return; }
+  const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+  $$('.opt', host).forEach(x => { x.disabled = true; if (x.dataset.o === '0') { x.classList.add('ok'); $('.mk', x).innerHTML = icon('check'); } else if (x === b) { x.classList.add('no'); $('.mk', x).innerHTML = icon('x'); } else x.classList.add('dim'); });
+  finish(b.dataset.o === '0');
+});
+host.addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target, inp = $('input', f); if (inp.disabled || !inp.value.trim()) return;
+  const x = Number(inp.value.replace(/[\s,]/g, '').replace(/[×x*]10\^?/i, 'e').replace(/−/g, '-'));
+  const ok = isFinite(x) && Math.abs(x - cur.n) <= Math.abs(cur.n) * 0.015;
+  f.classList.add(ok ? 'ok' : 'no'); $$('input,button', f).forEach(el => el.disabled = true); finish(ok);
+});
+next();
+}
+}
+</script>
+</body>
+</html>
