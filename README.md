@@ -20,6 +20,7 @@ Free, interactive study guides for the Alberta curriculum. Studying made quick a
 | Math 30-1 | Trigonometry: equations and identities | `math-30-1/equations-identities/` |
 | Math 30-1 | Exponents and logarithms | `math-30-1/exponents-logarithms/` |
 | Math 30-1 | Polynomial, radical and rational functions | `math-30-1/polynomial-radical-rational/` |
+| Math 30-1 | Permutations and combinations | `math-30-1/permutations-combinations/` |
 | Social Studies 20-1 | National interest (Related Issue 2) | `social-20-1/national-interest/` |
 
 ## Essay Lab
