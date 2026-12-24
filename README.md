@@ -26,6 +26,10 @@ Free, interactive study guides for the Alberta curriculum. Studying made quick a
 | Biology 20 | Ecosystems and population change | `biology-20/ecosystems/` |
 | Biology 20 | Photosynthesis and cellular respiration | `biology-20/photosynthesis-respiration/` |
 | Biology 20 | Human systems | `biology-20/human-systems/` |
+| Biology 30 | Nervous and endocrine systems | `biology-30/nervous-endocrine/` |
+| Biology 30 | Reproduction and development | `biology-30/reproduction-development/` |
+| Biology 30 | Cell division, genetics and molecular biology | `biology-30/genetics/` |
+| Biology 30 | Population and community dynamics | `biology-30/populations/` |
 | Chemistry 20 | Chemical bonding | `chemistry-20/chemical-bonding/` |
 | Chemistry 20 | Gases | `chemistry-20/gases/` |
 | Chemistry 20 | Solutions, acids and bases | `chemistry-20/solutions-acids-bases/` |

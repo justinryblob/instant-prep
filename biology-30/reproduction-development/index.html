@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reproduction and Development · Instant Prep</title>
+<meta name="description" content="Biology 30 Unit B study guide: male and female reproductive systems, the menstrual cycle, hormones, infections and fertility, embryonic development, the placenta and birth, with live models and practice questions.">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Instant Prep">
+<meta property="og:title" content="Reproduction and Development · Instant Prep">
+<meta property="og:description" content="Biology 30 Unit B study guide: male and female reproductive systems, the menstrual cycle, hormones, infections and fertility, embryonic development, the placenta and birth, with live models and practice questions.">
+<meta property="og:url" content="https://justinryblob.github.io/instant-prep/biology-30/reproduction-development/">
+<meta property="og:image" content="https://justinryblob.github.io/instant-prep/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..600&display=swap">
+<style>
+/*
+VOICE: a friendly older student who is good at biology: short sentences, exact words, warns you before the trap.
+IDEA: the Instant Prep cup on a biology lab bench: the tan-and-red sleeve frames the unit, each topic is a bite with a working experiment beside it.
+PICTURE: one live model in the hero, then a diagram or model per topic; colours keep one meaning inside a guide.
+COLOUR and TYPE: logo palette (ink, sleeve tan, sleeve red, broth, cup grey) plus fixed vector colours; Bungee for loud lines, Atkinson Hyperlegible Next for reading.
+LAYOUT: sticky floor-plan rail of topics with progress dots, topics as notes beside a sticky demo, study hall at the end.
+*/
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#161514);
+  --bg2:light-dark(#f4f4f2,#201f1d);
+  --panel:light-dark(#ffffff,#2a2826);
+  --ink:light-dark(#1d1712,#f2f1ee);
+  --ink2:light-dark(#5f5b57,#a9a59f);
+  --rule:light-dark(#e4e2de,#3a3835);
+  --tan:#f4b266; --red:light-dark(#b23a26,#c2452f); --red-d:light-dark(#b23a26,#f08a74); --broth:#ce7249; --cup:#d8d8d8;
+  --tan-soft:light-dark(#fbefdd,#2a2418);
+  --sheet:light-dark(#d4d2cd,#3b3b3b); --sheet2:light-dark(#c6c4be,#474747);
+  /* diagram colours, fixed meaning inside a guide (see the legend) */
+  --v:light-dark(#1f5fa8,#7db4f2);
+  --p:light-dark(#b9501a,#f29a62);
+  --F:light-dark(#7a3fb0,#c49af0);
+  --E:light-dark(#8a6a00,#e6c24e);
+  --pos:light-dark(#c62f3b,#ff6b74);
+  --neg:light-dark(#1d5fd8,#72a3ff);
+  --B:light-dark(#0f766e,#5ad1c4);
+  --fld:light-dark(#4b5563,#aab3c0);
+  --ok:light-dark(#2f6b4a,#6fc293); --ok-bg:light-dark(#f1f7f2,#17291f);
+  --bad:light-dark(#b23a26,#f08a74); --bad-bg:light-dark(#fbf0ee,#2e1a17);
+  --loud:"Bungee","Arial Black",Impact,sans-serif;
+  --sans:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,"Segoe UI",Arial,sans-serif;
+  --math:"Cambria Math","STIX Two Math","Times New Roman",serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+::selection{background:var(--tan);color:#111}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--broth);outline-offset:2px}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+p{margin:0 0 12px}
+sub,sup{line-height:0}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:60;background:#111;color:#fff;padding:10px 14px}
+.skip:focus{top:12px}
+.eq{font-family:var(--math);font-style:italic;font-size:1.08em;white-space:nowrap}
+.eqb{display:block;font-family:var(--math);font-size:22px;text-align:center;padding:12px 10px;margin:12px 0;background:var(--bg2);border-radius:12px;overflow-x:auto;white-space:nowrap}
+.cv-v{color:var(--v);font-weight:700}.pos{color:var(--pos);font-weight:800}.neg{color:var(--neg);font-weight:800}.cv-p{color:var(--p);font-weight:700}.cv-F{color:var(--F);font-weight:700}.cv-E{color:var(--E);font-weight:700}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top-in{display:flex;align-items:center;gap:14px;height:62px;padding:0 18px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;flex:none}
+.brand img{width:36px;height:auto}
+.brand span{font:18px/1 var(--loud)}
+.crumb{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink2);white-space:nowrap;overflow:hidden}
+.crumb b{color:var(--ink)}
+.top .sp{flex:1}
+.menu-btn{display:none}
+.rc{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:6px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--panel);font-weight:700;font-size:15px;cursor:pointer}
+.rc .sw{width:34px;height:20px;border-radius:10px;border:2px solid currentColor;position:relative}
+.rc .sw::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:currentColor;transition:transform .25s var(--ease)}
+.rc[aria-pressed=true]{background:var(--tan);color:#111;border-color:#111}
+.rc[aria-pressed=true] .sw::after{transform:translateX(14px)}
+
+/* frame */
+.site{display:grid;grid-template-columns:280px minmax(0,1fr)}
+.rail{position:sticky;top:62px;height:calc(100vh - 62px);overflow:auto;border-right:1px solid var(--rule);background:var(--bg2);padding:18px 14px 30px;z-index:20}
+.rail h2{font:15px/1.2 var(--loud);margin:0 6px 10px}
+.search{position:relative;margin-bottom:16px}
+.search input{width:100%;height:44px;padding:0 12px 0 38px;border:2px solid var(--rule);border-radius:10px;background:var(--panel);font-size:16px}
+.search input:focus{border-color:var(--ink)}
+.search svg{position:absolute;left:11px;top:12px;color:var(--ink2)}
+.results{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
+.results a{display:block;padding:7px 10px;border-radius:8px;text-decoration:none;font-size:14.5px;line-height:1.3;background:var(--panel)}
+.results a:hover,.results a:focus-visible{background:var(--tan);color:#111}
+.results small{display:block;color:var(--ink2);font-size:12.5px}
+.results .none{font-size:14px;color:var(--ink2);padding:4px}
+.plan{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.plan a{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 8px;border-radius:10px;text-decoration:none;font-size:15px;line-height:1.25}
+.plan a:hover{background:var(--panel)}
+.plan a[aria-current=true]{background:var(--panel);box-shadow:inset 0 0 0 2px var(--ink)}
+.plan .n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font:13px/1 var(--loud)}
+.plan .hall .n{background:var(--tan);color:#111}
+.plan .st{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink2)}
+.dot.v{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 30%,transparent)}
+.dot.d{border-color:var(--ink);background:var(--ink)}
+.dot.p{border-color:var(--ok);background:var(--ok)}
+.plan-sep{margin:14px 8px 6px;font-size:13px;font-weight:700;color:var(--ink2)}
+.legend{margin:20px 6px 0;padding-top:14px;border-top:1px solid var(--rule);display:grid;gap:6px;font-size:13.5px}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend b{width:24px;height:4px;border-radius:2px;display:inline-block}
+.scrim{display:none}
+
+/* hero sleeve */
+.sleeve{background:var(--tan);color:#111;border-block:18px solid var(--red)}
+.sleeve-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,3vw,40px);align-items:center;padding:clamp(26px,3vw,40px) clamp(18px,3.4vw,48px)}
+.course{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:#111;color:#fff;font-weight:700;font-size:14px}
+.sleeve h1{font:clamp(34px,4.4vw,58px)/1.02 var(--loud);margin:14px 0 12px}
+.sleeve .lede{font-size:17.5px;max-width:52ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.chips>span{padding:6px 12px;border-radius:10px;background:rgb(255 255 255/.55);font-size:14.5px;font-weight:600}
+.chips .eq{font-size:16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:10px 18px;border:2px solid var(--ink);border-radius:12px;background:var(--panel);color:var(--ink);font-weight:750;font-size:15.5px;text-decoration:none;cursor:pointer;transition:transform .15s var(--ease),background .15s}
+.btn:hover{background:var(--bg2)}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:#111;color:#fff;border-color:#111}
+.btn.pri:hover{background:#2b2b2b}
+.sleeve .btn{border-color:#111;color:#111;background:rgb(255 255 255/.4)}
+.sleeve .btn.pri{background:#111;color:#fff}
+.btn.sm{min-height:40px;padding:7px 13px;font-size:14.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero-lab{background:var(--panel);color:var(--ink);border:2px solid #111;border-radius:18px;padding:12px}
+
+/* topics */
+.topic{padding:clamp(34px,4.5vw,64px) clamp(18px,3.4vw,48px);border-bottom:1px solid var(--rule)}
+.topic:nth-of-type(even){background:var(--bg2)}
+.topic:nth-of-type(even) .demo,.topic:nth-of-type(even) .work,.topic:nth-of-type(even) .qbox{background:var(--panel)}
+.thead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:12px}
+.thead .n{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;font:19px/1 var(--loud);flex:none}
+.thead h2{font:clamp(26px,3vw,38px)/1.05 var(--loud)}
+.meter{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--ink2);margin-left:auto}
+.meter i{width:10px;height:16px;border-radius:3px;background:var(--rule)}
+.meter i.on{background:var(--ink)}
+.meter.hot i.on{background:var(--red)}
+.out{font-size:14px;color:var(--ink2);margin:0 0 6px}
+.intro{font-size:18.5px;max-width:68ch;margin-bottom:22px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(22px,3vw,44px);align-items:start}
+@media(min-width:1000px){.cols>.stick{position:sticky;top:80px}}
+.notes h3{font-size:21px;font-weight:800;margin:24px 0 8px}
+.notes h3:first-child{margin-top:0}
+.notes ul,.notes ol{padding-left:1.25em;margin:0 0 14px}
+.notes li{margin-bottom:6px}
+.notes li::marker{color:var(--red)}
+
+/* bites: key fact cards, coverable */
+.bites{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin:8px 0 18px}
+.bite{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:13px 15px}
+.bite>b{display:block;font-weight:800;font-size:16.5px;margin-bottom:3px}
+.bite p{margin:0;font-size:15.5px;line-height:1.5}
+.trap,.tip,.fix{border-radius:14px;padding:13px 16px;margin:14px 0;font-size:16px}
+.trap{background:var(--tan-soft);border:2px solid var(--tan)}
+.tip{background:var(--panel);border:2px solid var(--rule)}
+.fix{background:light-dark(#e8f0f8,#17222c);border:2px solid light-dark(#9db8d2,#34506a)}
+.trap>b:first-child,.tip>b:first-child,.fix>b:first-child{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:4px}
+.trap>b:first-child svg{color:var(--red-d)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;background:var(--panel);border-radius:12px;overflow:hidden}
+th,td{padding:9px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+thead th{background:var(--bg2);font-weight:800;font-size:14.5px}
+tbody tr:last-child>*{border-bottom:0}
+.tw{overflow-x:auto;margin:10px 0 16px;border:2px solid var(--rule);border-radius:14px}
+
+/* demos */
+.demo{background:var(--bg2);border:2px solid var(--rule);border-radius:18px;padding:12px}
+.demo h3{font-size:18px;font-weight:800;margin:2px 4px 10px}
+.fig{position:relative;border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--rule)}
+.fig canvas{display:block;width:100%;height:100%;touch-action:none}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:10px}
+.rg{display:grid;grid-template-columns:7.6em minmax(0,1fr) 6.6em;align-items:center;gap:8px;width:100%;font-size:14.5px}
+.rg output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--broth);height:28px;margin:0}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;border-right:1px solid var(--rule);background:transparent;min-height:40px;padding:6px 12px;font-size:14.5px;font-weight:650;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:#111;color:#fff}
+:root[data-theme=dark] .seg button[aria-pressed=true]{background:var(--tan);color:#111}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .seg button[aria-pressed=true]{background:var(--tan);color:#111}}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;margin-top:10px}
+.readout div{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:7px 10px;font-size:13px;color:var(--ink2);line-height:1.35}
+.readout b{display:block;font-size:16.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+.note{font-size:14.5px;color:var(--ink2);margin:10px 4px 2px}
+.warn{color:var(--bad);font-weight:700}
+
+/* worked examples */
+.work{background:var(--bg2);border:2px solid var(--ink);border-radius:16px;padding:16px 18px 18px;margin:18px 0}
+.work h4{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;margin-bottom:6px}
+.work h4 span{font:12.5px/1 var(--loud);background:var(--tan);color:#111;padding:6px 9px;border-radius:8px}
+.work .prob{font-size:16.5px;margin-bottom:10px}
+.work ol{margin:0 0 10px;padding-left:1.35em}
+.work li{margin-bottom:6px;font-size:16px}
+.work li[hidden]{display:none}
+.work li::marker{font-weight:800}
+.work .ans{display:none;background:var(--panel);border:2px solid var(--ok);border-radius:10px;padding:9px 12px;font-weight:750}
+.work.done .ans{display:block}
+.work .wb{display:flex;gap:8px;flex-wrap:wrap}
+
+/* recall */
+.recall .cv:not(.shown){color:transparent;background:var(--sheet);border-radius:6px;cursor:pointer;user-select:none;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.recall .cv:not(.shown) *{color:transparent!important;border-color:transparent!important}
+.recall .cv:not(.shown):hover{background:var(--sheet2)}
+.cv.shown{animation:unc .5s var(--ease)}
+@keyframes unc{from{background:color-mix(in srgb,var(--tan) 70%,transparent)}to{background:transparent}}
+
+/* quick check + test */
+.qbox{background:var(--bg2);border:2px solid var(--ink);border-radius:18px;padding:18px 20px 20px;margin-top:22px;max-width:860px}
+.qhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px}
+.qhead h3{font:20px/1.2 var(--loud)}
+.qhead span{font-size:14px;color:var(--ink2)}
+.q{padding-top:14px;margin-top:14px;border-top:1px solid var(--rule)}
+.qhead+.q{border-top:0;margin-top:4px}
+.qq{font-weight:750;font-size:17px;line-height:1.45;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:30px minmax(0,1fr) 22px;align-items:center;gap:10px;width:100%;min-height:48px;padding:9px 12px;border:2px solid var(--rule);border-radius:12px;background:var(--panel);text-align:left;font-size:16px;line-height:1.4;cursor:pointer;transition:border-color .15s,background .15s}
+.opt .k{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--bg2);font-weight:800;font-size:13.5px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.ok .k{background:var(--ok);color:var(--panel)}
+.opt.no{border-color:var(--bad);background:var(--bad-bg)}
+.opt.no .k{background:var(--bad);color:var(--panel)}
+.opt.dim{opacity:.55}
+.opt .mk svg{width:20px;height:20px}
+.opt.ok .mk{color:var(--ok)}.opt.no .mk{color:var(--bad)}
+.nr{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nr input{width:11em;height:48px;padding:0 12px;border:2px solid var(--rule);border-radius:12px;background:var(--panel);font-size:17px;font-variant-numeric:tabular-nums}
+.nr input:focus{border-color:var(--ink)}
+.nr .u{font-weight:700}
+.nr.ok input{border-color:var(--ok);background:var(--ok-bg)}
+.nr.no input{border-color:var(--bad);background:var(--bad-bg)}
+.why{margin:12px 0 0;padding:11px 14px;border-radius:10px;background:var(--panel);border:1px solid var(--rule);font-size:15.5px}
+.qfoot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);font-weight:700}
+
+/* study hall */
+.hall-band{background:var(--tan);color:#111;border-top:18px solid var(--red);padding:clamp(30px,4vw,52px) clamp(18px,3.4vw,48px)}
+.hall-band h2{font:clamp(30px,3.6vw,46px)/1.04 var(--loud)}
+.hall-band p{max-width:62ch;font-size:18px;margin:10px 0 0}
+.tool{padding:clamp(30px,4vw,52px) clamp(18px,3.4vw,48px);border-bottom:1px solid var(--rule)}
+.tool:nth-of-type(even){background:var(--bg2)}
+.tool>h2{font:clamp(24px,2.6vw,32px)/1.1 var(--loud);margin-bottom:8px}
+.tool>p{max-width:68ch;color:var(--ink2)}
+.setup{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0}
+.run{max-width:860px;background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:20px 22px 22px}
+.ebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-weight:650;font-size:14.5px;color:var(--ink2);margin-bottom:8px}
+.ebar .sp{flex:1}
+.prog{height:8px;border-radius:4px;background:var(--bg2);margin-bottom:18px;overflow:hidden}
+.prog span{display:block;height:100%;background:var(--red);transition:width .4s var(--ease)}
+.big{font:clamp(44px,6vw,72px)/1 var(--loud);font-variant-numeric:tabular-nums}
+.big small{font-size:.45em;color:var(--ink2)}
+.bars{display:grid;gap:8px;margin:12px 0 20px}
+.bars div{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 54px;gap:12px;align-items:center;font-size:14.5px}
+.bars .tr{height:14px;border-radius:7px;background:var(--bg2);overflow:hidden;border:1px solid var(--rule)}
+.bars .tr span{display:block;height:100%;background:var(--red)}
+.bars b{text-align:right;font-variant-numeric:tabular-nums}
+.miss{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.miss li{background:var(--bg2);border-radius:12px;padding:12px 14px}
+.miss p{margin:0 0 5px;font-size:15.5px}
+.miss .mq{font-weight:750}
+.miss .yo{color:var(--bad);font-weight:700}.miss .rt{color:var(--ok);font-weight:700}
+.chipset{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:6px 13px;border:2px solid var(--rule);border-radius:999px;background:var(--panel);font-weight:650;font-size:14.5px;cursor:pointer}
+.chip[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:var(--tan);color:#111;border-color:var(--tan)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true]{background:var(--tan);color:#111;border-color:var(--tan)}}
+/* flashcards */
+.card-wrap{perspective:1400px;max-width:760px;margin-top:14px}
+.card{position:relative;display:block;width:100%;height:280px;border:0;padding:0;background:none;cursor:pointer;color:var(--ink);transform-style:preserve-3d;transition:transform .55s var(--ease)}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:26px 30px;border-radius:18px;border:2px solid var(--ink);background:var(--panel);text-align:left}
+.face .fg{position:absolute;top:14px;left:30px;right:30px;display:flex;justify-content:space-between;font-size:13.5px;color:var(--ink2)}
+.face strong{font:clamp(26px,3.4vw,40px)/1.08 var(--loud)}
+.face.back{transform:rotateY(180deg);background:var(--tan-soft)}
+.face.back p{margin:0;font-size:clamp(18px,1.9vw,22px);line-height:1.5}
+.face .hint{position:absolute;bottom:14px;left:30px;font-size:13px;color:var(--ink2)}
+.fcbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;max-width:760px}
+.fcbar .sp{flex:1}
+/* classifier */
+.cls{max-width:860px;background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:18px 20px 20px}
+.cls table{margin:6px 0 12px}
+.cls td,.cls th{font-variant-numeric:tabular-nums}
+/* order steps */
+.olist{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:6px;max-width:860px}
+.orow{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:52px;padding:6px 8px 6px 10px;background:var(--panel);border:2px solid var(--rule);border-radius:12px;font-size:15.5px;line-height:1.35}
+.orow .pos{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--bg2);font-weight:800;font-size:13.5px}
+.orow.ok{border-color:var(--ok);background:var(--ok-bg)}
+.orow.no{border-color:var(--bad);background:var(--bad-bg)}
+.mv{display:flex;gap:4px}
+.ib{display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--rule);border-radius:10px;background:var(--bg2);cursor:pointer}
+.ib:hover{border-color:var(--ink)}
+.ib:disabled{opacity:.35;cursor:default}
+.msg{font-weight:700;min-height:26px;margin:6px 0}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;max-width:1000px}
+.sheet div{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:12px 14px}
+.sheet .eq{font-size:21px}
+.sheet small{display:block;color:var(--ink2);font-size:14px;margin-top:4px}
+.refs{max-width:860px;font-size:15px}
+.refs li{margin-bottom:4px}
+footer{background:#111;color:#d8d8d8;padding:30px clamp(18px,3.4vw,48px) 40px;font-size:14.5px}
+footer p{margin:0 0 6px;max-width:80ch}
+.flash{animation:fl 1.6s var(--ease)}
+@keyframes fl{0%,30%{box-shadow:0 0 0 4px var(--broth)}100%{box-shadow:0 0 0 12px transparent}}
+
+@media (max-width:1100px){
+  .sleeve-in{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:1000px){
+  .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:900px){
+  .site{grid-template-columns:minmax(0,1fr)}
+  .menu-btn{display:grid}
+  .crumb{display:none}
+  .rail{position:fixed;top:0;left:0;bottom:0;height:100vh;width:min(320px,86vw);transform:translateX(-102%);transition:transform .35s var(--ease);box-shadow:0 0 40px rgb(0 0 0/.3);z-index:50}
+  .rail.open{transform:none}
+  .scrim{display:block;position:fixed;inset:0;background:rgb(0 0 0/.4);z-index:45;opacity:0;pointer-events:none;transition:opacity .3s}
+  .scrim.on{opacity:1;pointer-events:auto}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .top-in{padding:0 10px;gap:8px}
+  .brand span{display:none}
+  .rc{padding:6px 9px}
+  .rc .lbl{display:none}
+  .rg{grid-template-columns:6.2em minmax(0,1fr) 5.6em;font-size:13.5px}
+  .meter{margin-left:0;width:100%}
+  .bars div{grid-template-columns:minmax(0,1fr) 54px}
+  .bars .tr{grid-column:1/-1;grid-row:2}
+  .card{height:320px}
+  .face{padding:24px 20px}
+  .face .fg,.face .hint{left:20px;right:20px}
+  .eqb{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .card.flip{transform:none}.card .back{transform:none;opacity:0}.card.flip .back{opacity:1}.card.flip .front{opacity:0}
+}
+
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:14.5px;font-weight:600}
+.chk input{width:20px;height:20px;accent-color:var(--broth)}
+.demo-in .fig{margin-bottom:0}
+.hero-lab .fig{border:0}
+.step-cap{font-weight:700;margin:10px 4px 0;min-height:48px}
+/* ---------- Cup & Ink (December 2026 redesign) ----------
+   Calm grounds, ink text; chili for the main action and wrong answers, scallion for correct,
+   noodle gold for highlights. The tan-and-red sleeve no longer sits behind reading;
+   diagram vector colours above are unchanged. */
+:root{--rule2:light-dark(#d3d0cb,#4a4743);--action:light-dark(#b23a26,#c2452f);--shadow:light-dark(#1d1712,#000000)}
+::selection{color:#1d1712}
+.skip{background:var(--ink);color:var(--bg)}
+.sleeve{background:var(--bg2);color:var(--ink);border-block:0;border-bottom:1px solid var(--rule)}
+.course{background:var(--ink);color:var(--bg);border-radius:6px}
+.btn{border-width:1.5px;border-radius:8px}
+.sleeve .btn{border-color:var(--ink);color:var(--ink);background:var(--panel)}
+.btn.pri,.sleeve .btn.pri{background:var(--action);color:#fff;border-color:var(--shadow);box-shadow:3px 3px 0 var(--shadow);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+.btn.pri:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow)}
+.btn.pri:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.hero-lab{border:1.5px solid var(--rule2);border-radius:12px}
+.hall-band{background:var(--bg2);color:var(--ink);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.chips>span{background:var(--panel);border:1px solid var(--rule);border-radius:6px}
+.rc[aria-pressed=true]{color:#1d1712;border-color:#1d1712}
+.qbox,.run,.cls,.work{border:1.5px solid var(--rule2);border-radius:12px}
+.demo,.face{border-radius:12px}
+.bite,.trap,.tip,.fix,.tw,.case,.sheet div{border-radius:10px}
+.opt,.orow,.seg,.chip{border-radius:8px}
+.succ-p{background:var(--ink);color:var(--bg)}
+footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
+.cols>.stick.tall{position:static}
+/* ---------- biology diagrams ---------- */
+.dg{background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:6px}
+.dg svg{display:block;width:100%;height:auto;max-height:470px;font-family:var(--sans)}
+.dg text{fill:var(--ink);font-weight:700}
+.dg [data-p]{cursor:pointer;transition:opacity .2s}
+.dg.sel [data-p]:not(.on):not(:has(.on)){opacity:.5}
+.ctrl[hidden]{display:none}
+.dg [data-p]:focus-visible{outline:3px solid var(--broth)}
+.ex-out{min-height:92px;margin:10px 4px 0;font-size:15.5px;line-height:1.5}
+.ex-out b{display:block;font-size:17px}
+.parts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.parts .chip{min-height:36px;padding:4px 11px;font-size:14px}
+.st-bar{display:flex;align-items:center;gap:10px;margin-top:10px}
+.st-bar .sp{flex:1}
+.st-cap{min-height:104px;margin:10px 4px 0;font-size:15.5px;line-height:1.5}
+.st-cap b{display:block;font-size:17px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 10 6 6 6-6"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5 2.8 19.5h18.4Z"/><path d="M12 10v4.2M12 17.2v.1"/></symbol>
+
+</svg>
+<header class="top">
+  <div class="top-in">
+    <button class="ib menu-btn" id="menuBtn" type="button" aria-controls="rail" aria-expanded="false" aria-label="Open the topic list"><svg class="i"><use href="#i-menu"/></svg></button>
+    <a class="brand" href="../../"><img src="data:image/png;base64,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" alt=""><span>Instant Prep</span></a>
+    <span class="crumb">Biology 30 › <b>Unit B: Reproduction and development</b></span>
+    <span class="sp"></span>
+    <button class="rc" type="button" data-recall aria-pressed="false"><span class="lbl">Recall mode</span><span class="sr">Recall mode</span><span class="sw" aria-hidden="true"></span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="site">
+<aside class="rail" id="rail" aria-label="Topics">
+  <div class="search" role="search">
+    <label class="sr" for="q">Search this unit</label>
+    <svg class="i"><use href="#i-search"/></svg>
+    <input id="q" type="search" placeholder="Search: ovulation, placenta…" autocomplete="off">
+    <ul class="results" id="results" aria-live="polite"></ul>
+  </div>
+  <h2>Topics</h2>
+  <ol class="plan">
+    <li><a href="#b1" data-t="B1"><span class="n">B1</span><span>Male system</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#b2" data-t="B2"><span class="n">B2</span><span>Female system</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#b3" data-t="B3"><span class="n">B3</span><span>The menstrual cycle</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#b4" data-t="B4"><span class="n">B4</span><span>Sex hormones</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#b5" data-t="B5"><span class="n">B5</span><span>Infections &amp; fertility</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#b6" data-t="B6"><span class="n">B6</span><span>Fertilization &amp; implantation</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#b7" data-t="B7"><span class="n">B7</span><span>Placenta &amp; teratogens</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#b8" data-t="B8"><span class="n">B8</span><span>Birth &amp; lactation</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+  </ol>
+  <p class="plan-sep">Study hall</p>
+  <ol class="plan">
+    <li class="hall"><a href="#test" data-t="test"><span class="n">T</span><span>Practice test</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#gym" data-t="gym"><span class="n">G</span><span>Problem gym</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#sort" data-t="sort"><span class="n">S</span><span>Which hormone?</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#order" data-t="order"><span class="n">O</span><span>Ovulation to birth, in order</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#cards" data-t="cards"><span class="n">F</span><span>Flashcards</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#sheet" data-t="sheet"><span class="n">D</span><span>Data sheet</span><span class="st"><i class="dot"></i></span></a></li>
+  </ol>
+  <div class="legend" aria-label="Colours used in the diagrams"><span><b style="background:var(--v)"></b>FSH; sperm path</span><span><b style="background:var(--p)"></b>LH</span><span><b style="background:var(--red)"></b>Estrogen; blood</span><span><b style="background:var(--F)"></b>Progesterone</span><span><b style="background:var(--ok)"></b>Embryo</span></div>
+</aside>
+<main id="main">
+<div class="sleeve" id="top">
+  <div class="sleeve-in">
+    <div>
+      <span class="course">Biology 30 · Unit B</span>
+      <h1>Reproduction and development</h1>
+      <p class="lede">From two cells to a crying baby, run almost entirely by six hormones. Eight bite-sized topics, a day-by-day cycle lab, an endless problem gym and a practice test that explains every answer.</p>
+      <div class="chips"><span>Reproductive systems and hormones: 10–15%</span><span>Differentiation and development: 5–10%</span></div>
+      <div class="btns"><a class="btn pri" href="#b1">Start with topic 1</a><a class="btn" href="#test">Take the practice test</a></div>
+    </div>
+    <div class="hero-lab">
+      <div class="demo-in" data-cyc></div>
+    </div>
+  </div>
+</div>
+
+<!-- B1 -->
+<section class="topic" id="b1" data-t="B1">
+  <div class="thead"><span class="n">B1</span><h2>The male reproductive system</h2><span class="meter" aria-label="Difficulty 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+  <p class="out">Outcomes 30–B1.2k and B1.3k: describe the structures and associated glands of the human male reproductive system and their functions; distinguish sperm from supporting structures (seminiferous tubules, interstitial cells, Sertoli cells).</p>
+  <p class="intro">The testes hang outside the body for one reason: sperm develop best about 3 °C below body temperature.</p>
+  <div class="cols">
+    <div class="notes">
+      <p><b>Path of sperm:</b> <b>s</b>eminiferous tubules → <b>e</b>pididymis → <b>v</b>as (ductus) deferens → <b>e</b>jaculatory duct → (<b>n</b>othing) → <b>u</b>rethra → <b>p</b>enis. That spells SEVEN UP.</p>
+      <div class="tw"><table><thead><tr><th>Structure</th><th>Job</th></tr></thead><tbody>
+        <tr><th scope="row">Seminiferous tubules</th><td class="cv">Make sperm by meiosis</td></tr>
+        <tr><th scope="row">Sertoli cells</th><td class="cv">Inside the tubules: nourish developing sperm; release inhibin</td></tr>
+        <tr><th scope="row">Interstitial (Leydig) cells</th><td class="cv">Between the tubules: make testosterone</td></tr>
+        <tr><th scope="row">Epididymis</th><td class="cv">Sperm mature and are stored</td></tr>
+        <tr><th scope="row">Ductus deferens</th><td class="cv">Carries sperm past the bladder to the urethra</td></tr>
+        <tr><th scope="row">Scrotum</th><td class="cv">Keeps the testes cooler than the body</td></tr>
+      </tbody></table></div>
+      <div class="tw"><table><thead><tr><th>Gland</th><th>Adds to semen</th></tr></thead><tbody>
+        <tr><th scope="row">Seminal vesicles</th><td class="cv"><b>Fructose</b> for energy, and prostaglandins. Most of the volume.</td></tr>
+        <tr><th scope="row">Prostate gland</th><td class="cv"><b>Basic</b> (alkaline) fluid that helps neutralize acid</td></tr>
+        <tr><th scope="row">Bulbourethral (Cowper's) glands</th><td class="cv">Mucus-rich basic fluid that clears acid from the urethra first</td></tr>
+      </tbody></table></div>
+      <div class="bites">
+        <div class="bite"><b>Head of a sperm</b><p class="cv">Haploid nucleus, capped by the <b>acrosome</b>, which holds enzymes to get into the egg.</p></div>
+        <div class="bite"><b>Midpiece</b><p class="cv">Packed with <b>mitochondria</b> for ATP.</p></div>
+        <div class="bite"><b>Tail</b><p class="cv">Flagellum that swims.</p></div>
+      </div>
+      <div class="trap"><b>Watch out: three glands, three jobs</b>Exam reports say students confuse these. Seminal vesicles: <b>sugar</b>. Prostate: <b>basic fluid</b>. Cowper's: <b>first</b>, to clear the urethra.</div>
+    </div>
+    <div class="stick tall">
+      <div class="demo">
+        <h3>Male reproductive system (side view)</h3>
+        <div class="demo-in" data-male></div>
+      </div>
+      <div class="demo">
+        <h3>Inside a seminiferous tubule</h3>
+        <div class="demo-in" data-tub></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="B1"></div>
+</section>
+
+<!-- B2 -->
+<section class="topic" id="b2" data-t="B2">
+  <div class="thead"><span class="n">B2</span><h2>The female reproductive system</h2><span class="meter" aria-label="Difficulty 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+  <p class="out">Outcomes 30–B1.1k and B1.3k: describe the structures of the human female reproductive system and their functions; distinguish eggs from supporting structures (follicles, corpus luteum).</p>
+  <p class="intro">A baby girl is born with every egg cell she will ever have, already paused partway through meiosis. Some will wait fifty years.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="tw"><table><thead><tr><th>Structure</th><th>Job</th></tr></thead><tbody>
+        <tr><th scope="row">Ovary</th><td class="cv">Matures eggs in follicles; makes estrogen and progesterone</td></tr>
+        <tr><th scope="row">Fimbriae</th><td class="cv">Finger-like ends that sweep the egg into the oviduct</td></tr>
+        <tr><th scope="row">Oviduct (Fallopian tube)</th><td class="cv">Cilia and muscle move the egg. <b>Fertilization happens here.</b></td></tr>
+        <tr><th scope="row">Uterus</th><td class="cv">Muscular; the embryo implants and grows here</td></tr>
+        <tr><th scope="row">Endometrium</th><td class="cv">Lining of the uterus, rich in blood vessels</td></tr>
+        <tr><th scope="row">Cervix</th><td class="cv">Narrow opening of the uterus; widens at birth</td></tr>
+        <tr><th scope="row">Vagina</th><td class="cv">Birth canal; acidic, which limits infection</td></tr>
+      </tbody></table></div>
+      <div class="bites">
+        <div class="bite"><b>Follicle</b><p class="cv">A sac of cells around a developing egg. Makes <b>estrogen</b>.</p></div>
+        <div class="bite"><b>Ovulation</b><p class="cv">The mature follicle bursts and releases a secondary oocyte.</p></div>
+        <div class="bite"><b>Corpus luteum</b><p class="cv">What the empty follicle becomes. Makes <b>progesterone</b> and some estrogen.</p></div>
+      </div>
+      <div class="tw"><table><thead><tr><th></th><th>Egg</th><th>Sperm</th></tr></thead><tbody>
+        <tr><th scope="row">Size</th><td class="cv">One of the largest human cells</td><td class="cv">One of the smallest</td></tr>
+        <tr><th scope="row">Number</th><td class="cv">About one a month</td><td class="cv">Hundreds of millions a day</td></tr>
+        <tr><th scope="row">Moves by itself</th><td class="cv">No</td><td class="cv">Yes</td></tr>
+        <tr><th scope="row">Contributes</th><td class="cv">Half the DNA, plus cytoplasm and <b>mitochondria</b></td><td class="cv">Half the DNA</td></tr>
+      </tbody></table></div>
+      <div class="trap"><b>Watch out: meiosis II finishes late</b>The egg released at ovulation is a <b>secondary oocyte</b>. It completes meiosis II only if a sperm enters.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Female reproductive system (front view)</h3>
+        <div class="demo-in" data-female></div>
+      </div>
+      <div class="tip"><b>Ectopic pregnancy</b>If an embryo implants in the oviduct, it can't survive and the tube may burst. It is a medical emergency.</div>
+    </div>
+  </div>
+  <div class="qc" data-t="B2"></div>
+</section>
+
+<!-- B3 -->
+<section class="topic" id="b3" data-t="B3">
+  <div class="thead"><span class="n">B3</span><h2>The menstrual cycle</h2><span class="meter hot" aria-label="Difficulty 5 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+  <p class="out">Outcome 30–B2.2k: identify the principal female reproductive hormones and explain their interactions in the maintenance and functioning of the female reproductive system (estrogen, progesterone, FSH, LH).</p>
+  <p class="intro">Four hormones, two organs, one loop. Learn who starts each step and who stops it, and you can work out any graph they give you.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="tw"><table><thead><tr><th>Phase</th><th>Days*</th><th>Ovary</th><th>Uterus</th></tr></thead><tbody>
+        <tr><th scope="row">Flow</th><td class="cv">1–5</td><td class="cv">New follicles start</td><td class="cv">Endometrium is shed</td></tr>
+        <tr><th scope="row">Follicular</th><td class="cv">6–13</td><td class="cv">Follicle grows, makes <b>estrogen</b></td><td class="cv">Endometrium rebuilds</td></tr>
+        <tr><th scope="row">Ovulation</th><td class="cv">14</td><td class="cv"><b>LH surge</b> releases the egg</td><td class="cv"></td></tr>
+        <tr><th scope="row">Luteal</th><td class="cv">15–28</td><td class="cv">Corpus luteum makes <b>progesterone</b> and estrogen</td><td class="cv">Endometrium thickens and is ready for an embryo</td></tr>
+      </tbody></table></div>
+      <p>*For an average 28-day cycle. Healthy cycles vary quite a bit, mostly in the follicular phase.</p>
+      <ol><li>GnRH from the hypothalamus makes the pituitary release <b>FSH</b> and LH.</li><li>FSH makes a follicle grow. The follicle makes <b>estrogen</b>.</li><li>Moderate estrogen holds FSH down (negative feedback).</li><li>When estrogen gets high enough, it <b>flips</b> to positive feedback and triggers the <b>LH surge</b>.</li><li>LH causes ovulation and turns the follicle into the corpus luteum.</li><li>Progesterone and estrogen together shut down FSH and LH.</li><li>With no pregnancy, the corpus luteum breaks down after about 10 to 12 days. Both hormones drop, the lining is shed, and FSH is free to rise again.</li></ol>
+      <div class="trap"><b>Watch out: what triggers menstruation?</b>Not a rise in anything. It is the <b>drop</b> in progesterone and estrogen.</div>
+      <div class="work">
+        <h4><span>Worked</span>When is ovulation?</h4>
+        <p class="prob">A person has regular 32-day cycles. The luteal phase lasts about 14 days. On about what day do they ovulate?</p>
+        <ol>
+          <li>Ovulation comes about 14 days <b>before</b> the next period.</li>
+          <li>32 − 14 = 18.</li>
+        </ol>
+        <div class="ans">About day 18</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+    </div>
+    <div class="stick">
+      <div class="tip"><b>Use the cycle lab at the top of the page</b>Drag through the days and watch which curve moves first. Then choose "Birth control pill" and see why no egg is released.</div>
+      <div class="fix"><b>How the pill works</b>It supplies steady estrogen and progesterone (or progesterone alone). Negative feedback keeps FSH and LH low, so there is no follicle growth and no LH surge.</div>
+    </div>
+  </div>
+  <div class="qc" data-t="B3"></div>
+</section>
+
+<!-- B4 -->
+<section class="topic" id="b4" data-t="B4">
+  <div class="thead"><span class="n">B4</span><h2>Hormones and sex characteristics</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <p class="out">Outcomes 30–B1.4k, B2.1k and B2.3k: how the Y chromosome and testosterone influence formation of reproductive structures; primary and secondary sex characteristics; male hormones and their feedback.</p>
+  <p class="intro">For the first six weeks every embryo has the same starting parts. One gene on the Y chromosome sends development down one of two roads.</p>
+  <div class="cols">
+    <div class="notes">
+      <ol><li>The <b>SRY gene</b> on the Y chromosome makes the early gonads become testes.</li><li>The testes make <b>testosterone</b>, and male structures develop.</li><li>Without SRY, the gonads become ovaries and female structures develop.</li></ol>
+      <div class="tw"><table><thead><tr><th>Hormone</th><th>In males</th><th>In females</th></tr></thead><tbody>
+        <tr><th scope="row">GnRH</th><td class="cv">Makes the pituitary release FSH and LH</td><td class="cv">Same</td></tr>
+        <tr><th scope="row">FSH</th><td class="cv">Acts on Sertoli cells: <b>sperm</b> production</td><td class="cv">Follicle growth</td></tr>
+        <tr><th scope="row">LH</th><td class="cv">Acts on interstitial cells: <b>testosterone</b></td><td class="cv">Ovulation; corpus luteum</td></tr>
+        <tr><th scope="row">Main sex hormone</th><td class="cv">Testosterone</td><td class="cv">Estrogen and progesterone</td></tr>
+        <tr><th scope="row">Inhibin</th><td class="cv">From Sertoli cells: lowers FSH</td><td class="cv">From the ovary: lowers FSH</td></tr>
+      </tbody></table></div>
+      <div class="bites">
+        <div class="bite"><b>Primary sex characteristics</b><p class="cv">The reproductive organs themselves.</p></div>
+        <div class="bite"><b>Secondary, male</b><p class="cv">Deeper voice, facial hair, more muscle.</p></div>
+        <div class="bite"><b>Secondary, female</b><p class="cv">Breast development, wider hips.</p></div>
+        <div class="bite"><b>Menopause</b><p class="cv">Usually around 45 to 55: follicles run out, estrogen drops, so <b>FSH and LH rise</b>.</p></div>
+        <div class="bite"><b>Andropause</b><p class="cv">A slow decline in testosterone in some older men.</p></div>
+      </div>
+      <div class="trap"><b>Watch out: anabolic steroids shrink the testes</b>Extra testosterone from outside causes negative feedback: LH and FSH fall, so the testes make less testosterone <b>and</b> less sperm.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>The male feedback loop</h3>
+        <div class="demo-in" data-mloop></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="B4"></div>
+</section>
+
+<!-- B5 -->
+<section class="topic" id="b5" data-t="B5">
+  <div class="thead"><span class="n">B5</span><h2>Infections, contraception &amp; fertility</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <p class="out">Outcomes 30–B1.5k and B3.5k: how sexually transmitted infections can interfere with reproduction; conception control and reproductive technologies.</p>
+  <p class="intro">Most of the science here comes down to one question: is there a clear path, a healthy egg, a healthy sperm, and a place to land?</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="tw"><table><thead><tr><th>Infection</th><th>Caused by</th><th>Curable?</th><th>Effect on fertility</th></tr></thead><tbody>
+        <tr><th scope="row">Chlamydia</th><td class="cv">Bacterium</td><td class="cv">Yes, antibiotics</td><td class="cv">Often no symptoms. Can scar the oviducts (pelvic inflammatory disease).</td></tr>
+        <tr><th scope="row">Gonorrhea</th><td class="cv">Bacterium</td><td class="cv">Yes, though resistance is growing</td><td class="cv">Can also block tubes</td></tr>
+        <tr><th scope="row">Syphilis</th><td class="cv">Bacterium</td><td class="cv">Yes, if treated</td><td class="cv">Can pass to a fetus</td></tr>
+        <tr><th scope="row">HIV</th><td class="cv">Virus</td><td class="cv">No, but treatment controls it</td><td class="cv">Attacks helper T cells; can pass to a baby without treatment</td></tr>
+        <tr><th scope="row">HPV</th><td class="cv">Virus</td><td class="cv">No cure; a <b>vaccine</b> prevents it</td><td class="cv">Can cause cervical and other cancers</td></tr>
+        <tr><th scope="row">Genital herpes</th><td class="cv">Virus</td><td class="cv">No, but treatment helps</td><td class="cv">Can infect a baby at birth</td></tr>
+      </tbody></table></div>
+      <div class="tw"><table><thead><tr><th>Method</th><th>How it works</th></tr></thead><tbody>
+        <tr><th scope="row">Condom</th><td class="cv">Barrier. Also lowers the risk of STIs.</td></tr>
+        <tr><th scope="row">Pill, patch, ring</th><td class="cv">Hormones stop ovulation</td></tr>
+        <tr><th scope="row">IUD</th><td class="cv">Hormonal: thickens mucus and thins lining. Copper: harms sperm.</td></tr>
+        <tr><th scope="row">Vasectomy</th><td class="cv">Ductus deferens is cut: no sperm in semen, hormones unchanged</td></tr>
+        <tr><th scope="row">Tubal ligation</th><td class="cv">Oviducts are cut or blocked: egg and sperm can't meet, cycle continues</td></tr>
+      </tbody></table></div>
+      <div class="tw"><table><thead><tr><th>Technology</th><th>What happens</th></tr></thead><tbody>
+        <tr><th scope="row">Fertility drugs</th><td class="cv">FSH or similar hormones make several follicles mature</td></tr>
+        <tr><th scope="row">Artificial insemination</th><td class="cv">Prepared sperm is placed in the uterus</td></tr>
+        <tr><th scope="row">In vitro fertilization (IVF)</th><td class="cv">Eggs and sperm meet in a dish; an embryo is placed in the uterus. Helps when oviducts are blocked.</td></tr>
+        <tr><th scope="row">Surrogacy</th><td class="cv">Another person carries the pregnancy</td></tr>
+      </tbody></table></div>
+      <div class="trap"><b>Watch out: vasectomy and testosterone</b>Testosterone leaves the testes in the <b>blood</b>, not through the ductus deferens. A vasectomy doesn't change it.</div>
+    </div>
+    <div class="stick">
+      <div class="tip"><b>Where is the block?</b>Read the case, find the broken step, then pick the fix. Blocked oviducts: IVF. Low sperm count: insemination or IVF. No ovulation: hormones.</div>
+      <div class="tip"><b>Real questions?</b>For your own health, a doctor, a school nurse or Health Link (call 811 in Alberta) can answer privately. This page covers only what the course asks for.</div>
+    </div>
+  </div>
+  <div class="qc" data-t="B5"></div>
+</section>
+
+<!-- B6 -->
+<section class="topic" id="b6" data-t="B6">
+  <div class="thead"><span class="n">B6</span><h2>Fertilization &amp; the first weeks</h2><span class="meter hot" aria-label="Difficulty 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+  <p class="out">Outcomes 30–B3.1k, B3.2k and B3.3k: trace fertilization, zygote and blastocyst formation, implantation and gastrulation; cell differentiation into ectoderm, mesoderm and endoderm.</p>
+  <p class="intro">By the time anyone knows about a pregnancy, the embryo has already travelled, landed, sent a hormone message and started laying out a body.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="tw"><table><thead><tr><th>When</th><th>What</th></tr></thead><tbody>
+        <tr><th scope="row">Day 0</th><td class="cv"><b>Fertilization</b> in the oviduct: zygote (2n = 46)</td></tr>
+        <tr><th scope="row">Days 1–4</th><td class="cv"><b>Cleavage</b>: mitosis without growth. Becomes a solid ball, the <b>morula</b>.</td></tr>
+        <tr><th scope="row">Day 5–6</th><td class="cv"><b>Blastocyst</b>: hollow ball with an inner cell mass</td></tr>
+        <tr><th scope="row">Day 6–10</th><td class="cv"><b>Implantation</b> in the endometrium</td></tr>
+        <tr><th scope="row">Week 3</th><td class="cv"><b>Gastrulation</b>: three germ layers form</td></tr>
+        <tr><th scope="row">Weeks 3–4</th><td class="cv">Neural tube forms; heart starts to beat</td></tr>
+        <tr><th scope="row">Week 9 on</th><td class="cv">Now called a <b>fetus</b>: all major organs have begun</td></tr>
+      </tbody></table></div>
+      <div class="bites">
+        <div class="bite"><b>Only one sperm</b><p class="cv">Once one enters, the egg's membrane changes and blocks the rest.</p></div>
+        <div class="bite"><b>Inner cell mass</b><p class="cv">Becomes the embryo. Source of embryonic stem cells.</p></div>
+        <div class="bite"><b>Trophoblast</b><p class="cv">Outer cells: become the chorion, part of the placenta. Makes <b>hCG</b>.</p></div>
+        <div class="bite"><b>Why hCG matters</b><p class="cv">It keeps the corpus luteum alive, so progesterone stays high and there is no period. Pregnancy tests detect it.</p></div>
+      </div>
+      <div class="tw"><table><thead><tr><th>Germ layer</th><th>Becomes</th></tr></thead><tbody>
+        <tr><th scope="row">Ectoderm (outer)</th><td class="cv">Skin surface, hair, nails, <b>nervous system</b>, lens of the eye</td></tr>
+        <tr><th scope="row">Mesoderm (middle)</th><td class="cv"><b>Muscle</b>, bone, heart, blood, kidneys, reproductive organs</td></tr>
+        <tr><th scope="row">Endoderm (inner)</th><td class="cv"><b>Lining</b> of the gut and lungs, liver, pancreas, thyroid, bladder</td></tr>
+      </tbody></table></div>
+      <div class="trap"><b>Watch out: brain comes from ectoderm</b>It surprises people that skin and brain share a layer. The neural tube forms when ectoderm folds inward.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>The first two weeks</h3>
+        <div class="demo-in" data-early></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="B6"></div>
+</section>
+
+<!-- B7 -->
+<section class="topic" id="b7" data-t="B7">
+  <div class="thead"><span class="n">B7</span><h2>Placenta, growth &amp; risk</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <p class="out">Outcomes 30–B3.1k, B3.2k and B3.4k: placenta and extraembryonic membranes; major developmental events in each trimester; effects of teratogens on development.</p>
+  <p class="intro">The placenta is lung, kidney, gut and gland in one. And although it looks like a mixing bowl, the two blood supplies never normally mix.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="tw"><table><thead><tr><th>Membrane</th><th>Job</th></tr></thead><tbody>
+        <tr><th scope="row">Amnion</th><td class="cv">Fluid-filled sac that cushions the embryo</td></tr>
+        <tr><th scope="row">Chorion</th><td class="cv">Outer membrane; its <b>villi</b> become the fetal side of the placenta</td></tr>
+        <tr><th scope="row">Allantois</th><td class="cv">Forms the blood vessels of the umbilical cord</td></tr>
+        <tr><th scope="row">Yolk sac</th><td class="cv">Makes the first blood cells and the cells that become eggs or sperm</td></tr>
+      </tbody></table></div>
+      <div class="bites">
+        <div class="bite"><b>Umbilical arteries (two)</b><p class="cv">Carry oxygen-<b>poor</b> blood from fetus to placenta.</p></div>
+        <div class="bite"><b>Umbilical vein (one)</b><p class="cv">Carries oxygen-<b>rich</b> blood to the fetus.</p></div>
+        <div class="bite"><b>Crosses the placenta</b><p class="cv">Oxygen, glucose, antibodies, alcohol, nicotine, many drugs and some viruses.</p></div>
+        <div class="bite"><b>Does not normally cross</b><p class="cv">Blood cells and most bacteria.</p></div>
+        <div class="bite"><b>Hormones</b><p class="cv">hCG first, then estrogen and progesterone from about the third month, when the corpus luteum is no longer needed.</p></div>
+      </div>
+      <div class="tw"><table><thead><tr><th>Trimester</th><th>Main events</th></tr></thead><tbody>
+        <tr><th scope="row">First (weeks 1–12)</th><td class="cv">Organs form. <b>Greatest risk</b> from teratogens.</td></tr>
+        <tr><th scope="row">Second (13–26)</th><td class="cv">Movement is felt, skeleton hardens, rapid growth</td></tr>
+        <tr><th scope="row">Third (27–birth)</th><td class="cv">Large weight gain; lungs and brain mature</td></tr>
+      </tbody></table></div>
+      <div class="tw"><table><thead><tr><th>Teratogen</th><th>Possible effect</th></tr></thead><tbody>
+        <tr><th scope="row">Alcohol</th><td class="cv">Fetal alcohol spectrum disorder (FASD): brain and growth. No known safe amount.</td></tr>
+        <tr><th scope="row">Cigarettes</th><td class="cv">Low birth weight: less oxygen reaches the fetus</td></tr>
+        <tr><th scope="row">Rubella and Zika viruses</th><td class="cv">Hearing, eye, heart or brain damage</td></tr>
+        <tr><th scope="row">Thalidomide</th><td class="cv">Limbs didn't form properly (1950s–60s)</td></tr>
+        <tr><th scope="row">Some medicines and radiation</th><td class="cv">Depends on dose and timing</td></tr>
+      </tbody></table></div>
+      <div class="trap"><b>Watch out: amnion or chorionic villi?</b>A common mix-up. The <b>amnion</b> is the bag of fluid. The <b>villi</b> are the branching fingers that sit in the parent's blood and exchange materials.</div>
+      <div class="fix"><b>Folic acid</b>Taken before and early in pregnancy, it lowers the risk of neural tube defects such as spina bifida, because the tube closes by about week 4.</div>
+    </div>
+    <div class="stick tall">
+      <div class="demo">
+        <h3>In the uterus</h3>
+        <div class="demo-in" data-plac></div>
+      </div>
+      <div class="demo">
+        <h3>When is each organ most at risk?</h3>
+        <div class="demo-in" data-tera></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="B7"></div>
+</section>
+
+<!-- B8 -->
+<section class="topic" id="b8" data-t="B8">
+  <div class="thead"><span class="n">B8</span><h2>Birth &amp; lactation</h2><span class="meter" aria-label="Difficulty 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+  <p class="out">Outcome 30–B3.1k: describe parturition and lactation and the control mechanisms of these events (progesterone, estrogen, prostaglandins, oxytocin, prolactin).</p>
+  <p class="intro">Birth is one of the few places in the body where feedback pushes harder instead of easing off.</p>
+  <div class="cols">
+    <div class="notes">
+      <ol><li>Progesterone, which kept the uterus calm, loses its effect. Estrogen makes the uterus sensitive to oxytocin.</li><li>The baby's head presses on the cervix. Stretch receptors signal the hypothalamus.</li><li>The posterior pituitary releases <b>oxytocin</b>. The uterus also makes <b>prostaglandins</b>. Both cause contractions.</li><li>Contractions push harder on the cervix, so more oxytocin is released: <b>positive feedback</b>.</li><li>The loop ends when the baby is born.</li></ol>
+      <div class="tw"><table><thead><tr><th>Stage of labour</th><th>What happens</th></tr></thead><tbody>
+        <tr><th scope="row">1. Dilation</th><td class="cv">Cervix thins and opens to about 10 cm; amnion breaks</td></tr>
+        <tr><th scope="row">2. Expulsion</th><td class="cv">Baby is born</td></tr>
+        <tr><th scope="row">3. Placental</th><td class="cv">Placenta comes out</td></tr>
+      </tbody></table></div>
+      <div class="bites">
+        <div class="bite"><b>Relaxin</b><p class="cv">Loosens the ligaments of the pelvis.</p></div>
+        <div class="bite"><b>Prolactin (PRL)</b><p class="cv">Makes milk. High estrogen and progesterone block it until after birth.</p></div>
+        <div class="bite"><b>Oxytocin</b><p class="cv"><b>Releases</b> milk when the baby sucks.</p></div>
+        <div class="bite"><b>Colostrum</b><p class="cv">First fluid: rich in protein and antibodies.</p></div>
+      </div>
+      <div class="trap"><b>Watch out: making milk and releasing milk</b><b>Pro</b>lactin <b>pro</b>duces. Ox<b>y</b>tocin ejects. They come from different lobes of the pituitary.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Positive feedback in labour</h3>
+        <div class="demo-in" data-labour></div>
+      </div>
+      <div class="tip"><b>Twins</b><b>Fraternal</b>: two eggs, two sperm, as alike as any siblings. <b>Identical</b>: one zygote that splits, so nearly the same DNA.</div>
+    </div>
+  </div>
+  <div class="qc" data-t="B8"></div>
+</section>
+
+<!-- STUDY HALL -->
+<div class="hall-band" id="hall">
+  <h2>Study hall</h2>
+  <p>A practice test, an endless problem gym, a "which hormone?" sorting drill, a development timeline and flashcards.</p>
+</div>
+
+<section class="tool" id="test" data-t="test">
+  <h2>Practice test</h2>
+  <p>Questions drawn at random from a bank of <span id="bankn">0</span>, multiple choice and numerical response, all explained. Hormone abbreviations match the Biology 30 data sheet.</p>
+  <div class="setup" id="testSetup">
+    <span class="chipset" role="group" aria-label="Length"><button class="chip" type="button" data-len="10" aria-pressed="false">10 questions</button><button class="chip" type="button" data-len="20" aria-pressed="true">20 questions</button><button class="chip" type="button" data-len="40" aria-pressed="false">40 questions</button></span>
+    <button class="btn pri" type="button" id="testGo">Start the test</button>
+    <span class="note" id="testBest"></span>
+  </div>
+  <div class="run" id="testRun" hidden></div>
+</section>
+
+<section class="tool" id="gym" data-t="gym">
+  <h2>Problem gym</h2>
+  <p>Fresh cycle days, hormone puzzles and germ layers every time. Pick a type or mix them all. Numerical answers within 1.5% are accepted.</p>
+  <div class="cls" id="gymBox"></div>
+</section>
+
+<section class="tool" id="sort" data-t="sort">
+  <h2>Which hormone?</h2>
+  <p>Match each effect to the hormone that causes it.</p>
+  <div class="cls" id="sortBox"></div>
+</section>
+
+<section class="tool" id="order" data-t="order">
+  <h2>Ovulation to birth, in order</h2>
+  <p>Put the events in the order they happen.</p>
+  <div id="ord"></div>
+</section>
+
+<section class="tool" id="cards" data-t="cards">
+  <h2>Flashcards</h2>
+  <p>Say the answer before you flip. "Again" sends the card to the back; "Got it" removes it.</p>
+  <div id="fc"></div>
+</section>
+
+<section class="tool" id="sheet" data-t="sheet">
+  <h2>Hormones for this unit</h2>
+  <p>The data booklet spells out these abbreviations. You need to know where each comes from and what it does.</p>
+  <div class="sheet">
+    <div><b>GnRH</b><small>Hypothalamus → pituitary releases FSH and LH.</small></div>
+    <div><b>FSH</b><small>Follicle growth; sperm production.</small></div>
+    <div><b>LH</b><small>Ovulation and corpus luteum; testosterone.</small></div>
+    <div><b>Estrogen</b><small>From follicle: rebuilds the lining, triggers the LH surge.</small></div>
+    <div><b>Progesterone</b><small>From corpus luteum, then placenta: keeps the lining.</small></div>
+    <div><b>hCG</b><small>From the embryo: keeps the corpus luteum alive.</small></div>
+    <div><b>PRL</b><small>Makes milk.</small></div>
+    <div><b>Oxytocin</b><small>Contractions and milk release. Not on the sheet.</small></div>
+    <div><b>Inhibin</b><small>Lowers FSH. Not on the sheet.</small></div>
+  </div>
+  <h3 style="margin:26px 0 8px;font-size:19px">Notes on this first version</h3>
+  <ul class="refs">
+    <li>The cycle lab shows an average 28-day cycle. The curves have the right shape and order, but the heights are not measured values.</li>
+    <li>Dates of development are counted from <b>fertilization</b>. Doctors usually count from the last period, which adds about two weeks.</li>
+    <li>The organ diagrams are schematic and not to scale.</li>
+    <li>Teratogen timing bars are rounded from general embryology references. Treat the exact week as approximate.</li>
+    <li>In people, sex development has more variation than this course covers.</li>
+  </ul>
+  <h3 style="margin:26px 0 8px;font-size:19px">Sources</h3>
+  <ul class="refs">
+    <li><a href="https://open.alberta.ca/publications/3950373-updated-2014">Alberta Education: Biology 20–30 Program of Studies (2007, updated 2014)</a> (Unit B outcomes)</li>
+    <li><a href="https://www.alberta.ca/system/files/ecc-biology-30-info-bulletin.pdf">Alberta Education and Childcare: Biology 30 Information Bulletin 2026–2027</a> (exam weighting)</li>
+    <li><a href="https://open.alberta.ca/dataset/aa71608a-6b86-450f-8163-1fadea3bd051/resource/064a5cef-0890-4f31-b904-73d6efb48ed7/download/bio30-performance-standards-2018-19.pdf">Alberta Education: Biology 30 performance standards 2018–19</a> (what each outcome expects)</li>
+    <li><a href="https://education.alberta.ca/media/3272912/13-bio30-infobull-2016-17_20160829.pdf">Alberta Education: Biology 30 Information Bulletin 2016–2017</a> (common student errors)</li>
+  </ul>
+</section>
+
+<footer>
+  <p><b>Instant Prep</b> · Biology 30, Unit B (outcomes B1 to B3). Built from the public Alberta Biology 20–30 program of studies and the Biology 30 information bulletin. All questions are original. Not affiliated with or endorsed by Alberta Education.</p>
+  <p>Your progress is saved only in this browser.</p>
+</footer>
+</main>
+</div>
+<script>
+/* [topic, question, [CORRECT, wrong, wrong, wrong], explanation] or [topic, question, {n, u}, explanation]. */
+const Q = [
+/* B1 */
+["B1","Where are sperm made?",["Seminiferous tubules","Epididymis","Prostate gland","Ductus deferens"],"They mature later in the epididymis."],
+["B1","Which cells make testosterone?",["Interstitial cells","Sertoli cells","Spermatocytes","Prostate cells"],"They lie between the tubules and respond to LH."],
+["B1","Which gland adds fructose to semen?",["Seminal vesicles","Prostate gland","Cowper's glands","Pituitary gland"],"Sperm use the sugar for energy."],
+["B1","A person's prostate swells. Why might urinating become difficult?",["The prostate surrounds the urethra","The prostate blocks the ureters","The prostate stores urine","The prostate closes the kidneys"],"Swelling squeezes the tube running through it."],
+["B1","Frequent long hot baths can lower sperm count because…",["sperm develop best below body temperature","heat turns testosterone into estrogen","hot water enters the ductus deferens","heat makes the prostate stop working"],"That's why the testes are in the scrotum."],
+["B1","Why does the midpiece of a sperm contain so many mitochondria?",["To make ATP for swimming","To digest the egg's coat","To carry the father's genes","To store fructose"],"The tail needs a constant supply."],
+["B1","A sperm lacking an acrosome could not…",["get through the egg's outer layers","swim through the uterus","carry a haploid nucleus","make any ATP"],"The acrosome holds digestive enzymes."],
+["B1","Which is the correct path of sperm?",["Epididymis, ductus deferens, urethra","Ductus deferens, epididymis, urethra","Urethra, epididymis, ductus deferens","Epididymis, urethra, ductus deferens"],"SEVEN UP."],
+/* B2 */
+["B2","Where does fertilization normally take place?",["Oviduct","Uterus","Ovary","Cervix"],"The embryo then takes several days to reach the uterus."],
+["B2","After ovulation, the empty follicle becomes the…",["corpus luteum","endometrium","blastocyst","placenta"],"It makes progesterone."],
+["B2","What moves the egg along the oviduct?",["Cilia and muscle contractions","The egg's own flagellum","Pressure from the ovary","Flow of blood"],"An egg can't move itself."],
+["B2","A child's mitochondrial DNA comes from the mother because…",["the egg supplies nearly all the cytoplasm","sperm contain no mitochondria at all","mitochondria are found only in females","the sperm's DNA is destroyed in the egg"],"Sperm have mitochondria, but they are not kept in the embryo."],
+["B2","Which cell is released at ovulation?",["A secondary oocyte","A zygote","A primary oocyte","A mature ovum that has finished meiosis"],"It finishes meiosis II only if fertilized."],
+["B2","Scarring blocks both oviducts. Which statement is true?",["Ovulation continues, but egg and sperm can't meet","Ovulation stops, as the ovaries receive no blood","Menstruation stops, as no hormones are made","The egg passes directly into the uterus instead"],"The ovaries and their hormones aren't affected."],
+["B2","The lining of the uterus that is shed in menstruation is the…",["endometrium","amnion","chorion","cervix"],"It's rebuilt each cycle under the influence of estrogen."],
+/* B3 */
+["B3","Which hormone surges just before ovulation?",["LH","Progesterone","Testosterone","hCG"],"High estrogen triggers it."],
+["B3","What does FSH do in females?",["Makes a follicle develop","Makes the endometrium shed","Keeps the corpus luteum alive","Makes milk in the breasts"],"The growing follicle then makes estrogen."],
+["B3","Menstruation begins when…",["progesterone and estrogen fall","progesterone and estrogen rise","LH reaches its peak","hCG is released"],"Without them the lining can't be kept."],
+["B3","During the luteal phase FSH stays low because of…",["negative feedback by progesterone and estrogen","positive feedback by estrogen and LH","a lack of any hormones from the ovary","the release of oxytocin by the pituitary"],"So no new follicle matures while a pregnancy is possible."],
+["B3","How does a combined birth control pill prevent pregnancy?",["It keeps FSH and LH low, so no egg is released","It raises LH, so eggs are released too early","It blocks the oviducts, so sperm can't pass","It destroys the corpus luteum after ovulation"],"Steady estrogen and progesterone imitate the luteal phase."],
+["B3","A blood test shows high progesterone, moderate estrogen, and low FSH and LH. The person is most likely in the…",["luteal phase","flow phase","follicular phase","day of ovulation"],"High progesterone means a working corpus luteum."],
+["B3","What makes the endometrium rebuild after menstruation?",["Estrogen from the follicle","LH from the pituitary","FSH from the ovary","hCG from the uterus"],"Progesterone then keeps it thick after ovulation."],
+["B3","A person has regular 30-day cycles with a 14-day luteal phase. On about what day do they ovulate? Answer to the nearest whole number.",{n:16,u:"(day)"},"30 − 14 = 16."],
+["B3","How many complete 28-day cycles are there in 364 days?",{n:13,u:"cycles"},"364 ÷ 28 = 13."],
+/* B4 */
+["B4","What does the SRY gene do?",["Makes early gonads develop into testes","Makes early gonads develop into ovaries","Makes the pituitary release FSH","Makes the voice deepen at puberty"],"It is on the Y chromosome."],
+["B4","In males, LH acts on the…",["interstitial cells","Sertoli cells","prostate gland","epididymis"],"They then make testosterone. FSH acts on Sertoli cells."],
+["B4","An athlete takes anabolic steroids for months. What happens to LH?",["It falls because of negative feedback","It rises because of positive feedback","It rises because the testes are growing","It doesn't change, as steroids are not hormones"],"FSH falls too, so sperm count drops."],
+["B4","After menopause, FSH levels are high because…",["the ovaries make little estrogen to hold it back","the ovaries make extra estrogen to raise it","the pituitary has stopped responding to GnRH","the uterus has started to release FSH"],"The feedback brake is gone."],
+["B4","Which is a secondary sex characteristic?",["Facial hair","Testes","Ovaries","Uterus"],"Organs directly used in reproduction are primary."],
+["B4","Which hormone from Sertoli cells lowers FSH?",["Inhibin","Testosterone","Oxytocin","GnRH"],"Testosterone mainly lowers LH and GnRH."],
+["B4","A male has a pituitary that can't make FSH but makes normal LH. He most likely has…",["normal testosterone but few sperm","normal sperm but little testosterone","neither testosterone nor sperm","more testosterone and more sperm"],"LH drives testosterone; FSH supports sperm production."],
+/* B5 */
+["B5","Untreated chlamydia can cause infertility because it…",["scars the oviducts","stops the pituitary making LH","destroys all eggs in the ovary","prevents menstruation"],"It often has no symptoms, so testing matters."],
+["B5","Which infection can be cured with antibiotics?",["Gonorrhea","HIV","Genital herpes","HPV"],"It's caused by a bacterium. The others are viruses."],
+["B5","After a vasectomy, a man's testosterone level…",["stays the same","drops to zero","slowly doubles","drops by half"],"Testosterone travels in blood, not in the ductus deferens."],
+["B5","A couple can't conceive because both oviducts are blocked. Which technology bypasses the problem?",["In vitro fertilization","A course of FSH injections only","Artificial insemination in the uterus","Taking progesterone pills"],"The embryo is placed directly in the uterus."],
+["B5","Which method of contraception also lowers the risk of STIs?",["Condom","Birth control pill","Copper IUD","Tubal ligation"],"It is a barrier to fluids."],
+["B5","Injections of FSH before IVF are used to…",["make several follicles mature","make the endometrium shed","prevent multiple births","turn sperm into eggs"],"More eggs can then be collected at once."],
+["B5","A vaccine against HPV helps prevent…",["cervical cancer","diabetes","syphilis","ectopic pregnancy"],"Some strains of HPV cause cancer."],
+["B5","A clinic fertilizes 12 eggs and 9 become embryos. What percentage were successful?",{n:75,u:"%"},"9 ÷ 12 × 100% = 75.0%."],
+/* B6 */
+["B6","Which stage implants in the uterus?",["Blastocyst","Zygote","Morula","Fetus"],"About 6 to 10 days after fertilization."],
+["B6","What does hCG do?",["Keeps the corpus luteum working","Causes the LH surge","Starts contractions","Makes the follicle burst"],"Progesterone stays high and the lining is kept."],
+["B6","Which part of the blastocyst becomes the embryo?",["Inner cell mass","Trophoblast","Zona pellucida","Corpus luteum"],"The trophoblast helps form the placenta."],
+["B6","The nervous system develops from…",["ectoderm","mesoderm","endoderm","the amnion"],"The neural tube is folded ectoderm."],
+["B6","Which tissues both come from mesoderm?",["Muscle and blood","Skin and brain","Gut lining and liver","Hair and lungs' lining"],"Middle layer: muscle, bone, heart, blood, kidneys."],
+["B6","During cleavage, cells divide but the embryo doesn't grow. So the cells…",["become smaller","become haploid","lose their nuclei","become larger"],"Mitosis keeps them diploid."],
+["B6","A pregnancy test strip works by detecting…",["hCG in urine","FSH in urine","LH in saliva","estrogen in blood"],"Only an embryo's tissue makes it in quantity."],
+["B6","How many cells are there after a zygote has divided 5 times, if all cells divide each time?",{n:32,u:"cells"},"2⁵ = 32."],
+/* B7 */
+["B7","Which blood vessel carries oxygen-rich blood to the fetus?",["Umbilical vein","Umbilical artery","Fetal pulmonary artery","Maternal vena cava"],"Veins carry blood toward the heart, here the fetal heart."],
+["B7","Which structure surrounds the fetus with fluid?",["Amnion","Chorionic villi","Allantois","Endometrium"],"It cushions and keeps temperature steady."],
+["B7","In which period are teratogens most likely to cause major structural defects?",["Weeks 3 to 8","Weeks 13 to 20","Weeks 24 to 30","The last month"],"The organs are forming."],
+["B7","What is true of the parent's and fetus's blood in a healthy placenta?",["They exchange substances but don't mix","They mix freely in the villi","They mix only in the first trimester","They have no contact of any kind"],"Diffusion happens across the thin walls of the villi."],
+["B7","After about three months, the main source of progesterone is the…",["placenta","corpus luteum","pituitary","fetal liver"],"The corpus luteum is no longer needed."],
+["B7","A pregnant person drinks alcohol. It reaches the fetus because alcohol…",["diffuses across the placenta","is made by the fetal liver","enters through the cervix","passes through the amniotic fluid first"],"It can cause fetal alcohol spectrum disorder."],
+["B7","Smoking in pregnancy often leads to low birth weight mainly because…",["less oxygen reaches the fetus","the fetus digests too much sugar","the amnion produces less hCG","the umbilical cord grows too long"],"Carbon monoxide takes up haemoglobin, and nicotine narrows blood vessels."],
+["B7","A baby is born 38 weeks after fertilization. About how many days is that?",{n:266,u:"days"},"38 × 7 = 266."],
+/* B8 */
+["B8","Which hormone causes strong contractions of the uterus?",["Oxytocin","Progesterone","Prolactin","FSH"],"Prostaglandins also help."],
+["B8","Labour is an example of positive feedback because…",["contractions cause more oxytocin to be released","oxytocin stops further contractions","progesterone lowers the level of estrogen","the cervix closes as the baby moves"],"The loop ends only when the baby is born."],
+["B8","Why isn't much milk made before birth, even though prolactin is present?",["Estrogen and progesterone block its effect","Oxytocin destroys it","The pituitary can't release it yet","The fetus uses it up"],"Both drop sharply when the placenta is delivered."],
+["B8","A baby sucks and milk is released. Which hormone caused the release?",["Oxytocin","Prolactin","LH","hCG"],"Prolactin makes the milk; oxytocin ejects it."],
+["B8","A doctor wants to start labour. Which would be given?",["Oxytocin or prostaglandins","Progesterone","A drug that blocks oxytocin","FSH and LH"],"Progesterone would keep the uterus relaxed."],
+["B8","Identical twins form when…",["one zygote splits into two","two eggs are fertilized by two sperm","one egg is fertilized by two sperm","two eggs are fertilized by one sperm"],"Two eggs and two sperm give fraternal twins."],
+["B8","Colostrum is especially useful to a newborn because it contains…",["antibodies","sperm cells","adult blood cells","teratogens"],"They give temporary protection."]
+];
+
+const FC = [["Seminiferous tubules","Where sperm are made."],["Interstitial cells","Make testosterone when LH arrives."],["Sertoli cells","Feed developing sperm; respond to FSH; make inhibin."],["Seminal vesicles","Add fructose and prostaglandins."],["Prostate","Adds basic fluid."],["Cowper's glands","Clear acid from the urethra."],["Acrosome","Cap of enzymes on a sperm."],["Follicle","Holds an oocyte; makes estrogen."],["Corpus luteum","Makes progesterone after ovulation."],["Oviduct","Usual site of fertilization."],["Endometrium","Lining of the uterus."],["LH surge","Triggered by high estrogen; causes ovulation."],["Trigger for menstruation","Drop in progesterone and estrogen."],["How the pill works","Holds FSH and LH down, so no ovulation."],["SRY gene","On Y; makes gonads become testes."],["Menopause","Estrogen falls, FSH and LH rise."],["Chlamydia","Bacterial; can scar oviducts; curable."],["IVF","Fertilization in a dish; embryo placed in the uterus."],["Cleavage","Mitosis without growth in the early embryo."],["Blastocyst","Hollow ball that implants."],["hCG","From the embryo; keeps the corpus luteum alive."],["Ectoderm","Skin, nervous system."],["Mesoderm","Muscle, bone, blood, kidneys."],["Endoderm","Lining of gut and lungs, liver, pancreas."],["Amnion","Fluid-filled sac."],["Chorionic villi","Fetal part of the placenta; exchange surface."],["Umbilical vein","Oxygen-rich blood to the fetus."],["Teratogen","Anything that causes defects in development."],["Oxytocin","Contractions and milk release."],["Prolactin","Milk production."]];
+
+const SORT_NAMES = { f: 'FSH', l: 'LH', e: 'Estrogen', p: 'Progesterone', h: 'hCG', o: 'Oxytocin' };
+const SORT = [["Starts the growth of a new follicle","f","It is highest early in the cycle, with a small peak at ovulation."],["Causes the follicle to burst","l","The LH surge comes just before ovulation."],["Is made by the growing follicle","e","It rebuilds the endometrium."],["Is made mostly by the corpus luteum","p","It keeps the endometrium thick."],["Is detected by a pregnancy test","h","The embryo's outer cells make it."],["Makes the uterus contract in labour","o","Positive feedback makes it rise."],["Makes interstitial cells release testosterone","l","In males."],["Supports sperm production through Sertoli cells","f","In males."],["At a high level, triggers the LH surge","e","Feedback switches from negative to positive."],["Keeps the uterus calm during pregnancy","p","Its effect weakens before labour."],["Keeps the corpus luteum alive after implantation","h","So the lining isn't shed."],["Releases milk when a baby sucks","o","Prolactin makes the milk."]];
+
+const STEPS = ["A follicle grows and makes estrogen","LH surges","The egg is released into the oviduct","A sperm fertilizes the egg","Cleavage forms a morula","The blastocyst implants in the endometrium","hCG keeps the corpus luteum alive","Gastrulation forms three germ layers","The placenta takes over making progesterone","Oxytocin drives labour"], SWAPS = [], STEPS_NOTE = 'From one follicle to birth.';
+
+/* problem gym: every problem is generated, and its answer is calculated from the same numbers */
+const pick = a => a[Math.floor(Math.random() * a.length)], rint = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), mix = a => a.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+const LAY = [['the brain', 'Ectoderm'], ['the spinal cord', 'Ectoderm'], ['fingernails', 'Ectoderm'], ['the outer skin', 'Ectoderm'], ['the heart', 'Mesoderm'], ['the biceps', 'Mesoderm'], ['the femur', 'Mesoderm'], ['the kidneys', 'Mesoderm'], ['red blood cells', 'Mesoderm'], ['the lining of the intestine', 'Endoderm'], ['the pancreas', 'Endoderm'], ['the lining of the lungs', 'Endoderm'], ['the liver', 'Endoderm']];
+const GYM = {
+  day: ['Cycle days', () => { const n = rint(24, 36), l = pick([13, 14, 14, 14]); return Math.random() < .6 ? { q: `A cycle lasts ${n} days and the luteal phase lasts ${l} days. On about what day does ovulation happen?`, n: n - l, u: '(day)', why: `Count back from the next period: ${n} − ${l} = ${n - l}.` } : { q: `Someone with ${n}-day cycles ovulated on day ${n - l}. How many days does their luteal phase last?`, n: l, u: 'days', why: `${n} − ${n - l} = ${l} days.` }; }],
+  phase: ['Read the hormones', () => { const [d, a, w] = pick([['FSH is rising while estrogen and progesterone are low', 'Flow phase', 'Low ovarian hormones release the brake on FSH.'], ['Estrogen is climbing steadily, progesterone is low and LH hasn\'t surged', 'Follicular phase', 'A growing follicle is making estrogen.'], ['LH is at its peak, just after a peak in estrogen', 'Ovulation', 'The surge releases the egg.'], ['Progesterone is at its peak, while FSH and LH are low', 'Luteal phase', 'The corpus luteum is making progesterone.'], ['Progesterone is still high on day 32 and hCG is present', 'Early pregnancy', 'hCG has kept the corpus luteum alive.']]); return { q: `${d}. Which stage is this?`, opts: [a, ...mix(['Flow phase', 'Follicular phase', 'Ovulation', 'Luteal phase', 'Early pregnancy'].filter(x => x !== a)).slice(0, 3)], why: w }; }],
+  layer: ['Germ layers', () => { const [o, a] = pick(LAY); return { q: `Which germ layer forms ${o}?`, opts: [a, ...['Ectoderm', 'Mesoderm', 'Endoderm'].filter(x => x !== a)], why: { Ectoderm: 'Ectoderm: outer skin and the nervous system.', Mesoderm: 'Mesoderm: muscle, bone, blood, heart, kidneys.', Endoderm: 'Endoderm: linings of gut and lungs, and organs that grow from the gut.' }[a] }; }],
+  div: ['Early divisions', () => { const n = rint(2, 9); return Math.random() < .5 ? { q: `A zygote's cells all divide ${n} times. How many cells are there?`, n: 2 ** n, u: 'cells', why: `2${'⁰¹²³⁴⁵⁶⁷⁸⁹'[n]} = ${2 ** n}.` } : { q: `Starting from one zygote, how many rounds of division give ${2 ** n} cells?`, n, u: 'rounds', why: `Keep doubling: 2${'⁰¹²³⁴⁵⁶⁷⁸⁹'[n]} = ${2 ** n}.` }; }],
+  fix: ['What if?', () => { const [q, a, b, w] = pick([['The corpus luteum breaks down two weeks after implantation', 'the lining is shed and the pregnancy ends', ['the placenta grows faster', 'a new LH surge continues the pregnancy', 'hCG begins to rise'], 'The placenta isn\'t ready yet, so progesterone would fall.'], ['Both ovaries are removed from an adult', 'FSH and LH rise', ['FSH and LH fall', 'estrogen rises', 'progesterone rises'], 'No estrogen or progesterone means no negative feedback.'], ['A drug stops estrogen from having any effect on the pituitary', 'there is no LH surge', ['ovulation happens twice', 'the lining thickens faster', 'hCG is released'], 'High estrogen normally triggers the surge.'], ['A man\'s ductus deferens is cut on both sides', 'semen contains no sperm', ['testosterone falls', 'the testes stop making sperm at once', 'LH rises sharply'], 'Sperm are still made but have no way out.'], ['A male is given a drug that blocks GnRH', 'testosterone and sperm count fall', ['testosterone rises', 'FSH rises', 'LH rises'], 'Without GnRH, the pituitary releases little FSH or LH.']]); return { q: `${q}. What is the most likely result?`, opts: [a, ...b], why: w }; }]
+};
+
+const GUIDE = "b30b", DECK = "Reproduction and development", TOPICS = {"B1":"Male system","B2":"Female system","B3":"The menstrual cycle","B4":"Sex hormones","B5":"Infections & fertility","B6":"Fertilization & implantation","B7":"Placenta & teratogens","B8":"Birth & lactation"};
+</script>
+<script>
+/* ---------- shared helpers for every simulation ---------- */
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe = document.createElement('span'); probe.style.display = 'none'; document.body.appendChild(probe);
+const COLS = {};
+function readCols() {
+  for (const k of ['ink', 'ink2', 'rule', 'bg', 'bg2', 'panel', 'v', 'p', 'F', 'E', 'ok', 'bad', 'tan', 'red', 'cup', 'broth', 'pos', 'neg', 'B', 'fld']) {
+    probe.style.color = `var(--${k})`; COLS[k] = getComputedStyle(probe).color;
+  }
+}
+readCols();
+const REDRAW = new Set();
+const recolor = () => { readCols(); REDRAW.forEach(f => f()); };
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolor);
+new MutationObserver(recolor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+function fmt(x, sig = 3) {
+  if (!isFinite(x)) return '—';
+  if (x === 0) return '0';
+  const a = Math.abs(x);
+  if (a >= 1e4 || a < 1e-2) {
+    const e = Math.floor(Math.log10(a)); const m = x / 10 ** e;
+    return `${m.toFixed(sig - 1).replace('-', '−')} × 10${String(e).replace(/-/g, '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d])}`;
+  }
+  const d = Math.max(0, sig - 1 - Math.floor(Math.log10(a)));
+  return Number(Number(x.toPrecision(sig)).toFixed(Math.min(d, 6))).toLocaleString('en-CA', { minimumFractionDigits: Math.min(d, 6), maximumFractionDigits: Math.min(d, 6) }).replace('-', '−');
+}
+function setupCanvas(cv, draw) {
+  const ctx = cv.getContext('2d');
+  const size = () => {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw(r.width, r.height);
+  };
+  const ro = new ResizeObserver(size); ro.observe(cv);
+  REDRAW.add(() => { const r = cv.getBoundingClientRect(); draw(r.width, r.height); });
+  return { ctx, redraw: () => { const r = cv.getBoundingClientRect(); draw(r.width, r.height); } };
+}
+function arrow(ctx, x1, y1, x2, y2, col, w = 3, dash) {
+  const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
+  if (L < 1) return;
+  const h = Math.min(12, L * 0.45), ux = dx / L, uy = dy / L;
+  ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round';
+  if (dash) ctx.setLineDash(dash);
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - ux * h * .8, y2 - uy * h * .8); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - ux * h - uy * h * .55, y2 - uy * h + ux * h * .55); ctx.lineTo(x2 - ux * h + uy * h * .55, y2 - uy * h - ux * h * .55); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function label(ctx, txt, x, y, col, size = 13, align = 'left', weight = 700) {
+  ctx.save(); ctx.font = `${weight} ${size}px "Atkinson Hyperlegible Next", system-ui, sans-serif`; ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = 'middle';
+  ctx.fillText(txt, x, y); ctx.restore();
+}
+function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
+const $d = id => document.getElementById(id);
+
+
+/* shared: alpha version of a computed rgb colour */
+const alpha = (col, a) => col.replace('rgb(', 'rgba(').replace(')', `, ${a})`);
+/* shared: drag helper. pick(x,y) returns a handle or null; move(h,x,y) updates it */
+function draggable(cv, pick, move, done) {
+  let h = null;
+  cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); h = pick(e.clientX - r.left, e.clientY - r.top); if (h) { cv.setPointerCapture(e.pointerId); e.preventDefault(); cv.style.cursor = 'grabbing'; } });
+  cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; if (h) move(h, x, y); else cv.style.cursor = pick(x, y) ? 'grab' : 'default'; });
+  const end = () => { if (h) { h = null; cv.style.cursor = 'default'; done && done(); } };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+}
+/* shared: format a direction from x (east) and y (north) components */
+function compass(x, y) { if (Math.abs(y) < 1e-12 && Math.abs(x) < 1e-12) return '—'; if (Math.abs(y) < 1e-9 * Math.abs(x)) return x > 0 ? 'east' : 'west'; if (Math.abs(x) < 1e-9 * Math.abs(y)) return y > 0 ? 'north' : 'south'; return `${fmt(Math.atan(Math.abs(y) / Math.abs(x)) * 180 / Math.PI, 3)}° ${y > 0 ? 'N' : 'S'} of ${x > 0 ? 'E' : 'W'}`; }
+const ctrlHTML = (id, label, min, max, step, val) => `<label class="rg"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><output id="${id}-o"></output></label>`;
+const segHTML = (name, opts, cur) => `<div class="seg" role="group" aria-label="${name}">${opts.map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`;
+function segOn(el, cb) { el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); cb(b.dataset.k); }); }
+const line = (c, x1, y1, x2, y2, col, w = 2, dash) => { c.save(); c.strokeStyle = col; c.lineWidth = w; if (dash) c.setLineDash(dash); c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); c.restore(); };
+function sliders(root, defs, cb) { const get = {}; for (const [id, f] of Object.entries(defs)) { const el = root.querySelector('#' + id), o = root.querySelector('#' + id + '-o'); get[id] = () => +el.value; el.addEventListener('input', () => { o.textContent = f(+el.value); cb(); }); o.textContent = f(+el.value); get[id].set = v => { el.value = v; o.textContent = f(+el.value); }; } return get; }
+const cells = o => Object.entries(o).map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join('');
+
+/* shared: a labelled diagram. parts = { key: [name, text] }; shapes in the svg carry data-p="key" */
+function explorer(key, { svg, parts, start, quiz = true }) {
+  const root = document.querySelector(`[data-${key}]`); if (!root) return;
+  const ks = Object.keys(parts); let ask = null, bag = [], hit = 0, seen = 0;
+  root.innerHTML = `<div class="ctrl" style="margin:0 0 10px"${quiz ? '' : ' hidden'}>${segHTML('Mode', [['look', 'Explore'], ['quiz', 'Quiz me']], 'look')}</div><div class="dg">${svg}</div><div class="parts">${ks.map(k => `<button class="chip" type="button" data-p="${k}" aria-pressed="false">${parts[k][0]}</button>`).join('')}</div><div class="ex-out" aria-live="polite"></div>`;
+  const dg = root.querySelector('.dg'), out = root.querySelector('.ex-out'), chips = root.querySelector('.parts');
+  const mark = k => { dg.classList.toggle('sel', !!k); root.querySelectorAll('[data-p]').forEach(e => { e.classList.toggle('on', e.dataset.p === k); if (e.matches('.chip')) e.setAttribute('aria-pressed', e.dataset.p === k); }); };
+  const look = k => { mark(k); out.innerHTML = `<b>${parts[k][0]}</b>${parts[k][1]}`; };
+  const next = pre => { if (!bag.length) bag = ks.filter(k => dg.querySelector(`[data-p="${k}"]`)).sort(() => Math.random() - 0.5); ask = bag.pop(); mark(null); out.innerHTML = `${pre || ''}<b>Click on the diagram: ${parts[ask][0]}</b>${seen ? `${hit} of ${seen} right so far.` : 'Part names are hidden while you play.'}`; };
+  segOn(root.querySelector('.seg'), m => { const q = m === 'quiz'; chips.hidden = q; chips.style.display = q ? 'none' : ''; dg.querySelectorAll('[data-name]').forEach(t => t.style.visibility = q ? 'hidden' : ''); if (q) { hit = seen = 0; bag = []; next(); } else { ask = null; look(start || ks[0]); } });
+  root.addEventListener('click', e => { const p = e.target.closest('[data-p]'); if (!p) return; const k = p.dataset.p; if (!ask) return look(k); seen++; if (k === ask) { hit++; next('<span style="color:var(--ok);font-weight:700">Yes. </span>'); } else { const w = ask; seen && next(`<span class="warn">That was ${parts[k][0].toLowerCase()}, not ${parts[w][0].toLowerCase()}. </span>`); } });
+  look(start || ks[0]);
+}
+/* shared: a process, one step at a time. frames = [[title, text, svg]] */
+function stepper(key, frames, loop) {
+  const root = document.querySelector(`[data-${key}]`); if (!root) return; let i = 0;
+  root.innerHTML = `<div class="dg"></div><div class="st-cap" aria-live="polite"></div><div class="st-bar"><button class="btn sm" type="button" data-b="-1">Back</button><button class="btn sm" type="button" data-b="1">Next step</button><span class="sp"></span><span class="note" style="margin:0"></span></div>`;
+  const [dg, cap, n] = ['.dg', '.st-cap', '.note'].map(s => root.querySelector(s)), [bk, fw] = root.querySelectorAll('[data-b]');
+  const show = () => { const f = frames[i]; dg.innerHTML = f[2]; cap.innerHTML = `<b>${f[0]}</b>${f[1]}`; n.textContent = `${i + 1} of ${frames.length}`; bk.disabled = !i; fw.textContent = i === frames.length - 1 ? (loop || 'Start again') : 'Next step'; };
+  root.addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (!b) return; i = (i + +b.dataset.b + frames.length) % frames.length; show(); }); show();
+}
+/* shared: a canvas model with sliders. draw(c, W, H, g, mode); read and note return text for the values */
+function lab(key, { h = 280, aria, seg, sl = {}, btn, draw, read, note }) {
+  const root = document.querySelector(`[data-${key}]`); if (!root) return; let mode = seg ? seg[2] : null;
+  root.innerHTML = `<div class="fig" style="height:${h}px"><canvas role="img" aria-label="${aria}"></canvas></div>${seg ? `<div class="ctrl">${segHTML(...seg)}</div>` : ''}<div class="ctrl">${Object.entries(sl).map(([k, s]) => ctrlHTML(key + '-' + k, ...s.slice(0, 5))).join('')}${btn ? `<button class="btn sm" type="button" data-go>${btn[0]}</button>` : ''}</div><div class="readout"></div><p class="note" aria-live="polite"></p>`;
+  const cv = root.querySelector('canvas'), g = {}, raw = sliders(root, Object.fromEntries(Object.entries(sl).map(([k, s]) => [key + '-' + k, s[5]])), () => up());
+  for (const k in sl) Object.defineProperty(g, k, { get: () => raw[key + '-' + k]() });
+  const { redraw } = setupCanvas(cv, (W, H) => { const c = cv.getContext('2d'); c.clearRect(0, 0, W, H); draw(c, W, H, g, mode); });
+  const up = () => { root.querySelector('.readout').innerHTML = read ? cells(read(g, mode)) : ''; root.querySelector('.note').textContent = note ? note(g, mode) : ''; redraw(); };
+  if (seg) segOn(root.querySelector('.seg'), k => { mode = k; up(); });
+  if (btn) root.querySelector('[data-go]').addEventListener('click', () => { btn[1](g, mode); up(); });
+  up();
+}
+/* shared: graph axes. Returns the two scale functions */
+function axes(c, W, H, { x: [x0, x1], y: [y0, y1], xt = [], yt = [], xl = '', yl = '', l = 46 }) {
+  const X = v => l + (W - l - 14) * (v - x0) / (x1 - x0), Y = v => H - 40 - (H - 66) * (v - y0) / (y1 - y0);
+  line(c, l, 18, l, H - 40, COLS.ink, 1.6); line(c, l, H - 40, W - 8, H - 40, COLS.ink, 1.6);
+  for (const t of xt) { const [v, s] = Array.isArray(t) ? t : [t, t]; label(c, String(s), X(v), H - 28, COLS.ink2, 11, 'center'); }
+  for (const t of yt) { const [v, s] = Array.isArray(t) ? t : [t, t]; label(c, String(s), l - 6, Y(v), COLS.ink2, 11, 'right'); line(c, l, Y(v), W - 10, Y(v), COLS.rule, 1); }
+  label(c, xl, W - 10, H - 10, COLS.ink2, 11.5, 'right'); label(c, yl, l + 6, 10, COLS.ink2, 11.5);
+  return { X, Y };
+}
+const curve = (c, X, Y, f, a, b, col, w = 3, n = 160, dash) => { c.save(); c.strokeStyle = col; c.lineWidth = w; if (dash) c.setLineDash(dash); c.beginPath(); for (let i = 0; i <= n; i++) { const v = a + (b - a) * i / n; c[i ? 'lineTo' : 'moveTo'](X(v), Y(f(v))); } c.stroke(); c.restore(); };
+const blob = (c, x, y, r, col) => { c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = col; c.fill(); };
+/* shared: small svg pieces */
+const vb = (w, h, s) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Diagram"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="context-stroke"/></marker></defs>${s}</svg>`;
+const tx = (x, y, s, o = '') => `<text x="${x}" y="${y}" font-size="14" text-anchor="middle" ${o}>${s}</text>`;
+const nm = (x, y, s, o = '') => tx(x, y, s, 'data-name ' + o);
+const ar = (d, col = 'ink2', o = '') => `<path d="${d}" fill="none" stroke="var(--${col})" stroke-width="3" marker-end="url(#ah)" ${o}/>`;
+const bx = (x, y, w, h, s, col = 'panel', o = '') => `<g ${o}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="var(--${col})" stroke="var(--ink)" stroke-width="2"/>${s.split('|').map((t, i, a) => tx(x + w / 2, y + h / 2 + 5 + (i - (a.length - 1) / 2) * 17, t)).join('')}</g>`;
+
+/* ---------- menstrual cycle (hero) ---------- */
+{
+  const G = (t, m, a, b = a) => Math.exp(-(((t - m) / (t < m ? a : b)) ** 2)), sg = (t, m, k) => 1 / (1 + Math.exp(-(t - m) / k));
+  const N = { fsh: t => .26 + .14 * G(t, 4, 5, 4) + .3 * G(t, 13.6, 1.1, 1) + .1 * G(t, 28, 2.5) - .1 * G(t, 22, 5), lh: t => .16 + .8 * G(t, 13.8, .9, .9) - .05 * G(t, 23, 5), e: t => .12 + .72 * G(t, 12.6, 3, 1.3) + .42 * G(t, 21, 3.4, 3.6), p: t => .05 + .8 * G(t, 21.5, 4, 3.3) };
+  const M = { n: ['No pregnancy', N, t => t < 5 ? .8 - .13 * t : t < 14 ? .15 + .055 * (t - 5) : t < 26 ? .65 + .03 * (t - 14) : 1 - .1 * (t - 26)], g: ['Pregnancy begins', { fsh: t => t < 20 ? N.fsh(t) : N.fsh(20) - .04 * sg(t, 24, 1), lh: t => t < 20 ? N.lh(t) : N.lh(20), e: t => t < 20 ? N.e(t) : N.e(20) + .012 * (t - 20) * 2, p: t => t < 21.5 ? N.p(t) : .85 + .012 * (t - 21.5) }, t => t < 5 ? .8 - .13 * t : t < 14 ? .15 + .055 * (t - 5) : Math.min(1, .65 + .03 * (t - 14))], b: ['Birth control pill', { fsh: () => .12, lh: () => .1, e: t => t > 21 ? .1 : .34, p: t => t > 21 ? .06 : .42 }, t => t < 5 ? .5 - .07 * t : t < 23 ? .15 + .012 * (t - 5) : .36 - .02 * (t - 23)] };
+  lab('cyc', { h: 300, aria: 'Hormone levels and uterine lining over 28 days', seg: ['Cycle', Object.entries(M).map(([k, v]) => [k, v[0]]), 'n'], sl: { d: ['Day', 1, 28, 1, 14, v => 'day ' + v] },
+    draw(c, W, H, g, m) { const { X, Y } = axes(c, W, H, { x: [0, 28], y: [-.42, 1.1], xt: [0, 7, 14, 21, 28], xl: 'day', yl: 'hormone level (relative)', l: 18 }), [, F, U] = M[m]; c.fillStyle = alpha(COLS.pos, .3); c.beginPath(); c.moveTo(X(0), Y(-.42)); for (let t = 0; t <= 28; t += .25) c.lineTo(X(t), Y(-.42 + .34 * U(t))); c.lineTo(X(28), Y(-.42)); c.fill(); label(c, 'uterine lining', X(27.6), Y(-.37), COLS.ink, 11, 'right'); line(c, X(g.d), 20, X(g.d), H - 40, COLS.ink2, 1.6, [4, 4]); for (const [k, col] of [['fsh', 'v'], ['lh', 'p'], ['e', 'red'], ['p', 'F']]) { curve(c, X, Y, F[k], 0, 28, COLS[col], 3, 280); blob(c, X(g.d), Y(F[k](g.d)), 4.5, COLS[col]); } [['FSH', 'v'], ['LH', 'p'], ['Estrogen', 'red'], ['Progesterone', 'F']].forEach(([s, col], i) => label(c, s, W - 12 - [214, 184, 90, 0][i], 10, COLS[col], 11.5, 'right')); },
+    read: (g, m) => ({ Ovary: m === 'b' ? 'No follicle matures' : g.d < 13 ? 'Follicle growing' : g.d < 15 ? 'Ovulation' : m === 'n' && g.d > 25 ? 'Corpus luteum breaking down' : 'Corpus luteum active', Uterus: m === 'b' ? (g.d > 22 || g.d < 5 ? 'Light bleeding' : 'Thin lining') : g.d < 6 && (m !== 'g' || g.d < 6) ? 'Lining is shed' : g.d < 15 ? 'Lining rebuilds' : 'Lining is thick' }),
+    note: (g, m) => m === 'b' ? 'Hormones from the pill hold FSH and LH down: no LH surge, no ovulation.' : m === 'g' && g.d > 20 ? 'hCG from the embryo keeps the corpus luteum working. Progesterone stays high, so there is no period.' : g.d < 6 ? 'Progesterone and estrogen are low, so FSH is free to rise.' : g.d < 12 ? 'The follicle makes more and more estrogen.' : g.d < 15 ? 'High estrogen has triggered the LH surge.' : g.d < 26 ? 'Progesterone and estrogen hold FSH and LH down.' : 'The corpus luteum is failing. Progesterone drops, and the lining will be shed.' });
+}
+
+/* ---------- male system (B1) ---------- */
+explorer('male', { start: 'te', svg: vb(420, 330, `
+<g data-p="bl"><path d="M150 60C150 30 236 26 240 66C242 96 214 112 194 112C168 112 150 92 150 60z" fill="var(--E)" opacity=".7" stroke="var(--ink)" stroke-width="2"/></g>
+<g data-p="ur"><path d="M194 112V160C194 184 150 190 118 196L62 206" fill="none" stroke="var(--tan)" stroke-width="12" stroke-linecap="round"/></g>
+<g data-p="sv"><path d="M244 84C268 70 292 84 282 104C270 120 246 116 226 128C226 110 232 94 244 84z" fill="var(--ok)" stroke="var(--ink)" stroke-width="2"/></g>
+<g data-p="pr"><ellipse cx="198" cy="138" rx="28" ry="20" fill="var(--F)" stroke="var(--ink)" stroke-width="2"/></g>
+<g data-p="co"><ellipse cx="212" cy="178" rx="11" ry="8" fill="var(--red)" stroke="var(--ink)" stroke-width="2"/></g>
+<g data-p="va"><path d="M196 238C228 200 120 150 128 96C132 26 240 6 262 56C268 84 244 112 216 130" fill="none" stroke="var(--v)" stroke-width="7"/></g>
+<g data-p="sc"><path d="M118 212C108 300 150 320 172 318C206 318 226 280 210 220" fill="var(--tan-soft)" stroke="var(--ink)" stroke-width="2.5"/></g>
+<g data-p="te"><ellipse cx="164" cy="268" rx="28" ry="36" fill="var(--broth)" stroke="var(--ink)" stroke-width="2"/></g>
+<g data-p="ep"><path d="M180 230C206 240 208 284 186 304" fill="none" stroke="var(--v)" stroke-width="11" stroke-linecap="round"/></g>
+${[[192, 74, 'Bladder'], [330, 92, 'Seminal vesicle'], [268, 144, 'Prostate'], [290, 184, 'Cowper\'s gland'], [70, 108, 'Ductus'], [70, 124, 'deferens'], [262, 270, 'Epididymis'], [80, 276, 'Testis'], [64, 186, 'Urethra']].map(([x, y, s]) => nm(x, y, s, 'font-size="13"')).join('')}`), parts: { te: ['Testis', 'Seminiferous tubules make sperm. Interstitial cells make testosterone.'], ep: ['Epididymis', 'Sperm mature here and learn to swim.'], sc: ['Scrotum', 'Holds the testes about 3 °C cooler than the body.'], va: ['Ductus (vas) deferens', 'Carries sperm. This is cut in a vasectomy.'], sv: ['Seminal vesicle', 'Adds fructose and prostaglandins.'], pr: ['Prostate gland', 'Adds basic fluid. It surrounds the urethra, so if it swells, urinating gets hard.'], co: ['Cowper\'s (bulbourethral) gland', 'Clears acid from the urethra.'], ur: ['Urethra', 'Shared path for urine and semen, never at the same time.'], bl: ['Bladder', 'Part of the excretory system, not the reproductive system.'] } });
+explorer('tub', { start: 'se', svg: vb(420, 250, `<rect width="420" height="250" rx="8" fill="var(--tan-soft)"/><g data-p="bv"><circle cx="32" cy="42" r="19" fill="var(--red)" stroke="var(--ink)" stroke-width="2"/></g><g data-p="wa"><circle cx="212" cy="126" r="116" fill="var(--panel)" stroke="var(--broth)" stroke-width="8"/></g><g data-p="sg">${Array.from({ length: 18 }, (_, i) => { const a = i * Math.PI / 9; return `<circle cx="${212 + 100 * Math.cos(a)}" cy="${126 + 100 * Math.sin(a)}" r="11" fill="var(--v)" stroke="var(--ink)"/>`; }).join('')}</g><g data-p="sp">${Array.from({ length: 13 }, (_, i) => { const a = i * 2 * Math.PI / 13; return `<circle cx="${212 + 70 * Math.cos(a)}" cy="${126 + 70 * Math.sin(a)}" r="9" fill="color-mix(in srgb,var(--v) 45%,var(--bg))" stroke="var(--ink)"/>`; }).join('')}</g><g data-p="se">${[0, 2.1, 4.2].map(a => `<path d="M${212 + 110 * Math.cos(a - .1)} ${126 + 110 * Math.sin(a - .1)}L${212 + 40 * Math.cos(a)} ${126 + 40 * Math.sin(a)}L${212 + 110 * Math.cos(a + .1)} ${126 + 110 * Math.sin(a + .1)}z" fill="var(--F)" stroke="var(--ink)" stroke-width="1.5"/>`).join('')}</g><g data-p="sz">${[0, 1, 2, 3, 4, 5, 6].map(i => { const a = i * .9 + .5, x = 212 + 30 * Math.cos(a), y = 126 + 30 * Math.sin(a); return `<ellipse cx="${x}" cy="${y}" rx="5" ry="4" fill="var(--ink)"/><path d="M${x} ${y}L${212 + 10 * Math.cos(a + .6)} ${126 + 10 * Math.sin(a + .6)}" stroke="var(--ink)" stroke-width="1.6"/>`; }).join('')}<circle cx="212" cy="126" r="34" fill="transparent"/></g><g data-p="le">${[[366, 40], [386, 62], [358, 66], [44, 206], [66, 224], [36, 230], [384, 204]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="13" fill="var(--p)" stroke="var(--ink)" stroke-width="1.5"/>`).join('')}</g>`), parts: { se: ['Sertoli cell', 'Stretches from wall to centre, feeding the developing sperm. Responds to FSH.'], sg: ['Spermatogonia', 'Diploid stem cells at the edge. They divide by mitosis.'], sp: ['Spermatocytes', 'Going through meiosis as they move inward.'], sz: ['Sperm', 'Haploid, released into the centre.'], le: ['Interstitial (Leydig) cells', '<b style="display:inline;font-size:inherit">Between</b> the tubules. Make testosterone in response to LH.'], wa: ['Tubule wall', 'One of hundreds of tightly coiled tubules.'], bv: ['Blood vessel', 'Brings FSH and LH; takes testosterone away.'] } });
+
+/* ---------- female system (B2) ---------- */
+explorer('female', { start: 'ovd', svg: vb(420, 290, `
+<g data-p="ut"><path d="M146 60C180 44 240 44 274 60C272 110 244 150 236 190H184C176 150 148 110 146 60z" fill="var(--pos)" stroke="var(--ink)" stroke-width="2.5"/></g>
+<g data-p="en"><path d="M166 74C192 64 228 64 254 74C246 110 222 140 214 180H206C198 140 174 110 166 74z" fill="var(--red)" stroke="var(--panel)" stroke-width="3"/></g>
+<g data-p="ovd"><path d="M150 66C110 34 70 40 48 76M270 66C310 34 350 40 372 76" fill="none" stroke="var(--broth)" stroke-width="13"/></g>
+<g data-p="fi"><path d="M48 74L28 92M48 74L42 100M48 74L60 98M372 74L392 92M372 74L378 100M372 74L360 98" stroke="var(--broth)" stroke-width="6" stroke-linecap="round"/></g>
+<g data-p="ov"><ellipse cx="72" cy="122" rx="33" ry="20" fill="var(--tan)" stroke="var(--ink)" stroke-width="2.5"/><ellipse cx="348" cy="122" rx="33" ry="20" fill="var(--tan)" stroke="var(--ink)" stroke-width="2.5"/></g>
+<g data-p="fo"><circle cx="60" cy="118" r="6" fill="var(--E)"/><circle cx="80" cy="126" r="9" fill="var(--E)"/><circle cx="336" cy="120" r="12" fill="var(--E)" stroke="var(--ink)"/><circle cx="336" cy="120" r="4" fill="var(--ink)"/></g>
+<g data-p="cl"><circle cx="364" cy="122" r="8" fill="var(--F)" stroke="var(--ink)"/></g>
+<g data-p="ce"><path d="M182 192H238V214H182z" fill="var(--p)" stroke="var(--ink)" stroke-width="2.5"/></g>
+<g data-p="va"><path d="M186 216H234L240 280H180z" fill="var(--tan-soft)" stroke="var(--ink)" stroke-width="2.5"/></g>
+${[[94, 24, 'Oviduct'], [72, 162, 'Ovary'], [308, 206, 'Cervix'], [290, 256, 'Vagina'], [212, 34, 'Uterus']].map(([x, y, s]) => nm(x, y, s, 'font-size="13"')).join('')}`), parts: { ov: ['Ovary', 'Matures eggs; makes estrogen and progesterone.'], fo: ['Follicles', 'Each holds one oocyte. Usually only one matures per cycle. It makes estrogen.'], cl: ['Corpus luteum', 'Made from the burst follicle. Makes progesterone.'], fi: ['Fimbriae', 'Sweep the egg into the oviduct.'], ovd: ['Oviduct (Fallopian tube)', 'Fertilization usually happens in the upper part. Cilia move the embryo to the uterus.'], ut: ['Uterus', 'Thick smooth muscle that stretches in pregnancy and contracts in labour.'], en: ['Endometrium', 'The lining. Built up by estrogen, kept by progesterone, shed in menstruation.'], ce: ['Cervix', 'Its mucus changes through the cycle.'], va: ['Vagina', 'Birth canal.'] } });
+
+/* ---------- male loop (B4) ---------- */
+{
+  const root = document.querySelector('[data-mloop]'); if (root) {
+    const K = { ok: ['Healthy', 1, 1, 1, 1, 'Testosterone holds GnRH and LH steady. Inhibin holds FSH steady.'], ster: ['Takes anabolic steroids', 0, 0, 2, 0, 'Testosterone from outside shuts down LH and FSH. Sperm count falls and the testes shrink.'], cas: ['Testes removed', 2, 2, 0, 0, 'No testosterone and no inhibin, so nothing holds back FSH and LH.'], vas: ['Vasectomy', 1, 1, 1, 1, 'Hormones travel in blood, so nothing changes here. Sperm are still made but are broken down and reabsorbed.'], pit: ['Pituitary damaged', 0, 0, 0, 0, 'Without FSH and LH, both testosterone and sperm production fall.'] }, A = ['Low ↓', 'Normal', 'High ↑'], C = ['v', 'ok', 'red'];
+    root.innerHTML = `<div class="dg"></div><div class="ctrl">${segHTML('Situation', Object.entries(K).map(([k, v]) => [k, v[0]]), 'ok')}</div><p class="note" aria-live="polite"></p>`;
+    const up = k => { const [, f, l, t, s, n] = K[k], lv = (x, y, i) => `<text x="${x}" y="${y}" font-size="14" text-anchor="middle" style="fill:var(--${C[i]})">${A[i]}</text>`; root.querySelector('.dg').innerHTML = vb(420, 300, bx(130, 8, 160, 38, 'Hypothalamus') + ar('M210 48V74', 'F') + tx(240, 66, 'GnRH', 'font-size="13"') + bx(130, 78, 160, 38, 'Anterior pituitary') + ar('M160 118L106 158', 'v') + tx(98, 134, 'FSH', 'font-size="13"') + lv(50, 134, f) + ar('M260 118L314 158', 'p') + tx(318, 134, 'LH', 'font-size="13"') + lv(366, 134, l) + bx(40, 162, 130, 38, 'Sertoli cells') + bx(250, 162, 130, 38, 'Interstitial cells') + ar('M105 202V232', 'ok') + ar('M315 202V232', 'red') + tx(105, 250, 'Sperm') + lv(105, 272, s) + tx(315, 250, 'Testosterone') + lv(315, 272, t) + ar('M368 246H408V96H296', 'red', `stroke-dasharray="7 5" opacity="${t ? 1 : .2}"`) + ar('M36 182H12V96H124', 'ok', `stroke-dasharray="7 5" opacity="${s || k === 'ster' ? 1 : .2}"`)); root.querySelector('.note').textContent = n + ' Dashed lines are negative feedback.'; };
+    segOn(root.querySelector('.seg'), up); up('ok');
+  }
+}
+
+/* ---------- first two weeks (B6) ---------- */
+{
+  const cl = (n, r, R, col = 'ok') => Array.from({ length: n }, (_, i) => { const a = i * 2.399, d = n === 1 ? 0 : R * Math.sqrt((i + .5) / n); return `<circle cx="${(210 + d * Math.cos(a)).toFixed(1)}" cy="${(110 + d * Math.sin(a)).toFixed(1)}" r="${r}" fill="var(--${col})" stroke="var(--ink)" stroke-width="1.8"/>`; }).join(''), zona = '<circle cx="210" cy="110" r="72" fill="var(--tan-soft)" stroke="var(--tan)" stroke-width="6"/>', ring = Array.from({ length: 22 }, (_, i) => `<circle cx="${(210 + 66 * Math.cos(i * Math.PI / 11)).toFixed(1)}" cy="${(110 + 66 * Math.sin(i * Math.PI / 11)).toFixed(1)}" r="10" fill="var(--F)" stroke="var(--ink)" stroke-width="1.5"/>`).join(''), icm = [[168, 92], [186, 98], [170, 110], [188, 116], [172, 128]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="10" fill="var(--ok)" stroke="var(--ink)" stroke-width="1.5"/>`).join('');
+  stepper('early', [['Fertilization (day 0)', 'One sperm enters. The egg finishes meiosis II and the two haploid nuclei join: 23 + 23 = 46.', vb(420, 220, zona + cl(1, 40, 0, 'tan') + '<circle cx="200" cy="106" r="11" fill="var(--red)"/><circle cx="224" cy="114" r="11" fill="var(--v)"/><path d="M318 60Q300 52 290 66T270 72" fill="none" stroke="var(--v)" stroke-width="3"/><ellipse cx="268" cy="73" rx="8" ry="6" fill="var(--v)"/>')], ['Cleavage (days 1 to 3)', 'Mitosis makes 2, 4, 8 cells. The whole thing doesn\'t get bigger, so each cell is smaller.', vb(420, 220, zona + [[186, 88], [234, 88], [186, 132], [234, 132]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="24" fill="var(--ok)" stroke="var(--ink)" stroke-width="2"/>`).join(''))], ['Morula (about day 4)', 'A solid ball of cells reaches the uterus.', vb(420, 220, zona + cl(24, 12, 54))], ['Blastocyst (day 5 to 6)', 'Hollow. The inner cell mass (green) becomes the embryo. The trophoblast (purple) becomes part of the placenta.', vb(420, 220, '<circle cx="210" cy="110" r="60" fill="color-mix(in srgb,var(--v) 14%,var(--bg))"/>' + ring + icm)], ['Implantation (day 6 to 10)', 'It burrows into the endometrium. The trophoblast releases hCG, which saves the corpus luteum.', vb(420, 220, '<path d="M0 0H130C150 40 146 180 130 220H0z" fill="var(--pos)" opacity=".7"/><g transform="translate(-60 0)"><circle cx="210" cy="110" r="60" fill="color-mix(in srgb,var(--v) 14%,var(--bg))"/>' + ring + icm + '</g>' + tx(60, 24, 'endometrium') + ar('M224 110H292', 'F') + tx(336, 115, 'hCG'))], ['Gastrulation (week 3)', 'Three layers: ectoderm (blue), mesoderm (red) and endoderm (gold). Every organ comes from one or more of them.', vb(420, 220, [['v', 50, 'Ectoderm: skin, brain, nerves'], ['pos', 100, 'Mesoderm: muscle, bone, blood'], ['E', 150, 'Endoderm: gut and lung lining']].map(([k, y, s]) => `<rect x="40" y="${y}" width="340" height="40" rx="20" fill="var(--${k})" stroke="var(--ink)" stroke-width="2"/><text x="210" y="${y + 26}" font-size="15" text-anchor="middle" style="fill:var(--panel)">${s}</text>`).join(''))]]);
+}
+
+/* ---------- placenta (B7) ---------- */
+explorer('plac', { start: 'vi', svg: vb(420, 340, `<path d="M210 8C340 8 404 90 380 190C362 270 300 330 210 332C120 330 58 270 40 190C16 90 80 8 210 8z" fill="var(--pos)" opacity=".45" stroke="var(--ink)" stroke-width="2"/>
+<g data-p="mb"><path d="M84 66C130 20 290 20 336 66L318 96C270 62 150 62 102 96z" fill="var(--red)" opacity=".75"/></g>
+<g data-p="ch"><path d="M102 96C40 170 100 306 210 308S380 170 318 96C270 66 150 66 102 96z" fill="var(--tan-soft)" stroke="var(--F)" stroke-width="7"/></g>
+<g data-p="vi"><path d="${[130, 160, 190, 220, 250, 280].map(x => `M${x} 86V56M${x} 72L${x - 9} 58M${x} 72L${x + 9} 58`).join('')}" stroke="var(--F)" stroke-width="6" stroke-linecap="round"/><rect x="118" y="48" width="176" height="42" fill="transparent"/></g>
+<g data-p="am"><path d="M210 112C130 112 104 180 124 230C142 278 180 292 212 292S290 276 300 226C314 176 290 112 210 112z" fill="color-mix(in srgb,var(--v) 26%,var(--bg))" stroke="var(--v)" stroke-width="5"/></g>
+<g data-p="uc"><path d="M206 84C190 118 260 130 236 160C226 176 222 184 220 196" fill="none" stroke="var(--panel)" stroke-width="17"/><path d="M202 84C186 118 256 130 232 160C222 176 218 184 216 196" fill="none" stroke="var(--red)" stroke-width="5"/><path d="M210 84C194 118 264 130 240 160C230 176 226 184 224 196" fill="none" stroke="var(--neg)" stroke-width="5"/></g>
+<g data-p="fe"><circle cx="172" cy="184" r="28" fill="var(--tan)" stroke="var(--ink)" stroke-width="2.5"/><path d="M186 208C220 180 262 206 250 246C240 274 196 274 190 256C206 262 216 246 204 240C190 234 180 224 186 208z" fill="var(--tan)" stroke="var(--ink)" stroke-width="2.5"/></g>`), parts: { vi: ['Chorionic villi', 'Fetal fingers bathed in the parent\'s blood. Large surface area for exchange. The placenta is these plus the endometrium around them.'], mb: ['Maternal blood', 'Flows around the villi but doesn\'t normally mix with fetal blood.'], ch: ['Chorion', 'Outermost membrane. Made hCG early on.'], am: ['Amnion and amniotic fluid', 'Cushions, keeps temperature steady, allows movement.'], uc: ['Umbilical cord', 'One vein (oxygen-rich, red here) and two arteries (oxygen-poor, blue here; one is drawn).'], fe: ['Fetus', 'Called an embryo until the end of week 8.'] } });
+{
+  const O = [['Brain and spinal cord', 3, 16, 38], ['Heart', 3, 6.5, 8], ['Arms and legs', 4, 6.5, 8], ['Eyes', 4, 8.5, 38], ['Ears', 4, 9.5, 16], ['Teeth and palate', 6, 9, 16]];
+  lab('tera', { h: 250, aria: 'Chart of the weeks in which each organ is most sensitive', sl: { w: ['Week', 1, 38, 1, 5, v => 'week ' + v] },
+    draw(c, W, H, g) { const l = 128, X = w => l + (W - l - 10) * (w - 1) / 37; O.forEach(([n, a, b, e], i) => { const y = 22 + i * 33; label(c, n, 6, y + 9, COLS.ink, 12); c.fillStyle = COLS.rule; c.fillRect(l, y, W - l - 10, 18); c.fillStyle = alpha(COLS.E, .6); c.fillRect(X(a), y, X(e) - X(a), 18); c.fillStyle = COLS.red; c.fillRect(X(a), y, X(b) - X(a), 18); }); line(c, X(g.w), 12, X(g.w), H - 26, COLS.ink, 2.5); for (const w of [1, 8, 16, 24, 32, 38]) label(c, String(w), X(w), H - 12, COLS.ink2, 11, 'center'); },
+    read: g => { const h = O.filter(o => g.w >= o[1] && g.w <= o[2]).map(o => o[0].toLowerCase()); return { 'Highest risk now': h.join(', ') || (g.w < 3 ? 'none yet' : 'no major structures') }; },
+    note: g => g.w < 3 ? 'Damage this early usually either ends the pregnancy or is fully repaired.' : 'Red: major defects possible. Gold: smaller defects or loss of function. The brain stays sensitive to alcohol all the way through. Weeks are counted from fertilization and are approximate.' });
+}
+
+/* ---------- labour (B8) ---------- */
+{
+  let n = 0; lab('labour', { h: 230, aria: 'Strength of contractions rising with each turn of the loop', btn: ['Next contraction', () => { n = n > 8 ? 0 : n + 1; }],
+    draw(c, W, H) { const { X, Y } = axes(c, W, H, { x: [0, 10], y: [0, 1.1], xl: 'time', yl: 'oxytocin and contraction strength', l: 18 }); if (n > 8) { curve(c, X, Y, t => t < 9 ? .1 * 1.29 ** t : .98 * Math.exp(-(t - 9) * 4), 0, 10, COLS.F, 3); label(c, 'birth: the stretch is gone', X(8.8), Y(1.04), COLS.ok, 13, 'right'); } else if (n) curve(c, X, Y, t => .1 * 1.29 ** t, 0, n, COLS.F, 3); for (let i = 1; i <= Math.min(n, 8); i++) { const h = .1 * 1.29 ** i; c.fillStyle = COLS.red; rrect(c, X(i) - 9, Y(h * .9), 18, Y(0) - Y(h * .9), 4); c.fill(); } },
+    read: () => ({ Contraction: n > 8 ? 'Finished' : n, Feedback: n > 8 ? 'Loop broken' : 'Positive: each one leads to a stronger one' }), note: () => n ? 'Head pushes on cervix → oxytocin → contraction → head pushes harder.' : 'Press the button to begin. The signal grows instead of settling.' });
+}
+</script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const icon = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const TNAME = TOPICS;
+
+/* storage (optional) */
+const KEY = 'instantprep-' + GUIDE + '-v1';
+let S = { v: {}, qc: {}, test: null, tools: {} };
+try { const r = localStorage.getItem(KEY); if (r) S = Object.assign(S, JSON.parse(r)); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+function paint() {
+  for (const a of $$('.plan a[data-t]')) {
+    const t = a.dataset.t, d = $('.dot', a), sc = $('.sc', a);
+    const done = S.qc[t] || S.tools[t];
+    d.className = 'dot' + (done ? ' d' : S.v[t] ? ' v' : '') + (S.qc[t] && S.qc[t][0] === S.qc[t][1] ? ' p' : '');
+    if (sc) sc.textContent = S.qc[t] ? `${S.qc[t][0]}/${S.qc[t][1]}` : t === 'test' && S.test != null ? `${S.test}%` : '';
+  }
+  const tb = $('#testBest'); if (tb) tb.textContent = S.test != null ? `Best so far: ${S.test}%` : '';
+}
+
+/* notes get icons */
+$$('.trap>b:first-child').forEach(b => b.insertAdjacentHTML('afterbegin', icon('warn')));
+
+/* recall mode */
+const covers = $$('.cv'); let recall = false;
+function setRecall(on) {
+  recall = on; document.body.classList.toggle('recall', on);
+  $$('[data-recall]').forEach(b => b.setAttribute('aria-pressed', on));
+  covers.forEach(c => { c.classList.remove('shown'); if (on) { c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-label', 'Covered answer. Press to uncover.'); } else { c.removeAttribute('tabindex'); c.removeAttribute('role'); c.removeAttribute('aria-label'); } });
+}
+const uncover = c => { c.classList.add('shown'); c.removeAttribute('tabindex'); c.removeAttribute('role'); c.removeAttribute('aria-label'); };
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-recall]')) return setRecall(!recall);
+  if (recall) { const c = e.target.closest('.cv:not(.shown)'); if (c) { e.preventDefault(); uncover(c); } }
+});
+document.addEventListener('keydown', e => { if (!recall) return; const c = e.target.closest && e.target.closest('.cv:not(.shown)'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); uncover(c); } });
+
+/* drawer */
+const rail = $('#rail'), scrim = $('#scrim'), mb = $('#menuBtn');
+const drawer = on => { rail.classList.toggle('open', on); scrim.classList.toggle('on', on); mb.setAttribute('aria-expanded', on); };
+mb.addEventListener('click', () => drawer(!rail.classList.contains('open')));
+scrim.addEventListener('click', () => drawer(false));
+rail.addEventListener('click', e => { if (e.target.closest('a') && matchMedia('(max-width:900px)').matches) drawer(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && rail.classList.contains('open')) { drawer(false); mb.focus(); } });
+
+/* where am I */
+const secs = $$('[data-t]').filter(x => x.matches('section'));
+const io = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting) {
+    const t = e.target.dataset.t;
+    if (!S.v[t]) { S.v[t] = 1; save(); paint(); }
+    $$('.plan a').forEach(a => a.setAttribute('aria-current', a.dataset.t === t));
+  }
+}, { rootMargin: '-40% 0px -55% 0px' });
+secs.forEach(s => io.observe(s));
+
+/* worked examples, one step at a time */
+for (const w of $$('.work')) {
+  const steps = $$('ol li', w); let n = 0;
+  steps.forEach(li => li.hidden = true);
+  const sb = $('[data-step]', w), ab = $('[data-all]', w);
+  const show = k => { n = k; steps.forEach((li, i) => li.hidden = i >= n); w.classList.toggle('done', n >= steps.length); sb.textContent = n >= steps.length ? 'Hide steps' : n ? 'Next step' : 'Show first step'; ab.hidden = n >= steps.length; };
+  sb.addEventListener('click', () => { show(n >= steps.length ? 0 : n + 1); if (n) steps[n - 1].setAttribute('tabindex', '-1'), steps[n - 1].focus({ preventScroll: true }); });
+  ab.addEventListener('click', () => show(steps.length));
+  show(0);
+}
+
+/* search */
+const idx = [];
+let k = 0;
+for (const s of secs) {
+  const h = $('h2', s); if (!h) continue;
+  const tag = TOPICS[s.dataset.t] ? `Topic ${s.dataset.t}` : 'Study hall';
+  idx.push({ t: h.textContent, s: tag, id: s.id, b: s.textContent });
+  for (const el of $$('.bite, .work, .trap, .tip, .fix, tbody tr', s)) {
+    const title = $('b, h4, th', el); if (!title) continue;
+    if (!el.id) el.id = 'x' + (++k);
+    idx.push({ t: title.textContent.replace(/^Worked/, '').trim(), s: `${tag} · ${h.textContent}`, id: el.id, b: el.textContent });
+  }
+}
+const qi = $('#q'), res = $('#results');
+qi.addEventListener('input', () => {
+  const q = qi.value.trim().toLowerCase();
+  if (q.length < 2) { res.innerHTML = ''; return; }
+  const hits = idx.map(x => ({ x, s: x.t.toLowerCase().includes(q) ? 2 : x.b.toLowerCase().includes(q) ? 1 : 0 })).filter(o => o.s).sort((a, b) => b.s - a.s).slice(0, 8);
+  res.innerHTML = hits.length ? hits.map(({ x }) => `<li><a href="#${x.id}" data-j="${x.id}">${esc(x.t)}<small>${esc(x.s)}</small></a></li>`).join('') : `<li class="none">Nothing found for "${esc(qi.value.trim())}".</li>`;
+});
+res.addEventListener('click', e => { const a = e.target.closest('[data-j]'); if (!a) return; const t = document.getElementById(a.dataset.j); if (t) setTimeout(() => { t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); }, 350); });
+
+/* question rendering shared by quick checks and the test */
+const isNR = q => !Array.isArray(q[2]);
+function qHTML(q, i) {
+  if (isNR(q)) return `<div class="q" data-i="${i}"><p class="qq" id="qq${i}-${uid}">${esc(q[1])}</p><form class="nr" data-nr><label class="sr" for="nr${i}-${uid}">Your answer</label><input id="nr${i}-${uid}" inputmode="decimal" autocomplete="off" placeholder="e.g. 4.32 or 4.32e3"><span class="u">${esc(q[2].u)}</span><button class="btn sm" type="submit">Check</button></form></div>`;
+  return `<div class="q" data-i="${i}"><p class="qq" id="qq${i}-${uid}">${esc(q[1])}</p><div class="opts" role="group" aria-labelledby="qq${i}-${uid}">${shuffle([0, 1, 2, 3]).map((o, n) => `<button class="opt" type="button" data-o="${o}"><span class="k">${'ABCD'[n]}</span><span>${esc(q[2][o])}</span><span class="mk"></span></button>`).join('')}</div></div>`;
+}
+let uid = 0;
+const parseNum = s => { s = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/[×x*]10\^?/i, 'e').replace(/−/g, '-'); return s === '' ? NaN : Number(s); };
+/* significant digits the student typed: 13 -> 2, 0.0114 -> 3, 1.1e-2 -> 2 */
+const sigFigs = s => { const m = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/−/g, '-').split(/[eE]|[×x*]10/)[0].replace(/^[-+]/, ''); const d = m.replace('.', '').replace(/^0+/, ''); return m.includes('.') ? d.length : d.replace(/0+$/, '').length || 1; };
+/* "to the nearest tenth" and similar: how many decimal places the question asks for, or null */
+const places = q => { const m = /nearest (whole|tenth|hundredth|thousandth)/i.exec(q[1]); return m ? { whole: 0, tenth: 1, hundredth: 2, thousandth: 3 }[m[1].toLowerCase()] : null; };
+const roundTo = (x, d) => Math.round(x * 10 ** d + (x >= 0 ? 1e-9 : -1e-9)) / 10 ** d;
+const ansText = q => { const d = places(q); return (d == null ? fmt(q[2].n, 3) : roundTo(q[2].n, d).toFixed(d).replace('-', '−')) + (q[2].u ? ' ' + q[2].u : ''); };
+function grade(box, q, ans) {
+  let ok;
+  if (isNR(q)) {
+    const x = parseNum(ans), sf = sigFigs(ans), n = q[2].n, d = places(q);
+    ok = isFinite(x) && (d != null
+      ? Math.abs(roundTo(x, d) - roundTo(n, d)) < 10 ** -d / 2
+      : Math.abs(x - n) <= Math.max(Math.abs(n) * 0.01, 1e-9) || (sf >= 2 && Math.abs(Number(n.toPrecision(sf)) - x) <= Math.abs(x) * 1e-9));
+    const f = $('form', box); f.classList.add(ok ? 'ok' : 'no'); $$('input,button', f).forEach(el => el.disabled = true);
+    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : `Not quite. The answer is ${esc(ansText(q))}.`}</b> ${esc(q[3])}</p>`);
+  } else {
+    ok = ans === 0;
+    $$('.opt', box).forEach(b => { b.disabled = true; const o = +b.dataset.o; if (o === 0) { b.classList.add('ok'); $('.mk', b).innerHTML = icon('check'); } else if (o === ans) { b.classList.add('no'); $('.mk', b).innerHTML = icon('x'); } else b.classList.add('dim'); });
+    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(q[3])}</p>`);
+  }
+  return ok;
+}
+function answerFrom(e, box) {
+  const b = e.target.closest('.opt'); if (b && !b.disabled) return +b.dataset.o;
+  return null;
+}
+
+/* quick checks */
+for (const host of $$('.qc')) {
+  const t = host.dataset.t, pool = Q.filter(q => q[0] === t);
+  const draw = () => {
+    uid++;
+    const mc = shuffle(pool.filter(q => !isNR(q))).slice(0, 3), nr = shuffle(pool.filter(isNR)).slice(0, 1);
+    const set = shuffle(mc.concat(nr)); let n = 0, right = 0;
+    host.innerHTML = `<div class="qbox"><div class="qhead"><h3>Quick check</h3><span>${set.length} questions from a pool of ${pool.length}</span></div>${set.map(qHTML).join('')}<div class="qfoot" aria-live="polite">Answer all ${set.length} to see your score.</div></div>`;
+    const done = () => {
+      if (++n < set.length) return;
+      const prev = S.qc[t]; if (!prev || right / set.length >= prev[0] / prev[1]) S.qc[t] = [right, set.length]; save(); paint();
+      $('.qfoot', host).innerHTML = `<span>You got ${right} of ${set.length}.</span><span>${right === set.length ? 'All right. On to the next topic.' : 'Reread the cards above with Recall mode on, then try a new set.'}</span><button class="btn sm" type="button" data-again>Try a new set</button>`;
+    };
+    host.onclick = e => {
+      if (e.target.closest('[data-again]')) { draw(); $('.opt, input', host).focus(); return; }
+      const o = answerFrom(e); if (o == null) return;
+      const box = e.target.closest('.q'); if (grade(box, set[+box.dataset.i], o)) right++; done();
+    };
+    host.onsubmit = e => { e.preventDefault(); const box = e.target.closest('.q'); const inp = $('input', box); if (inp.disabled || !inp.value.trim()) return; if (grade(box, set[+box.dataset.i], inp.value)) right++; done(); };
+  };
+  draw();
+}
+
+/* practice test */
+{
+  const setup = $('#testSetup'), run = $('#testRun'); let len = 20, T = null;
+  $('#bankn').textContent = Q.length;
+  setup.addEventListener('click', e => { const c = e.target.closest('[data-len]'); if (c) { len = +c.dataset.len; $$('[data-len]', setup).forEach(x => x.setAttribute('aria-pressed', x === c)); } });
+  const start = (list, full) => { T = { list, i: 0, ans: [], full }; run.hidden = false; show(); run.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  $('#testGo').addEventListener('click', () => {
+    const nr = shuffle(Q.filter(isNR)), mc = shuffle(Q.filter(q => !isNR(q)));
+    /* about 28% numerical response, but never fewer questions than chosen when a bank has few NR items */
+    const nNR = Math.min(nr.length, Math.round(len * 0.28)), list = nr.slice(0, nNR).concat(mc.slice(0, len - nNR));
+    start(shuffle(list), true);
+  });
+  function show() {
+    uid++;
+    const q = T.list[T.i];
+    run.innerHTML = `<div class="ebar"><span>Question ${T.i + 1} of ${T.list.length}</span><span>Topic ${q[0]} · ${TNAME[q[0]]}</span><span class="sp"></span><span>${isNR(q) ? 'Numerical response' : 'Multiple choice'}</span></div><div class="prog"><span style="width:${T.i / T.list.length * 100}%"></span></div>${qHTML(q, 0).replace('class="q"', 'class="q tq"')}<div class="qfoot" id="tnav"></div>`;
+    const f = $('.opt, input', run); if (f) f.focus({ preventScroll: true });
+  }
+  const after = ok => {
+    T.ans[T.i] = ok;
+    $('#tnav', run).innerHTML = `<button class="btn pri" type="button" data-next>${T.i === T.list.length - 1 ? 'See my results' : 'Next question'} ${icon('arrow')}</button>`;
+    $('[data-next]', run).focus({ preventScroll: true });
+  };
+  run.addEventListener('click', e => {
+    if (e.target.closest('[data-next]')) { if (++T.i < T.list.length) show(); else results(); return; }
+    if (e.target.closest('[data-retry]')) return start(shuffle(T.missed), false);
+    if (e.target.closest('[data-new]')) return $('#testGo').click();
+    const o = answerFrom(e); if (o == null || T.ans[T.i] != null) return;
+    T.pick = o; after(grade($('.q', run), T.list[T.i], o));
+  });
+  run.addEventListener('submit', e => { e.preventDefault(); const inp = $('input', run); if (inp.disabled || !inp.value.trim()) return; T.pick = inp.value; after(grade($('.q', run), T.list[T.i], inp.value)); });
+  function results() {
+    const n = T.list.length, r = T.ans.filter(Boolean).length, pct = Math.round(r / n * 100);
+    if (T.full) S.test = Math.max(S.test || 0, pct); S.tools.test = 1; save(); paint();
+    const by = {}; T.list.forEach((q, i) => { by[q[0]] = by[q[0]] || [0, 0]; by[q[0]][1]++; if (T.ans[i]) by[q[0]][0]++; });
+    const miss = T.list.filter((q, i) => !T.ans[i]); T.missed = miss;
+    run.innerHTML = `<div class="big">${r}<small> / ${n}</small></div><p style="font-weight:700;margin:10px 0 4px">${T.full ? '' : 'Retry of missed questions (doesn\'t change your best score). '}${pct}%. ${pct >= 80 ? 'Strong. Review any misses and you are ready.' : pct >= 60 ? 'Getting there. Revisit the weakest topic below, then retry your misses.' : 'Go back to the topics with the shortest bars, use Recall mode, then try again.'}</p>
+      <div class="bars">${Object.keys(by).sort().map(t => `<div><span>${t} · ${TNAME[t]}</span><span class="tr"><span style="width:${by[t][0] / by[t][1] * 100}%"></span></span><b>${by[t][0]}/${by[t][1]}</b></div>`).join('')}</div>
+      <div class="btns">${miss.length ? '<button class="btn pri" type="button" data-retry>Retry the ones I missed</button>' : ''}<button class="btn" type="button" data-new>New test</button></div>
+      ${miss.length ? `<h3 style="margin:22px 0 10px;font-size:19px">Review (${miss.length})</h3><ol class="miss">${miss.map(q => `<li><p class="mq">${esc(q[1])}</p><p class="rt">${icon('check')} ${isNR(q) ? esc(ansText(q)) : esc(q[2][0])}</p><p>${esc(q[3])}</p></li>`).join('')}</ol>` : ''}`;
+    run.scrollIntoView({ block: 'start' });
+  }
+}
+
+/* flashcards */
+{
+  const host = $('#fc'); let q = shuffle(FC), got = 0, flip = false;
+  function draw() {
+    if (!q.length) { S.tools.cards = 1; save(); paint(); host.innerHTML = `<div class="tip" style="max-width:760px"><b>Deck finished</b>Every card sorted into "Got it".<div class="btns" style="margin-top:10px"><button class="btn pri" type="button" data-re>Shuffle and go again</button></div></div>`; return; }
+    const c = q[0];
+    host.innerHTML = `<div class="card-wrap"><button class="card${flip ? ' flip' : ''}" type="button" aria-label="${flip ? 'Answer: ' + esc(c[1]) : 'Term: ' + esc(c[0]) + '. Press to flip.'}"><span class="face front"><span class="fg"><span>${esc(DECK)}</span><span>${q.length} left</span></span><strong>${esc(c[0])}</strong><span class="hint">Click or press Space to flip</span></span><span class="face back"><span class="fg"><span>${esc(c[0])}</span><span>${q.length} left</span></span><p>${esc(c[1])}</p></span></button></div>
+      <div class="fcbar"><button class="btn" type="button" data-ag>Again</button><button class="btn pri" type="button" data-got>Got it</button><span class="sp"></span><span class="note" style="margin:0">${got} got it · ${q.length} to go</span></div>`;
+  }
+  host.addEventListener('click', e => {
+    if (e.target.closest('[data-re]')) { q = shuffle(FC); got = 0; flip = false; draw(); return; }
+    if (e.target.closest('.card')) { flip = !flip; const c = $('.card', host); c.classList.toggle('flip', flip); c.setAttribute('aria-label', flip ? 'Answer: ' + q[0][1] : 'Term: ' + q[0][0] + '. Press to flip.'); return; }
+    if (e.target.closest('[data-got]')) { q.shift(); got++; flip = false; draw(); const c = $('.card', host); if (c) c.focus(); return; }
+    if (e.target.closest('[data-ag]')) { q.push(q.shift()); flip = false; draw(); $('.card', host).focus(); }
+  });
+  draw();
+}
+
+/* step sorter */
+if (typeof STEPS !== 'undefined' && document.getElementById('ord')) {
+  const host = $('#ord'); let order;
+  const fresh = () => { do order = shuffle(STEPS.map((_, i) => i)); while (order.every((v, i) => v === i)); draw(); };
+  const okAt = (i) => { const v = order[i]; if (v === i) return true; return SWAPS.some(([a, b]) => (i === a && v === b && order[b] === a) || (i === b && v === a && order[a] === b)); };
+  function draw(msg = '', marks = false) {
+    host.innerHTML = `<p class="msg" aria-live="polite">${msg}</p><ol class="olist">${order.map((v, i) => `<li class="orow${marks ? okAt(i) ? ' ok' : ' no' : ''}"><span class="pos">${i + 1}</span><span>${esc(STEPS[v])}</span><span class="mv"><button class="ib" type="button" data-up aria-label="Move earlier: ${esc(STEPS[v])}" ${i ? '' : 'disabled'}>${icon('up')}</button><button class="ib" type="button" data-dn aria-label="Move later: ${esc(STEPS[v])}" ${i < order.length - 1 ? '' : 'disabled'}>${icon('down')}</button></span></li>`).join('')}</ol>
+      <div class="btns"><button class="btn pri" type="button" data-chk>Check my order</button><button class="btn" type="button" data-sol>Show a correct order</button><button class="btn" type="button" data-new>Shuffle</button></div>`;
+  }
+  host.addEventListener('click', e => {
+    const row = e.target.closest('.orow'), i = row ? $$('.orow', host).indexOf(row) : -1;
+    if (e.target.closest('[data-up]') && i > 0) { [order[i - 1], order[i]] = [order[i], order[i - 1]]; draw(); $$('.orow', host)[i - 1].querySelector(i - 1 ? '[data-up]' : '[data-dn]').focus(); return; }
+    if (e.target.closest('[data-dn]') && i < order.length - 1) { [order[i + 1], order[i]] = [order[i], order[i + 1]]; draw(); $$('.orow', host)[i + 1].querySelector(i + 1 < order.length - 1 ? '[data-dn]' : '[data-up]').focus(); return; }
+    if (e.target.closest('[data-chk]')) { const n = order.filter((_, i) => okAt(i)).length; S.tools.order = 1; save(); paint(); draw(n === order.length ? 'That order works.' : `${n} of ${order.length} steps are in a working position. Red ones need to move.`, true); return; }
+    if (e.target.closest('[data-sol]')) { order = STEPS.map((_, i) => i); draw(typeof STEPS_NOTE !== 'undefined' ? STEPS_NOTE : 'One correct order.', true); return; }
+    if (e.target.closest('[data-new]')) fresh();
+  });
+  fresh();
+}
+
+window.IP = { $, $$, esc, icon, shuffle, save, paint, get S() { return S; } };
+paint();
+}
+
+</script>
+<script>
+{
+const { $, $$, esc, icon, shuffle, save, paint } = IP; const S = IP.S;
+
+/* ---------- sorting drill ---------- */
+{
+const box = $('#sortBox'), KEYS = Object.keys(SORT_NAMES);
+let deck, i, right;
+function start() { deck = shuffle(SORT); i = 0; right = 0; show(); }
+function show() {
+  if (i >= deck.length) {
+    S.tools.sort = 1; save(); paint();
+    box.innerHTML = `<div class="tip" style="max-width:760px"><b>${right} of ${deck.length} sorted correctly</b>${right === deck.length ? 'A clean sweep.' : 'Go round again and watch the ones that tripped you up.'}<div class="btns" style="margin-top:10px"><button class="btn pri" type="button" data-re>Shuffle and go again</button></div></div>`;
+    return;
+  }
+  box.innerHTML = `<p class="note" style="margin:0 2px 6px">Statement ${i + 1} of ${deck.length}</p><p class="qq">${esc(deck[i][0])}</p>
+    <div class="opts" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))">${KEYS.map((k, n) => `<button class="opt" type="button" data-k="${k}"><span class="k">${n + 1}</span><span>${SORT_NAMES[k]}</span><span class="mk"></span></button>`).join('')}</div><div class="so-out" aria-live="polite"></div>`;
+}
+box.addEventListener('click', e => {
+  if (e.target.closest('[data-re]')) { start(); $('.opt', box).focus(); return; }
+  if (e.target.closest('[data-more]')) { i++; show(); const f = $('.opt', box) || $('[data-re]', box); f && f.focus(); return; }
+  const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+  const [, ans, why] = deck[i], ok = b.dataset.k === ans; if (ok) right++;
+  $$('.opt', box).forEach(x => { x.disabled = true; if (x.dataset.k === ans) { x.classList.add('ok'); $('.mk', x).innerHTML = icon('check'); } else if (x === b) { x.classList.add('no'); $('.mk', x).innerHTML = icon('x'); } else x.classList.add('dim'); });
+  $('.so-out', box).innerHTML = `<p class="why"><b>${ok ? 'Correct.' : `It's "${SORT_NAMES[ans]}".`}</b> ${esc(why)}</p><div class="qfoot"><span>${right} of ${i + 1} right</span><button class="btn pri sm" type="button" data-more>${i + 1 < deck.length ? 'Next statement' : 'See your score'}</button></div>`;
+  $('[data-more]', box).focus({ preventScroll: true });
+});
+start();
+}
+
+/* ---------- problem gym: GYM = { key: [label, generator] }; a generator returns { q, n, u, why } or { q, opts: [correct, ...wrong], why } ---------- */
+{
+const box = $('#gymBox'); let kind = 'mix', cur, streak = 0, best = 0;
+box.innerHTML = `${segHTML('Problem type', [['mix', 'Mix'], ...Object.entries(GYM).map(([k, v]) => [k, v[0]])], 'mix')}<div class="gy-q" style="margin-top:14px"></div>`;
+const host = $('.gy-q', box);
+function next() {
+  const ks = Object.keys(GYM), k = kind === 'mix' ? ks[Math.floor(Math.random() * ks.length)] : kind;
+  cur = GYM[k][1]();
+  host.innerHTML = `<p class="qq">${esc(cur.q)}</p>` + (cur.opts
+    ? `<div class="opts">${shuffle(cur.opts.map((_, i) => i)).map((o, n) => `<button class="opt" type="button" data-o="${o}"><span class="k">${'ABCD'[n]}</span><span>${esc(cur.opts[o])}</span><span class="mk"></span></button>`).join('')}</div>`
+    : `<form class="nr"><label class="sr" for="gyIn">Your answer</label><input id="gyIn" inputmode="decimal" autocomplete="off" placeholder="e.g. 4.32 or 4.32e3"><span class="u">${esc(cur.u)}</span><button class="btn sm" type="submit">Check</button></form>`) + '<div class="gy-out" aria-live="polite"></div>';
+}
+function finish(ok) {
+  streak = ok ? streak + 1 : 0; best = Math.max(best, streak); S.tools.gym = 1; save(); paint();
+  $('.gy-out', host).innerHTML = `<p class="why"><b>${ok ? 'Correct.' : cur.opts ? 'Not quite.' : `Not quite. The answer is ${esc(fmt(cur.n) + (cur.u ? ' ' + cur.u : ''))}.`}</b> ${esc(cur.why)}</p><div class="qfoot"><span>Streak: ${streak} · best ${best}</span><button class="btn pri sm" type="button" data-more>Next problem</button></div>`;
+  $('[data-more]', host).focus({ preventScroll: true });
+}
+segOn($('.seg', box), k => { kind = k; next(); });
+host.addEventListener('click', e => {
+  if (e.target.closest('[data-more]')) { next(); const f = $('.opt, input', host); f && f.focus({ preventScroll: true }); return; }
+  const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+  $$('.opt', host).forEach(x => { x.disabled = true; if (x.dataset.o === '0') { x.classList.add('ok'); $('.mk', x).innerHTML = icon('check'); } else if (x === b) { x.classList.add('no'); $('.mk', x).innerHTML = icon('x'); } else x.classList.add('dim'); });
+  finish(b.dataset.o === '0');
+});
+host.addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target, inp = $('input', f); if (inp.disabled || !inp.value.trim()) return;
+  const x = Number(inp.value.replace(/[\s,]/g, '').replace(/[×x*]10\^?/i, 'e').replace(/−/g, '-'));
+  const ok = isFinite(x) && Math.abs(x - cur.n) <= Math.abs(cur.n) * 0.015;
+  f.classList.add(ok ? 'ok' : 'no'); $$('input,button', f).forEach(el => el.disabled = true); finish(ok);
+});
+next();
+}
+}
+</script>
+</body>
+</html>
