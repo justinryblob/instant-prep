@@ -15,6 +15,7 @@ Free, interactive study guides for the Alberta curriculum. Studying made quick a
 | Physics 30 | Magnetism, electric motors and generators | `physics-30/magnetism/` |
 | Physics 30 | Electromagnetic radiation | `physics-30/electromagnetic-radiation/` |
 | Physics 30 | Atomic physics | `physics-30/atomic-physics/` |
+| Math 30-1 | Transformations of functions | `math-30-1/transformations/` |
 | Math 30-1 | Trigonometry: unit circle and graphs | `math-30-1/unit-circle/` |
 | Math 30-1 | Trigonometry: equations and identities | `math-30-1/equations-identities/` |
 | Math 30-1 | Exponents and logarithms | `math-30-1/exponents-logarithms/` |
