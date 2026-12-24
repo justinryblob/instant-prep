@@ -66,6 +66,13 @@ Free, interactive study guides for the Alberta curriculum. Studying made quick a
 | Math 30-1 | Exponents and logarithms | `math-30-1/exponents-logarithms/` |
 | Math 30-1 | Polynomial, radical and rational functions | `math-30-1/polynomial-radical-rational/` |
 | Math 30-1 | Permutations and combinations | `math-30-1/permutations-combinations/` |
+| Math 31 | Precalculus and limits | `math-31/limits/` |
+| Math 31 | Derivatives | `math-31/derivatives/` |
+| Math 31 | Applications of derivatives | `math-31/applications-derivatives/` |
+| Math 31 | Integrals and area | `math-31/integrals/` |
+| Math 31 | Exponential and logarithmic calculus (elective) | `math-31/exponential-logarithmic/` |
+| Math 31 | Volumes of revolution (elective) | `math-31/volumes-revolution/` |
+| Math 31 | Further methods of integration (elective) | `math-31/integration-methods/` |
 | Social Studies 10-1 | Globalization and identity (Related Issue 1) | `social-10-1/identity/` |
 | Social Studies 10-1 | Legacies of historical globalization (Related Issue 2) | `social-10-1/legacies/` |
 | Social Studies 10-1 | Should globalization be pursued? (Related Issue 3) | `social-10-1/prosperity/` |
