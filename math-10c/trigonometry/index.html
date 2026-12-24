@@ -726,6 +726,7 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
    Every question is original. ^{…} and _{…} are shown as superscripts and subscripts (see the last script). */
 const Q = [
 /* T1 sides and ratios */
+["T1","Which side is the hypotenuse?",["The side across from the right angle","The side across from the angle you are using","The side at the bottom","The side beside the right angle"],"It is always the longest side, and it never touches the right angle."],
 ["T1","In a right triangle, the side opposite angle A is 5 and the hypotenuse is 13. What is cos A?",["12/13","5/13","5/12","13/12"],"The adjacent side is √(169 − 25) = 12, so cos A = 12/13."],
 ["T1","Which ratio is opposite over adjacent?",["Tangent","Sine","Cosine","None of them"],"TOA: tangent is opposite over adjacent."],
 ["T1","A right triangle has legs 9 and 12. What is the sine of the angle across from the 9? Give a decimal.",{n:0.6,u:""},"The hypotenuse is 15, so sin = 9/15 = 0.6."],
@@ -736,6 +737,7 @@ const Q = [
 ["T1","In a right triangle, A and B are the acute angles. If sin A = 3/5, what is cos B?",["3/5","4/5","5/3","3/4"],"The side opposite A is the side adjacent to B, so the two ratios are the same."],
 
 /* T2 finding a side */
+["T2","Angle A is 60° and the hypotenuse is 10 cm. How long is the adjacent side?",["5 cm","8.7 cm","20 cm","17.3 cm"],"10 cos 60° = 10 × 0.5. Using sine gives the 8.7 trap."],
 ["T2","The hypotenuse is 20 cm and angle A is 40°. How long is the side adjacent to A, to the nearest tenth of a cm?",{n:15.3209,u:""},"x = 20 cos 40° ≈ 15.3."],
 ["T2","The side adjacent to a 52° angle is 8 m. How long is the opposite side, to the nearest tenth of a metre?",{n:10.2395,u:""},"x = 8 tan 52° ≈ 10.2."],
 ["T2","The side opposite a 33° angle is 14 cm. How long is the hypotenuse, to the nearest tenth of a cm?",{n:25.7051,u:""},"x = 14 ÷ sin 33° ≈ 25.7."],
@@ -746,6 +748,8 @@ const Q = [
 ["T2","A calculator says sin 30° is about −0.988. What went wrong?",["It is in radian mode","It is in degree mode","30° has a negative sine","You need the inverse key"],"In degree mode sin 30° is 0.5."],
 
 /* T3 finding an angle */
+["T3","A right triangle has hypotenuse 10 and one leg 5. What is the angle across from that leg?",["30°","60°","45°","26.6°"],"sin⁻¹(5/10) = 30°. Using tangent by mistake gives 26.6°."],
+["T3","As an acute angle gets bigger, what happens to its cosine?",["It gets smaller","It gets bigger","It stays the same","It becomes more than 1"],"cos 0° = 1 and cos 90° = 0."],
 ["T3","What angle has a cosine of 0.5, in degrees?",{n:60,u:""},"cos⁻¹(0.5) = 60°."],
 ["T3","The opposite side is 5 and the adjacent side is 12. Find the angle, to the nearest tenth of a degree.",{n:22.6199,u:""},"tan⁻¹(5/12) ≈ 22.6°."],
 ["T3","A 6 m ramp rises 0.5 m. What angle does it make with the ground, to the nearest tenth of a degree?",{n:4.7802,u:""},"The ramp is the hypotenuse: sin⁻¹(0.5/6) ≈ 4.8°."],
@@ -756,6 +760,7 @@ const Q = [
 ["T3","Which information is not enough to solve a right triangle?",["Both acute angles","Two sides","One side and one acute angle","The hypotenuse and one leg"],"Angles alone give the shape, but not the size."],
 
 /* T4 elevation and depression */
+["T4","A plane flies level at 2 km above the ground. You see it at an angle of elevation of 30°. How far is it from you in a straight line?",["4 km","2.3 km","3.5 km","1 km"],"The straight line is the hypotenuse: 2 ÷ sin 30° = 4. The other traps are 2 ÷ cos 30° and 2 ÷ tan 30°."],
 ["T4","From a point 30 m from a flagpole, the angle of elevation to its top is 28°. How tall is the pole, to the nearest tenth of a metre?",{n:15.9513,u:""},"30 tan 28° ≈ 16.0."],
 ["T4","A kite is on 45 m of straight string that makes a 50° angle with the ground. How high is it, to the nearest tenth of a metre?",{n:34.472,u:""},"45 sin 50° ≈ 34.5."],
 ["T4","The angle of depression from a drone to a car is 32°. What is the angle of elevation from the car to the drone?",["32°","58°","148°","64°"],"The two horizontals are parallel, so the angles are equal."],
@@ -766,6 +771,7 @@ const Q = [
 ["T4","The Sun is higher in the sky. What happens to the length of a pole's shadow?",["It gets shorter","It gets longer","It stays the same","It doubles"],"Shadow = height ÷ tan(angle), and tangent grows with the angle."],
 
 /* T5 two-triangle problems */
+["T5","You want the length of a sloped roof edge. You know half the width of the house and the angle at the bottom. Which ratio gives the slope length in one step?",["Cosine","Sine","Tangent","None, you need two steps"],"Half the width is adjacent and the roof edge is the hypotenuse."],
 ["T5","Two right triangles share a side. Why find that side first?",["It carries information from one triangle to the other","It is always the hypotenuse of both","It is always the answer","It makes the angles add to 90°"],"You know enough in one triangle to get it, and need it in the other."],
 ["T5","A 40 m mast has two cables on the same side, at 65° and 45° to the ground. How far apart are they on the ground, to the nearest tenth of a metre?",{n:21.3477,u:""},"40 ÷ tan 45° − 40 ÷ tan 65° ≈ 40 − 18.65 ≈ 21.3."],
 ["T5","From a window 15 m up, the angle of depression to the base of a tower is 25° and the angle of elevation to the top is 35°. How tall is the tower, to the nearest tenth of a metre?",{n:37.5241,u:""},"d = 15 ÷ tan 25° ≈ 32.168. Then 15 + 32.168 tan 35° ≈ 37.5."],

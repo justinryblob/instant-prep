@@ -764,6 +764,7 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
    Every question is original. ^{…} and _{…} are shown as superscripts and subscripts (see the last script). */
 const Q = [
 /* M1 si and imperial units */
+["M1","A board is 4 ft 9 in long. You cut it into 3 equal pieces. How long is each piece?",["1 ft 7 in","1 ft 6 in","1 ft 3 in","1 ft 9 in"],"4 × 12 + 9 = 57 in, and 57 ÷ 3 = 19 in, which is 1 ft 7 in."],
 ["M1","Which is the best referent for 1 inch?",["The top joint of a thumb","The width of a doorway","The thickness of a dime","The length of a shoe"],"An inch is 2.54 cm, about a thumb joint. A shoe is closer to a foot."],
 ["M1","How many inches are in 2 yards?",{n:72,u:""},"1 yd = 36 in, so 2 yd = 72 in."],
 ["M1","A ruler has 16 spaces in each inch. A mark is 6 spaces past 4 in. What does it read?",["4⅜ in","4⅙ in","4.6 in","4¾ in"],"6/16 reduces to 3/8. Reading the 6 as a decimal gives the 4.6 trap."],
@@ -775,6 +776,8 @@ const Q = [
 ["M1","You need the distance around a tree trunk and have only a metre stick and some string. What should you do?",["Wrap the string once around, then measure it","Hold the metre stick against the side and double the reading","Measure the diameter by eye and multiply by 2","Bend the metre stick around the trunk"],"String turns a curved length into a straight one."],
 
 /* M2 converting units */
+["M2","A roll holds 3 yd 1 ft of ribbon. How many inches is that?",["120 in","111 in","108 in","37 in"],"3 × 36 = 108, plus 12 is 120."],
+["M2","Which is the same as 250 cm²?",["0.025 m²","2.5 m²","0.25 m²","25 m²"],"1 m² = 100 × 100 = 10 000 cm², so divide by 10 000. Dividing by 100 gives the 2.5 trap."],
 ["M2","Convert 14 in to centimetres, to the nearest tenth.",{n:35.56,u:""},"14 × 2.54 = 35.56, which rounds to 35.6."],
 ["M2","Convert 100 cm to inches, to the nearest tenth.",{n:39.3701,u:""},"100 ÷ 2.54 ≈ 39.4. Dividing makes sense because inches are bigger than centimetres."],
 ["M2","Which product converts 9 ft to metres?",["9 ft × (0.3048 m / 1 ft)","9 ft × (1 ft / 0.3048 m)","9 ft × (1 m / 0.3048 ft)","9 ft ÷ (0.3048 m / 1 ft)"],"Feet must be on the bottom to cancel, leaving metres."],
@@ -787,6 +790,7 @@ const Q = [
 ["M2","Without a calculator, which is closest to 10 km?",["6 mi","16 mi","10 mi","3 mi"],"A mile is about 1.6 km, and 10 ÷ 1.6 is a little over 6."],
 
 /* M3 prisms and cylinders */
+["M3","Two cylinders have the same height. One has radius 3 cm and the other has radius 6 cm. How do their curved sides compare?",["The second has twice the area","The second has 4 times the area","They have the same area","The second has 3 times the area"],"The curved side is 2πrh, with r not squared, so doubling r doubles it."],
 ["M3","What is the volume of a rectangular prism 5 cm by 4 cm by 9 cm, in cm³?",{n:180,u:""},"5 × 4 × 9 = 180."],
 ["M3","What is its surface area, in cm², for a rectangular prism 5 cm by 4 cm by 9 cm?",["202","101","180","162"],"2(20 + 45 + 36) = 202. Forgetting to double gives 101."],
 ["M3","Find the volume of a cylinder with diameter 10 cm and height 7 cm, to the nearest whole cm³.",{n:549.7787,u:""},"r = 5: π(25)(7) = 175π ≈ 550."],
@@ -798,6 +802,7 @@ const Q = [
 ["M3","The radius of a cylinder is doubled and its height stays the same. What happens to its volume?",["It is 4 times as large","It doubles","It is 8 times as large","It is 6 times as large"],"The radius is squared in πr²h, and 2² = 4."],
 
 /* M4 pyramids and cones */
+["M4","How many full cones of water fill a cylinder with the same radius and height?",["3","2","4","1"],"A cone holds one third of the cylinder."],
 ["M4","A cone and a cylinder have the same radius and height. The cylinder holds 90 mL. How many millilitres does the cone hold?",{n:30,u:""},"The cone is one third of the cylinder."],
 ["M4","A cone has radius 6 cm and height 8 cm. What is its slant height, in cm?",{n:10,u:""},"√(36 + 64) = √100 = 10."],
 ["M4","Find the volume of a cone with radius 6 cm and height 8 cm, to the nearest tenth of a cm³.",{n:301.5929,u:""},"(1/3)π(36)(8) = 96π ≈ 301.6."],
@@ -809,6 +814,7 @@ const Q = [
 ["M4","A cone has slant height 13 cm and radius 5 cm. What is its volume?",["100π cm³","325π/3 cm³","300π cm³","65π cm³"],"The height is √(169 − 25) = 12, so V = (1/3)π(25)(12) = 100π. Using 13 as the height gives 325π/3."],
 
 /* M5 spheres and composites */
+["M5","A sphere just fits inside a cylinder with the same radius and a height equal to the sphere's diameter. What fraction of the cylinder does the sphere fill?",["2/3","1/3","1/2","3/4"],"(4/3)πr³ ÷ (πr² × 2r) = (4/3) ÷ 2 = 2/3."],
 ["M5","Find the volume of a sphere with radius 4 cm, to the nearest whole cm³.",{n:268.0826,u:""},"(4/3)π(64) ≈ 268."],
 ["M5","Find the surface area of a sphere with diameter 12 cm, to the nearest whole cm².",{n:452.389,u:""},"r = 6: 4π(36) = 144π ≈ 452."],
 ["M5","A sphere has surface area 100π cm². What is its radius?",["5 cm","25 cm","10 cm","50 cm"],"4πr² = 100π, so r² = 25 and r = 5."],
