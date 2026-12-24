@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thermochemical Changes · Instant Prep</title>
+<meta name="description" content="Chemistry 30 Unit A study guide: Q = mcΔt, enthalpy, calorimetry, Hess's law, enthalpies of formation, activation energy, catalysts and fuel efficiency, with live labs and practice questions.">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Instant Prep">
+<meta property="og:title" content="Thermochemical Changes · Instant Prep">
+<meta property="og:description" content="Chemistry 30 Unit A study guide: Q = mcΔt, enthalpy, calorimetry, Hess's law, enthalpies of formation, activation energy, catalysts and fuel efficiency, with live labs and practice questions.">
+<meta property="og:url" content="https://justinryblob.github.io/instant-prep/chemistry-30/thermochemistry/">
+<meta property="og:image" content="https://justinryblob.github.io/instant-prep/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..600&display=swap">
+<style>
+/*
+VOICE: a friendly older student who is good at chemistry: short sentences, exact numbers, warns you before the trap.
+IDEA: the Instant Prep cup on a lab bench: the tan-and-red sleeve frames the unit, each topic is a bite with a working experiment beside it.
+PICTURE: a coffee-cup calorimeter in the hero, then one adjustable model per topic; energy colours stay fixed across every diagram.
+COLOUR and TYPE: logo palette (ink, sleeve tan, sleeve red, broth, cup grey) plus fixed vector colours; Bungee for loud lines, Atkinson Hyperlegible Next for reading.
+LAYOUT: sticky floor-plan rail of topics with progress dots, topics as notes beside a sticky demo, study hall at the end.
+*/
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#161514);
+  --bg2:light-dark(#f4f4f2,#201f1d);
+  --panel:light-dark(#ffffff,#2a2826);
+  --ink:light-dark(#1d1712,#f2f1ee);
+  --ink2:light-dark(#5f5b57,#a9a59f);
+  --rule:light-dark(#e4e2de,#3a3835);
+  --tan:#f4b266; --red:light-dark(#b23a26,#c2452f); --red-d:light-dark(#b23a26,#f08a74); --broth:#ce7249; --cup:#d8d8d8;
+  --tan-soft:light-dark(#fbefdd,#2a2418);
+  --sheet:light-dark(#d4d2cd,#3b3b3b); --sheet2:light-dark(#c6c4be,#474747);
+  /* diagram colours, fixed meaning in every diagram: see the legend in the rail */
+  --v:light-dark(#1f5fa8,#7db4f2);
+  --p:light-dark(#b9501a,#f29a62);
+  --F:light-dark(#7a3fb0,#c49af0);
+  --E:light-dark(#8a6a00,#e6c24e);
+  --pos:light-dark(#c62f3b,#ff6b74);
+  --neg:light-dark(#1d5fd8,#72a3ff);
+  --B:light-dark(#0f766e,#5ad1c4);
+  --fld:light-dark(#4b5563,#aab3c0);
+  --ok:light-dark(#2f6b4a,#6fc293); --ok-bg:light-dark(#f1f7f2,#17291f);
+  --bad:light-dark(#b23a26,#f08a74); --bad-bg:light-dark(#fbf0ee,#2e1a17);
+  --loud:"Bungee","Arial Black",Impact,sans-serif;
+  --sans:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,"Segoe UI",Arial,sans-serif;
+  --math:"Cambria Math","STIX Two Math","Times New Roman",serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+::selection{background:var(--tan);color:#111}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--broth);outline-offset:2px}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+p{margin:0 0 12px}
+sub,sup{line-height:0}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:60;background:#111;color:#fff;padding:10px 14px}
+.skip:focus{top:12px}
+.eq{font-family:var(--math);font-style:italic;font-size:1.08em;white-space:nowrap}
+.eqb{display:block;font-family:var(--math);font-size:22px;text-align:center;padding:12px 10px;margin:12px 0;background:var(--bg2);border-radius:12px;overflow-x:auto;white-space:nowrap}
+.cv-v{color:var(--v);font-weight:700}.pos{color:var(--pos);font-weight:800}.neg{color:var(--neg);font-weight:800}.cv-p{color:var(--p);font-weight:700}.cv-F{color:var(--F);font-weight:700}.cv-E{color:var(--E);font-weight:700}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top-in{display:flex;align-items:center;gap:14px;height:62px;padding:0 18px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;flex:none}
+.brand img{width:36px;height:auto}
+.brand span{font:18px/1 var(--loud)}
+.crumb{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink2);white-space:nowrap;overflow:hidden}
+.crumb b{color:var(--ink)}
+.top .sp{flex:1}
+.menu-btn{display:none}
+.rc{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:6px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--panel);font-weight:700;font-size:15px;cursor:pointer}
+.rc .sw{width:34px;height:20px;border-radius:10px;border:2px solid currentColor;position:relative}
+.rc .sw::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:currentColor;transition:transform .25s var(--ease)}
+.rc[aria-pressed=true]{background:var(--tan);color:#111;border-color:#111}
+.rc[aria-pressed=true] .sw::after{transform:translateX(14px)}
+
+/* frame */
+.site{display:grid;grid-template-columns:280px minmax(0,1fr)}
+.rail{position:sticky;top:62px;height:calc(100vh - 62px);overflow:auto;border-right:1px solid var(--rule);background:var(--bg2);padding:18px 14px 30px;z-index:20}
+.rail h2{font:15px/1.2 var(--loud);margin:0 6px 10px}
+.search{position:relative;margin-bottom:16px}
+.search input{width:100%;height:44px;padding:0 12px 0 38px;border:2px solid var(--rule);border-radius:10px;background:var(--panel);font-size:16px}
+.search input:focus{border-color:var(--ink)}
+.search svg{position:absolute;left:11px;top:12px;color:var(--ink2)}
+.results{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
+.results a{display:block;padding:7px 10px;border-radius:8px;text-decoration:none;font-size:14.5px;line-height:1.3;background:var(--panel)}
+.results a:hover,.results a:focus-visible{background:var(--tan);color:#111}
+.results small{display:block;color:var(--ink2);font-size:12.5px}
+.results .none{font-size:14px;color:var(--ink2);padding:4px}
+.plan{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.plan a{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 8px;border-radius:10px;text-decoration:none;font-size:15px;line-height:1.25}
+.plan a:hover{background:var(--panel)}
+.plan a[aria-current=true]{background:var(--panel);box-shadow:inset 0 0 0 2px var(--ink)}
+.plan .n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font:13px/1 var(--loud)}
+.plan .hall .n{background:var(--tan);color:#111}
+.plan .st{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink2)}
+.dot.v{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 30%,transparent)}
+.dot.d{border-color:var(--ink);background:var(--ink)}
+.dot.p{border-color:var(--ok);background:var(--ok)}
+.plan-sep{margin:14px 8px 6px;font-size:13px;font-weight:700;color:var(--ink2)}
+.legend{margin:20px 6px 0;padding-top:14px;border-top:1px solid var(--rule);display:grid;gap:6px;font-size:13.5px}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend b{width:24px;height:4px;border-radius:2px;display:inline-block}
+.scrim{display:none}
+
+/* hero sleeve */
+.sleeve{background:var(--tan);color:#111;border-block:18px solid var(--red)}
+.sleeve-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,3vw,40px);align-items:center;padding:clamp(26px,3vw,40px) clamp(18px,3.4vw,48px)}
+.course{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:#111;color:#fff;font-weight:700;font-size:14px}
+.sleeve h1{font:clamp(34px,4.4vw,58px)/1.02 var(--loud);margin:14px 0 12px}
+.sleeve .lede{font-size:17.5px;max-width:52ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.chips>span{padding:6px 12px;border-radius:10px;background:rgb(255 255 255/.55);font-size:14.5px;font-weight:600}
+.chips .eq{font-size:16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:10px 18px;border:2px solid var(--ink);border-radius:12px;background:var(--panel);color:var(--ink);font-weight:750;font-size:15.5px;text-decoration:none;cursor:pointer;transition:transform .15s var(--ease),background .15s}
+.btn:hover{background:var(--bg2)}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:#111;color:#fff;border-color:#111}
+.btn.pri:hover{background:#2b2b2b}
+.sleeve .btn{border-color:#111;color:#111;background:rgb(255 255 255/.4)}
+.sleeve .btn.pri{background:#111;color:#fff}
+.btn.sm{min-height:40px;padding:7px 13px;font-size:14.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero-lab{background:var(--panel);color:var(--ink);border:2px solid #111;border-radius:18px;padding:12px}
+
+/* topics */
+.topic{padding:clamp(34px,4.5vw,64px) clamp(18px,3.4vw,48px);border-bottom:1px solid var(--rule)}
+.topic:nth-of-type(even){background:var(--bg2)}
+.topic:nth-of-type(even) .demo,.topic:nth-of-type(even) .work,.topic:nth-of-type(even) .qbox{background:var(--panel)}
+.thead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:12px}
+.thead .n{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;font:19px/1 var(--loud);flex:none}
+.thead h2{font:clamp(26px,3vw,38px)/1.05 var(--loud)}
+.meter{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--ink2);margin-left:auto}
+.meter i{width:10px;height:16px;border-radius:3px;background:var(--rule)}
+.meter i.on{background:var(--ink)}
+.meter.hot i.on{background:var(--red)}
+.out{font-size:14px;color:var(--ink2);margin:0 0 6px}
+.intro{font-size:18.5px;max-width:68ch;margin-bottom:22px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(22px,3vw,44px);align-items:start}
+@media(min-width:1000px){.cols>.stick{position:sticky;top:80px}}
+.notes h3{font-size:21px;font-weight:800;margin:24px 0 8px}
+.notes h3:first-child{margin-top:0}
+.notes ul,.notes ol{padding-left:1.25em;margin:0 0 14px}
+.notes li{margin-bottom:6px}
+.notes li::marker{color:var(--red)}
+
+/* bites: key fact cards, coverable */
+.bites{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin:8px 0 18px}
+.bite{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:13px 15px}
+.bite>b{display:block;font-weight:800;font-size:16.5px;margin-bottom:3px}
+.bite p{margin:0;font-size:15.5px;line-height:1.5}
+.trap,.tip,.fix{border-radius:14px;padding:13px 16px;margin:14px 0;font-size:16px}
+.trap{background:var(--tan-soft);border:2px solid var(--tan)}
+.tip{background:var(--panel);border:2px solid var(--rule)}
+.fix{background:light-dark(#e8f0f8,#17222c);border:2px solid light-dark(#9db8d2,#34506a)}
+.trap>b:first-child,.tip>b:first-child,.fix>b:first-child{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:4px}
+.trap>b:first-child svg{color:var(--red-d)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;background:var(--panel);border-radius:12px;overflow:hidden}
+th,td{padding:9px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+thead th{background:var(--bg2);font-weight:800;font-size:14.5px}
+tbody tr:last-child>*{border-bottom:0}
+.tw{overflow-x:auto;margin:10px 0 16px;border:2px solid var(--rule);border-radius:14px}
+
+/* demos */
+.demo{background:var(--bg2);border:2px solid var(--rule);border-radius:18px;padding:12px}
+.demo h3{font-size:18px;font-weight:800;margin:2px 4px 10px}
+.fig{position:relative;border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--rule)}
+.fig canvas{display:block;width:100%;height:100%;touch-action:none}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:10px}
+.rg{display:grid;grid-template-columns:7.6em minmax(0,1fr) 6.6em;align-items:center;gap:8px;width:100%;font-size:14.5px}
+.rg output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--broth);height:28px;margin:0}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;border-right:1px solid var(--rule);background:transparent;min-height:40px;padding:6px 12px;font-size:14.5px;font-weight:650;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:#111;color:#fff}
+:root[data-theme=dark] .seg button[aria-pressed=true]{background:var(--tan);color:#111}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .seg button[aria-pressed=true]{background:var(--tan);color:#111}}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;margin-top:10px}
+.readout div{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:7px 10px;font-size:13px;color:var(--ink2);line-height:1.35}
+.readout b{display:block;font-size:16.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+.note{font-size:14.5px;color:var(--ink2);margin:10px 4px 2px}
+.warn{color:var(--bad);font-weight:700}
+
+/* worked examples */
+.work{background:var(--bg2);border:2px solid var(--ink);border-radius:16px;padding:16px 18px 18px;margin:18px 0}
+.work h4{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;margin-bottom:6px}
+.work h4 span{font:12.5px/1 var(--loud);background:var(--tan);color:#111;padding:6px 9px;border-radius:8px}
+.work .prob{font-size:16.5px;margin-bottom:10px}
+.work ol{margin:0 0 10px;padding-left:1.35em}
+.work li{margin-bottom:6px;font-size:16px}
+.work li[hidden]{display:none}
+.work li::marker{font-weight:800}
+.work .ans{display:none;background:var(--panel);border:2px solid var(--ok);border-radius:10px;padding:9px 12px;font-weight:750}
+.work.done .ans{display:block}
+.work .wb{display:flex;gap:8px;flex-wrap:wrap}
+
+/* recall */
+.recall .cv:not(.shown){color:transparent;background:var(--sheet);border-radius:6px;cursor:pointer;user-select:none;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.recall .cv:not(.shown) *{color:transparent!important;border-color:transparent!important}
+.recall .cv:not(.shown):hover{background:var(--sheet2)}
+.cv.shown{animation:unc .5s var(--ease)}
+@keyframes unc{from{background:color-mix(in srgb,var(--tan) 70%,transparent)}to{background:transparent}}
+
+/* quick check + test */
+.qbox{background:var(--bg2);border:2px solid var(--ink);border-radius:18px;padding:18px 20px 20px;margin-top:22px;max-width:860px}
+.qhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px}
+.qhead h3{font:20px/1.2 var(--loud)}
+.qhead span{font-size:14px;color:var(--ink2)}
+.q{padding-top:14px;margin-top:14px;border-top:1px solid var(--rule)}
+.qhead+.q{border-top:0;margin-top:4px}
+.qq{font-weight:750;font-size:17px;line-height:1.45;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:30px minmax(0,1fr) 22px;align-items:center;gap:10px;width:100%;min-height:48px;padding:9px 12px;border:2px solid var(--rule);border-radius:12px;background:var(--panel);text-align:left;font-size:16px;line-height:1.4;cursor:pointer;transition:border-color .15s,background .15s}
+.opt .k{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--bg2);font-weight:800;font-size:13.5px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.ok .k{background:var(--ok);color:var(--panel)}
+.opt.no{border-color:var(--bad);background:var(--bad-bg)}
+.opt.no .k{background:var(--bad);color:var(--panel)}
+.opt.dim{opacity:.55}
+.opt .mk svg{width:20px;height:20px}
+.opt.ok .mk{color:var(--ok)}.opt.no .mk{color:var(--bad)}
+.nr{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nr input{width:11em;height:48px;padding:0 12px;border:2px solid var(--rule);border-radius:12px;background:var(--panel);font-size:17px;font-variant-numeric:tabular-nums}
+.nr input:focus{border-color:var(--ink)}
+.nr .u{font-weight:700}
+.nr.ok input{border-color:var(--ok);background:var(--ok-bg)}
+.nr.no input{border-color:var(--bad);background:var(--bad-bg)}
+.why{margin:12px 0 0;padding:11px 14px;border-radius:10px;background:var(--panel);border:1px solid var(--rule);font-size:15.5px}
+.qfoot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);font-weight:700}
+
+/* study hall */
+.hall-band{background:var(--tan);color:#111;border-top:18px solid var(--red);padding:clamp(30px,4vw,52px) clamp(18px,3.4vw,48px)}
+.hall-band h2{font:clamp(30px,3.6vw,46px)/1.04 var(--loud)}
+.hall-band p{max-width:62ch;font-size:18px;margin:10px 0 0}
+.tool{padding:clamp(30px,4vw,52px) clamp(18px,3.4vw,48px);border-bottom:1px solid var(--rule)}
+.tool:nth-of-type(even){background:var(--bg2)}
+.tool>h2{font:clamp(24px,2.6vw,32px)/1.1 var(--loud);margin-bottom:8px}
+.tool>p{max-width:68ch;color:var(--ink2)}
+.setup{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0}
+.run{max-width:860px;background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:20px 22px 22px}
+.ebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-weight:650;font-size:14.5px;color:var(--ink2);margin-bottom:8px}
+.ebar .sp{flex:1}
+.prog{height:8px;border-radius:4px;background:var(--bg2);margin-bottom:18px;overflow:hidden}
+.prog span{display:block;height:100%;background:var(--red);transition:width .4s var(--ease)}
+.big{font:clamp(44px,6vw,72px)/1 var(--loud);font-variant-numeric:tabular-nums}
+.big small{font-size:.45em;color:var(--ink2)}
+.bars{display:grid;gap:8px;margin:12px 0 20px}
+.bars div{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 54px;gap:12px;align-items:center;font-size:14.5px}
+.bars .tr{height:14px;border-radius:7px;background:var(--bg2);overflow:hidden;border:1px solid var(--rule)}
+.bars .tr span{display:block;height:100%;background:var(--red)}
+.bars b{text-align:right;font-variant-numeric:tabular-nums}
+.miss{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.miss li{background:var(--bg2);border-radius:12px;padding:12px 14px}
+.miss p{margin:0 0 5px;font-size:15.5px}
+.miss .mq{font-weight:750}
+.miss .yo{color:var(--bad);font-weight:700}.miss .rt{color:var(--ok);font-weight:700}
+.chipset{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:6px 13px;border:2px solid var(--rule);border-radius:999px;background:var(--panel);font-weight:650;font-size:14.5px;cursor:pointer}
+.chip[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:var(--tan);color:#111;border-color:var(--tan)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true]{background:var(--tan);color:#111;border-color:var(--tan)}}
+/* flashcards */
+.card-wrap{perspective:1400px;max-width:760px;margin-top:14px}
+.card{position:relative;display:block;width:100%;height:280px;border:0;padding:0;background:none;cursor:pointer;color:var(--ink);transform-style:preserve-3d;transition:transform .55s var(--ease)}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:26px 30px;border-radius:18px;border:2px solid var(--ink);background:var(--panel);text-align:left}
+.face .fg{position:absolute;top:14px;left:30px;right:30px;display:flex;justify-content:space-between;font-size:13.5px;color:var(--ink2)}
+.face strong{font:clamp(26px,3.4vw,40px)/1.08 var(--loud)}
+.face.back{transform:rotateY(180deg);background:var(--tan-soft)}
+.face.back p{margin:0;font-size:clamp(18px,1.9vw,22px);line-height:1.5}
+.face .hint{position:absolute;bottom:14px;left:30px;font-size:13px;color:var(--ink2)}
+.fcbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;max-width:760px}
+.fcbar .sp{flex:1}
+/* classifier */
+.cls{max-width:860px;background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:18px 20px 20px}
+.cls table{margin:6px 0 12px}
+.cls td,.cls th{font-variant-numeric:tabular-nums}
+/* order steps */
+.olist{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:6px;max-width:860px}
+.orow{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:52px;padding:6px 8px 6px 10px;background:var(--panel);border:2px solid var(--rule);border-radius:12px;font-size:15.5px;line-height:1.35}
+.orow .pos{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--bg2);font-weight:800;font-size:13.5px}
+.orow.ok{border-color:var(--ok);background:var(--ok-bg)}
+.orow.no{border-color:var(--bad);background:var(--bad-bg)}
+.mv{display:flex;gap:4px}
+.ib{display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--rule);border-radius:10px;background:var(--bg2);cursor:pointer}
+.ib:hover{border-color:var(--ink)}
+.ib:disabled{opacity:.35;cursor:default}
+.msg{font-weight:700;min-height:26px;margin:6px 0}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;max-width:1000px}
+.sheet div{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:12px 14px}
+.sheet .eq{font-size:21px}
+.sheet small{display:block;color:var(--ink2);font-size:14px;margin-top:4px}
+.refs{max-width:860px;font-size:15px}
+.refs li{margin-bottom:4px}
+footer{background:#111;color:#d8d8d8;padding:30px clamp(18px,3.4vw,48px) 40px;font-size:14.5px}
+footer p{margin:0 0 6px;max-width:80ch}
+.flash{animation:fl 1.6s var(--ease)}
+@keyframes fl{0%,30%{box-shadow:0 0 0 4px var(--broth)}100%{box-shadow:0 0 0 12px transparent}}
+
+@media (max-width:1100px){
+  .sleeve-in{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:1000px){
+  .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:900px){
+  .site{grid-template-columns:minmax(0,1fr)}
+  .menu-btn{display:grid}
+  .crumb{display:none}
+  .rail{position:fixed;top:0;left:0;bottom:0;height:100vh;width:min(320px,86vw);transform:translateX(-102%);transition:transform .35s var(--ease);box-shadow:0 0 40px rgb(0 0 0/.3);z-index:50}
+  .rail.open{transform:none}
+  .scrim{display:block;position:fixed;inset:0;background:rgb(0 0 0/.4);z-index:45;opacity:0;pointer-events:none;transition:opacity .3s}
+  .scrim.on{opacity:1;pointer-events:auto}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .top-in{padding:0 10px;gap:8px}
+  .brand span{display:none}
+  .rc{padding:6px 9px}
+  .rc .lbl{display:none}
+  .rg{grid-template-columns:6.2em minmax(0,1fr) 5.6em;font-size:13.5px}
+  .meter{margin-left:0;width:100%}
+  .bars div{grid-template-columns:minmax(0,1fr) 54px}
+  .bars .tr{grid-column:1/-1;grid-row:2}
+  .card{height:320px}
+  .face{padding:24px 20px}
+  .face .fg,.face .hint{left:20px;right:20px}
+  .eqb{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .card.flip{transform:none}.card .back{transform:none;opacity:0}.card.flip .back{opacity:1}.card.flip .front{opacity:0}
+}
+
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:14.5px;font-weight:600}
+.chk input{width:20px;height:20px;accent-color:var(--broth)}
+.demo-in .fig{margin-bottom:0}
+.hero-lab .fig{border:0}
+.step-cap{font-weight:700;margin:10px 4px 0;min-height:48px}
+/* ---------- Cup & Ink (December 2026 redesign) ----------
+   Calm grounds, ink text; chili for the main action and wrong answers, scallion for correct,
+   noodle gold for highlights. The tan-and-red sleeve no longer sits behind reading;
+   diagram vector colours above are unchanged. */
+:root{--rule2:light-dark(#d3d0cb,#4a4743);--action:light-dark(#b23a26,#c2452f);--shadow:light-dark(#1d1712,#000000)}
+::selection{color:#1d1712}
+.skip{background:var(--ink);color:var(--bg)}
+.sleeve{background:var(--bg2);color:var(--ink);border-block:0;border-bottom:1px solid var(--rule)}
+.course{background:var(--ink);color:var(--bg);border-radius:6px}
+.btn{border-width:1.5px;border-radius:8px}
+.sleeve .btn{border-color:var(--ink);color:var(--ink);background:var(--panel)}
+.btn.pri,.sleeve .btn.pri{background:var(--action);color:#fff;border-color:var(--shadow);box-shadow:3px 3px 0 var(--shadow);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+.btn.pri:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow)}
+.btn.pri:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.hero-lab{border:1.5px solid var(--rule2);border-radius:12px}
+.hall-band{background:var(--bg2);color:var(--ink);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.chips>span{background:var(--panel);border:1px solid var(--rule);border-radius:6px}
+.rc[aria-pressed=true]{color:#1d1712;border-color:#1d1712}
+.qbox,.run,.cls,.work{border:1.5px solid var(--rule2);border-radius:12px}
+.demo,.face{border-radius:12px}
+.bite,.trap,.tip,.fix,.tw,.case,.sheet div{border-radius:10px}
+.opt,.orow,.seg,.chip{border-radius:8px}
+.succ-p{background:var(--ink);color:var(--bg)}
+footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
+.cols>.stick.tall{position:static}
+.sleeve h1{font-size:clamp(24px,8.4vw,44px)}
+@media(min-width:1101px){.sleeve h1{font-size:clamp(28px,2.7vw,46px)}}
+.eqb.sm{font-size:18px}
+.mol{display:block;margin:0 auto;max-width:100%;height:auto}
+.mol line,.mol path{stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;fill:none}
+.mol text{font:700 16px var(--sans);fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.pick{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;width:100%;font-size:14.5px;font-weight:600}
+.pick select{min-height:42px;max-width:100%;padding:6px 10px;border:2px solid var(--rule);border-radius:10px;background:var(--panel);font-size:15.5px}
+.eqn{font-size:17px;font-weight:700;line-height:1.5;background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;margin:10px 0 0;overflow-wrap:anywhere}
+.eqn small{display:block;font-size:13px;font-weight:600;color:var(--ink2)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 10 6 6 6-6"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5 2.8 19.5h18.4Z"/><path d="M12 10v4.2M12 17.2v.1"/></symbol>
+
+</svg>
+<header class="top">
+  <div class="top-in">
+    <button class="ib menu-btn" id="menuBtn" type="button" aria-controls="rail" aria-expanded="false" aria-label="Open the topic list"><svg class="i"><use href="#i-menu"/></svg></button>
+    <a class="brand" href="../../"><img src="data:image/png;base64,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" alt=""><span>Instant Prep</span></a>
+    <span class="crumb">Chemistry 30 › <b>Unit A: Thermochemical changes</b></span>
+    <span class="sp"></span>
+    <button class="rc" type="button" data-recall aria-pressed="false"><span class="lbl">Recall mode</span><span class="sr">Recall mode</span><span class="sw" aria-hidden="true"></span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="site">
+<aside class="rail" id="rail" aria-label="Topics">
+  <div class="search" role="search">
+    <label class="sr" for="q">Search this unit</label>
+    <svg class="i"><use href="#i-search"/></svg>
+    <input id="q" type="search" placeholder="Search: Hess, enthalpy…" autocomplete="off">
+    <ul class="results" id="results" aria-live="polite"></ul>
+  </div>
+  <h2>Topics</h2>
+  <ol class="plan">
+    <li><a href="#a1" data-t="A1"><span class="n">A1</span><span>Energy and heat</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#a2" data-t="A2"><span class="n">A2</span><span>Enthalpy and ΔH</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#a3" data-t="A3"><span class="n">A3</span><span>Calorimetry</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#a4" data-t="A4"><span class="n">A4</span><span>Hess's law</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#a5" data-t="A5"><span class="n">A5</span><span>Enthalpies of formation</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#a6" data-t="A6"><span class="n">A6</span><span>Activation energy</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#a7" data-t="A7"><span class="n">A7</span><span>Fuels and efficiency</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+  </ol>
+  <p class="plan-sep">Study hall</p>
+  <ol class="plan">
+    <li class="hall"><a href="#test" data-t="test"><span class="n">T</span><span>Practice test</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#gym" data-t="gym"><span class="n">G</span><span>Problem gym</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#sort" data-t="sort"><span class="n">S</span><span>Exo or endo?</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#cards" data-t="cards"><span class="n">F</span><span>Flashcards</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#sheet" data-t="sheet"><span class="n">D</span><span>Data booklet</span><span class="st"><i class="dot"></i></span></a></li>
+  </ol>
+  <div class="legend" aria-label="Colours used in every diagram"><span><b style="background:var(--red)"></b>Heat released, exothermic</span><span><b style="background:var(--v)"></b>Heat absorbed, endothermic</span><span><b style="background:var(--F)"></b>Activation energy</span><span><b style="background:var(--ok)"></b>Catalysed path</span></div>
+</aside>
+<main id="main">
+<div class="sleeve" id="top">
+  <div class="sleeve-in">
+    <div>
+      <span class="course">Chemistry 30 · Unit A</span>
+      <h1>Thermochemical changes</h1>
+      <p class="lede">Where the energy in a reaction comes from, how to measure it, and how to predict it without lighting anything. Seven bite-sized topics, live labs, an endless problem gym and a practice test that explains every answer.</p>
+      <div class="chips"><span>20–22% of the diploma exam</span><span><span class="eq">Q = mcΔt</span></span><span><span class="eq">ΔH = ΣnΔ<sub>f</sub>H(products) − ΣnΔ<sub>f</sub>H(reactants)</span></span></div>
+      <div class="btns"><a class="btn pri" href="#a1">Start with topic 1</a><a class="btn" href="#test">Take the practice test</a></div>
+    </div>
+    <div class="hero-lab">
+      <div class="demo-in" data-calor></div>
+    </div>
+  </div>
+</div>
+
+<!-- A1 -->
+<section class="topic" id="a1" data-t="A1">
+  <div class="thead"><span class="n">A1</span><h2>Energy and heat</h2><span class="meter" aria-label="Difficulty 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+  <p class="out">Outcomes A1.1k, A1.2k, A1.9k and A1.10k: use Q = mcΔt; energy in hydrocarbons came from the Sun; photosynthesis, cellular respiration and combustion.</p>
+  <p class="intro">Nearly every fuel you use is stored sunlight. This unit is about tracking that energy as it moves, and the first tool is a formula you already met in Science 10.</p>
+  <div class="cols">
+    <div class="notes">
+      <h3>Stored sunlight</h3>
+      <p>Plants use light to build glucose. Some of that plant and plankton matter was buried and slowly turned into oil, gas and coal. Burning it, or eating it, lets the energy back out.</p>
+      <div class="tw"><table><thead><tr><th>Process</th><th>Equation</th><th>Energy</th></tr></thead><tbody>
+        <tr><th scope="row">Photosynthesis</th><td class="cv">6CO₂(g) + 6H₂O(l) → C₆H₁₂O₆(s) + 6O₂(g)</td><td class="cv"><b>Absorbs</b>: endothermic</td></tr>
+        <tr><th scope="row">Cellular respiration</th><td class="cv">C₆H₁₂O₆(s) + 6O₂(g) → 6CO₂(g) + 6H₂O(l)</td><td class="cv"><b>Releases</b>: exothermic</td></tr>
+        <tr><th scope="row">Hydrocarbon combustion (open system)</th><td class="cv">CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(g)</td><td class="cv"><b>Releases</b>: exothermic</td></tr>
+      </tbody></table></div>
+      <h3>Measuring heat</h3>
+      <span class="eqb">Q = mcΔt</span>
+      <div class="bites">
+        <div class="bite"><b><span class="eq">Q</span></b><p class="cv">Heat gained or lost, in joules (J).</p></div>
+        <div class="bite"><b><span class="eq">m</span></b><p class="cv">Mass of the thing changing temperature, in grams.</p></div>
+        <div class="bite"><b><span class="eq">c</span></b><p class="cv">Specific heat capacity: joules to warm 1 g by 1 °C. Water is <b>4.19 J/(g·°C)</b>.</p></div>
+        <div class="bite"><b><span class="eq">Δt</span></b><p class="cv">Temperature change: final − initial.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>A kettle's worth of water</h4>
+        <p class="prob">How much heat, in kJ, takes 500 g of water from 18.0 °C to 100.0 °C?</p>
+        <ol>
+          <li><span class="eq">Δt</span> = 100.0 − 18.0 = 82.0 °C.</li>
+          <li><span class="eq">Q = mcΔt</span> = (500)(4.19)(82.0).</li>
+          <li><span class="eq">Q</span> = 1.72 × 10⁵ J = 172 kJ.</li>
+        </ol>
+        <div class="ans">172 kJ</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: not everything is water</b>Using 4.19 J/(g·°C) for every problem is one of the most common errors on the diploma. If a metal warms up, use the metal's value. Your data booklet lists several.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Heat lab</h3>
+        <div class="demo-in" data-heat></div>
+      </div>
+      <div class="tip"><b>Which water: gas or liquid?</b>An <b>open</b> system (stove, engine, campfire) makes water <b>vapour</b>. A <b>closed</b> system (bomb calorimeter) and living cells make <b>liquid</b> water. The question's setting tells you which to use.</div>
+    </div>
+  </div>
+  <div class="qc" data-t="A1"></div>
+</section>
+
+<!-- A2 -->
+<section class="topic" id="a2" data-t="A2">
+  <div class="thead"><span class="n">A2</span><h2>Enthalpy and ΔH</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <p class="out">Outcomes A1.3k, A1.4k and A1.5k: define enthalpy and molar enthalpy; write balanced equations with energy; use ΔH notation.</p>
+  <p class="intro">You can't see how much energy a chemical holds. You can only see how much it gains or loses. That change has a name, a symbol and a sign that means everything.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="bites">
+        <div class="bite"><b>Enthalpy change, ΔH</b><p class="cv">The change in a system's chemical potential energy at constant pressure, in kJ.</p></div>
+        <div class="bite"><b>Molar enthalpy</b><p class="cv">Enthalpy change <b>per mole</b> of one chosen substance, in kJ/mol.</p></div>
+        <div class="bite"><b>Exothermic</b><p class="cv">ΔH is <b>negative</b>. The system loses energy; the surroundings warm up.</p></div>
+        <div class="bite"><b>Endothermic</b><p class="cv">ΔH is <b>positive</b>. The system gains energy; the surroundings cool down.</p></div>
+      </div>
+      <h3>Four ways to say the same thing</h3>
+      <div class="tw"><table><thead><tr><th>Way</th><th>For burning methane</th></tr></thead><tbody>
+        <tr><th scope="row">ΔH beside the equation</th><td class="cv">CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(g) &nbsp; ΔH = −802.5 kJ</td></tr>
+        <tr><th scope="row">Energy in the equation</th><td class="cv">CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(g) + 802.5 kJ</td></tr>
+        <tr><th scope="row">Molar enthalpy</th><td class="cv"><span class="eq">Δ<sub>c</sub>H</span> = −802.5 kJ/mol of CH₄</td></tr>
+        <tr><th scope="row">Energy diagram</th><td class="cv">Reactants high, products 802.5 kJ lower</td></tr>
+      </tbody></table></div>
+      <h3>Scaling up</h3>
+      <span class="eqb">ΔH = n × molar enthalpy</span>
+      <div class="work">
+        <h4><span>Worked</span>A barbecue tank</h4>
+        <p class="prob">Propane's molar enthalpy of combustion is −2043.9 kJ/mol. How much energy does 9.00 kg of propane (44.11 g/mol) release?</p>
+        <ol>
+          <li><span class="eq">n</span> = 9000 ÷ 44.11 = 204 mol.</li>
+          <li><span class="eq">ΔH</span> = (204)(−2043.9) = −4.17 × 10⁵ kJ.</li>
+          <li>That is 417 MJ <b>released</b>. The word replaces the minus sign.</li>
+        </ol>
+        <div class="ans">417 MJ released</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: per mole of what?</b>In 2C₂H₆(g) + 7O₂(g) → 4CO₂(g) + 6H₂O(g) the ΔH is for <b>two</b> moles of ethane. Divide by 2 for the molar enthalpy. The bulletin says students often give the reaction's value instead of the molar one.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Four ways at once</h3>
+        <div class="demo-in" data-ways></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="A2"></div>
+</section>
+
+<!-- A3 -->
+<section class="topic" id="a3" data-t="A3">
+  <div class="thead"><span class="n">A3</span><h2>Calorimetry</h2><span class="meter hot" aria-label="Difficulty 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+  <p class="out">Outcome A1.8k: use calorimetry data to find enthalpy changes. Skills: design the experiment, judge the errors.</p>
+  <p class="intro">You can't put a thermometer on a chemical bond. So you let the reaction warm up some water, and measure the water instead. The cup at the top of the page is the real school version.</p>
+  <div class="cols">
+    <div class="notes">
+      <h3>The one idea</h3>
+      <p>Energy is conserved. Whatever the reaction loses, the water gains.</p>
+      <span class="eqb">nΔH = −mcΔt</span>
+      <p>The left side is the <b>chemicals</b>. The right side is the <b>water</b>. The minus sign says that one's gain is the other's loss.</p>
+      <div class="bites">
+        <div class="bite"><b>Water warms up</b><p class="cv">Reaction is exothermic: ΔH is negative.</p></div>
+        <div class="bite"><b>Water cools down</b><p class="cv">Reaction is endothermic: ΔH is positive.</p></div>
+        <div class="bite"><b>Which mass?</b><p class="cv">The <b>water</b> goes in <span class="eq">mcΔt</span>. The <b>chemical</b> goes in <span class="eq">n</span>. If the solute is under 10% of the water's mass, ignore it.</p></div>
+        <div class="bite"><b>Assumptions</b><p class="cv">No heat escapes, the solution acts like water (1.00 g/mL, 4.19 J/(g·°C)), and the cup absorbs nothing.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>An instant cold pack</h4>
+        <p class="prob">4.50 g of ammonium nitrate (80.06 g/mol) dissolves in 75.0 g of water. The temperature drops from 22.0 °C to 17.4 °C. Find the molar enthalpy of solution.</p>
+        <ol>
+          <li>The water loses <span class="eq">Q</span> = (75.0)(4.19)(4.6) = 1.4 kJ.</li>
+          <li><span class="eq">n</span> = 4.50 ÷ 80.06 = 0.0562 mol.</li>
+          <li>1.4 ÷ 0.0562 = 26 kJ/mol. The water cooled, so the sign is positive.</li>
+          <li>Two significant digits, because 4.6 °C has only two.</li>
+        </ol>
+        <div class="ans">+26 kJ/mol</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>When the can counts</h4>
+        <p class="prob">0.800 g of a fuel (58.14 g/mol) burns and warms 300 g of water, in a 60.0 g copper can, by 26.0 °C. Find the molar enthalpy of combustion.</p>
+        <ol>
+          <li>Water: (300)(4.19)(26.0) = 32.7 kJ.</li>
+          <li>Can: (60.0)(0.385)(26.0) = 0.601 kJ.</li>
+          <li>Total: 33.3 kJ from 0.0138 mol of fuel.</li>
+          <li>33.3 ÷ 0.0138 = 2,420 kJ/mol, released.</li>
+        </ol>
+        <div class="ans">−2,420 kJ/mol</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <h3>Which way does the error push?</h3>
+      <div class="tw"><table><thead><tr><th>Problem</th><th>Effect on the size of ΔH</th></tr></thead><tbody>
+        <tr><th scope="row">Heat escapes to the air</th><td class="cv">Too small</td></tr>
+        <tr><th scope="row">You ignore the heat gained by the metal can</th><td class="cv">Too small</td></tr>
+        <tr><th scope="row">Fuel burns incompletely (soot on the can)</th><td class="cv">Too small</td></tr>
+        <tr><th scope="row">Some fuel evaporates after the last weighing but you count it as burned</th><td class="cv">Too small: <span class="eq">n</span> looks bigger than it was</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="stick">
+      <div class="tip"><b>Try it in the lab at the top</b>Choose a solid and a mass, then press "Pour it in". Work out the molar enthalpy from the graph yourself, then turn on "Show the answer".</div>
+      <div class="fix"><b>Diploma weak spot</b>In a fuel experiment you need the mass that <b>burned</b>: mass of the burner before minus mass after. Students often forget to subtract.</div>
+      <div class="tip"><b>Two kinds of calorimeter</b>A polystyrene cup works for reactions in solution. A <b>bomb</b> calorimeter is a sealed steel container inside water. It loses almost no heat, so it is used for accurate combustion values.</div>
+    </div>
+  </div>
+  <div class="qc" data-t="A3"></div>
+</section>
+
+<!-- A4 -->
+<section class="topic" id="a4" data-t="A4">
+  <div class="thead"><span class="n">A4</span><h2>Hess's law</h2><span class="meter hot" aria-label="Difficulty 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+  <p class="out">Outcome A1.7k: explain and use Hess's law to find the net energy change of a series of reactions.</p>
+  <p class="intro">Climb a mountain by the steep path or the winding one: you gain the same height. Enthalpy works the same way, so you can find ΔH for a reaction nobody can measure by adding up ones they can.</p>
+  <div class="cols">
+    <div class="notes">
+      <span class="eqb">ΔH = ΔH<sub>1</sub> + ΔH<sub>2</sub> + ΔH<sub>3</sub> + …</span>
+      <h3>The two moves</h3>
+      <div class="bites">
+        <div class="bite"><b>Reverse the equation</b><p class="cv">Change the <b>sign</b> of ΔH.</p></div>
+        <div class="bite"><b>Multiply the coefficients</b><p class="cv">Multiply ΔH by the <b>same number</b>. Fractions are fine.</p></div>
+      </div>
+      <h3>The method</h3>
+      <ol><li>Write the target equation and look at it one substance at a time.</li><li>Find a substance that appears in <b>only one</b> given equation. Flip or multiply that equation until it matches the target.</li><li>Repeat for the next substance.</li><li>Add the equations. Anything on both sides cancels. Check that you get the target.</li><li>Add the ΔH values.</li></ol>
+      <div class="work">
+        <h4><span>Worked</span>Hydrogenating ethene</h4>
+        <p class="prob">Find ΔH for C₂H₄(g) + H₂(g) → C₂H₆(g) from:<br>(1) C₂H₄(g) + 3O₂(g) → 2CO₂(g) + 2H₂O(l), ΔH = −1411.0 kJ<br>(2) C₂H₆(g) + 7/2 O₂(g) → 2CO₂(g) + 3H₂O(l), ΔH = −1560.4 kJ<br>(3) H₂(g) + ½O₂(g) → H₂O(l), ΔH = −285.8 kJ</p>
+        <ol>
+          <li>C₂H₄ is a reactant in the target and in (1): keep (1) as it is.</li>
+          <li>C₂H₆ is a product in the target but a reactant in (2): reverse (2). ΔH = +1560.4 kJ.</li>
+          <li>H₂ is a reactant in both: keep (3).</li>
+          <li>Add: O₂: 3 + ½ on the left, 7/2 on the right. CO₂ and H₂O cancel too.</li>
+          <li>−1411.0 + 1560.4 − 285.8 = −136.4 kJ.</li>
+        </ol>
+        <div class="ans">−136.4 kJ</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: don't start with oxygen</b>Oxygen usually appears in every equation, so it tells you nothing. Fix the others and it will sort itself out. If it doesn't cancel properly, something is wrong.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Hess puzzle</h3>
+        <div class="demo-in" data-hess></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="A4"></div>
+</section>
+
+<!-- A5 -->
+<section class="topic" id="a5" data-t="A5">
+  <div class="thead"><span class="n">A5</span><h2>Enthalpies of formation</h2><span class="meter hot" aria-label="Difficulty 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+  <p class="out">Outcome A1.6k: predict the enthalpy change for a reaction using standard enthalpies of formation.</p>
+  <p class="intro">Your data booklet has a table of formation enthalpies. With it you can work out ΔH for hundreds of reactions with one line of arithmetic. It is Hess's law with the hard part already done.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="bites">
+        <div class="bite"><b>Formation reaction</b><p class="cv"><b>One mole</b> of a compound made from its elements in their standard states.</p></div>
+        <div class="bite"><b>Elements</b><p class="cv"><span class="eq">Δ<sub>f</sub>H°</span> = <b>0</b> for any element in its standard state: O₂(g), C(s), Fe(s)…</p></div>
+        <div class="bite"><b>Negative value</b><p class="cv">The compound has less potential energy than its elements: relatively stable.</p></div>
+        <div class="bite"><b>Positive value</b><p class="cv">The compound has more potential energy than its elements: ethyne, NO.</p></div>
+      </div>
+      <span class="eqb">Δ<sub>r</sub>H° = ΣnΔ<sub>f</sub>H°(products) − ΣnΔ<sub>f</sub>H°(reactants)</span>
+      <div class="work">
+        <h4><span>Worked</span>Burning ethanol in a car</h4>
+        <p class="prob">Find ΔH° for C₂H₅OH(l) + 3O₂(g) → 2CO₂(g) + 3H₂O(g).</p>
+        <ol>
+          <li>Products: 2(−393.5) + 3(−241.8) = −1512.4 kJ.</li>
+          <li>Reactants: 1(−277.6) + 3(0) = −277.6 kJ.</li>
+          <li><span class="eq">ΔH°</span> = −1512.4 − (−277.6) = −1234.8 kJ.</li>
+          <li>An engine is open to the air, so we used water <b>vapour</b>.</li>
+        </ol>
+        <div class="ans">−1234.8 kJ</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Working backwards</h4>
+        <p class="prob">Burning 1 mol of liquid C₆H₁₂ to CO₂(g) and H₂O(l) has ΔH° = −3919.4 kJ. Find ΔfH° of C₆H₁₂.</p>
+        <ol>
+          <li>C₆H₁₂(l) + 9O₂(g) → 6CO₂(g) + 6H₂O(l).</li>
+          <li>Products: 6(−393.5) + 6(−285.8) = −4075.8 kJ.</li>
+          <li>−3919.4 = −4075.8 − <span class="eq">x</span>.</li>
+          <li><span class="eq">x</span> = −4075.8 + 3919.4 = −156.4 kJ/mol.</li>
+        </ol>
+        <div class="ans">−156.4 kJ/mol</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: three easy slips</b>Forgetting to multiply by the coefficients. Losing a sign when you subtract a negative. Reading H₂O(l) when you need H₂O(g): that is 44.0 kJ off for every mole of water.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Products minus reactants</h3>
+        <div class="demo-in" data-form></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="A5"></div>
+</section>
+
+<!-- A6 -->
+<section class="topic" id="a6" data-t="A6">
+  <div class="thead"><span class="n">A6</span><h2>Activation energy and catalysts</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <p class="out">Outcomes A2.1k to A2.4k: activation energy; bonds breaking and forming; energy diagrams; catalysts and enzymes.</p>
+  <p class="intro">Petrol and oxygen will sit together for years without reacting, even though they would release a huge amount of energy. Something is in the way.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="bites">
+        <div class="bite"><b>Activation energy, <span class="eq">E<sub>a</sub></span></b><p class="cv">The minimum energy a collision needs to react. A barrier to get over.</p></div>
+        <div class="bite"><b>Activated complex</b><p class="cv">The unstable arrangement at the very top, with bonds half broken and half formed.</p></div>
+        <div class="bite"><b>Breaking bonds</b><p class="cv">Always <b>absorbs</b> energy.</p></div>
+        <div class="bite"><b>Forming bonds</b><p class="cv">Always <b>releases</b> energy.</p></div>
+      </div>
+      <h3>Where the net energy comes from</h3>
+      <div class="tw"><table><thead><tr><th>Reaction</th><th>Compare the bonds</th><th>ΔH</th></tr></thead><tbody>
+        <tr><th scope="row">Exothermic</th><td class="cv">Forming releases <b>more</b> than breaking absorbs</td><td class="cv">Negative</td></tr>
+        <tr><th scope="row">Endothermic</th><td class="cv">Forming releases <b>less</b> than breaking absorbs</td><td class="cv">Positive</td></tr>
+      </tbody></table></div>
+      <p>During a collision, particles slow down as kinetic energy turns into potential energy on the way up. On the way down it turns back into kinetic energy. In an exothermic reaction they end up faster than they started, so the temperature rises.</p>
+      <h3>Catalysts</h3>
+      <p>A catalyst gives the reaction a <b>different pathway</b> with a <b>lower activation energy</b>. More collisions have enough energy, so the reaction is faster. The catalyst isn't used up, and <b>ΔH does not change</b>.</p>
+      <p><b>Enzymes</b> are the catalysts in living things. Catalytic converters use platinum, palladium and rhodium to turn CO and NO into CO₂ and N₂.</p>
+      <div class="work">
+        <h4><span>Worked</span>Reading a diagram</h4>
+        <p class="prob">Reactants are at 60 kJ, the peak is at 210 kJ and the products are at 95 kJ. Find ΔH, and Eₐ in both directions.</p>
+        <ol>
+          <li><span class="eq">ΔH</span> = products − reactants = 95 − 60 = +35 kJ: endothermic.</li>
+          <li>Forward <span class="eq">E<sub>a</sub></span> = 210 − 60 = 150 kJ.</li>
+          <li>Reverse <span class="eq">E<sub>a</sub></span> = 210 − 95 = 115 kJ.</li>
+          <li>Check: forward − reverse = 150 − 115 = 35 kJ = <span class="eq">ΔH</span>.</li>
+        </ol>
+        <div class="ans">ΔH = +35 kJ; 150 kJ forward; 115 kJ reverse</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: "energy is stored in bonds"</b>It sounds as if breaking a bond releases energy. It never does. Fuels release energy because the <b>new</b> bonds in CO₂ and H₂O are stronger than the ones that broke.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Energy diagram builder</h3>
+        <div class="demo-in" data-ediag></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="A6"></div>
+</section>
+
+<!-- A7 -->
+<section class="topic" id="a7" data-t="A7">
+  <div class="thead"><span class="n">A7</span><h2>Fuels and efficiency</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <p class="out">Science, technology and society outcomes for A1 and A2: energy uses, efficiency, and the benefits and risks of our fuels.</p>
+  <p class="intro">No stove, engine or furnace puts all of its energy where you want it. Exam questions love to give you a device and ask how much of the fuel did something useful.</p>
+  <div class="cols">
+    <div class="notes">
+      <span class="eqb">efficiency = (useful energy out ÷ total energy in) × 100%</span>
+      <div class="bites">
+        <div class="bite"><b>Useful energy out</b><p class="cv">Usually <span class="eq">mcΔt</span> for the water or air you wanted to warm.</p></div>
+        <div class="bite"><b>Total energy in</b><p class="cv">Usually <span class="eq">n</span> × molar enthalpy of combustion of the fuel.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>How good is that stove?</h4>
+        <p class="prob">Burning 20.0 g of butane (58.14 g/mol, Δ<sub>c</sub>H = −2657.3 kJ/mol) warms 1.20 kg of water by 78.0 °C. Find the percent efficiency.</p>
+        <ol>
+          <li>Useful: (1.20 kg)(4.19)(78.0) = 392 kJ.</li>
+          <li>Fuel: (20.0 ÷ 58.14)(2657.3) = 914 kJ.</li>
+          <li>392 ÷ 914 × 100 = 42.9%.</li>
+        </ol>
+        <div class="ans">42.9%</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <h3>Comparing fuels</h3>
+      <div class="tw"><table><thead><tr><th>Fuel</th><th>For</th><th>Against</th></tr></thead><tbody>
+        <tr><th scope="row">Natural gas (methane)</th><td class="cv">Burns cleanly, least CO₂ per kilojoule of the hydrocarbons</td><td class="cv">Still a fossil fuel; leaked methane is a strong greenhouse gas</td></tr>
+        <tr><th scope="row">Gasoline (octane)</th><td class="cv">Liquid, easy to carry, lots of energy per litre</td><td class="cv">More CO₂ per kilojoule</td></tr>
+        <tr><th scope="row">Ethanol</th><td class="cv">Can be made from crops again and again</td><td class="cv">Less energy per gram; uses farmland</td></tr>
+        <tr><th scope="row">Hydrogen</th><td class="cv">Most energy per gram; only water when burned</td><td class="cv">Hard to store; making it often uses natural gas</td></tr>
+      </tbody></table></div>
+      <h3>Points of view</h3>
+      <p>Decision questions ask you to look from more than one side: <b>scientific</b>, <b>technological</b>, <b>ecological</b>, <b>economic</b>, <b>political</b>, <b>ethical</b>. A strong answer names the view and backs it with a fact or number.</p>
+      <div class="tip"><b>Everyday thermochemistry</b>Calcium chloride (road salt, hot packs) dissolves exothermically. Ammonium nitrate (cold packs) dissolves endothermically. Self-heating meals often use magnesium or calcium oxide with water.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Boil the kettle: which fuel?</h3>
+        <div class="demo-in" data-fuel></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="A7"></div>
+</section>
+
+<!-- STUDY HALL -->
+<div class="hall-band" id="hall">
+  <h2>Study hall</h2>
+  <p>A practice test, an endless problem gym, an "exothermic or endothermic?" sorting drill and flashcards.</p>
+</div>
+
+<section class="tool" id="test" data-t="test">
+  <h2>Practice test</h2>
+  <p>Questions drawn at random from a bank of <span id="bankn">0</span>, multiple choice and numerical response, all explained. Give numerical answers to three significant digits unless the question gives fewer. For water use <span class="eq">c</span> = 4.19 J/(g·°C). If the answer is negative, type the minus sign.</p>
+  <div class="setup" id="testSetup">
+    <span class="chipset" role="group" aria-label="Length"><button class="chip" type="button" data-len="10" aria-pressed="false">10 questions</button><button class="chip" type="button" data-len="20" aria-pressed="true">20 questions</button><button class="chip" type="button" data-len="40" aria-pressed="false">40 questions</button></span>
+    <button class="btn pri" type="button" id="testGo">Start the test</button>
+    <span class="note" id="testBest"></span>
+  </div>
+  <div class="run" id="testRun" hidden></div>
+</section>
+
+<section class="tool" id="gym" data-t="gym">
+  <h2>Problem gym</h2>
+  <p>Fresh calorimetry, formation and Hess's law numbers every time. Pick a type or mix them all. Numerical answers within 1.5% are accepted.</p>
+  <div class="cls" id="gymBox"></div>
+</section>
+
+<section class="tool" id="sort" data-t="sort">
+  <h2>Exo or endo?</h2>
+  <p>Decide whether each change releases or absorbs energy.</p>
+  <div class="cls" id="sortBox"></div>
+</section>
+
+<section class="tool" id="cards" data-t="cards">
+  <h2>Flashcards</h2>
+  <p>Say the answer before you flip. "Again" sends the card to the back; "Got it" removes it.</p>
+  <div id="fc"></div>
+</section>
+
+<section class="tool" id="sheet" data-t="sheet">
+  <h2>Your data booklet, decoded</h2>
+  <p>The parts of the Chemistry 30 data booklet that this unit uses, and the formulas you have to bring yourself.</p>
+  <div class="sheet">
+    <div><span class="eq">Q = mcΔt</span><small>Heat gained or lost by water or another substance.</small></div>
+    <div><span class="eq">c<sub>water</sub> = 4.19 J/(g·°C)</span><small>Also listed: aluminium 0.897, iron 0.449, copper 0.385, tin 0.227, polystyrene 1.01.</small></div>
+    <div><span class="eq">nΔH = −mcΔt</span><small>Chemicals on the left, water on the right.</small></div>
+    <div><span class="eq">Δ<sub>r</sub>H° = ΣnΔ<sub>f</sub>H°(p) − ΣnΔ<sub>f</sub>H°(r)</span><small>Uses the table of standard molar enthalpies of formation.</small></div>
+    <div><span class="eq">n = m/M</span><small>Mass to moles. Molar masses come from the periodic table.</small></div>
+    <div><span class="eq">% efficiency = E<sub>out</sub>/E<sub>in</sub> × 100</span><small>Not printed in the booklet: remember it.</small></div>
+    <div><span class="eq">Δ<sub>f</sub>H°(H₂O)</span><small>Liquid −285.8 kJ/mol; gas −241.8 kJ/mol.</small></div>
+    <div><span class="eq">Δ<sub>f</sub>H°(CO₂(g))</span><small>−393.5 kJ/mol</small></div>
+  </div>
+  <h3 style="margin:26px 0 8px;font-size:19px">Notes on this first version</h3>
+  <ul class="refs">
+    <li>Enthalpies of formation and heat capacities match the current Alberta data booklet. The English booklet could not be opened while this was written, so the values were read from the French edition, which has the same tables.</li>
+    <li>The calorimeter lab uses rounded textbook values for enthalpies of solution (not in the data booklet) and a made-up small heat loss when you turn that option on.</li>
+    <li>The fuel lab assumes complete combustion in an open system.</li>
+    <li>Outcome codes follow the program of studies, with the wording shortened. Weightings and the "diploma weak spot" notes come from the 2026–2027 information bulletin.</li>
+  </ul>
+  <h3 style="margin:26px 0 8px;font-size:19px">Sources</h3>
+  <ul class="refs">
+    <li><a href="https://education.alberta.ca/media/159730/chem2030_07.pdf">Alberta Education: Chemistry 20–30 Program of Studies</a> (Unit A outcomes)</li>
+    <li><a href="https://www.alberta.ca/system/files/ecc-chemistry-30-info-bulletin-20261009.pdf">Alberta Education and Childcare: Chemistry 30 Information Bulletin 2026–2027</a> (exam weighting, clarified outcomes, common errors)</li>
+    <li><a href="https://open.alberta.ca/dataset/a4a1ad82-416f-4d99-bc57-6a7cd12ff24c/resource/1e84e9dc-34f3-43c7-b35f-1ae7b4ba6899/download/edc-chemistry30-performance-standards.pdf">Alberta Education: Chemistry 30 Performance Standards</a> (what is expected at each level)</li>
+    <li><a href="https://www.alberta.ca/system/files/edc-chimie30-databooklet-french.pdf">Alberta Education: Chemistry Data Booklet, French edition</a> (enthalpies of formation, specific heat capacities)</li>
+  </ul>
+</section>
+
+<footer>
+  <p><b>Instant Prep</b> · Chemistry 30, Unit A (outcomes A1 and A2). Built from the public Alberta Chemistry 20–30 program of studies and the Chemistry 30 information bulletin. All questions are original. Not affiliated with or endorsed by Alberta Education.</p>
+  <p>Your progress is saved only in this browser.</p>
+</footer>
+</main>
+</div>
+<script>
+/* [topic, question, [CORRECT, wrong, wrong, wrong], explanation] or [topic, question, {n, u}, explanation]. */
+const Q = [
+/* A1 */
+["A1","The energy stored in the bonds of fossil fuels came originally from…",["the Sun, through photosynthesis","heat rising from Earth's core","the pressure of the rock above","radioactive decay in the rock"],"Ancient plants and plankton stored sunlight as chemical energy. We release it when we burn what they became."],
+["A1","Which two substances are the reactants in photosynthesis?",["Carbon dioxide and water","Glucose and oxygen","Carbon dioxide and oxygen","Glucose and water"],"6CO₂(g) + 6H₂O(l) → C₆H₁₂O₆(s) + 6O₂(g), powered by light."],
+["A1","Which process is endothermic?",["Photosynthesis","Cellular respiration","Combustion of propane","Combustion of candle wax"],"Photosynthesis absorbs the Sun's energy. The other three release energy."],
+["A1","Cellular respiration and the combustion of methane have in common that both…",["produce carbon dioxide and water","absorb energy from surroundings","need a flame to keep them going","produce oxygen gas and glucose"],"Both are exothermic reactions with oxygen that give CO₂ and H₂O."],
+["A1","When a hydrocarbon burns in an open system, such as a camp stove, the water it makes is…",["a gas","a liquid","a solid","dissolved in the fuel"],"In the open, the hot water vapour simply drifts away. In a closed calorimeter it condenses to a liquid."],
+["A1","Equal masses of water and copper absorb the same amount of heat. Which warms up more?",["The copper, because its specific heat capacity is lower","The water, because its specific heat capacity is higher","The copper, because metals create some heat of their own","Neither, because the same heat gives the same change"],"Δt = Q/(mc). A smaller c gives a larger temperature change."],
+["A1","How much heat, in kJ, warms 250 g of water from 20.0 °C to 85.0 °C?",{n:68.0875,u:"kJ"},"Q = mcΔt = (250)(4.19)(65.0) = 6.81 × 10⁴ J = 68.1 kJ."],
+["A1","A 150 g block of aluminium (c = 0.897 J/(g·°C)) absorbs 5.00 kJ of heat. By how many degrees does it warm up?",{n:37.16091,u:"°C"},"Δt = Q/(mc) = 5000 ÷ [(150)(0.897)] = 37.2 °C. Change the kilojoules to joules first."],
+["A1","What mass of water can 75.0 kJ of heat warm from 15.0 °C to 95.0 °C?",{n:223.747,u:"g"},"m = Q/(cΔt) = 75 000 ÷ [(4.19)(80.0)] = 224 g."],
+/* A2 */
+["A2","A reaction has ΔH = −250 kJ. This reaction…",["releases 250 kJ to the surroundings","absorbs 250 kJ from the surroundings","has an activation energy of 250 kJ","stores 250 kJ more in its products"],"A negative ΔH means the chemical system lost energy, so the surroundings gained it."],
+["A2","Which equation shows an endothermic reaction?",["N₂(g) + O₂(g) + 182.6 kJ → 2NO(g)","CO(g) + ½O₂(g) → CO₂(g) + 283.0 kJ","H₂(g) + ½O₂(g) → H₂O(g) + 241.8 kJ","C(s) + O₂(g) → CO₂(g) + 393.5 kJ"],"If the energy term is on the reactant side, energy is absorbed."],
+["A2","For 2H₂(g) + O₂(g) → 2H₂O(g), ΔH = −483.6 kJ. What is the molar enthalpy of combustion of hydrogen?",["−241.8 kJ/mol","−483.6 kJ/mol","+241.8 kJ/mol","−967.2 kJ/mol"],"The −483.6 kJ is for 2 mol of hydrogen. Per mole: −483.6 ÷ 2 = −241.8 kJ/mol."],
+["A2","If A → B has ΔH = +60 kJ, then 2B → 2A has ΔH equal to…",["−120 kJ","+120 kJ","−60 kJ","+30 kJ"],"Reverse it: change the sign. Double it: double the value."],
+["A2","On a potential energy diagram for an exothermic reaction, the products are…",["lower than the reactants","higher than the reactants","level with the reactants","at the top of the curve"],"The chemicals end with less potential energy. The difference was released."],
+["A2","What does enthalpy change describe?",["The change in a system's chemical potential energy at constant pressure","The change in average kinetic energy of the surrounding water","The least energy that colliding particles need in order to react","The total energy stored inside all of the reactant particles"],"ΔH compares products with reactants. We can't measure the total enthalpy of a substance, only changes."],
+["A2","Which statement matches CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(g) + 802.5 kJ?",["ΔH = −802.5 kJ","ΔH = +802.5 kJ","ΔH = −401.3 kJ","ΔH = +1605 kJ"],"Energy as a product means exothermic, so ΔH is negative."],
+["A2","The molar enthalpy of combustion of propane is −2043.9 kJ/mol. How much energy, in MJ, is released when 500 g of propane (44.11 g/mol) burns?",{n:23.16822,u:"MJ"},"n = 500 ÷ 44.11 = 11.3 mol. × 2043.9 kJ/mol = 2.32 × 10⁴ kJ = 23.2 MJ."],
+["A2","For 2NO(g) + O₂(g) → 2NO₂(g), ΔH = −116.2 kJ. How much energy, in kJ, is released when 0.750 mol of NO reacts?",{n:43.575,u:"kJ"},"−116.2 kJ is for 2 mol of NO, so 58.1 kJ per mole. 0.750 × 58.1 = 43.6 kJ."],
+["A2","Burning methane releases 802.5 kJ/mol. What mass of methane (16.05 g/mol) must burn to release 10.0 MJ?",{n:200,u:"g"},"n = 10 000 kJ ÷ 802.5 kJ/mol = 12.5 mol. m = 12.5 × 16.05 = 200 g."],
+/* A3 */
+["A3","A solid dissolves in water in a polystyrene cup and the temperature falls. The dissolving is…",["endothermic, so ΔH is positive","endothermic, so ΔH is negative","exothermic, so ΔH is positive","exothermic, so ΔH is negative"],"The water lost heat because the chemical system took it in."],
+["A3","Some heat escapes from a calorimeter during an exothermic reaction. The calculated size of ΔH will be…",["too small","too large","exactly right","the wrong sign"],"Less heat reaches the water, so Δt and the calculated energy are both too small."],
+["A3","Which assumption is normally made with a polystyrene-cup calorimeter?",["All the heat released goes into the water","All the water is turned into water vapour","The reaction uses up all of the water","The cup absorbs more heat than the water"],"Polystyrene insulates well and has very little mass, so its share is usually ignored."],
+["A3","A student burns ethanol under an aluminium can of water. Which heat should be added to the heat gained by the water?",["The heat gained by the can","The heat gained by the thermometer's label","The heat used to weigh the ethanol","The heat gained by the ethanol's bottle"],"The metal can warms up with the water: Q = (mcΔt) of water + (mcΔt) of can."],
+["A3","Which value must be measured, not looked up, in a combustion calorimetry experiment?",["The mass of the fuel burner before and after","The specific heat capacity of the water","The molar mass of the fuel being burned","The standard enthalpies of formation"],"The change in mass tells you how much fuel burned. Forgetting to subtract is a common error."],
+["A3","Why is the molar enthalpy from a \"burn it under a can\" experiment usually much smaller than the accepted value?",["Much of the heat goes into the air instead of the water","Much of the heat goes back into the fuel and is stored","The water has a specific heat capacity that is too low","The fuel gives off more heat than there is in its bonds"],"An open flame heats the room too. Incomplete combustion makes it worse."],
+["A3","When 50.0 mL of 1.00 mol/L HCl(aq) is mixed with 50.0 mL of 1.00 mol/L NaOH(aq), the temperature rises by 6.70 °C. How much heat, in kJ, does the solution gain? (Treat it as 100.0 g of water.)",{n:2.8073,u:"kJ"},"Q = (100.0)(4.19)(6.70) = 2,810 J = 2.81 kJ. Per mole of water formed that is 2.81 ÷ 0.0500 = 56.1 kJ, so ΔH ≈ −56.1 kJ/mol."],
+["A3","8.00 g of ammonium nitrate (80.06 g/mol) dissolves in 100 g of water, which cools by 6.10 °C. What is the molar enthalpy of solution, in kJ/mol?",{n:25.57817,u:"kJ/mol"},"Q = (100)(4.19)(6.10) = 2.56 kJ. n = 0.09993 mol. 2.56 ÷ 0.09993 = +25.6 kJ/mol: the water cooled, so it is endothermic. The solute is under 10% of the water's mass, so use the water's mass alone."],
+["A3","A burning fuel warms 400 g of water and its 50.0 g aluminium can (c = 0.897 J/(g·°C)) by 25.0 °C. How much heat, in kJ, did they gain together?",{n:43.02125,u:"kJ"},"Water: (400)(4.19)(25.0) = 41.9 kJ. Can: (50.0)(0.897)(25.0) = 1.12 kJ. Total = 43.0 kJ."],
+["A3","Burning 1.60 g of ethanol (46.08 g/mol) gives 43.0 kJ to a calorimeter. What is the size of the experimental molar enthalpy of combustion, in kJ/mol?",{n:1238.4,u:"kJ/mol"},"n = 1.60 ÷ 46.08 = 0.0347 mol. 43.0 ÷ 0.0347 = 1,240 kJ/mol, so ΔH = −1,240 kJ/mol."],
+/* A4 */
+["A4","Hess's law works because ΔH depends only on…",["the starting and final states","the number of steps taken","the speed of the reaction","the type of calorimeter used"],"Any route between the same reactants and products has the same total enthalpy change."],
+["A4","When an equation is reversed, its ΔH…",["changes sign","stays the same","is halved","becomes zero"],"If going down releases energy, coming back up absorbs the same amount."],
+["A4","All the coefficients in an equation are multiplied by 3. Its ΔH is…",["multiplied by 3","unchanged","divided by 3","multiplied by 9"],"Three times as much reaction, three times as much energy."],
+["A4","In a Hess's law problem, a substance appears once on each side in equal amounts when the steps are added. You should…",["cancel it from the net equation","double it in the net equation","move it to the reactant side","look up its enthalpy of formation"],"It is an intermediate: made in one step and used in another."],
+["A4","Why is Hess's law useful for C(s) + ½O₂(g) → CO(g)?",["It is hard to stop carbon burning on to CO₂, so ΔH can't easily be measured directly","Carbon monoxide has no potential energy, so there is nothing for a calorimeter to measure","The reaction absorbs energy, and calorimeters can measure only exothermic reactions","Carbon does not react with oxygen, so the whole reaction has to be an imaginary one"],"Some CO₂ always forms. But both complete combustions can be measured, then combined."],
+["A4","Given C(s) + O₂(g) → CO₂(g), ΔH = −393.5 kJ and CO(g) + ½O₂(g) → CO₂(g), ΔH = −283.0 kJ, find ΔH, in kJ, for C(s) + ½O₂(g) → CO(g).",{n:-110.5,u:"kJ"},"Keep the first, reverse the second: −393.5 + 283.0 = −110.5 kJ."],
+["A4","Given N₂(g) + O₂(g) → 2NO(g), ΔH = +182.6 kJ and 2NO₂(g) → 2NO(g) + O₂(g), ΔH = +116.2 kJ, find ΔH, in kJ, for N₂(g) + 2O₂(g) → 2NO₂(g).",{n:66.4,u:"kJ"},"Reverse the second equation: 182.6 − 116.2 = +66.4 kJ."],
+["A4","Given S(s) + O₂(g) → SO₂(g), ΔH = −296.8 kJ and 2SO₂(g) + O₂(g) → 2SO₃(g), ΔH = −197.8 kJ, find ΔH, in kJ, for S(s) + 3/2O₂(g) → SO₃(g).",{n:-395.7,u:"kJ"},"Halve the second equation: −98.9 kJ. Then −296.8 − 98.9 = −395.7 kJ."],
+["A4","Given P → Q, ΔH = +40 kJ; R → Q, ΔH = −25 kJ. What is ΔH, in kJ, for 2P → 2R?",{n:130,u:"kJ"},"P → R is +40 + 25 = +65 kJ (the second is reversed). Doubled: +130 kJ."],
+/* A5 */
+["A5","The standard enthalpy of formation of O₂(g) is…",["0 kJ/mol","−285.8 kJ/mol","+142 kJ/mol","different in every reaction"],"An element in its standard state is the reference point, so its value is zero by definition."],
+["A5","Which equation is the formation reaction for liquid methanol?",["C(s) + 2H₂(g) + ½O₂(g) → CH₃OH(l)","CO(g) + 2H₂(g) → CH₃OH(l)","2C(s) + 4H₂(g) + O₂(g) → 2CH₃OH(l)","CH₃OH(l) → C(s) + 2H₂(g) + ½O₂(g)"],"One mole of product, made from elements in their standard states."],
+["A5","To find ΔH for a reaction from formation enthalpies, use…",["products minus reactants, each times its coefficient","reactants minus products, each times its coefficient","products plus reactants, each times its coefficient","products minus reactants, without any coefficients"],"ΔH° = ΣnΔfH°(products) − ΣnΔfH°(reactants)."],
+["A5","Ethyne has ΔfH° = +227.4 kJ/mol and ethane has −84.0 kJ/mol. Compared with its elements, ethyne is…",["higher in potential energy","lower in potential energy","at the same potential energy","impossible to form at all"],"A positive value means energy was put in to form it. That is one reason ethyne torches burn so hot."],
+["A5","Why is the molar enthalpy of combustion of methane larger in size when liquid water forms than when water vapour forms?",["Water releases energy when it condenses","Water absorbs energy when it condenses","Liquid water contains more hydrogen atoms","Closed systems burn more moles of methane"],"−285.8 kJ/mol for the liquid, −241.8 kJ/mol for the gas: 44.0 kJ more is released per mole of water."],
+["A5","Find ΔH°, in kJ, for CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(g) using ΔfH° values (kJ/mol): CH₄ −74.6, CO₂ −393.5, H₂O(g) −241.8.",{n:-802.5,u:"kJ"},"[−393.5 + 2(−241.8)] − [−74.6] = −877.1 + 74.6 = −802.5 kJ."],
+["A5","Find ΔH°, in kJ, for CaCO₃(s) → CaO(s) + CO₂(g) using ΔfH° values (kJ/mol): CaCO₃ −1207.6, CaO −634.9, CO₂ −393.5.",{n:179.2,u:"kJ"},"[−634.9 + (−393.5)] − [−1207.6] = +179.2 kJ: endothermic, so the kiln must keep heating."],
+["A5","Find ΔH°, in kJ, for the thermite reaction Fe₂O₃(s) + 2Al(s) → Al₂O₃(s) + 2Fe(l), treating the iron as if it ended as a solid element. ΔfH° (kJ/mol): Fe₂O₃ −824.2, Al₂O₃ −1675.7.",{n:-851.5,u:"kJ"},"−1675.7 − (−824.2) = −851.5 kJ. The elements count as zero."],
+["A5","Burning one mole of an unknown gas fuel C₄H₈ gives 4 mol of CO₂(g) and 4 mol of H₂O(g) with ΔH = −2540.7 kJ. Using −393.5 and −241.8 kJ/mol, what is ΔfH° of the fuel, in kJ/mol?",{n:-0.5,u:"kJ/mol"},"Products: 4(−393.5) + 4(−241.8) = −2541.2 kJ. −2541.2 − x = −2540.7, so x = −0.5 kJ/mol. That is close to the measured values for the butenes."],
+/* A6 */
+["A6","Activation energy is…",["the minimum energy needed for a collision to react","the energy released once the reaction is complete","the difference between products and reactants","the energy stored in the catalyst's own bonds"],"It is the barrier between the reactants and the top of the curve."],
+["A6","A catalyst speeds up a reaction by…",["providing a different pathway with a lower activation energy","giving the particles extra kinetic energy from its own bonds","making the products much lower in potential energy than before","raising the activation energy so that collisions are much harder"],"ΔH stays the same because the start and finish haven't moved."],
+["A6","Breaking chemical bonds…",["always absorbs energy","always releases energy","releases energy in exothermic reactions","neither absorbs nor releases energy"],"You must pull atoms apart. Energy is released only when new bonds form."],
+["A6","In an exothermic reaction, the energy released by forming bonds is…",["greater than the energy absorbed breaking bonds","less than the energy absorbed breaking bonds","equal to the energy absorbed breaking bonds","equal to the activation energy of the reaction"],"More comes out than went in, so there is a net release."],
+["A6","As reactant particles climb to the top of the energy curve, their…",["kinetic energy changes into potential energy","potential energy changes into kinetic energy","kinetic and potential energy both increase","kinetic and potential energy both decrease"],"The total is conserved. After the peak, potential energy turns back into kinetic energy and the particles speed up."],
+["A6","Enzymes are…",["biological catalysts that work at body temperature","reactants that are used up during digestion","fuels that release energy inside living cells","products of all combustion reactions in cells"],"Living cells can't be heated to speed up reactions, so they lower the barrier instead."],
+["A6","What is found at the very top of a potential energy curve?",["The activated complex","The final products","The unused catalyst","The reaction enthalpy"],"It is a short-lived, unstable arrangement with bonds partly broken and partly formed."],
+["A6","Reactants sit at 40 kJ, the peak of the curve is at 135 kJ and the products are at 15 kJ. What is the activation energy of the forward reaction, in kJ?",{n:95,u:"kJ"},"Peak − reactants: 135 − 40 = 95 kJ."],
+["A6","Reactants sit at 40 kJ, the peak of the curve is at 135 kJ and the products are at 15 kJ. What is the activation energy of the reverse reaction, in kJ?",{n:120,u:"kJ"},"For the reverse reaction, start at the products: 135 − 15 = 120 kJ."],
+["A6","A reaction has an activation energy of 80 kJ and ΔH = −50 kJ. What is the activation energy of the reverse reaction, in kJ?",{n:130,u:"kJ"},"The products are 50 kJ lower than the reactants, so the climb back is 80 + 50 = 130 kJ."],
+/* A7 */
+["A7","A gas furnace is 95% efficient. This means that…",["95% of the fuel's chemical energy heats the house","95% of the fuel is burned and 5% is left over","5% of the chemical energy is destroyed as it burns","95% of the heat escapes through the chimney"],"Efficiency compares useful energy out with total energy in. The other 5% still exists; it just isn't useful."],
+["A7","Which fuel makes no carbon dioxide where it is burned?",["Hydrogen","Methane","Ethanol","Propane"],"2H₂(g) + O₂(g) → 2H₂O(g). Making the hydrogen may still produce CO₂, though."],
+["A7","Which statement gives an economic point of view about burning natural gas?",["It is cheap and creates many jobs","It adds a greenhouse gas to the air","It releases 802.5 kJ for each mole","It is unfair to future generations"],"Money and jobs are economic. The others are ecological, scientific and ethical."],
+["A7","Hot packs and self-heating meals rely on reactions that are…",["exothermic","endothermic","catalysts","reversible only by cooling"],"They give heat to the surroundings. Instant cold packs do the opposite."],
+["A7","A camp stove burns propane that releases 500 kJ. The water in the pot gains 210 kJ. What is the stove's percent efficiency?",{n:42,u:"%"},"210 ÷ 500 × 100 = 42.0%."],
+["A7","A propane stove is 45.0% efficient. What mass of propane (44.11 g/mol, −2043.9 kJ/mol) warms 1.50 kg of water by 80.0 °C?",{n:24.1135,u:"g"},"Useful: (1.50)(4.19)(80.0) = 503 kJ. Total needed: ÷ 0.450 = 1,120 kJ. ÷ 2043.9 = 0.547 mol, × 44.11 = 24.1 g."],
+["A7","Methane releases 802.5 kJ/mol and has a molar mass of 16.05 g/mol. How much energy does it release per gram, in kJ/g?",{n:50,u:"kJ/g"},"802.5 ÷ 16.05 = 50.0 kJ/g."]
+];
+
+const FC = [
+["Q = mcΔt","Heat = mass × specific heat capacity × temperature change."],
+["Specific heat capacity of water","4.19 J/(g·°C)"],
+["Photosynthesis","6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂. Endothermic."],
+["Cellular respiration","C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O. Exothermic."],
+["Open or closed: which water?","Open system: H₂O(g). Closed system: H₂O(l)."],
+["Enthalpy change, ΔH","Change in a system's chemical potential energy at constant pressure."],
+["Molar enthalpy","Enthalpy change per mole of one chosen substance, in kJ/mol."],
+["Exothermic","ΔH negative. Products lower than reactants. Surroundings warm up."],
+["Endothermic","ΔH positive. Products higher than reactants. Surroundings cool down."],
+["Energy term on the left of an equation","Endothermic."],
+["Calorimetry equation","nΔH = −mcΔt: what the chemicals lose, the water gains."],
+["Calorimeter loses heat to the air","The size of ΔH comes out too small."],
+["Solute under 10% of the water's mass","Use the water's mass alone in mcΔt."],
+["Bomb calorimeter","A sealed steel container in water: loses very little heat."],
+["Hess's law","ΔH for a reaction is the sum of ΔH for its steps, whatever the route."],
+["Reverse an equation","Change the sign of ΔH."],
+["Double an equation","Double ΔH."],
+["Formation reaction","One mole of a compound made from its elements in their standard states."],
+["ΔfH° of an element","Zero, in its standard state."],
+["ΔH from formation enthalpies","Products minus reactants, each multiplied by its coefficient."],
+["Activation energy","Minimum energy a collision needs in order to react."],
+["Activated complex","The unstable arrangement at the peak of the energy curve."],
+["Breaking and forming bonds","Breaking absorbs energy; forming releases it."],
+["Catalyst","A new pathway with lower activation energy. ΔH is unchanged and it isn't used up."],
+["Enzyme","A biological catalyst."],
+["Reverse activation energy","Peak minus products."],
+["Percent efficiency","Useful energy out ÷ total energy in × 100%."]
+];
+
+const SORT_NAMES = {"x":"Exothermic","n":"Endothermic"};
+const SORT = [
+["Photosynthesis in a leaf","n","It stores the Sun's energy in glucose."],
+["Cellular respiration in a muscle","x","It releases the energy stored in glucose."],
+["A candle burning","x","All combustion of hydrocarbons is exothermic."],
+["ΔH = +92 kJ","n","Positive ΔH: the system gained energy."],
+["N₂(g) + 3H₂(g) → 2NH₃(g) + 91.8 kJ","x","Energy is written as a product."],
+["Water in a calorimeter cools as a salt dissolves","n","The dissolving salt took heat from the water."],
+["Products sit above the reactants on the diagram","n","They hold more potential energy."],
+["Bonds formed release more energy than bonds broken absorb","x","More out than in."],
+["Heating limestone in a kiln to make lime","n","CaCO₃(s) → CaO(s) + CO₂(g), ΔH = +179.2 kJ."],
+["An acid neutralizing a base, warming the solution","x","The surroundings warmed up."],
+["An instant cold pack","n","Ammonium nitrate absorbs heat as it dissolves."],
+["The activation energy forward is smaller than in reverse","x","The products must be lower than the reactants."]
+];
+
+/* shared: ~H2SO4~ style formulas. chem('SO4^2-') gives SO₄²⁻; digits after a letter or bracket drop, ^ raises a charge or power */
+const chem = s => s.replace(/\^([0-9]*[+\-−]|[0-9]+)/g, (_, m) => m.replace(/[0-9+\-−]/g, c => ({ '+': '⁺', '-': '⁻', '−': '⁻' }[c] || '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]))).replace(/([A-Za-z)\]])(\d+)/g, (_, a, d) => a + d.replace(/\d/g, x => '₀₁₂₃₄₅₆₇₈₉'[x]));
+/* problem gym: every problem is generated, and its answer is calculated from the same numbers */
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const DFH = {"CH4(g)":-74.6,"C2H6(g)":-84,"C3H8(g)":-103.8,"C4H10(g)":-125.7,"C5H12(l)":-173.5,"C8H18(l)":-250.1,"CH3OH(l)":-239.2,"C2H5OH(l)":-277.6,"C2H4(g)":52.4,"C2H2(g)":227.4}, WG = -241.8, WL = -285.8, CO = -393.5;
+/* fuels: [name, formula, C, H, O2 needed, molar mass] */
+const FUELS = [['methane', 'CH4(g)', 1, 4, 2, 16.05], ['ethane', 'C2H6(g)', 2, 6, 3.5, 30.08], ['propane', 'C3H8(g)', 3, 8, 5, 44.11], ['butane', 'C4H10(g)', 4, 10, 6.5, 58.14], ['octane', 'C8H18(l)', 8, 18, 12.5, 114.26], ['methanol', 'CH3OH(l)', 1, 4, 1.5, 32.05], ['ethanol', 'C2H5OH(l)', 2, 6, 3, 46.08], ['ethene', 'C2H4(g)', 2, 4, 3, 28.06], ['ethyne', 'C2H2(g)', 2, 2, 2.5, 26.04]];
+const combH = (f, liq) => f[2] * CO + f[3] / 2 * (liq ? WL : WG) - DFH[f[1]];
+const dp1 = x => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(1), co = n => n === 1 ? '' : Number.isInteger(n) ? n : n === 0.5 ? '½' : 2 * n + '/2 ';
+const combEq = (f, liq) => chem(f[1] + ' + ' + co(f[4]) + 'O2(g) → ' + co(f[2]) + 'CO2(g) + ' + co(f[3] / 2) + 'H2O(' + (liq ? 'l' : 'g') + ')');
+const GYM = {
+  heat: ['Q = mcΔt', () => {
+    const [s, c] = pick([['water', 4.19], ['water', 4.19], ['aluminium', 0.897], ['iron', 0.449], ['copper', 0.385]]), m = pick([50, 75, 100, 150, 200, 250, 400]), t = pick([5, 8, 12, 15, 25, 40, 60]), Q = m * c * t / 1000;
+    if (Math.random() < 0.5) return { q: `How much heat, in kJ, warms ${m.toFixed(0)} g of ${s} (c = ${c} J/(g·°C)) by ${t.toFixed(1)} °C?`, n: Q, u: 'kJ', why: `Q = (${m})(${c})(${t.toFixed(1)}) = ${fmt(Q * 1000)} J = ${fmt(Q)} kJ.` };
+    const E = Number(Q.toPrecision(3)); return { q: `${m} g of ${s} (c = ${c} J/(g·°C)) absorbs ${fmt(E)} kJ. What is its temperature change?`, n: E * 1000 / m / c, u: '°C', why: `Δt = Q/(mc) = ${fmt(E * 1000)} ÷ [(${m})(${c})] = ${fmt(E * 1000 / m / c)} °C.` };
+  }],
+  calor: ['Calorimetry', () => {
+    const [s, M, H] = pick([['sodium hydroxide', 40.0, -44.5], ['calcium chloride', 110.98, -81.3], ['ammonium nitrate', 80.06, 25.7], ['potassium chloride', 74.55, 17.2], ['lithium chloride', 42.39, -37.0]]), w = pick([75, 100, 125, 150, 200]), m = pick([2, 2.5, 3, 4, 5]), dt = Math.max(0.5, Number((Math.abs(H) * m / M * 1000 / (w * 4.19) * (0.93 + Math.random() * 0.05)).toFixed(1))), Q = w * 4.19 * dt / 1000, h = Q / (m / M);
+    return { q: `${m.toFixed(2)} g of ${s} (${M.toFixed(2)} g/mol) dissolves in ${w} g of water, which ${H < 0 ? 'warms' : 'cools'} by ${dt.toFixed(1)} °C. What is the molar enthalpy of solution? Include the sign.`, n: -Math.sign(-H) * h, u: 'kJ/mol', why: `Q = (${w})(4.19)(${dt.toFixed(1)}) = ${fmt(Q)} kJ. n = ${fmt(m / M)} mol. The water ${H < 0 ? 'warmed, so ΔH is negative' : 'cooled, so ΔH is positive'}: ${H < 0 ? '−' : '+'}${fmt(h)} kJ/mol.` };
+  }],
+  form: ['Formation enthalpies', () => {
+    const f = pick(FUELS), liq = Math.random() < 0.4, H = combH(f, liq);
+    return { q: `Find ΔH° for ${combEq(f, liq)}. ΔfH° (kJ/mol): ${chem(f[1])} ${dp1(DFH[f[1]])}, ${chem('CO2(g)')} −393.5, ${chem('H2O')}(${liq ? 'l' : 'g'}) ${dp1(liq ? WL : WG)}.`, n: H, u: 'kJ', why: `Products: ${f[2]}(−393.5) + ${f[3] / 2}(${dp1(liq ? WL : WG)}) = ${dp1(f[2] * CO + f[3] / 2 * (liq ? WL : WG))} kJ. Subtract ${dp1(DFH[f[1]])}: ΔH° = ${dp1(H)} kJ.` };
+  }],
+  scale: ['Energy from a mass', () => {
+    const f = pick(FUELS), H = -combH(f, false), g = pick([5, 10, 25, 50, 100, 250, 500]);
+    if (Math.random() < 0.6) return { q: `The molar enthalpy of combustion of ${f[0]} is −${H.toFixed(1)} kJ/mol. How much energy, in kJ, does burning ${g.toFixed(1)} g (${f[5]} g/mol) release?`, n: g / f[5] * H, u: 'kJ', why: `n = ${g} ÷ ${f[5]} = ${fmt(g / f[5])} mol. × ${H.toFixed(1)} = ${fmt(g / f[5] * H)} kJ.` };
+    const eff = pick([30, 40, 50, 60, 80]), w = pick([0.5, 1, 1.5, 2]), t = pick([50, 60, 75, 80]), u = w * 4.19 * t, tot = u / eff * 100;
+    return { q: `A ${f[0]} stove is ${eff}% efficient. What mass of ${f[0]} (${f[5]} g/mol, −${H.toFixed(1)} kJ/mol) warms ${w.toFixed(2)} kg of water by ${t.toFixed(1)} °C?`, n: tot / H * f[5], u: 'g', why: `Useful: ${fmt(u)} kJ. Total: ÷ ${eff / 100} = ${fmt(tot)} kJ. ÷ ${H.toFixed(1)} = ${fmt(tot / H)} mol, × ${f[5]} = ${fmt(tot / H * f[5])} g.` };
+  }],
+  hess: ['Hess\'s law', () => {
+    const a = 5 * (Math.floor(Math.random() * 50) - 25) || 45, b = 5 * (Math.floor(Math.random() * 50) - 25) || -30, k = pick([1, 2, 3]);
+    return { q: `Given (1) W → X, ΔH = ${a > 0 ? '+' : '−'}${Math.abs(a)} kJ and (2) Y → X, ΔH = ${b > 0 ? '+' : '−'}${Math.abs(b)} kJ, what is ΔH for ${k > 1 ? k : ''}W → ${k > 1 ? k : ''}Y?`, n: k * (a - b) || 0, u: 'kJ', why: `Keep (1), reverse (2): ${a} − (${b}) = ${a - b} kJ${k > 1 ? `, then × ${k} = ${k * (a - b)} kJ` : ''}.`.replace(/-/g, '−') };
+  }],
+  diag: ['Energy diagrams', () => {
+    const r = 10 * pick([2, 3, 4, 5, 6]), p = 10 * pick([1, 2, 7, 8, 9]), k = Math.max(r, p) + 10 * pick([3, 4, 5, 7]), H = p - r;
+    return pick([() => ({ q: `Reactants are at ${r} kJ, the peak is at ${k} kJ and products are at ${p} kJ. What is the activation energy of the forward reaction?`, n: k - r, u: 'kJ', why: `Peak − reactants = ${k} − ${r} = ${k - r} kJ.` }), () => ({ q: `The forward activation energy is ${k - r} kJ and ΔH = ${H > 0 ? '+' : '−'}${Math.abs(H)} kJ. What is the activation energy of the reverse reaction?`, n: k - p, u: 'kJ', why: `Reverse Eₐ = forward Eₐ − ΔH = ${k - r} − (${H > 0 ? '+' : '−'}${Math.abs(H)}) = ${k - p} kJ.` })])();
+  }]
+};
+
+const GUIDE = "c30a", DECK = "Thermochemical changes", TOPICS = {"A1":"Energy and heat","A2":"Enthalpy and ΔH","A3":"Calorimetry","A4":"Hess's law","A5":"Enthalpies of formation","A6":"Activation energy","A7":"Fuels and efficiency"};
+</script>
+<script>
+/* ---------- shared helpers for every simulation ---------- */
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe = document.createElement('span'); probe.style.display = 'none'; document.body.appendChild(probe);
+const COLS = {};
+function readCols() {
+  for (const k of ['ink', 'ink2', 'rule', 'bg', 'bg2', 'panel', 'v', 'p', 'F', 'E', 'ok', 'bad', 'tan', 'red', 'cup', 'broth', 'pos', 'neg', 'B', 'fld']) {
+    probe.style.color = `var(--${k})`; COLS[k] = getComputedStyle(probe).color;
+  }
+}
+readCols();
+const REDRAW = new Set();
+const recolor = () => { readCols(); REDRAW.forEach(f => f()); };
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolor);
+new MutationObserver(recolor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+function fmt(x, sig = 3) {
+  if (!isFinite(x)) return '—';
+  if (x === 0) return '0';
+  const a = Math.abs(x);
+  if (a >= 1e4 || a < 1e-2) {
+    const e = Math.floor(Math.log10(a)); const m = x / 10 ** e;
+    return `${m.toFixed(sig - 1).replace('-', '−')} × 10${String(e).replace(/-/g, '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d])}`;
+  }
+  const d = Math.max(0, sig - 1 - Math.floor(Math.log10(a)));
+  return Number(Number(x.toPrecision(sig)).toFixed(Math.min(d, 6))).toLocaleString('en-CA', { minimumFractionDigits: Math.min(d, 6), maximumFractionDigits: Math.min(d, 6) }).replace('-', '−');
+}
+function setupCanvas(cv, draw) {
+  const ctx = cv.getContext('2d');
+  const size = () => {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw(r.width, r.height);
+  };
+  const ro = new ResizeObserver(size); ro.observe(cv);
+  REDRAW.add(() => { const r = cv.getBoundingClientRect(); draw(r.width, r.height); });
+  return { ctx, redraw: () => { const r = cv.getBoundingClientRect(); draw(r.width, r.height); } };
+}
+function arrow(ctx, x1, y1, x2, y2, col, w = 3, dash) {
+  const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
+  if (L < 1) return;
+  const h = Math.min(12, L * 0.45), ux = dx / L, uy = dy / L;
+  ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round';
+  if (dash) ctx.setLineDash(dash);
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - ux * h * .8, y2 - uy * h * .8); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - ux * h - uy * h * .55, y2 - uy * h + ux * h * .55); ctx.lineTo(x2 - ux * h + uy * h * .55, y2 - uy * h - ux * h * .55); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function label(ctx, txt, x, y, col, size = 13, align = 'left', weight = 700) {
+  ctx.save(); ctx.font = `${weight} ${size}px "Atkinson Hyperlegible Next", system-ui, sans-serif`; ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = 'middle';
+  ctx.fillText(txt, x, y); ctx.restore();
+}
+function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
+const $d = id => document.getElementById(id);
+
+
+/* shared: alpha version of a computed rgb colour */
+const alpha = (col, a) => col.replace('rgb(', 'rgba(').replace(')', `, ${a})`);
+/* shared: drag helper. pick(x,y) returns a handle or null; move(h,x,y) updates it */
+function draggable(cv, pick, move, done) {
+  let h = null;
+  cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); h = pick(e.clientX - r.left, e.clientY - r.top); if (h) { cv.setPointerCapture(e.pointerId); e.preventDefault(); cv.style.cursor = 'grabbing'; } });
+  cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; if (h) move(h, x, y); else cv.style.cursor = pick(x, y) ? 'grab' : 'default'; });
+  const end = () => { if (h) { h = null; cv.style.cursor = 'default'; done && done(); } };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+}
+
+const ctrlHTML = (id, label, min, max, step, val) => `<label class="rg"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><output id="${id}-o"></output></label>`;
+const segHTML = (name, opts, cur) => `<div class="seg" role="group" aria-label="${name}">${opts.map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`;
+function segOn(el, cb) { el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); cb(b.dataset.k); }); }
+
+const line = (c, x1, y1, x2, y2, col, w = 2, dash) => { c.save(); c.strokeStyle = col; c.lineWidth = w; if (dash) c.setLineDash(dash); c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); c.restore(); };
+/* shared: wire up sliders. Each id shows text from its formatter and calls back on change */
+function sliders(root, defs, cb) { const get = {}; for (const [id, f] of Object.entries(defs)) { const el = root.querySelector('#' + id), o = root.querySelector('#' + id + '-o'); get[id] = () => +el.value; el.addEventListener('input', () => { o.textContent = f(+el.value); cb(); }); o.textContent = f(+el.value); get[id].set = v => { el.value = v; o.textContent = f(+el.value); }; } return get; }
+const cells = o => Object.entries(o).map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join('');
+
+/* shared: a drop-down menu */
+const pickHTML = (id, label, opts, cur) => `<label class="pick"><span>${label}</span><select id="${id}">${opts.map(([k, t]) => `<option value="${k}"${k === cur ? ' selected' : ''}>${t}</option>`).join('')}</select></label>`;
+/* shared: plot a line through points [x, y] already in pixels */
+const poly = (c, pts, col, w = 2.5, dash) => { c.save(); c.strokeStyle = col; c.lineWidth = w; c.lineJoin = 'round'; if (dash) c.setLineDash(dash); c.beginPath(); pts.forEach((p, i) => c[i ? 'lineTo' : 'moveTo'](p[0], p[1])); c.stroke(); c.restore(); };
+const dot = (c, x, y, r, col) => { c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = col; c.fill(); };
+
+/* ---------- coffee-cup calorimeter (hero) ---------- */
+{
+  const root = document.querySelector('[data-calor]'); if (root) {
+    /* [name, molar mass, molar enthalpy of solution in kJ/mol] */
+    const SOL = { nh: ['Ammonium nitrate', 80.06, 25.7], ca: ['Calcium chloride', 110.98, -81.3], na: ['Sodium hydroxide', 40.00, -44.5], kc: ['Potassium chloride', 74.55, 17.2] };
+    root.innerHTML = '<div class="fig" style="height:260px"><canvas aria-label="A polystyrene cup calorimeter beside a graph of temperature against time"></canvas></div><div class="ctrl">' + pickHTML('ca-s', 'Dissolve', Object.entries(SOL).map(([k, v]) => [k, v[0]]), 'nh') + ctrlHTML('ca-m', 'Mass of solid', 1, 8, 0.5, 5) + ctrlHTML('ca-w', 'Water', 80, 200, 10, 100) + '</div><div class="ctrl"><button class="btn sm pri" type="button" data-go>Pour it in</button><label class="chk"><input type="checkbox" id="ca-l"> Leaky cup</label><label class="chk"><input type="checkbox" id="ca-a"> Show the answer</label></div><div class="readout" id="ca-r"></div><p class="note" id="ca-n" aria-live="polite"></p>';
+    const cv = root.querySelector('canvas'), sel = root.querySelector('#ca-s'), leak = root.querySelector('#ca-l'), ans = root.querySelector('#ca-a'); let t = 0, raf = 0;
+    const g = sliders(root, { 'ca-m': v => v.toFixed(1) + ' g', 'ca-w': v => v + ' g' }, () => reset());
+    const calc = () => { const [nm, M, H] = SOL[sel.value], n = g['ca-m']() / M, q = -n * H * (leak.checked ? 0.85 : 1), dt = q * 1000 / (g['ca-w']() * 4.19); return { nm, M, H, n, q, dt }; };
+    const T0 = 21, temp = (s, dt) => s < 1 ? T0 : T0 + dt * (1 - Math.exp(-(s - 1) * 1.6)) / (1 - Math.exp(-14.4));
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'), q = calc(), cw = Math.min(150, W * 0.34), x0 = 12, top = 78, bot = H - 14; c.clearRect(0, 0, W, H);
+      const now = temp(t, q.dt), k = Math.max(-1, Math.min(1, (now - T0) / 14)); c.beginPath(); c.moveTo(x0, top); c.lineTo(x0 + 14, bot); c.lineTo(x0 + cw - 14, bot); c.lineTo(x0 + cw, top); c.closePath(); c.fillStyle = COLS.cup; c.fill();
+      c.save(); c.clip(); c.fillStyle = COLS.bg; c.fillRect(x0 + 9, top - 5, cw - 18, bot - top - 4); c.fillStyle = alpha(k >= 0 ? COLS.red : COLS.v, 0.18 + 0.5 * Math.abs(k)); c.fillRect(x0 + 9, top + 34, cw - 18, bot - top - 42);
+      const N = Math.round(g['ca-m']() * 4), left = t < 1 ? 1 : Math.exp(-(t - 1) * 1.6); for (let i = 0; i < N * left; i++) { const px = x0 + 26 + (i * 37 % (cw - 52)), py = t < 1 ? top + 6 + (bot - top - 26) * Math.max(0, t) - (i % 5) * 6 : bot - 14 - (i % 4) * 5; if (t > 0) { c.fillStyle = COLS.ink; c.fillRect(px, py, 4, 4); } } c.restore();
+      line(c, x0 - 4, top, x0 + cw + 4, top, COLS.ink, 4); const tx = x0 + cw * 0.72; line(c, tx, 26, tx, bot - 26, COLS.ink, 7); line(c, tx, 28, tx, bot - 27, COLS.bg, 4); line(c, tx, bot - 26 - (bot - 60) * (0.35 + 0.35 * k), tx, bot - 26, COLS.red, 3); dot(c, tx, bot - 24, 6, COLS.red); label(c, now.toFixed(1) + ' °C', x0, 40, COLS.ink, 17, 'left', 800);
+      const gx = x0 + cw + 46, gw = W - gx - 10, span = Math.max(6, Math.ceil(Math.abs(q.dt) * 1.25)), lo = q.dt < 0 ? T0 - span : T0 - span * 0.15, hi = q.dt < 0 ? T0 + span * 0.15 : T0 + span, X = s => gx + gw * s / 10, Y = v => 16 + (H - 50) * (hi - v) / (hi - lo);
+      line(c, gx, 10, gx, H - 34, COLS.ink, 1.6); line(c, gx, H - 34, W - 6, H - 34, COLS.ink, 1.6); for (const v of [T0, T0 + (q.dt < 0 ? -1 : 1) * span / 2, T0 + (q.dt < 0 ? -1 : 1) * span]) label(c, v.toFixed(0), gx - 5, Math.max(12, Math.min(H - 40, Y(v))), COLS.ink2, 11, 'right'); label(c, 'time', W - 8, H - 20, COLS.ink2, 11.5, 'right'); label(c, '°C', gx + 6, 14, COLS.ink2, 11.5);
+      line(c, gx, Y(T0), W - 8, Y(T0), COLS.ink2, 1, [4, 5]); const pts = []; for (let s = 0; s <= t; s += 0.1) pts.push([X(s), Y(temp(s, q.dt))]); if (pts.length > 1) poly(c, pts, q.dt < 0 ? COLS.v : COLS.red, 3.5);
+      if (t >= 10) { arrow(c, X(9.3), Y(T0), X(9.3), Y(T0 + q.dt), COLS.ink, 2); label(c, 'Δt', X(9.3) - 8, Y(T0 + q.dt / 2), COLS.ink, 13, 'right'); }
+    });
+    function up() {
+      const q = calc(), end = t >= 10, o = { 'Moles of solid': fmt(q.n) + ' mol', 'Δt of the water': end ? (q.dt > 0 ? '+' : '−') + Math.abs(q.dt).toFixed(1) + ' °C' : 'run it first' };
+      if (ans.checked && end) { o['Q of the water'] = (q.q > 0 ? '+' : '−') + fmt(Math.abs(q.q)) + ' kJ'; o['Molar enthalpy'] = (q.q > 0 ? '−' : '+') + fmt(Math.abs(q.q / q.n)) + ' kJ/mol'; }
+      root.querySelector('#ca-r').innerHTML = cells(o); root.querySelector('#ca-n').textContent = !end ? 'Pick a solid, then pour it in and watch the thermometer.' : (q.dt < 0 ? 'The water cooled: dissolving this solid is endothermic.' : 'The water warmed: dissolving this solid is exothermic.') + (leak.checked ? ' The leaky cup let 15% of the heat through, so the size of ΔH comes out too small.' : ans.checked ? '' : ' Work out nΔH = −mcΔt, then tick "Show the answer".'); redraw();
+    }
+    const reset = () => { cancelAnimationFrame(raf); t = 0; up(); };
+    root.querySelector('[data-go]').addEventListener('click', () => { cancelAnimationFrame(raf); t = 0; if (REDUCE) { t = 10; up(); return; } let last = performance.now(); const step = now => { t = Math.min(10, t + (now - last) / 330); last = now; if (t >= 10) { up(); return; } redraw(); raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); });
+    sel.addEventListener('change', reset); leak.addEventListener('change', reset); ans.addEventListener('change', up); up();
+  }
+}
+
+/* ---------- heat lab: same heat, different substances (A1) ---------- */
+{
+  const root = document.querySelector('[data-heat]'); if (root) {
+    const S = [['Water', 4.19], ['Air', 1.01], ['Aluminium', 0.897], ['Iron', 0.449], ['Copper', 0.385], ['Tin', 0.227]];
+    root.innerHTML = '<div class="fig" style="height:270px"><canvas aria-label="Bars comparing how much equal masses of six substances warm up"></canvas></div><div class="ctrl">' + ctrlHTML('he-q', 'Heat added', 0.5, 20, 0.5, 5) + ctrlHTML('he-m', 'Mass of each', 50, 500, 10, 200) + '</div><p class="note" id="he-n" aria-live="polite"></p>';
+    const cv = root.querySelector('canvas'), g = sliders(root, { 'he-q': v => v.toFixed(1) + ' kJ', 'he-m': v => v + ' g' }, () => up()), dt = c => g['he-q']() * 1000 / g['he-m']() / c;
+    const { redraw } = setupCanvas(cv, (W, H) => { const c = cv.getContext('2d'), x0 = 82, mx = Math.max(dt(0.227), 20); c.clearRect(0, 0, W, H); S.forEach(([n, k], i) => { const y = 20 + i * (H - 24) / 6, h = 24, w = Math.max(2, (W - x0 - 78) * dt(k) / mx); label(c, n, 8, y + h / 2, COLS.ink, 13); c.fillStyle = i ? COLS.red : COLS.v; c.fillRect(x0, y, w, h); label(c, '+' + fmt(dt(k)) + ' °C', x0 + w + 6, y + h / 2, COLS.ink, 12.5); }); });
+    function up() { root.querySelector('#he-n').textContent = 'The same heat warms tin about ' + (4.19 / 0.227).toFixed(0) + ' times as much as water. Water needs so much heat to change that it keeps lakes, and you, at a steady temperature. (Bars rescale to fit, and melting is ignored.)'; redraw(); } up();
+  }
+}
+
+/* ---------- four ways to write an enthalpy change (A2) ---------- */
+{
+  const root = document.querySelector('[data-ways]'); if (root) {
+    /* [name, reactants, products, dH for these coefficients, [substance, coefficient]] */
+    const R = { me: ['Burning methane', [[1, 'CH4(g)'], [2, 'O2(g)']], [[1, 'CO2(g)'], [2, 'H2O(g)']], -802.5, 0], am: ['Making ammonia', [[1, 'N2(g)'], [3, 'H2(g)']], [[2, 'NH3(g)']], -91.8, 1], no: ['Making nitrogen monoxide', [[1, 'N2(g)'], [1, 'O2(g)']], [[2, 'NO(g)']], 182.6, 1], li: ['Decomposing limestone', [[1, 'CaCO3(s)']], [[1, 'CaO(s)'], [1, 'CO2(g)']], 179.2, 0] };
+    root.innerHTML = pickHTML('wy-r', 'Reaction', Object.entries(R).map(([k, v]) => [k, v[0]]), 'me') + '<div class="ctrl">' + segHTML('Coefficients', [['1', 'As written'], ['2', 'Doubled'], ['0.5', 'Halved']], '1') + '<button class="btn sm" type="button" data-rev aria-pressed="false">Reverse it</button></div><div id="wy-o"></div><div class="fig" style="height:190px;margin-top:10px"><canvas aria-label="Potential energy diagram for the reaction"></canvas></div><p class="note" id="wy-n" aria-live="polite"></p>';
+    const cv = root.querySelector('canvas'), sel = root.querySelector('#wy-r'), rb = root.querySelector('[data-rev]'); let k = 1, rev = false;
+    const co = n => n === 1 ? '' : n === 0.5 ? '½' : Number.isInteger(n) ? String(n) : (2 * n) + '/2 ', side = a => a.map(([n, f]) => co(n * k) + f).join(' + '), get = () => { const r = R[sel.value]; return { a: rev ? r[2] : r[1], b: rev ? r[1] : r[2], H: r[3] * k * (rev ? -1 : 1), r }; };
+    const { redraw } = setupCanvas(cv, (W, H) => { const c = cv.getContext('2d'), q = get(), ex = q.H < 0, y1 = ex ? 44 : H - 36, y2 = ex ? H - 36 : 44, col = ex ? COLS.red : COLS.v; c.clearRect(0, 0, W, H); arrow(c, 16, H - 10, 16, 12, COLS.ink, 2); label(c, 'Eₚ', 26, 14, COLS.ink2, 13); line(c, 40, y1, W * 0.42, y1, COLS.ink, 3); line(c, W * 0.6, y2, W - 12, y2, COLS.ink, 3); label(c, 'reactants', 42, y1 - 13, COLS.ink2, 12.5); label(c, 'products', W - 12, y2 - 13, COLS.ink2, 12.5, 'right'); line(c, W * 0.42, y1, W * 0.6, y1, COLS.ink2, 1, [4, 4]); arrow(c, W * 0.53, y1, W * 0.53, y2, col, 3.5); label(c, 'ΔH = ' + (ex ? '−' : '+') + Math.abs(q.H).toFixed(1) + ' kJ', W * 0.53 + (ex ? 10 : -10), (y1 + y2) / 2, col, 13, ex ? 'left' : 'right'); });
+    function up() {
+      const q = get(), ex = q.H < 0, E = Math.abs(q.H).toFixed(1) + ' kJ', s = (ex ? '−' : '+') + E, L = chem(side(q.a)), P = chem(side(q.b)), sub = q.r[4] ? q.r[2][0] : q.r[1][0];
+      root.querySelector('#wy-o').innerHTML = '<p class="eqn"><small>1. ΔH beside the equation</small>' + L + ' → ' + P + ' &nbsp; ΔH = ' + s + '</p><p class="eqn"><small>2. Energy inside the equation</small>' + (ex ? L + ' → ' + P + ' + <span style="color:var(--red-d)">' + E + '</span>' : L + ' + <span style="color:var(--v)">' + E + '</span> → ' + P) + '</p><p class="eqn"><small>3. Molar enthalpy</small>' + (ex ? '−' : '+') + (Math.abs(q.H) / (sub[0] * k)).toFixed(1) + ' kJ per mole of ' + chem(sub[1]) + '</p>';
+      root.querySelector('#wy-n').textContent = 'Fourth way: the diagram. Doubling or halving changes ΔH, but the molar enthalpy stays put. Reversing flips the sign of both.'; rb.setAttribute('aria-pressed', rev); redraw();
+    }
+    segOn(root.querySelector('.seg'), x => { k = +x; up(); }); rb.addEventListener('click', () => { rev = !rev; rb.textContent = rev ? 'Put it back' : 'Reverse it'; up(); }); sel.addEventListener('change', up); up();
+  }
+}
+
+/* ---------- Hess's law puzzle (A4) ---------- */
+{
+  const root = document.querySelector('[data-hess]'); if (root) {
+    /* species count: reactants negative, products positive */
+    const P = [
+      { t: { 'C(s)': -1, 'O2(g)': -0.5, 'CO(g)': 1 }, e: [[{ 'C(s)': -1, 'O2(g)': -1, 'CO2(g)': 1 }, -393.5], [{ 'CO(g)': -1, 'O2(g)': -0.5, 'CO2(g)': 1 }, -283.0]] },
+      { t: { 'N2(g)': -1, 'O2(g)': -2, 'NO2(g)': 2 }, e: [[{ 'N2(g)': -0.5, 'O2(g)': -0.5, 'NO(g)': 1 }, 91.3], [{ 'NO2(g)': -2, 'NO(g)': 2, 'O2(g)': 1 }, 116.2]] },
+      { t: { 'C2H4(g)': -1, 'H2(g)': -1, 'C2H6(g)': 1 }, e: [[{ 'C2H4(g)': -1, 'O2(g)': -3, 'CO2(g)': 2, 'H2O(l)': 2 }, -1411.0], [{ 'C2H6(g)': -1, 'O2(g)': -3.5, 'CO2(g)': 2, 'H2O(l)': 3 }, -1560.4], [{ 'H2(g)': -1, 'O2(g)': -0.5, 'H2O(l)': 1 }, -285.8]] },
+      { t: { 'C(s)': -1, 'H2(g)': -2, 'CH4(g)': 1 }, e: [[{ 'C(s)': -1, 'O2(g)': -1, 'CO2(g)': 1 }, -393.5], [{ 'H2(g)': -2, 'O2(g)': -1, 'H2O(l)': 2 }, -571.6], [{ 'CH4(g)': -1, 'O2(g)': -2, 'CO2(g)': 1, 'H2O(l)': 2 }, -890.5]] }];
+    const M = [[-2, '× −2'], [-1, 'Reverse'], [-0.5, '× −½'], [0, 'Leave out'], [0.5, '× ½'], [1, 'Keep'], [2, '× 2']]; let i = 0, k;
+    const co = n => n === 1 ? '' : n === 0.5 ? '½' : Number.isInteger(n) ? String(n) : (2 * n) + '/2 ', eq = o => { const f = s => Object.entries(o).filter(([, v]) => v * s > 1e-9).map(([x, v]) => co(Math.abs(v)) + x).join(' + ') || '(nothing)'; return chem(f(-1) + ' → ' + f(1)); }, kj = x => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(1) + ' kJ';
+    const net = () => { const o = {}; let H = 0; P[i].e.forEach(([e, h], j) => { H += k[j] * h; for (const [x, v] of Object.entries(e)) o[x] = (o[x] || 0) + v * k[j]; }); for (const x in o) if (Math.abs(o[x]) < 1e-9) delete o[x]; return [o, H]; };
+    function build() { k = P[i].e.map(() => 0); root.innerHTML = '<p class="eqn"><small>Target ' + (i + 1) + ' of ' + P.length + '</small>' + eq(P[i].t) + '</p>' + P[i].e.map(([e, h], j) => '<p class="eqn"><small>Equation ' + (j + 1) + '</small>' + eq(e) + ' &nbsp; ' + kj(h) + '</p><div class="ctrl" data-j="' + j + '">' + segHTML('Equation ' + (j + 1), M, 0) + '</div>').join('') + '<p class="eqn" id="hs-o" style="border-width:2px"></p><p class="note" id="hs-n" aria-live="polite"></p><button class="btn sm" type="button" data-next>Next target</button>'; root.querySelectorAll('.seg').forEach((s, j) => { s.querySelector('[data-k="0"]').setAttribute('aria-pressed', 'true'); segOn(s, v => { k[j] = +v; up(); }); }); root.querySelector('[data-next]').addEventListener('click', () => { i = (i + 1) % P.length; build(); }); up(); }
+    function up() { const [o, H] = net(), t = P[i].t, ok = Object.keys({ ...o, ...t }).every(x => Math.abs((o[x] || 0) - (t[x] || 0)) < 1e-9), el = root.querySelector('#hs-o'); el.innerHTML = '<small>Your total</small>' + (Object.keys(o).length ? eq(o) + ' &nbsp; ΔH = ' + kj(H) : 'Nothing yet'); el.style.borderColor = ok ? 'var(--ok)' : ''; root.querySelector('#hs-n').textContent = ok ? 'That matches the target. ΔH = ' + kj(H) + '.' : 'Choose what to do with each equation until your total matches the target.'; }
+    build();
+  }
+}
+
+/* ---------- products minus reactants (A5) ---------- */
+{
+  const root = document.querySelector('[data-form]'); if (root) {
+    const opts = FUELS.map((f, i) => [String(i), f[0][0].toUpperCase() + f[0].slice(1)]);
+    root.innerHTML = pickHTML('fm-f', 'Burn 1 mol of', opts, '0') + '<div class="ctrl">' + segHTML('System', [['g', 'Open: water vapour'], ['l', 'Closed: liquid water']], 'g') + '</div><p class="eqn" id="fm-e"></p><div class="fig" style="height:290px;margin-top:10px"><canvas aria-label="Enthalpy levels of the elements, reactants and products"></canvas></div><div class="readout" id="fm-r"></div>';
+    const cv = root.querySelector('canvas'), sel = root.querySelector('#fm-f'); let liq = false; const get = () => { const f = FUELS[+sel.value], r = DFH[f[1]], p = f[2] * CO + f[3] / 2 * (liq ? WL : WG); return { f, r, p, H: p - r }; };
+    const { redraw } = setupCanvas(cv, (W, H) => { const c = cv.getContext('2d'), q = get(), hi = Math.max(q.r, 0), Y = v => 40 + (H - 74) * (hi - v) / (hi - q.p), x1 = W * 0.36, x2 = W * 0.62; c.clearRect(0, 0, W, H); line(c, 8, Y(0), W - 8, Y(0), COLS.ink2, 1.4, [5, 5]); label(c, 'elements: 0 kJ', W - 8, Y(0) - 11, COLS.ink2, 12, 'right'); line(c, 14, Y(q.r), x1 + 40, Y(q.r), COLS.ink, 3.5); label(c, 'reactants', 14, Y(q.r) + (q.r > 0 ? -13 : 14), COLS.ink, 12.5); line(c, x2 - 60, Y(q.p), W - 14, Y(q.p), COLS.ink, 3.5); label(c, 'products', W - 14, Y(q.p) - 13, COLS.ink, 12.5, 'right'); arrow(c, x1 + 26, Y(q.r) + 2, x1 + 26, Y(q.p), COLS.red, 4); line(c, x1 + 10, Y(q.p), x2 - 60, Y(q.p), COLS.ink2, 1, [4, 4]); label(c, 'ΔH = ' + dp1(q.H) + ' kJ', x1 + 38, (Y(q.r) + Y(q.p)) / 2, COLS.red, 15); });
+    function up() { const q = get(); root.querySelector('#fm-e').innerHTML = combEq(q.f, liq); root.querySelector('#fm-r').innerHTML = cells({ 'ΣnΔfH° products': dp1(q.p) + ' kJ', 'ΣnΔfH° reactants': dp1(q.r) + ' kJ', 'ΔH°': dp1(q.H) + ' kJ', 'Per gram of fuel': fmt(-q.H / q.f[5]) + ' kJ' }); redraw(); }
+    sel.addEventListener('change', up); segOn(root.querySelector('.seg'), k => { liq = k === 'l'; up(); }); up();
+  }
+}
+
+/* ---------- energy diagram builder (A6) ---------- */
+{
+  const root = document.querySelector('[data-ediag]'); if (root) {
+    root.innerHTML = '<div class="fig" style="height:300px"><canvas aria-label="Potential energy diagram with activation energy and enthalpy change"></canvas></div><div class="ctrl">' + ctrlHTML('ed-h', 'ΔH', -80, 80, 5, -45) + ctrlHTML('ed-a', 'Activation energy', 20, 140, 5, 90) + '</div><div class="ctrl"><label class="chk"><input type="checkbox" id="ed-c"> Add a catalyst</label>' + segHTML('Direction', [['f', 'Forward'], ['r', 'Reverse']], 'f') + '</div><div class="readout" id="ed-r"></div><p class="note" id="ed-n" aria-live="polite"></p>';
+    const cv = root.querySelector('canvas'), cat = root.querySelector('#ed-c'); let dir = 'f'; const sg = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + ' kJ', g = sliders(root, { 'ed-h': sg, 'ed-a': v => v + ' kJ' }, () => up());
+    const calc = () => { const h = g['ed-h'](); let a = g['ed-a'](); const min = Math.max(10, h + 10); if (a < min) { a = min; g['ed-a'].set(a); } const ca = Math.max(min - 5, Math.round(Math.max(0, h) + (a - Math.max(0, h)) * 0.5)); return { h, a, ca }; };
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'), q = calc(), Y = v => H - 46 - (H - 86) * (v + 80) / 220, X = u => 34 + (W - 48) * u, sm = t => t * t * (3 - 2 * t); c.clearRect(0, 0, W, H);
+      const curve = pk => { const a = []; for (let u = 0; u <= 1.0001; u += 0.01) a.push([X(u), Y(u < 0.2 ? 0 : u < 0.5 ? pk * sm((u - 0.2) / 0.3) : u < 0.8 ? pk + (q.h - pk) * sm((u - 0.5) / 0.3) : q.h)]); return a; };
+      arrow(c, 18, H - 22, 18, 10, COLS.ink, 2); label(c, 'Eₚ (kJ)', 26, 14, COLS.ink2, 12); arrow(c, 18, H - 22, W - 8, H - 22, COLS.ink, 2); label(c, 'progress of the reaction', W - 12, H - 9, COLS.ink2, 11.5, 'right');
+      poly(c, curve(q.a), COLS.ink, 3.5); if (cat.checked) poly(c, curve(q.ca), COLS.ok, 3, [7, 6]);
+      const f = dir === 'f', b = f ? 0 : q.h, xa = f ? X(0.3) - 34 : X(0.7) + 34; line(c, X(0.05), Y(b), X(0.95), Y(b), COLS.ink2, 1, [4, 5]); const pk = cat.checked ? q.ca : q.a, pc = COLS.F; line(c, Math.min(xa, X(0.5)), Y(pk), Math.max(xa, X(0.5)), Y(pk), pc, 1, [4, 4]); arrow(c, xa, Y(b), xa, Y(pk), pc, 3.5); label(c, 'Eₐ', xa + (f ? -8 : 8), (Y(b) + Y(pk)) / 2, pc, 15, f ? 'right' : 'left', 800);
+      const xh = f ? X(0.93) : X(0.06), col = (f ? q.h : -q.h) < 0 ? COLS.red : COLS.v; if (q.h) { arrow(c, xh, Y(b), xh, Y(f ? q.h : 0), col, 3.5); label(c, 'ΔH', xh + (f ? -8 : 8), (Y(0) + Y(q.h)) / 2, col, 14, f ? 'right' : 'left', 800); }
+    });
+    function up() { const q = calc(), f = dir === 'f', h = f ? q.h : -q.h, pk = cat.checked ? q.ca : q.a; root.querySelector('#ed-r').innerHTML = cells({ 'ΔH': h ? sg(h) : '0 kJ', 'Activation energy': (f ? pk : pk - q.h) + ' kJ', Type: h < 0 ? 'Exothermic' : h > 0 ? 'Endothermic' : 'No net change' }); root.querySelector('#ed-n').textContent = cat.checked ? 'The catalyst lowers the barrier in both directions by the same amount. ΔH has not moved.' : f ? 'Eₐ is measured from the reactants up to the peak.' : 'Going backwards, you start at the old products. Same peak, different climb.'; redraw(); }
+    cat.addEventListener('change', up); segOn(root.querySelector('.seg'), k => { dir = k; up(); }); up();
+  }
+}
+
+/* ---------- which fuel boils the kettle? (A7) ---------- */
+{
+  const root = document.querySelector('[data-fuel]'); if (root) {
+    /* [name, molar mass, kJ/mol released in an open system, mol CO2 per mol] */
+    const F = [['Hydrogen', 2.02, 241.8, 0], ...[0, 2, 4, 6].map(i => [FUELS[i][0][0].toUpperCase() + FUELS[i][0].slice(1), FUELS[i][5], -combH(FUELS[i], false), FUELS[i][2]])];
+    root.innerHTML = '<div class="fig" style="height:300px"><canvas aria-label="Mass of each fuel needed and carbon dioxide produced"></canvas></div><div class="ctrl">' + ctrlHTML('fu-w', 'Water to boil', 0.5, 5, 0.25, 1.5) + ctrlHTML('fu-e', 'Efficiency', 10, 100, 5, 40) + '</div><div class="readout" id="fu-r"></div><p class="note">Water starts at 20 °C and reaches 100 °C. Hydrogen needs the least mass and makes no carbon dioxide here, but it is a gas that is hard to store and usually has to be made from something else.</p>';
+    const cv = root.querySelector('canvas'), g = sliders(root, { 'fu-w': v => v.toFixed(2) + ' kg', 'fu-e': v => v + '%' }, () => up()), use = () => g['fu-w']() * 4.19 * 80, tot = () => use() / g['fu-e']() * 100;
+    const { redraw } = setupCanvas(cv, (W, H) => { const c = cv.getContext('2d'), T = tot(), d = F.map(f => [f[0], T / f[2] * f[1], T / f[2] * f[3] * 44.01]), mx = Math.max(...d.flatMap(x => [x[1], x[2]])), x0 = 84, w = v => Math.max(1, (W - x0 - 62) * v / mx); c.clearRect(0, 0, W, H); dot(c, 12, 12, 5, COLS.E); label(c, 'fuel burned (g)', 22, 12, COLS.ink2, 12); dot(c, 142, 12, 5, COLS.fld); label(c, 'CO₂ made (g)', 152, 12, COLS.ink2, 12); d.forEach(([n, a, b], i) => { const y = 34 + i * (H - 40) / 5; label(c, n, 8, y + 18, COLS.ink, 13); c.fillStyle = COLS.E; c.fillRect(x0, y, w(a), 16); label(c, fmt(a), x0 + w(a) + 5, y + 8, COLS.ink, 12); c.fillStyle = COLS.fld; c.fillRect(x0, y + 19, w(b), 16); label(c, b ? fmt(b) : '0', x0 + w(b) + 5, y + 27, COLS.ink, 12); }); });
+    function up() { root.querySelector('#fu-r').innerHTML = cells({ 'Useful energy, mcΔt': fmt(use()) + ' kJ', 'Fuel energy needed': fmt(tot()) + ' kJ', 'Wasted': fmt(tot() - use()) + ' kJ' }); redraw(); } up();
+  }
+}
+</script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const icon = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const TNAME = TOPICS;
+
+/* storage (optional) */
+const KEY = 'instantprep-' + GUIDE + '-v1';
+let S = { v: {}, qc: {}, test: null, tools: {} };
+try { const r = localStorage.getItem(KEY); if (r) S = Object.assign(S, JSON.parse(r)); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+function paint() {
+  for (const a of $$('.plan a[data-t]')) {
+    const t = a.dataset.t, d = $('.dot', a), sc = $('.sc', a);
+    const done = S.qc[t] || S.tools[t];
+    d.className = 'dot' + (done ? ' d' : S.v[t] ? ' v' : '') + (S.qc[t] && S.qc[t][0] === S.qc[t][1] ? ' p' : '');
+    if (sc) sc.textContent = S.qc[t] ? `${S.qc[t][0]}/${S.qc[t][1]}` : t === 'test' && S.test != null ? `${S.test}%` : '';
+  }
+  const tb = $('#testBest'); if (tb) tb.textContent = S.test != null ? `Best so far: ${S.test}%` : '';
+}
+
+/* notes get icons */
+$$('.trap>b:first-child').forEach(b => b.insertAdjacentHTML('afterbegin', icon('warn')));
+
+/* recall mode */
+const covers = $$('.cv'); let recall = false;
+function setRecall(on) {
+  recall = on; document.body.classList.toggle('recall', on);
+  $$('[data-recall]').forEach(b => b.setAttribute('aria-pressed', on));
+  covers.forEach(c => { c.classList.remove('shown'); if (on) { c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-label', 'Covered answer. Press to uncover.'); } else { c.removeAttribute('tabindex'); c.removeAttribute('role'); c.removeAttribute('aria-label'); } });
+}
+const uncover = c => { c.classList.add('shown'); c.removeAttribute('tabindex'); c.removeAttribute('role'); c.removeAttribute('aria-label'); };
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-recall]')) return setRecall(!recall);
+  if (recall) { const c = e.target.closest('.cv:not(.shown)'); if (c) { e.preventDefault(); uncover(c); } }
+});
+document.addEventListener('keydown', e => { if (!recall) return; const c = e.target.closest && e.target.closest('.cv:not(.shown)'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); uncover(c); } });
+
+/* drawer */
+const rail = $('#rail'), scrim = $('#scrim'), mb = $('#menuBtn');
+const drawer = on => { rail.classList.toggle('open', on); scrim.classList.toggle('on', on); mb.setAttribute('aria-expanded', on); };
+mb.addEventListener('click', () => drawer(!rail.classList.contains('open')));
+scrim.addEventListener('click', () => drawer(false));
+rail.addEventListener('click', e => { if (e.target.closest('a') && matchMedia('(max-width:900px)').matches) drawer(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && rail.classList.contains('open')) { drawer(false); mb.focus(); } });
+
+/* where am I */
+const secs = $$('[data-t]').filter(x => x.matches('section'));
+const io = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting) {
+    const t = e.target.dataset.t;
+    if (!S.v[t]) { S.v[t] = 1; save(); paint(); }
+    $$('.plan a').forEach(a => a.setAttribute('aria-current', a.dataset.t === t));
+  }
+}, { rootMargin: '-40% 0px -55% 0px' });
+secs.forEach(s => io.observe(s));
+
+/* worked examples, one step at a time */
+for (const w of $$('.work')) {
+  const steps = $$('ol li', w); let n = 0;
+  steps.forEach(li => li.hidden = true);
+  const sb = $('[data-step]', w), ab = $('[data-all]', w);
+  const show = k => { n = k; steps.forEach((li, i) => li.hidden = i >= n); w.classList.toggle('done', n >= steps.length); sb.textContent = n >= steps.length ? 'Hide steps' : n ? 'Next step' : 'Show first step'; ab.hidden = n >= steps.length; };
+  sb.addEventListener('click', () => { show(n >= steps.length ? 0 : n + 1); if (n) steps[n - 1].setAttribute('tabindex', '-1'), steps[n - 1].focus({ preventScroll: true }); });
+  ab.addEventListener('click', () => show(steps.length));
+  show(0);
+}
+
+/* search */
+const idx = [];
+let k = 0;
+for (const s of secs) {
+  const h = $('h2', s); if (!h) continue;
+  const tag = TOPICS[s.dataset.t] ? `Topic ${s.dataset.t}` : 'Study hall';
+  idx.push({ t: h.textContent, s: tag, id: s.id, b: s.textContent });
+  for (const el of $$('.bite, .work, .trap, .tip, .fix, tbody tr', s)) {
+    const title = $('b, h4, th', el); if (!title) continue;
+    if (!el.id) el.id = 'x' + (++k);
+    idx.push({ t: title.textContent.replace(/^Worked/, '').trim(), s: `${tag} · ${h.textContent}`, id: el.id, b: el.textContent });
+  }
+}
+const qi = $('#q'), res = $('#results');
+qi.addEventListener('input', () => {
+  const q = qi.value.trim().toLowerCase();
+  if (q.length < 2) { res.innerHTML = ''; return; }
+  const hits = idx.map(x => ({ x, s: x.t.toLowerCase().includes(q) ? 2 : x.b.toLowerCase().includes(q) ? 1 : 0 })).filter(o => o.s).sort((a, b) => b.s - a.s).slice(0, 8);
+  res.innerHTML = hits.length ? hits.map(({ x }) => `<li><a href="#${x.id}" data-j="${x.id}">${esc(x.t)}<small>${esc(x.s)}</small></a></li>`).join('') : `<li class="none">Nothing found for "${esc(qi.value.trim())}".</li>`;
+});
+res.addEventListener('click', e => { const a = e.target.closest('[data-j]'); if (!a) return; const t = document.getElementById(a.dataset.j); if (t) setTimeout(() => { t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); }, 350); });
+
+/* question rendering shared by quick checks and the test */
+const isNR = q => !Array.isArray(q[2]);
+function qHTML(q, i) {
+  if (isNR(q)) return `<div class="q" data-i="${i}"><p class="qq" id="qq${i}-${uid}">${esc(q[1])}</p><form class="nr" data-nr><label class="sr" for="nr${i}-${uid}">Your answer</label><input id="nr${i}-${uid}" inputmode="decimal" autocomplete="off" placeholder="e.g. 4.32 or 4.32e3"><span class="u">${esc(q[2].u)}</span><button class="btn sm" type="submit">Check</button></form></div>`;
+  return `<div class="q" data-i="${i}"><p class="qq" id="qq${i}-${uid}">${esc(q[1])}</p><div class="opts" role="group" aria-labelledby="qq${i}-${uid}">${shuffle([0, 1, 2, 3]).map((o, n) => `<button class="opt" type="button" data-o="${o}"><span class="k">${'ABCD'[n]}</span><span>${esc(q[2][o])}</span><span class="mk"></span></button>`).join('')}</div></div>`;
+}
+let uid = 0;
+const parseNum = s => { s = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/[×x*]10\^?/i, 'e').replace(/−/g, '-'); return s === '' ? NaN : Number(s); };
+/* significant digits the student typed: 13 -> 2, 0.0114 -> 3, 1.1e-2 -> 2 */
+const sigFigs = s => { const m = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/−/g, '-').split(/[eE]|[×x*]10/)[0].replace(/^[-+]/, ''); const d = m.replace('.', '').replace(/^0+/, ''); return m.includes('.') ? d.length : d.replace(/0+$/, '').length || 1; };
+/* "to the nearest tenth" and similar: how many decimal places the question asks for, or null */
+const places = q => { const m = /nearest (whole|tenth|hundredth|thousandth)/i.exec(q[1]); return m ? { whole: 0, tenth: 1, hundredth: 2, thousandth: 3 }[m[1].toLowerCase()] : null; };
+const roundTo = (x, d) => Math.round(x * 10 ** d + (x >= 0 ? 1e-9 : -1e-9)) / 10 ** d;
+const ansText = q => { const d = places(q); return (d == null ? fmt(q[2].n, 3) : roundTo(q[2].n, d).toFixed(d).replace('-', '−')) + (q[2].u ? ' ' + q[2].u : ''); };
+function grade(box, q, ans) {
+  let ok;
+  if (isNR(q)) {
+    const x = parseNum(ans), sf = sigFigs(ans), n = q[2].n, d = places(q);
+    ok = isFinite(x) && (d != null
+      ? Math.abs(roundTo(x, d) - roundTo(n, d)) < 10 ** -d / 2
+      : Math.abs(x - n) <= Math.max(Math.abs(n) * 0.01, 1e-9) || (sf >= 2 && Math.abs(Number(n.toPrecision(sf)) - x) <= Math.abs(x) * 1e-9));
+    const f = $('form', box); f.classList.add(ok ? 'ok' : 'no'); $$('input,button', f).forEach(el => el.disabled = true);
+    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : `Not quite. The answer is ${esc(ansText(q))}.`}</b> ${esc(q[3])}</p>`);
+  } else {
+    ok = ans === 0;
+    $$('.opt', box).forEach(b => { b.disabled = true; const o = +b.dataset.o; if (o === 0) { b.classList.add('ok'); $('.mk', b).innerHTML = icon('check'); } else if (o === ans) { b.classList.add('no'); $('.mk', b).innerHTML = icon('x'); } else b.classList.add('dim'); });
+    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(q[3])}</p>`);
+  }
+  return ok;
+}
+function answerFrom(e, box) {
+  const b = e.target.closest('.opt'); if (b && !b.disabled) return +b.dataset.o;
+  return null;
+}
+
+/* quick checks */
+for (const host of $$('.qc')) {
+  const t = host.dataset.t, pool = Q.filter(q => q[0] === t);
+  const draw = () => {
+    uid++;
+    const mc = shuffle(pool.filter(q => !isNR(q))).slice(0, 3), nr = shuffle(pool.filter(isNR)).slice(0, 1);
+    const set = shuffle(mc.concat(nr)); let n = 0, right = 0;
+    host.innerHTML = `<div class="qbox"><div class="qhead"><h3>Quick check</h3><span>${set.length} questions from a pool of ${pool.length}</span></div>${set.map(qHTML).join('')}<div class="qfoot" aria-live="polite">Answer all ${set.length} to see your score.</div></div>`;
+    const done = () => {
+      if (++n < set.length) return;
+      const prev = S.qc[t]; if (!prev || right / set.length >= prev[0] / prev[1]) S.qc[t] = [right, set.length]; save(); paint();
+      $('.qfoot', host).innerHTML = `<span>You got ${right} of ${set.length}.</span><span>${right === set.length ? 'All right. On to the next topic.' : 'Reread the cards above with Recall mode on, then try a new set.'}</span><button class="btn sm" type="button" data-again>Try a new set</button>`;
+    };
+    host.onclick = e => {
+      if (e.target.closest('[data-again]')) { draw(); $('.opt, input', host).focus(); return; }
+      const o = answerFrom(e); if (o == null) return;
+      const box = e.target.closest('.q'); if (grade(box, set[+box.dataset.i], o)) right++; done();
+    };
+    host.onsubmit = e => { e.preventDefault(); const box = e.target.closest('.q'); const inp = $('input', box); if (inp.disabled || !inp.value.trim()) return; if (grade(box, set[+box.dataset.i], inp.value)) right++; done(); };
+  };
+  draw();
+}
+
+/* practice test */
+{
+  const setup = $('#testSetup'), run = $('#testRun'); let len = 20, T = null;
+  $('#bankn').textContent = Q.length;
+  setup.addEventListener('click', e => { const c = e.target.closest('[data-len]'); if (c) { len = +c.dataset.len; $$('[data-len]', setup).forEach(x => x.setAttribute('aria-pressed', x === c)); } });
+  const start = (list, full) => { T = { list, i: 0, ans: [], full }; run.hidden = false; show(); run.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  $('#testGo').addEventListener('click', () => {
+    const nr = shuffle(Q.filter(isNR)), mc = shuffle(Q.filter(q => !isNR(q)));
+    /* about 28% numerical response, but never fewer questions than chosen when a bank has few NR items */
+    const nNR = Math.min(nr.length, Math.round(len * 0.28)), list = nr.slice(0, nNR).concat(mc.slice(0, len - nNR));
+    start(shuffle(list), true);
+  });
+  function show() {
+    uid++;
+    const q = T.list[T.i];
+    run.innerHTML = `<div class="ebar"><span>Question ${T.i + 1} of ${T.list.length}</span><span>Topic ${q[0]} · ${TNAME[q[0]]}</span><span class="sp"></span><span>${isNR(q) ? 'Numerical response' : 'Multiple choice'}</span></div><div class="prog"><span style="width:${T.i / T.list.length * 100}%"></span></div>${qHTML(q, 0).replace('class="q"', 'class="q tq"')}<div class="qfoot" id="tnav"></div>`;
+    const f = $('.opt, input', run); if (f) f.focus({ preventScroll: true });
+  }
+  const after = ok => {
+    T.ans[T.i] = ok;
+    $('#tnav', run).innerHTML = `<button class="btn pri" type="button" data-next>${T.i === T.list.length - 1 ? 'See my results' : 'Next question'} ${icon('arrow')}</button>`;
+    $('[data-next]', run).focus({ preventScroll: true });
+  };
+  run.addEventListener('click', e => {
+    if (e.target.closest('[data-next]')) { if (++T.i < T.list.length) show(); else results(); return; }
+    if (e.target.closest('[data-retry]')) return start(shuffle(T.missed), false);
+    if (e.target.closest('[data-new]')) return $('#testGo').click();
+    const o = answerFrom(e); if (o == null || T.ans[T.i] != null) return;
+    T.pick = o; after(grade($('.q', run), T.list[T.i], o));
+  });
+  run.addEventListener('submit', e => { e.preventDefault(); const inp = $('input', run); if (inp.disabled || !inp.value.trim()) return; T.pick = inp.value; after(grade($('.q', run), T.list[T.i], inp.value)); });
+  function results() {
+    const n = T.list.length, r = T.ans.filter(Boolean).length, pct = Math.round(r / n * 100);
+    if (T.full) S.test = Math.max(S.test || 0, pct); S.tools.test = 1; save(); paint();
+    const by = {}; T.list.forEach((q, i) => { by[q[0]] = by[q[0]] || [0, 0]; by[q[0]][1]++; if (T.ans[i]) by[q[0]][0]++; });
+    const miss = T.list.filter((q, i) => !T.ans[i]); T.missed = miss;
+    run.innerHTML = `<div class="big">${r}<small> / ${n}</small></div><p style="font-weight:700;margin:10px 0 4px">${T.full ? '' : 'Retry of missed questions (doesn\'t change your best score). '}${pct}%. ${pct >= 80 ? 'Strong. Review any misses and you are ready.' : pct >= 60 ? 'Getting there. Revisit the weakest topic below, then retry your misses.' : 'Go back to the topics with the shortest bars, use Recall mode, then try again.'}</p>
+      <div class="bars">${Object.keys(by).sort().map(t => `<div><span>${t} · ${TNAME[t]}</span><span class="tr"><span style="width:${by[t][0] / by[t][1] * 100}%"></span></span><b>${by[t][0]}/${by[t][1]}</b></div>`).join('')}</div>
+      <div class="btns">${miss.length ? '<button class="btn pri" type="button" data-retry>Retry the ones I missed</button>' : ''}<button class="btn" type="button" data-new>New test</button></div>
+      ${miss.length ? `<h3 style="margin:22px 0 10px;font-size:19px">Review (${miss.length})</h3><ol class="miss">${miss.map(q => `<li><p class="mq">${esc(q[1])}</p><p class="rt">${icon('check')} ${isNR(q) ? esc(ansText(q)) : esc(q[2][0])}</p><p>${esc(q[3])}</p></li>`).join('')}</ol>` : ''}`;
+    run.scrollIntoView({ block: 'start' });
+  }
+}
+
+/* flashcards */
+{
+  const host = $('#fc'); let q = shuffle(FC), got = 0, flip = false;
+  function draw() {
+    if (!q.length) { S.tools.cards = 1; save(); paint(); host.innerHTML = `<div class="tip" style="max-width:760px"><b>Deck finished</b>Every card sorted into "Got it".<div class="btns" style="margin-top:10px"><button class="btn pri" type="button" data-re>Shuffle and go again</button></div></div>`; return; }
+    const c = q[0];
+    host.innerHTML = `<div class="card-wrap"><button class="card${flip ? ' flip' : ''}" type="button" aria-label="${flip ? 'Answer: ' + esc(c[1]) : 'Term: ' + esc(c[0]) + '. Press to flip.'}"><span class="face front"><span class="fg"><span>${esc(DECK)}</span><span>${q.length} left</span></span><strong>${esc(c[0])}</strong><span class="hint">Click or press Space to flip</span></span><span class="face back"><span class="fg"><span>${esc(c[0])}</span><span>${q.length} left</span></span><p>${esc(c[1])}</p></span></button></div>
+      <div class="fcbar"><button class="btn" type="button" data-ag>Again</button><button class="btn pri" type="button" data-got>Got it</button><span class="sp"></span><span class="note" style="margin:0">${got} got it · ${q.length} to go</span></div>`;
+  }
+  host.addEventListener('click', e => {
+    if (e.target.closest('[data-re]')) { q = shuffle(FC); got = 0; flip = false; draw(); return; }
+    if (e.target.closest('.card')) { flip = !flip; const c = $('.card', host); c.classList.toggle('flip', flip); c.setAttribute('aria-label', flip ? 'Answer: ' + q[0][1] : 'Term: ' + q[0][0] + '. Press to flip.'); return; }
+    if (e.target.closest('[data-got]')) { q.shift(); got++; flip = false; draw(); const c = $('.card', host); if (c) c.focus(); return; }
+    if (e.target.closest('[data-ag]')) { q.push(q.shift()); flip = false; draw(); $('.card', host).focus(); }
+  });
+  draw();
+}
+
+/* step sorter */
+if (typeof STEPS !== 'undefined' && document.getElementById('ord')) {
+  const host = $('#ord'); let order;
+  const fresh = () => { do order = shuffle(STEPS.map((_, i) => i)); while (order.every((v, i) => v === i)); draw(); };
+  const okAt = (i) => { const v = order[i]; if (v === i) return true; return SWAPS.some(([a, b]) => (i === a && v === b && order[b] === a) || (i === b && v === a && order[a] === b)); };
+  function draw(msg = '', marks = false) {
+    host.innerHTML = `<p class="msg" aria-live="polite">${msg}</p><ol class="olist">${order.map((v, i) => `<li class="orow${marks ? okAt(i) ? ' ok' : ' no' : ''}"><span class="pos">${i + 1}</span><span>${esc(STEPS[v])}</span><span class="mv"><button class="ib" type="button" data-up aria-label="Move earlier: ${esc(STEPS[v])}" ${i ? '' : 'disabled'}>${icon('up')}</button><button class="ib" type="button" data-dn aria-label="Move later: ${esc(STEPS[v])}" ${i < order.length - 1 ? '' : 'disabled'}>${icon('down')}</button></span></li>`).join('')}</ol>
+      <div class="btns"><button class="btn pri" type="button" data-chk>Check my order</button><button class="btn" type="button" data-sol>Show a correct order</button><button class="btn" type="button" data-new>Shuffle</button></div>`;
+  }
+  host.addEventListener('click', e => {
+    const row = e.target.closest('.orow'), i = row ? $$('.orow', host).indexOf(row) : -1;
+    if (e.target.closest('[data-up]') && i > 0) { [order[i - 1], order[i]] = [order[i], order[i - 1]]; draw(); $$('.orow', host)[i - 1].querySelector(i - 1 ? '[data-up]' : '[data-dn]').focus(); return; }
+    if (e.target.closest('[data-dn]') && i < order.length - 1) { [order[i + 1], order[i]] = [order[i], order[i + 1]]; draw(); $$('.orow', host)[i + 1].querySelector(i + 1 < order.length - 1 ? '[data-dn]' : '[data-up]').focus(); return; }
+    if (e.target.closest('[data-chk]')) { const n = order.filter((_, i) => okAt(i)).length; S.tools.order = 1; save(); paint(); draw(n === order.length ? 'That order works.' : `${n} of ${order.length} steps are in a working position. Red ones need to move.`, true); return; }
+    if (e.target.closest('[data-sol]')) { order = STEPS.map((_, i) => i); draw(typeof STEPS_NOTE !== 'undefined' ? STEPS_NOTE : 'One correct order.', true); return; }
+    if (e.target.closest('[data-new]')) fresh();
+  });
+  fresh();
+}
+
+window.IP = { $, $$, esc, icon, shuffle, save, paint, get S() { return S; } };
+paint();
+}
+
+</script>
+<script>
+{
+const { $, $$, esc, icon, shuffle, save, paint } = IP; const S = IP.S;
+
+/* ---------- sorting drill ---------- */
+{
+const box = $('#sortBox'), KEYS = Object.keys(SORT_NAMES);
+let deck, i, right;
+function start() { deck = shuffle(SORT); i = 0; right = 0; show(); }
+function show() {
+  if (i >= deck.length) {
+    S.tools.sort = 1; save(); paint();
+    box.innerHTML = `<div class="tip" style="max-width:760px"><b>${right} of ${deck.length} sorted correctly</b>${right === deck.length ? 'A clean sweep.' : 'Go round again and watch the ones that tripped you up.'}<div class="btns" style="margin-top:10px"><button class="btn pri" type="button" data-re>Shuffle and go again</button></div></div>`;
+    return;
+  }
+  box.innerHTML = `<p class="note" style="margin:0 2px 6px">Statement ${i + 1} of ${deck.length}</p><p class="qq">${esc(deck[i][0])}</p>
+    <div class="opts" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))">${KEYS.map((k, n) => `<button class="opt" type="button" data-k="${k}"><span class="k">${n + 1}</span><span>${SORT_NAMES[k]}</span><span class="mk"></span></button>`).join('')}</div><div class="so-out" aria-live="polite"></div>`;
+}
+box.addEventListener('click', e => {
+  if (e.target.closest('[data-re]')) { start(); $('.opt', box).focus(); return; }
+  if (e.target.closest('[data-more]')) { i++; show(); const f = $('.opt', box) || $('[data-re]', box); f && f.focus(); return; }
+  const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+  const [, ans, why] = deck[i], ok = b.dataset.k === ans; if (ok) right++;
+  $$('.opt', box).forEach(x => { x.disabled = true; if (x.dataset.k === ans) { x.classList.add('ok'); $('.mk', x).innerHTML = icon('check'); } else if (x === b) { x.classList.add('no'); $('.mk', x).innerHTML = icon('x'); } else x.classList.add('dim'); });
+  $('.so-out', box).innerHTML = `<p class="why"><b>${ok ? 'Correct.' : `It's "${SORT_NAMES[ans]}".`}</b> ${esc(why)}</p><div class="qfoot"><span>${right} of ${i + 1} right</span><button class="btn pri sm" type="button" data-more>${i + 1 < deck.length ? 'Next statement' : 'See your score'}</button></div>`;
+  $('[data-more]', box).focus({ preventScroll: true });
+});
+start();
+}
+
+/* ---------- problem gym: GYM = { key: [label, generator] }; a generator returns { q, n, u, why } or { q, opts: [correct, ...wrong], why } ---------- */
+{
+const box = $('#gymBox'); let kind = 'mix', cur, streak = 0, best = 0;
+box.innerHTML = `${segHTML('Problem type', [['mix', 'Mix'], ...Object.entries(GYM).map(([k, v]) => [k, v[0]])], 'mix')}<div class="gy-q" style="margin-top:14px"></div>`;
+const host = $('.gy-q', box);
+function next() {
+  const ks = Object.keys(GYM), k = kind === 'mix' ? ks[Math.floor(Math.random() * ks.length)] : kind;
+  cur = GYM[k][1]();
+  host.innerHTML = `<p class="qq">${esc(cur.q)}</p>` + (cur.opts
+    ? `<div class="opts">${shuffle(cur.opts.map((_, i) => i)).map((o, n) => `<button class="opt" type="button" data-o="${o}"><span class="k">${'ABCD'[n]}</span><span>${esc(cur.opts[o])}</span><span class="mk"></span></button>`).join('')}</div>`
+    : `<form class="nr"><label class="sr" for="gyIn">Your answer</label><input id="gyIn" inputmode="decimal" autocomplete="off" placeholder="e.g. 4.32 or 4.32e3"><span class="u">${esc(cur.u)}</span><button class="btn sm" type="submit">Check</button></form>`) + '<div class="gy-out" aria-live="polite"></div>';
+}
+function finish(ok) {
+  streak = ok ? streak + 1 : 0; best = Math.max(best, streak); S.tools.gym = 1; save(); paint();
+  $('.gy-out', host).innerHTML = `<p class="why"><b>${ok ? 'Correct.' : cur.opts ? 'Not quite.' : `Not quite. The answer is ${esc(fmt(cur.n) + (cur.u ? ' ' + cur.u : ''))}.`}</b> ${esc(cur.why)}</p><div class="qfoot"><span>Streak: ${streak} · best ${best}</span><button class="btn pri sm" type="button" data-more>Next problem</button></div>`;
+  $('[data-more]', host).focus({ preventScroll: true });
+}
+segOn($('.seg', box), k => { kind = k; next(); });
+host.addEventListener('click', e => {
+  if (e.target.closest('[data-more]')) { next(); const f = $('.opt, input', host); f && f.focus({ preventScroll: true }); return; }
+  const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+  $$('.opt', host).forEach(x => { x.disabled = true; if (x.dataset.o === '0') { x.classList.add('ok'); $('.mk', x).innerHTML = icon('check'); } else if (x === b) { x.classList.add('no'); $('.mk', x).innerHTML = icon('x'); } else x.classList.add('dim'); });
+  finish(b.dataset.o === '0');
+});
+host.addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target, inp = $('input', f); if (inp.disabled || !inp.value.trim()) return;
+  const x = Number(inp.value.replace(/[\s,]/g, '').replace(/[×x*]10\^?/i, 'e').replace(/−/g, '-'));
+  const ok = isFinite(x) && Math.abs(x - cur.n) <= Math.abs(cur.n) * 0.015;
+  f.classList.add(ok ? 'ok' : 'no'); $$('input,button', f).forEach(el => el.disabled = true); finish(ok);
+});
+next();
+}
+}
+</script>
+</body>
+</html>

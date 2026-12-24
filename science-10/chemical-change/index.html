@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chemical change · Instant Prep</title>
+<meta name="description" content="Science 10 Unit A study guide: lab safety, the atomic model, ions, naming and formulas, solubility, reaction types, balancing equations and the mole, with live models and practice questions.">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Instant Prep">
+<meta property="og:title" content="Chemical change · Instant Prep">
+<meta property="og:description" content="Science 10 Unit A study guide: lab safety, the atomic model, ions, naming and formulas, solubility, reaction types, balancing equations and the mole, with live models and practice questions.">
+<meta property="og:url" content="https://justinryblob.github.io/instant-prep/science-10/chemical-change/">
+<meta property="og:image" content="https://justinryblob.github.io/instant-prep/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..600&display=swap">
+<style>
+/*
+VOICE: a friendly older student who is good at science: short sentences, exact numbers, warns you before the trap.
+IDEA: the Instant Prep cup on a lab bench: each topic is a bite, most with a working model beside it.
+PICTURE: a live equation balancer in the hero, then a model per topic; metal and positive-ion colours stay fixed across every diagram.
+COLOUR and TYPE: logo palette (ink, sleeve tan, sleeve red, broth, cup grey) plus fixed diagram colours; Bungee for loud lines, Atkinson Hyperlegible Next for reading.
+LAYOUT: sticky floor-plan rail of topics with progress dots, topics as notes beside a sticky demo, study hall at the end.
+*/
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#161514);
+  --bg2:light-dark(#f4f4f2,#201f1d);
+  --panel:light-dark(#ffffff,#2a2826);
+  --ink:light-dark(#1d1712,#f2f1ee);
+  --ink2:light-dark(#5f5b57,#a9a59f);
+  --rule:light-dark(#e4e2de,#3a3835);
+  --tan:#f4b266; --red:light-dark(#b23a26,#c2452f); --red-d:light-dark(#b23a26,#f08a74); --broth:#ce7249; --cup:#d8d8d8;
+  --tan-soft:light-dark(#fbefdd,#2a2418);
+  --sheet:light-dark(#d4d2cd,#3b3b3b); --sheet2:light-dark(#c6c4be,#474747);
+  /* vector colours, fixed meaning in every diagram */
+  --v:light-dark(#1f5fa8,#7db4f2);
+  --p:light-dark(#b9501a,#f29a62);
+  --F:light-dark(#7a3fb0,#c49af0);
+  --E:light-dark(#8a6a00,#e6c24e);
+  --pos:light-dark(#c62f3b,#ff6b74);
+  --neg:light-dark(#1d5fd8,#72a3ff);
+  --B:light-dark(#0f766e,#5ad1c4);
+  --fld:light-dark(#4b5563,#aab3c0);
+  --ok:light-dark(#2f6b4a,#6fc293); --ok-bg:light-dark(#f1f7f2,#17291f);
+  --bad:light-dark(#b23a26,#f08a74); --bad-bg:light-dark(#fbf0ee,#2e1a17);
+  --loud:"Bungee","Arial Black",Impact,sans-serif;
+  --sans:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,"Segoe UI",Arial,sans-serif;
+  --math:"Cambria Math","STIX Two Math","Times New Roman",serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+::selection{background:var(--tan);color:#111}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--broth);outline-offset:2px}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+p{margin:0 0 12px}
+sub,sup{line-height:0}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:60;background:#111;color:#fff;padding:10px 14px}
+.skip:focus{top:12px}
+.eq{font-family:var(--math);font-style:italic;font-size:1.08em;white-space:nowrap}
+.eqb{display:block;font-family:var(--math);font-size:22px;text-align:center;padding:12px 10px;margin:12px 0;background:var(--bg2);border-radius:12px;overflow-x:auto;white-space:nowrap}
+.cv-v{color:var(--v);font-weight:700}.pos{color:var(--pos);font-weight:800}.neg{color:var(--neg);font-weight:800}.cv-p{color:var(--p);font-weight:700}.cv-F{color:var(--F);font-weight:700}.cv-E{color:var(--E);font-weight:700}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top-in{display:flex;align-items:center;gap:14px;height:62px;padding:0 18px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;flex:none}
+.brand img{width:36px;height:auto}
+.brand span{font:18px/1 var(--loud)}
+.crumb{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink2);white-space:nowrap;overflow:hidden}
+.crumb b{color:var(--ink)}
+.top .sp{flex:1}
+.menu-btn{display:none}
+.rc{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:6px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--panel);font-weight:700;font-size:15px;cursor:pointer}
+.rc .sw{width:34px;height:20px;border-radius:10px;border:2px solid currentColor;position:relative}
+.rc .sw::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:currentColor;transition:transform .25s var(--ease)}
+.rc[aria-pressed=true]{background:var(--tan);color:#111;border-color:#111}
+.rc[aria-pressed=true] .sw::after{transform:translateX(14px)}
+
+/* frame */
+.site{display:grid;grid-template-columns:280px minmax(0,1fr)}
+.rail{position:sticky;top:62px;height:calc(100vh - 62px);overflow:auto;border-right:1px solid var(--rule);background:var(--bg2);padding:18px 14px 30px;z-index:20}
+.rail h2{font:15px/1.2 var(--loud);margin:0 6px 10px}
+.search{position:relative;margin-bottom:16px}
+.search input{width:100%;height:44px;padding:0 12px 0 38px;border:2px solid var(--rule);border-radius:10px;background:var(--panel);font-size:16px}
+.search input:focus{border-color:var(--ink)}
+.search svg{position:absolute;left:11px;top:12px;color:var(--ink2)}
+.results{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
+.results a{display:block;padding:7px 10px;border-radius:8px;text-decoration:none;font-size:14.5px;line-height:1.3;background:var(--panel)}
+.results a:hover,.results a:focus-visible{background:var(--tan);color:#111}
+.results small{display:block;color:var(--ink2);font-size:12.5px}
+.results .none{font-size:14px;color:var(--ink2);padding:4px}
+.plan{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.plan a{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 8px;border-radius:10px;text-decoration:none;font-size:15px;line-height:1.25}
+.plan a:hover{background:var(--panel)}
+.plan a[aria-current=true]{background:var(--panel);box-shadow:inset 0 0 0 2px var(--ink)}
+.plan .n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font:13px/1 var(--loud)}
+.plan .hall .n{background:var(--tan);color:#111}
+.plan .st{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink2)}
+.dot.v{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 30%,transparent)}
+.dot.d{border-color:var(--ink);background:var(--ink)}
+.dot.p{border-color:var(--ok);background:var(--ok)}
+.plan-sep{margin:14px 8px 6px;font-size:13px;font-weight:700;color:var(--ink2)}
+.legend{margin:20px 6px 0;padding-top:14px;border-top:1px solid var(--rule);display:grid;gap:6px;font-size:13.5px}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend b{width:24px;height:4px;border-radius:2px;display:inline-block}
+.scrim{display:none}
+
+/* hero sleeve */
+.sleeve{background:var(--tan);color:#111;border-block:18px solid var(--red)}
+.sleeve-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,3vw,40px);align-items:center;padding:clamp(26px,3vw,40px) clamp(18px,3.4vw,48px)}
+.course{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:#111;color:#fff;font-weight:700;font-size:14px}
+.sleeve h1{font:clamp(34px,4.4vw,58px)/1.02 var(--loud);margin:14px 0 12px}
+.sleeve .lede{font-size:17.5px;max-width:52ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.chips>span{padding:6px 12px;border-radius:10px;background:rgb(255 255 255/.55);font-size:14.5px;font-weight:600}
+.chips .eq{font-size:16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:10px 18px;border:2px solid var(--ink);border-radius:12px;background:var(--panel);color:var(--ink);font-weight:750;font-size:15.5px;text-decoration:none;cursor:pointer;transition:transform .15s var(--ease),background .15s}
+.btn:hover{background:var(--bg2)}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:#111;color:#fff;border-color:#111}
+.btn.pri:hover{background:#2b2b2b}
+.sleeve .btn{border-color:#111;color:#111;background:rgb(255 255 255/.4)}
+.sleeve .btn.pri{background:#111;color:#fff}
+.btn.sm{min-height:40px;padding:7px 13px;font-size:14.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero-lab{background:var(--panel);color:var(--ink);border:2px solid #111;border-radius:18px;padding:12px}
+
+/* topics */
+.topic{padding:clamp(34px,4.5vw,64px) clamp(18px,3.4vw,48px);border-bottom:1px solid var(--rule)}
+.topic:nth-of-type(even){background:var(--bg2)}
+.topic:nth-of-type(even) .demo,.topic:nth-of-type(even) .work,.topic:nth-of-type(even) .qbox{background:var(--panel)}
+.thead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:12px}
+.thead .n{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;font:19px/1 var(--loud);flex:none}
+.thead h2{font:clamp(26px,3vw,38px)/1.05 var(--loud)}
+.meter{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--ink2);margin-left:auto}
+.meter i{width:10px;height:16px;border-radius:3px;background:var(--rule)}
+.meter i.on{background:var(--ink)}
+.meter.hot i.on{background:var(--red)}
+.out{font-size:14px;color:var(--ink2);margin:0 0 6px}
+.intro{font-size:18.5px;max-width:68ch;margin-bottom:22px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(22px,3vw,44px);align-items:start}
+@media(min-width:1000px){.cols>.stick{position:sticky;top:80px}}
+.notes h3{font-size:21px;font-weight:800;margin:24px 0 8px}
+.notes h3:first-child{margin-top:0}
+.notes ul,.notes ol{padding-left:1.25em;margin:0 0 14px}
+.notes li{margin-bottom:6px}
+.notes li::marker{color:var(--red)}
+
+/* bites: key fact cards, coverable */
+.bites{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin:8px 0 18px}
+.bite{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:13px 15px}
+.bite>b{display:block;font-weight:800;font-size:16.5px;margin-bottom:3px}
+.bite p{margin:0;font-size:15.5px;line-height:1.5}
+.trap,.tip,.fix{border-radius:14px;padding:13px 16px;margin:14px 0;font-size:16px}
+.trap{background:var(--tan-soft);border:2px solid var(--tan)}
+.tip{background:var(--panel);border:2px solid var(--rule)}
+.fix{background:light-dark(#e8f0f8,#17222c);border:2px solid light-dark(#9db8d2,#34506a)}
+.trap>b:first-child,.tip>b:first-child,.fix>b:first-child{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:4px}
+.trap>b:first-child svg{color:var(--red-d)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;background:var(--panel);border-radius:12px;overflow:hidden}
+th,td{padding:9px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+thead th{background:var(--bg2);font-weight:800;font-size:14.5px}
+tbody tr:last-child>*{border-bottom:0}
+.tw{overflow-x:auto;margin:10px 0 16px;border:2px solid var(--rule);border-radius:14px}
+
+/* demos */
+.demo{background:var(--bg2);border:2px solid var(--rule);border-radius:18px;padding:12px}
+.demo h3{font-size:18px;font-weight:800;margin:2px 4px 10px}
+.fig{position:relative;border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--rule)}
+.fig canvas{display:block;width:100%;height:100%;touch-action:none}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:10px}
+.rg{display:grid;grid-template-columns:7.6em minmax(0,1fr) 6.6em;align-items:center;gap:8px;width:100%;font-size:14.5px}
+.rg output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--broth);height:28px;margin:0}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;border-right:1px solid var(--rule);background:transparent;min-height:40px;padding:6px 12px;font-size:14.5px;font-weight:650;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:#111;color:#fff}
+:root[data-theme=dark] .seg button[aria-pressed=true]{background:var(--tan);color:#111}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .seg button[aria-pressed=true]{background:var(--tan);color:#111}}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;margin-top:10px}
+.readout div{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:7px 10px;font-size:13px;color:var(--ink2);line-height:1.35}
+.readout b{display:block;font-size:16.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+.note{font-size:14.5px;color:var(--ink2);margin:10px 4px 2px}
+.warn{color:var(--bad);font-weight:700}
+
+/* worked examples */
+.work{background:var(--bg2);border:2px solid var(--ink);border-radius:16px;padding:16px 18px 18px;margin:18px 0}
+.work h4{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;margin-bottom:6px}
+.work h4 span{font:12.5px/1 var(--loud);background:var(--tan);color:#111;padding:6px 9px;border-radius:8px}
+.work .prob{font-size:16.5px;margin-bottom:10px}
+.work ol{margin:0 0 10px;padding-left:1.35em}
+.work li{margin-bottom:6px;font-size:16px}
+.work li[hidden]{display:none}
+.work li::marker{font-weight:800}
+.work .ans{display:none;background:var(--panel);border:2px solid var(--ok);border-radius:10px;padding:9px 12px;font-weight:750}
+.work.done .ans{display:block}
+.work .wb{display:flex;gap:8px;flex-wrap:wrap}
+
+/* recall */
+.recall .cv:not(.shown){color:transparent;background:var(--sheet);border-radius:6px;cursor:pointer;user-select:none;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.recall .cv:not(.shown) *{color:transparent!important;border-color:transparent!important}
+.recall .cv:not(.shown):hover{background:var(--sheet2)}
+.cv.shown{animation:unc .5s var(--ease)}
+@keyframes unc{from{background:color-mix(in srgb,var(--tan) 70%,transparent)}to{background:transparent}}
+
+/* quick check + test */
+.qbox{background:var(--bg2);border:2px solid var(--ink);border-radius:18px;padding:18px 20px 20px;margin-top:22px;max-width:860px}
+.qhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px}
+.qhead h3{font:20px/1.2 var(--loud)}
+.qhead span{font-size:14px;color:var(--ink2)}
+.q{padding-top:14px;margin-top:14px;border-top:1px solid var(--rule)}
+.qhead+.q{border-top:0;margin-top:4px}
+.qq{font-weight:750;font-size:17px;line-height:1.45;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:30px minmax(0,1fr) 22px;align-items:center;gap:10px;width:100%;min-height:48px;padding:9px 12px;border:2px solid var(--rule);border-radius:12px;background:var(--panel);text-align:left;font-size:16px;line-height:1.4;cursor:pointer;transition:border-color .15s,background .15s}
+.opt .k{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--bg2);font-weight:800;font-size:13.5px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.ok .k{background:var(--ok);color:var(--panel)}
+.opt.no{border-color:var(--bad);background:var(--bad-bg)}
+.opt.no .k{background:var(--bad);color:var(--panel)}
+.opt.dim{opacity:.55}
+.opt .mk svg{width:20px;height:20px}
+.opt.ok .mk{color:var(--ok)}.opt.no .mk{color:var(--bad)}
+.nr{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nr input{width:11em;height:48px;padding:0 12px;border:2px solid var(--rule);border-radius:12px;background:var(--panel);font-size:17px;font-variant-numeric:tabular-nums}
+.nr input:focus{border-color:var(--ink)}
+.nr .u{font-weight:700}
+.nr.ok input{border-color:var(--ok);background:var(--ok-bg)}
+.nr.no input{border-color:var(--bad);background:var(--bad-bg)}
+.why{margin:12px 0 0;padding:11px 14px;border-radius:10px;background:var(--panel);border:1px solid var(--rule);font-size:15.5px}
+.qfoot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);font-weight:700}
+
+/* study hall */
+.hall-band{background:var(--tan);color:#111;border-top:18px solid var(--red);padding:clamp(30px,4vw,52px) clamp(18px,3.4vw,48px)}
+.hall-band h2{font:clamp(30px,3.6vw,46px)/1.04 var(--loud)}
+.hall-band p{max-width:62ch;font-size:18px;margin:10px 0 0}
+.tool{padding:clamp(30px,4vw,52px) clamp(18px,3.4vw,48px);border-bottom:1px solid var(--rule)}
+.tool:nth-of-type(even){background:var(--bg2)}
+.tool>h2{font:clamp(24px,2.6vw,32px)/1.1 var(--loud);margin-bottom:8px}
+.tool>p{max-width:68ch;color:var(--ink2)}
+.setup{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0}
+.run{max-width:860px;background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:20px 22px 22px}
+.ebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-weight:650;font-size:14.5px;color:var(--ink2);margin-bottom:8px}
+.ebar .sp{flex:1}
+.prog{height:8px;border-radius:4px;background:var(--bg2);margin-bottom:18px;overflow:hidden}
+.prog span{display:block;height:100%;background:var(--red);transition:width .4s var(--ease)}
+.big{font:clamp(44px,6vw,72px)/1 var(--loud);font-variant-numeric:tabular-nums}
+.big small{font-size:.45em;color:var(--ink2)}
+.bars{display:grid;gap:8px;margin:12px 0 20px}
+.bars div{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 54px;gap:12px;align-items:center;font-size:14.5px}
+.bars .tr{height:14px;border-radius:7px;background:var(--bg2);overflow:hidden;border:1px solid var(--rule)}
+.bars .tr span{display:block;height:100%;background:var(--red)}
+.bars b{text-align:right;font-variant-numeric:tabular-nums}
+.miss{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.miss li{background:var(--bg2);border-radius:12px;padding:12px 14px}
+.miss p{margin:0 0 5px;font-size:15.5px}
+.miss .mq{font-weight:750}
+.miss .yo{color:var(--bad);font-weight:700}.miss .rt{color:var(--ok);font-weight:700}
+.chipset{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:6px 13px;border:2px solid var(--rule);border-radius:999px;background:var(--panel);font-weight:650;font-size:14.5px;cursor:pointer}
+.chip[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:var(--tan);color:#111;border-color:var(--tan)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true]{background:var(--tan);color:#111;border-color:var(--tan)}}
+/* flashcards */
+.card-wrap{perspective:1400px;max-width:760px;margin-top:14px}
+.card{position:relative;display:block;width:100%;height:280px;border:0;padding:0;background:none;cursor:pointer;color:var(--ink);transform-style:preserve-3d;transition:transform .55s var(--ease)}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:26px 30px;border-radius:18px;border:2px solid var(--ink);background:var(--panel);text-align:left}
+.face .fg{position:absolute;top:14px;left:30px;right:30px;display:flex;justify-content:space-between;font-size:13.5px;color:var(--ink2)}
+.face strong{font:clamp(26px,3.4vw,40px)/1.08 var(--loud)}
+.face.back{transform:rotateY(180deg);background:var(--tan-soft)}
+.face.back p{margin:0;font-size:clamp(18px,1.9vw,22px);line-height:1.5}
+.face .hint{position:absolute;bottom:14px;left:30px;font-size:13px;color:var(--ink2)}
+.fcbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;max-width:760px}
+.fcbar .sp{flex:1}
+/* classifier */
+.cls{max-width:860px;background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:18px 20px 20px}
+.cls table{margin:6px 0 12px}
+.cls td,.cls th{font-variant-numeric:tabular-nums}
+/* order steps */
+.olist{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:6px;max-width:860px}
+.orow{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:52px;padding:6px 8px 6px 10px;background:var(--panel);border:2px solid var(--rule);border-radius:12px;font-size:15.5px;line-height:1.35}
+.orow .pos{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--bg2);font-weight:800;font-size:13.5px}
+.orow.ok{border-color:var(--ok);background:var(--ok-bg)}
+.orow.no{border-color:var(--bad);background:var(--bad-bg)}
+.mv{display:flex;gap:4px}
+.ib{display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--rule);border-radius:10px;background:var(--bg2);cursor:pointer}
+.ib:hover{border-color:var(--ink)}
+.ib:disabled{opacity:.35;cursor:default}
+.msg{font-weight:700;min-height:26px;margin:6px 0}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;max-width:1000px}
+.sheet div{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:12px 14px}
+.sheet .eq{font-size:21px}
+.sheet small{display:block;color:var(--ink2);font-size:14px;margin-top:4px}
+.refs{max-width:860px;font-size:15px}
+.refs li{margin-bottom:4px}
+footer{background:#111;color:#d8d8d8;padding:30px clamp(18px,3.4vw,48px) 40px;font-size:14.5px}
+footer p{margin:0 0 6px;max-width:80ch}
+.flash{animation:fl 1.6s var(--ease)}
+@keyframes fl{0%,30%{box-shadow:0 0 0 4px var(--broth)}100%{box-shadow:0 0 0 12px transparent}}
+
+@media (max-width:1100px){
+  .sleeve-in{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:1000px){
+  .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:900px){
+  .site{grid-template-columns:minmax(0,1fr)}
+  .menu-btn{display:grid}
+  .crumb{display:none}
+  .rail{position:fixed;top:0;left:0;bottom:0;height:100vh;width:min(320px,86vw);transform:translateX(-102%);transition:transform .35s var(--ease);box-shadow:0 0 40px rgb(0 0 0/.3);z-index:50}
+  .rail.open{transform:none}
+  .scrim{display:block;position:fixed;inset:0;background:rgb(0 0 0/.4);z-index:45;opacity:0;pointer-events:none;transition:opacity .3s}
+  .scrim.on{opacity:1;pointer-events:auto}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .top-in{padding:0 10px;gap:8px}
+  .brand span{display:none}
+  .rc{padding:6px 9px}
+  .rc .lbl{display:none}
+  .rg{grid-template-columns:6.2em minmax(0,1fr) 5.6em;font-size:13.5px}
+  .meter{margin-left:0;width:100%}
+  .bars div{grid-template-columns:minmax(0,1fr) 54px}
+  .bars .tr{grid-column:1/-1;grid-row:2}
+  .card{height:320px}
+  .face{padding:24px 20px}
+  .face .fg,.face .hint{left:20px;right:20px}
+  .eqb{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .card.flip{transform:none}.card .back{transform:none;opacity:0}.card.flip .back{opacity:1}.card.flip .front{opacity:0}
+}
+
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:14.5px;font-weight:600}
+.chk input{width:20px;height:20px;accent-color:var(--broth)}
+.demo-in .fig{margin-bottom:0}
+.hero-lab .fig{border:0}
+.step-cap{font-weight:700;margin:10px 4px 0;min-height:48px}
+/* ---------- Cup & Ink (December 2026 redesign) ----------
+   Calm grounds, ink text; chili for the main action and wrong answers, scallion for correct,
+   noodle gold for highlights. The tan-and-red sleeve no longer sits behind reading;
+   diagram vector colours above are unchanged. */
+:root{--rule2:light-dark(#d3d0cb,#4a4743);--action:light-dark(#b23a26,#c2452f);--shadow:light-dark(#1d1712,#000000)}
+::selection{color:#1d1712}
+.skip{background:var(--ink);color:var(--bg)}
+.sleeve{background:var(--bg2);color:var(--ink);border-block:0;border-bottom:1px solid var(--rule)}
+.course{background:var(--ink);color:var(--bg);border-radius:6px}
+.btn{border-width:1.5px;border-radius:8px}
+.sleeve .btn{border-color:var(--ink);color:var(--ink);background:var(--panel)}
+.btn.pri,.sleeve .btn.pri{background:var(--action);color:#fff;border-color:var(--shadow);box-shadow:3px 3px 0 var(--shadow);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+.btn.pri:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow)}
+.btn.pri:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.hero-lab{border:1.5px solid var(--rule2);border-radius:12px}
+.hall-band{background:var(--bg2);color:var(--ink);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.chips>span{background:var(--panel);border:1px solid var(--rule);border-radius:6px}
+.rc[aria-pressed=true]{color:#1d1712;border-color:#1d1712}
+.qbox,.run,.cls,.work{border:1.5px solid var(--rule2);border-radius:12px}
+.demo,.face{border-radius:12px}
+.bite,.trap,.tip,.fix,.tw,.case,.sheet div{border-radius:10px}
+.opt,.orow,.seg,.chip{border-radius:8px}
+.succ-p{background:var(--ink);color:var(--bg)}
+footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
+.cols>.stick.tall{position:static}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 10 6 6 6-6"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5 2.8 19.5h18.4Z"/><path d="M12 10v4.2M12 17.2v.1"/></symbol>
+
+</svg>
+<header class="top">
+  <div class="top-in">
+    <button class="ib menu-btn" id="menuBtn" type="button" aria-controls="rail" aria-expanded="false" aria-label="Open the topic list"><svg class="i"><use href="#i-menu"/></svg></button>
+    <a class="brand" href="../../"><img src="data:image/png;base64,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" alt=""><span>Instant Prep</span></a>
+    <span class="crumb">Science 10 › <b>Unit A: Energy and matter in chemical change</b></span>
+    <span class="sp"></span>
+    <button class="rc" type="button" data-recall aria-pressed="false"><span class="lbl">Recall mode</span><span class="sr">Recall mode</span><span class="sw" aria-hidden="true"></span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="site">
+<aside class="rail" id="rail" aria-label="Topics">
+  <div class="search" role="search">
+    <label class="sr" for="q">Search this unit</label>
+    <svg class="i"><use href="#i-search"/></svg>
+    <input id="q" type="search" placeholder="Search: mole, WHMIS…" autocomplete="off">
+    <ul class="results" id="results" aria-live="polite"></ul>
+  </div>
+  <h2>Topics</h2>
+  <ol class="plan">
+    <li><a href="#a1" data-t="A1"><span class="n">A1</span><span>Chemistry &amp; safety</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#a2" data-t="A2"><span class="n">A2</span><span>Models of the atom</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#a3" data-t="A3"><span class="n">A3</span><span>The periodic table &amp; ions</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#a4" data-t="A4"><span class="n">A4</span><span>Ionic names &amp; formulas</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#a5" data-t="A5"><span class="n">A5</span><span>Molecular compounds &amp; acids</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#a6" data-t="A6"><span class="n">A6</span><span>Properties &amp; solubility</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#a7" data-t="A7"><span class="n">A7</span><span>Reactions &amp; their types</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#a8" data-t="A8"><span class="n">A8</span><span>Balancing equations</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#a9" data-t="A9"><span class="n">A9</span><span>The mole</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+  </ol>
+  <p class="plan-sep">Study hall</p>
+  <ol class="plan">
+    <li class="hall"><a href="#test" data-t="test"><span class="n">T</span><span>Practice test</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#gym" data-t="gym"><span class="n">G</span><span>Problem gym</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#sort" data-t="sort"><span class="n">S</span><span>Which reaction type?</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#cards" data-t="cards"><span class="n">F</span><span>Flashcards</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#sheet" data-t="sheet"><span class="n">D</span><span>Reference sheet</span><span class="st"><i class="dot"></i></span></a></li>
+  </ol>
+  <div class="legend" aria-label="Colours used in the diagrams"><span><b style="background:var(--pos)"></b>Positive charge, cations</span><span><b style="background:var(--neg)"></b>Negative charge, electrons</span><span><b style="background:var(--E)"></b>Energy</span><span><b style="background:var(--B)"></b>Water and solutions</span></div>
+</aside>
+<main id="main">
+<div class="sleeve" id="top">
+  <div class="sleeve-in">
+    <div>
+      <span class="course">Science 10 · Unit A</span>
+      <h1>Chemical change</h1>
+      <p class="lede">What matter is made of, how to name it, and what happens when it reacts. Nine bite-sized topics, live models, an endless problem gym and a practice test that explains every answer.</p>
+      <div class="chips"><span>Unit A of Science 10</span><span><span class="eq">n = m/M</span></span><span>6.02 × 10²³</span></div>
+      <div class="btns"><a class="btn pri" href="#a1">Start with topic 1</a><a class="btn" href="#test">Take the practice test</a></div>
+    </div>
+    <div class="hero-lab">
+      <div class="demo-in" data-bal></div>
+    </div>
+  </div>
+</div>
+
+<!-- A1 -->
+<section class="topic" id="a1" data-t="A1">
+  <div class="thead"><span class="n">A1</span><h2>Chemistry &amp; staying safe</h2><span class="meter" aria-label="Difficulty 1 of 5"><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
+  <p class="out">You need to know: how people have used chemicals to meet basic needs, chemistry careers, WHMIS and safe handling, and the issues around hazardous substances.</p>
+  <p class="intro">People were doing chemistry long before anyone wrote an equation. They cooked, tanned hides, smelted metal and preserved food by watching what worked and passing it on.</p>
+  <div class="cols">
+    <div class="notes">
+      <h3>Chemistry before chemists</h3>
+      <div class="bites">
+        <div class="bite"><b>Preserving food</b><p class="cv">Drying, smoking and salting remove water, so microbes can't grow.</p></div>
+        <div class="bite"><b>Hides and tools</b><p class="cv">First Nations used <b>biotic</b> materials (from living things, such as hide, bone and plants) and <b>abiotic</b> ones (such as stone and minerals).</p></div>
+        <div class="bite"><b>Metals</b><p class="cv">Heating ore with charcoal frees the metal. Copper and tin melted together make bronze.</p></div>
+        <div class="bite"><b>Chemistry jobs today</b><p class="cv">Chemical engineer, pharmacist, cosmetologist, food processing technologist, water treatment operator.</p></div>
+      </div>
+      <h3>WHMIS pictograms</h3>
+      <p>WHMIS stands for <b>Workplace Hazardous Materials Information System</b>. A hazardous product must have a <b>supplier label</b> and a <b>safety data sheet (SDS)</b>.</p>
+      <div class="tw"><table><thead><tr><th>Pictogram</th><th>What it warns you about</th></tr></thead><tbody>
+        <tr><th scope="row">Flame</th><td class="cv">Catches fire easily</td></tr>
+        <tr><th scope="row">Flame over circle</th><td class="cv"><b>Oxidizer</b>: makes other things burn harder</td></tr>
+        <tr><th scope="row">Gas cylinder</th><td class="cv">Gas under pressure: can burst or shoot off</td></tr>
+        <tr><th scope="row">Corrosion</th><td class="cv">Eats metal, burns skin, damages eyes</td></tr>
+        <tr><th scope="row">Exploding bomb</th><td class="cv">Can explode, even without air</td></tr>
+        <tr><th scope="row">Skull and crossbones</th><td class="cv"><b>Small</b> amounts can poison or kill quickly</td></tr>
+        <tr><th scope="row">Health hazard (person with a star)</th><td class="cv">Serious <b>long-term</b> harm, such as cancer or organ damage</td></tr>
+        <tr><th scope="row">Exclamation mark</th><td class="cv">Less severe: irritation, harmful if swallowed</td></tr>
+        <tr><th scope="row">Biohazardous infectious materials</th><td class="cv">Bacteria, viruses and toxins that cause disease</td></tr>
+      </tbody></table></div>
+      <div class="trap"><b>Watch out: flame and flame over circle are different</b>A flame means <b>it burns</b>. A flame over a circle means <b>it helps other things burn</b>. Never store the two together.</div>
+    </div>
+    <div class="stick">
+      <div class="tip"><b>Lab habits that matter</b>Goggles on, hair tied back, no food. Wear closed shoes. Add <b>acid to water</b>, not water to acid. Waft to smell. Tell your teacher about every spill, even a small one.</div>
+      <div class="tip"><b>At home too</b>Never mix bleach with ammonia or with acidic cleaners: both make toxic gases. Take old paint, batteries and solvents to a hazardous waste depot, not the sink.</div>
+      <div class="tip"><b>Useful but risky</b>Many useful chemicals carry costs. Lead and mercury are <b>heavy metals</b> that build up in food chains. Alcohol and nicotine harm health. Volatile liquids such as gasoline give off vapours that catch fire. A good answer weighs both sides.</div>
+    </div>
+  </div>
+  <div class="qc" data-t="A1"></div>
+</section>
+
+<!-- A2 -->
+<section class="topic" id="a2" data-t="A2">
+  <div class="thead"><span class="n">A2</span><h2>Models of the atom</h2><span class="meter" aria-label="Difficulty 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+  <p class="out">You need to know: how evidence changed the atomic model, from Dalton to Thomson to Rutherford to Bohr, and what protons, neutrons and electrons are.</p>
+  <p class="intro">Nobody could see an atom, so scientists built models. Each new model kept what still worked and fixed the part that new evidence had broken.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="tw"><table><thead><tr><th>Scientist</th><th>Evidence</th><th>Model</th></tr></thead><tbody>
+        <tr><th scope="row">Dalton (early 1800s)</th><td class="cv">Elements combine in fixed mass ratios</td><td class="cv">A solid ball that can't be divided. Each element has its own kind.</td></tr>
+        <tr><th scope="row">Thomson (1897)</th><td class="cv">Cathode rays are streams of tiny negative particles</td><td class="cv">A positive ball with <b>electrons</b> set in it ("raisin bun")</td></tr>
+        <tr><th scope="row">Rutherford (1911)</th><td class="cv">A few alpha particles bounced back from gold foil</td><td class="cv">A tiny, dense, positive <b>nucleus</b> with electrons around it. Mostly empty space.</td></tr>
+        <tr><th scope="row">Bohr (1913)</th><td class="cv">Hydrogen gives off only certain colours of light</td><td class="cv">Electrons are in fixed <b>energy levels</b></td></tr>
+      </tbody></table></div>
+      <h3>What is inside</h3>
+      <div class="tw"><table><thead><tr><th>Particle</th><th>Charge</th><th>Where</th><th>Mass</th></tr></thead><tbody>
+        <tr><th scope="row">Proton</th><td class="cv">+1</td><td class="cv">Nucleus</td><td class="cv">About 1 u</td></tr>
+        <tr><th scope="row">Neutron</th><td class="cv">0</td><td class="cv">Nucleus</td><td class="cv">About 1 u</td></tr>
+        <tr><th scope="row">Electron</th><td class="cv">−1</td><td class="cv">Energy levels</td><td class="cv">About 1/1800 u</td></tr>
+      </tbody></table></div>
+      <div class="bites">
+        <div class="bite"><b>Nucleon</b><p class="cv">A proton or a neutron: anything in the nucleus.</p></div>
+        <div class="bite"><b>Atomic number</b><p class="cv">Number of <b>protons</b>. It decides which element you have.</p></div>
+        <div class="bite"><b>Mass number</b><p class="cv">Protons + neutrons.</p></div>
+        <div class="bite"><b>Neutral atom</b><p class="cv">Electrons = protons.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Count the particles</h4>
+        <p class="prob">How many protons, neutrons and electrons are in a neutral atom of aluminium-27? (Atomic number 13)</p>
+        <ol>
+          <li>Protons = atomic number = 13.</li>
+          <li>Neutrons = mass number − atomic number = 27 − 13 = 14.</li>
+          <li>Neutral, so electrons = protons = 13.</li>
+        </ol>
+        <div class="ans">13 protons, 14 neutrons, 13 electrons</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: the periodic table shows atomic mass, not mass number</b>Atomic mass (such as 35.45 for chlorine) is an average over all the isotopes in nature. Mass number is a whole-number count for one atom.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Flip through the models</h3>
+        <div class="demo-in" data-models></div>
+      </div>
+      <div class="tip"><b>Why models change</b>A model isn't "wrong and thrown away". It is the best explanation for the evidence so far. When Rutherford's alphas bounced back, Thomson's model couldn't explain it, so it had to change.</div>
+    </div>
+  </div>
+  <div class="qc" data-t="A2"></div>
+</section>
+
+<!-- A3 -->
+<section class="topic" id="a3" data-t="A3">
+  <div class="thead"><span class="n">A3</span><h2>The periodic table &amp; ions</h2><span class="meter" aria-label="Difficulty 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+  <p class="out">You need to know: use the periodic table to explain how and why elements combine in specific ratios.</p>
+  <p class="intro">The table is not a list to memorize. An element's position tells you how many electrons it will lose or gain, and that decides what it bonds with.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="bites">
+        <div class="bite"><b>Group (column)</b><p class="cv">Elements with the same number of outer electrons, so they react in similar ways.</p></div>
+        <div class="bite"><b>Period (row)</b><p class="cv">Elements with the same number of occupied energy levels.</p></div>
+        <div class="bite"><b>Metals</b><p class="cv">Left of the staircase line. Shiny, conduct, bend. They <b>lose</b> electrons.</p></div>
+        <div class="bite"><b>Non-metals</b><p class="cv">Right of the staircase line. They <b>gain</b> or <b>share</b> electrons.</p></div>
+      </div>
+      <div class="tw"><table><thead><tr><th>Family</th><th>Group</th><th>Usual ion</th></tr></thead><tbody>
+        <tr><th scope="row">Alkali metals</th><td class="cv">1</td><td class="cv">1+</td></tr>
+        <tr><th scope="row">Alkaline-earth metals</th><td class="cv">2</td><td class="cv">2+</td></tr>
+        <tr><th scope="row">Halogens</th><td class="cv">17</td><td class="cv">1−</td></tr>
+        <tr><th scope="row">Noble gases</th><td class="cv">18</td><td class="cv">None: outer level already full</td></tr>
+      </tbody></table></div>
+      <h3>Why ions form</h3>
+      <p>Atoms are most stable with a <b>full outer level</b>, like the nearest noble gas. For the first 20 elements the levels hold 2, 8, 8 and then 2 more electrons.</p>
+      <div class="bites">
+        <div class="bite"><b>Cation</b><p class="cv">A <b>positive</b> ion. It lost electrons. Same name as the element: Na⁺ is the sodium ion.</p></div>
+        <div class="bite"><b>Anion</b><p class="cv">A <b>negative</b> ion. It gained electrons. The ending changes to <b>-ide</b>: Cl⁻ is the chloride ion.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>From atom to ion</h4>
+        <p class="prob">Sulfur has atomic number 16. What ion does it form, and how many electrons does the ion have?</p>
+        <ol>
+          <li>16 electrons fill the levels 2, 8, 6.</li>
+          <li>It needs 2 more to fill the outer level, so it gains 2.</li>
+          <li>16 protons and 18 electrons gives a charge of 2−.</li>
+        </ol>
+        <div class="ans">S²⁻, the sulfide ion, with 18 electrons</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: losing electrons makes an atom positive</b>Electrons are negative. Lose two of them and the protons outnumber the electrons by two, so the charge is 2+. The number of protons <b>never</b> changes.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Ion maker</h3>
+        <div class="demo-in" data-ion></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="A3"></div>
+</section>
+
+<!-- A4 -->
+<section class="topic" id="a4" data-t="A4">
+  <div class="thead"><span class="n">A4</span><h2>Ionic names &amp; formulas</h2><span class="meter hot" aria-label="Difficulty 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+  <p class="out">You need to know: predict formulas and write names for ionic compounds, using a periodic table, a table of ions and IUPAC rules.</p>
+  <p class="intro">An ionic compound is a metal ion and a non-metal ion (or a polyatomic ion) held together by opposite charges. The formula is whatever ratio makes the total charge zero.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="bites">
+        <div class="bite"><b>Why IUPAC?</b><p class="cv">One set of naming rules means a chemist anywhere knows exactly which substance you mean. "Lime" could be several things.</p></div>
+        <div class="bite"><b>Formula to name</b><p class="cv">Cation name, then anion name. No prefixes.</p></div>
+        <div class="bite"><b>Name to formula</b><p class="cv">Write both ions, then find the smallest numbers that make the charges add to zero.</p></div>
+        <div class="bite"><b>Formula unit</b><p class="cv">The simplest ratio of ions, such as one Ca²⁺ to two Cl⁻. Ionic solids are crystals, not molecules.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Aluminium oxide</h4>
+        <p class="prob">Write the formula for aluminium oxide.</p>
+        <ol>
+          <li>The ions are Al³⁺ and O²⁻.</li>
+          <li>The lowest common multiple of 3 and 2 is 6.</li>
+          <li>Two Al³⁺ gives 6+. Three O²⁻ gives 6−. Total: zero.</li>
+        </ol>
+        <div class="ans">Al₂O₃</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <h3>Metals with more than one charge</h3>
+      <p>Iron can be Fe²⁺ or Fe³⁺, and copper can be Cu⁺ or Cu²⁺. The name must say which, using a <b>Roman numeral</b> for the charge.</p>
+      <div class="work">
+        <h4><span>Worked</span>Which iron?</h4>
+        <p class="prob">Name Fe₂(SO₄)₃.</p>
+        <ol>
+          <li>Sulfate is SO₄²⁻. Three of them give 6−.</li>
+          <li>Two iron ions must give 6+, so each is 3+.</li>
+        </ol>
+        <div class="ans">Iron(III) sulfate</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <h3>Polyatomic ions</h3>
+      <p>A polyatomic ion is a group of atoms that carries one charge and stays together. Use brackets when you need more than one.</p>
+      <div class="tw"><table><thead><tr><th>Ion</th><th>Formula</th></tr></thead><tbody>
+        <tr><th scope="row">Ammonium</th><td class="cv">NH₄⁺</td></tr>
+        <tr><th scope="row">Hydroxide</th><td class="cv">OH⁻</td></tr>
+        <tr><th scope="row">Nitrate</th><td class="cv">NO₃⁻</td></tr>
+        <tr><th scope="row">Hydrogen carbonate</th><td class="cv">HCO₃⁻</td></tr>
+        <tr><th scope="row">Ethanoate (acetate)</th><td class="cv">CH₃COO⁻</td></tr>
+        <tr><th scope="row">Carbonate</th><td class="cv">CO₃²⁻</td></tr>
+        <tr><th scope="row">Sulfate</th><td class="cv">SO₄²⁻</td></tr>
+        <tr><th scope="row">Phosphate</th><td class="cv">PO₄³⁻</td></tr>
+      </tbody></table></div>
+      <div class="trap"><b>Watch out: the Roman numeral is the charge, not the subscript</b>Copper(II) chloride is CuCl₂ because the copper is 2+. In Cu₂O there are two coppers, but each is 1+, so it is copper(<b>I</b>) oxide.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Formula builder</h3>
+        <div class="demo-in" data-form></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="A4"></div>
+</section>
+
+<!-- A5 -->
+<section class="topic" id="a5" data-t="A5">
+  <div class="thead"><span class="n">A5</span><h2>Molecular compounds &amp; acids</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <p class="out">You need to know: names and formulas for molecular compounds and common acids (sulfuric, hydrochloric, nitric and ethanoic).</p>
+  <p class="intro">Two non-metals share electrons instead of trading them. There are no charges to balance, so the name has to tell you how many of each atom there are.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="tw"><table><thead><tr><th>Prefix</th><th>Number</th><th>Prefix</th><th>Number</th></tr></thead><tbody>
+        <tr><th scope="row">mono</th><td class="cv">1</td><td class="cv">hexa</td><td class="cv">6</td></tr>
+        <tr><th scope="row">di</th><td class="cv">2</td><td class="cv">hepta</td><td class="cv">7</td></tr>
+        <tr><th scope="row">tri</th><td class="cv">3</td><td class="cv">octa</td><td class="cv">8</td></tr>
+        <tr><th scope="row">tetra</th><td class="cv">4</td><td class="cv">nona</td><td class="cv">9</td></tr>
+        <tr><th scope="row">penta</th><td class="cv">5</td><td class="cv">deca</td><td class="cv">10</td></tr>
+      </tbody></table></div>
+      <div class="bites">
+        <div class="bite"><b>The rule</b><p class="cv">Prefix + first element, then prefix + second element ending in <b>-ide</b>.</p></div>
+        <div class="bite"><b>The exception</b><p class="cv">Never put "mono" on the <b>first</b> element: CO₂ is carbon dioxide.</p></div>
+        <div class="bite"><b>N₂O₄</b><p class="cv">Dinitrogen tetraoxide</p></div>
+        <div class="bite"><b>PCl₅</b><p class="cv">Phosphorus pentachloride</p></div>
+      </div>
+      <h3>Names to memorize</h3>
+      <div class="tw"><table><thead><tr><th>Name</th><th>Formula</th></tr></thead><tbody>
+        <tr><th scope="row">Water</th><td class="cv">H₂O</td></tr>
+        <tr><th scope="row">Ammonia</th><td class="cv">NH₃</td></tr>
+        <tr><th scope="row">Methane</th><td class="cv">CH₄</td></tr>
+        <tr><th scope="row">Glucose</th><td class="cv">C₆H₁₂O₆</td></tr>
+        <tr><th scope="row">Methanol</th><td class="cv">CH₃OH</td></tr>
+        <tr><th scope="row">Hydrogen peroxide</th><td class="cv">H₂O₂</td></tr>
+        <tr><th scope="row">Ozone</th><td class="cv">O₃</td></tr>
+      </tbody></table></div>
+      <p>Seven elements travel in pairs: <b>H₂, N₂, O₂, F₂, Cl₂, Br₂, I₂</b>. Write them as pairs whenever they are alone in an equation. Also common: P₄ and S₈.</p>
+      <h3>Acids</h3>
+      <div class="tw"><table><thead><tr><th>Dissolved compound</th><th>Acid name</th><th>Formula</th></tr></thead><tbody>
+        <tr><th scope="row">hydrogen chloride</th><td class="cv">hydrochloric acid</td><td class="cv">HCl(aq)</td></tr>
+        <tr><th scope="row">hydrogen nitrate</th><td class="cv">nitric acid</td><td class="cv">HNO₃(aq)</td></tr>
+        <tr><th scope="row">hydrogen sulfate</th><td class="cv">sulfuric acid</td><td class="cv">H₂SO₄(aq)</td></tr>
+        <tr><th scope="row">hydrogen ethanoate</th><td class="cv">ethanoic (acetic) acid</td><td class="cv">CH₃COOH(aq)</td></tr>
+      </tbody></table></div>
+      <ul>
+        <li>hydrogen <b>-ide</b> becomes <b>hydro-…-ic</b> acid</li>
+        <li>hydrogen <b>-ate</b> becomes <b>-ic</b> acid</li>
+        <li>hydrogen <b>-ite</b> becomes <b>-ous</b> acid</li>
+      </ul>
+      <div class="trap"><b>Watch out: decide the type before you name it</b>Metal + non-metal is ionic, so no prefixes: MgCl₂ is magnesium chloride, <b>not</b> magnesium dichloride. Prefixes are only for molecular compounds.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>What kind of compound?</h3>
+        <div class="demo-in" data-route></div>
+      </div>
+      <div class="tip"><b>A quick way to decide</b>Starts with a metal or NH₄: <b>ionic</b>. Starts with H and is dissolved (aq): <b>acid</b>. All non-metals: <b>molecular</b>.</div>
+    </div>
+  </div>
+  <div class="qc" data-t="A5"></div>
+</section>
+
+<!-- A6 -->
+<section class="topic" id="a6" data-t="A6">
+  <div class="thead"><span class="n">A6</span><h2>Properties &amp; solubility</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <p class="out">You need to know: classify compounds by conductivity, pH, solubility and state; use a solubility chart; link the structure of water to its properties.</p>
+  <p class="intro">You can often tell what kind of compound you have without knowing its name. Dissolve it, test whether it conducts, and check the pH.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="tw"><table><thead><tr><th></th><th>Ionic</th><th>Molecular</th></tr></thead><tbody>
+        <tr><th scope="row">State at room temperature</th><td class="cv">Always solid</td><td class="cv">Solid, liquid or gas</td></tr>
+        <tr><th scope="row">Melting point</th><td class="cv">High</td><td class="cv">Usually low</td></tr>
+        <tr><th scope="row">Conducts as a solid?</th><td class="cv">No</td><td class="cv">No</td></tr>
+        <tr><th scope="row">Conducts when dissolved?</th><td class="cv">Yes, if it dissolves</td><td class="cv">No, except acids</td></tr>
+        <tr><th scope="row">Held together by</th><td class="cv">Attraction between ions</td><td class="cv">Shared electrons inside each molecule</td></tr>
+      </tbody></table></div>
+      <div class="tw"><table><thead><tr><th></th><th>Acid</th><th>Base</th></tr></thead><tbody>
+        <tr><th scope="row">pH at 25 °C</th><td class="cv">Below 7</td><td class="cv">Above 7</td></tr>
+        <tr><th scope="row">Blue litmus</th><td class="cv">Turns red</td><td class="cv">Stays blue</td></tr>
+        <tr><th scope="row">Red litmus</th><td class="cv">Stays red</td><td class="cv">Turns blue</td></tr>
+        <tr><th scope="row">Taste and feel (never test!)</th><td class="cv">Sour</td><td class="cv">Bitter, slippery</td></tr>
+        <tr><th scope="row">Conducts in solution</th><td class="cv">Yes</td><td class="cv">Yes</td></tr>
+      </tbody></table></div>
+      <h3>Solubility chart, simplified</h3>
+      <div class="tw"><table><thead><tr><th>Compounds of…</th><th>Soluble?</th><th>Main exceptions</th></tr></thead><tbody>
+        <tr><th scope="row">Group 1, ammonium, nitrate, ethanoate</th><td class="cv">Yes</td><td class="cv">Almost none</td></tr>
+        <tr><th scope="row">Chloride, bromide, iodide</th><td class="cv">Yes</td><td class="cv">Ag⁺, Pb²⁺, Cu⁺ and Hg₂²⁺</td></tr>
+        <tr><th scope="row">Sulfate</th><td class="cv">Yes</td><td class="cv">Ca²⁺, Sr²⁺, Ba²⁺, Pb²⁺ and Ag⁺</td></tr>
+        <tr><th scope="row">Carbonate, phosphate</th><td class="cv">No</td><td class="cv">Group 1 and ammonium dissolve</td></tr>
+        <tr><th scope="row">Hydroxide</th><td class="cv">No</td><td class="cv">Group 1, ammonium, Sr²⁺ and Ba²⁺ dissolve</td></tr>
+      </tbody></table></div>
+      <p>A compound that dissolves is written <b>(aq)</b>. One that doesn't is written <b>(s)</b>, and it falls out of solution as a <b>precipitate</b>.</p>
+      <h3>Why water is special</h3>
+      <div class="bites">
+        <div class="bite"><b>Polar molecule</b><p class="cv">The oxygen end is slightly negative and the hydrogen ends are slightly positive.</p></div>
+        <div class="bite"><b>Attraction between molecules</b><p class="cv">Opposite ends attract (hydrogen bonds), so it takes a lot of energy to warm or boil water.</p></div>
+        <div class="bite"><b>Good solvent</b><p class="cv">Water surrounds ions and pulls them out of the crystal.</p></div>
+        <div class="bite"><b>Ice floats</b><p class="cv">Molecules sit farther apart in ice than in liquid water, so lakes freeze from the top.</p></div>
+      </div>
+      <div class="trap"><b>Watch out: solid salt does not conduct</b>The ions are there, but locked in place. They have to be free to move, either dissolved or melted.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Mystery sample tester</h3>
+        <div class="demo-in" data-lab></div>
+      </div>
+      <div class="tip"><b>Using a chart in a test</b>Find the <b>anion</b> along the top. Then look for your cation in that column. Charts from different publishers word the exceptions differently, so use the one your teacher gives you.</div>
+    </div>
+  </div>
+  <div class="qc" data-t="A6"></div>
+</section>
+
+<!-- A7 -->
+<section class="topic" id="a7" data-t="A7">
+  <div class="thead"><span class="n">A7</span><h2>Reactions &amp; their types</h2><span class="meter hot" aria-label="Difficulty 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+  <p class="out">You need to know: evidence of chemical change; endothermic and exothermic; the five reaction types; predicting products.</p>
+  <p class="intro">In a chemical change, atoms are rearranged into new substances. The atoms themselves are never made or destroyed.</p>
+  <div class="cols">
+    <div class="notes">
+      <h3>Evidence of a chemical change</h3>
+      <div class="bites">
+        <div class="bite"><b>Energy change</b><p class="cv">Heat, light or sound; the temperature goes up or down.</p></div>
+        <div class="bite"><b>Gas</b><p class="cv">Bubbles form (and it isn't just boiling).</p></div>
+        <div class="bite"><b>Precipitate</b><p class="cv">A solid appears when two solutions mix.</p></div>
+        <div class="bite"><b>Colour or odour</b><p class="cv">A new colour or smell that wasn't there before.</p></div>
+      </div>
+      <div class="bites">
+        <div class="bite"><b>Exothermic</b><p class="cv"><b>Gives out</b> energy. Surroundings warm up. Burning gasoline, respiration.</p></div>
+        <div class="bite"><b>Endothermic</b><p class="cv"><b>Takes in</b> energy. Surroundings cool down, or energy must be supplied. Photosynthesis, splitting water.</p></div>
+      </div>
+      <h3>The five types</h3>
+      <div class="tw"><table><thead><tr><th>Type</th><th>Pattern</th><th>Example</th></tr></thead><tbody>
+        <tr><th scope="row">Formation (synthesis)</th><td class="cv">A + B → AB</td><td class="cv">2 Mg + O₂ → 2 MgO</td></tr>
+        <tr><th scope="row">Decomposition</th><td class="cv">AB → A + B</td><td class="cv">2 H₂O → 2 H₂ + O₂</td></tr>
+        <tr><th scope="row">Hydrocarbon combustion</th><td class="cv">C<sub>x</sub>H<sub>y</sub> + O₂ → CO₂ + H₂O</td><td class="cv">CH₄ + 2 O₂ → CO₂ + 2 H₂O</td></tr>
+        <tr><th scope="row">Single replacement</th><td class="cv">A + BC → AC + B</td><td class="cv">Zn + CuCl₂ → ZnCl₂ + Cu</td></tr>
+        <tr><th scope="row">Double replacement</th><td class="cv">AB + CD → AD + CB</td><td class="cv">AgNO₃ + NaCl → AgCl + NaNO₃</td></tr>
+      </tbody></table></div>
+      <h3>Predicting products</h3>
+      <ol>
+        <li>Look at the reactants and pick the type.</li>
+        <li>Swap or join the pieces. Metals replace metals; non-metals replace non-metals.</li>
+        <li>Write each new <b>formula from its charges</b>. Don't carry old subscripts across.</li>
+        <li>Check states with the solubility chart, then balance.</li>
+      </ol>
+      <div class="work">
+        <h4><span>Worked</span>Predict and check</h4>
+        <p class="prob">Solutions of lead(II) nitrate and potassium iodide are mixed. What forms?</p>
+        <ol>
+          <li>Two ionic compounds: double replacement. Swap partners: lead with iodide, potassium with nitrate.</li>
+          <li>Pb²⁺ and I⁻ make PbI₂. K⁺ and NO₃⁻ make KNO₃.</li>
+          <li>Iodides dissolve, except with ions such as Pb²⁺. So PbI₂ is a solid. Nitrates always dissolve.</li>
+        </ol>
+        <div class="ans">PbI₂(s), a yellow precipitate, and KNO₃(aq)</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: temperature drop means endothermic</b>The reaction is pulling energy out of the water or your hand. A cold pack is <b>endothermic</b>, even though it feels as if "cold" is coming out.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Reaction patterns</h3>
+        <div class="demo-in" data-rxn></div>
+      </div>
+      <div class="tip"><b>Reactions that matter</b><b>Photosynthesis</b> stores energy in glucose. <b>Respiration</b> releases it. <b>Combustion</b> heats homes and moves cars but adds CO₂. <b>Baking powder</b> gives off CO₂, which makes a cake rise. <b>Electrolysis</b> splits water into hydrogen and oxygen.</div>
+    </div>
+  </div>
+  <div class="qc" data-t="A7"></div>
+</section>
+
+<!-- A8 -->
+<section class="topic" id="a8" data-t="A8">
+  <div class="thead"><span class="n">A8</span><h2>Balancing equations</h2><span class="meter hot" aria-label="Difficulty 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+  <p class="out">You need to know: turn word equations into balanced chemical equations and back; relate them to conservation of mass.</p>
+  <p class="intro">Every atom that goes in must come out. You make that true by changing how many molecules there are, never by changing what the molecules are.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="bites">
+        <div class="bite"><b>Conservation of mass</b><p class="cv">In a closed system, mass of reactants = mass of products.</p></div>
+        <div class="bite"><b>Coefficient</b><p class="cv">The big number in front. It multiplies the whole formula. You <b>can</b> change it.</p></div>
+        <div class="bite"><b>Subscript</b><p class="cv">The small number inside. It is part of the formula. You <b>can't</b> change it.</p></div>
+        <div class="bite"><b>States</b><p class="cv">(s) solid, (l) liquid, (g) gas, (aq) dissolved in water.</p></div>
+      </div>
+      <h3>A method that works</h3>
+      <ol>
+        <li>Write correct formulas for everything first.</li>
+        <li>Count each kind of atom on both sides.</li>
+        <li>Balance metals and any polyatomic ions that stay together, as one unit.</li>
+        <li>Leave H and O until near the end. Leave anything that is alone, such as O₂, to the very end.</li>
+        <li>Recount. Reduce to the smallest whole numbers.</li>
+      </ol>
+      <div class="work">
+        <h4><span>Worked</span>Burning propane</h4>
+        <p class="prob">Balance: C₃H₈ + O₂ → CO₂ + H₂O</p>
+        <ol>
+          <li>Carbon: 3 on the left, so put 3 in front of CO₂.</li>
+          <li>Hydrogen: 8 on the left, so put 4 in front of H₂O.</li>
+          <li>Oxygen on the right: 3 × 2 + 4 × 1 = 10. That needs 5 O₂.</li>
+          <li>Check: C 3 and 3, H 8 and 8, O 10 and 10.</li>
+        </ol>
+        <div class="ans">C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>From words to symbols</h4>
+        <p class="prob">Solid sodium reacts with water to make sodium hydroxide solution and hydrogen gas. Write the balanced equation.</p>
+        <ol>
+          <li>Na(s) + H₂O(l) → NaOH(aq) + H₂(g). Hydrogen gas is H₂.</li>
+          <li>Hydrogen: 2 on the left, 1 + 2 = 3 on the right. Try 2 H₂O and 2 NaOH: now 4 and 4.</li>
+          <li>Sodium: 2 on the right, so 2 Na.</li>
+        </ol>
+        <div class="ans">2 Na(s) + 2 H₂O(l) → 2 NaOH(aq) + H₂(g)</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: never fix an equation with a subscript</b>Changing H₂O to H₂O₂ balances the oxygen, but now you have made hydrogen peroxide. That is a different reaction.</div>
+    </div>
+    <div class="stick">
+      <div class="tip"><b>Practise at the top of the page</b>The balancer at the top has a set of equations and counts the atoms for you. Do three there, then try the problem gym without the counter.</div>
+      <div class="tip"><b>Odd number of oxygens?</b>Balance with a half, then double everything. C₂H₆ needs 3½ O₂, so the whole equation becomes 2 C₂H₆ + 7 O₂ → 4 CO₂ + 6 H₂O.</div>
+    </div>
+  </div>
+  <div class="qc" data-t="A8"></div>
+</section>
+
+<!-- A9 -->
+<section class="topic" id="a9" data-t="A9">
+  <div class="thead"><span class="n">A9</span><h2>The mole</h2><span class="meter hot" aria-label="Difficulty 5 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+  <p class="out">You need to know: the mole as Avogadro's number of particles, 6.02 × 10²³; read balanced equations in moles; link the mole to conservation of mass.</p>
+  <p class="intro">Atoms are far too small to count one by one, so chemists count them by weighing. A mole is just a very large dozen.</p>
+  <div class="cols">
+    <div class="notes">
+      <span class="eqb">n = m/M &nbsp;&nbsp;&nbsp; N = n × 6.02 × 10²³</span>
+      <div class="bites">
+        <div class="bite"><b>Mole (mol)</b><p class="cv">The amount that has 6.02 × 10²³ particles.</p></div>
+        <div class="bite"><b>Molar mass, M</b><p class="cv">Mass of one mole, in g/mol. Add up the atomic masses in the formula.</p></div>
+        <div class="bite"><b>One mole of water</b><p class="cv">18.02 g, about 18 mL: one good mouthful.</p></div>
+        <div class="bite"><b>Why it is useful</b><p class="cv">The mass of one mole in grams has the same number as the atomic mass on the periodic table.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Molar mass</h4>
+        <p class="prob">What is the molar mass of calcium hydroxide, Ca(OH)₂?</p>
+        <ol>
+          <li>One Ca: 40.08. Two O: 2 × 16.00 = 32.00. Two H: 2 × 1.01 = 2.02.</li>
+          <li>Add: 40.08 + 32.00 + 2.02 = 74.10.</li>
+        </ol>
+        <div class="ans">74.10 g/mol</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Mass to moles to molecules</h4>
+        <p class="prob">How many molecules are in 36.04 g of water?</p>
+        <ol>
+          <li><span class="eq">n = m/M</span> = 36.04 ÷ 18.02 = 2.000 mol.</li>
+          <li><span class="eq">N</span> = 2.000 × 6.02 × 10²³ = 1.20 × 10²⁴.</li>
+        </ol>
+        <div class="ans">1.20 × 10²⁴ molecules</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <h3>Equations in moles</h3>
+      <p>The coefficients are a ratio of moles. In 2 H₂ + O₂ → 2 H₂O, two moles of hydrogen react with one mole of oxygen to make two moles of water.</p>
+      <div class="tw"><table><thead><tr><th></th><th>2 H₂</th><th>O₂</th><th>2 H₂O</th></tr></thead><tbody>
+        <tr><th scope="row">Moles</th><td class="cv">2 mol</td><td class="cv">1 mol</td><td class="cv">2 mol</td></tr>
+        <tr><th scope="row">Mass</th><td class="cv">4.04 g</td><td class="cv">32.00 g</td><td class="cv">36.04 g</td></tr>
+      </tbody></table></div>
+      <p>Three moles became two, but 4.04 + 32.00 = 36.04. <b>Mass is conserved. Moles don't have to be.</b></p>
+      <div class="trap"><b>Watch out: divide by the molar mass, don't multiply</b>Mass to moles: <b>divide</b>. Moles to mass: <b>multiply</b>. Check the units: g ÷ (g/mol) gives mol.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Mole converter</h3>
+        <div class="demo-in" data-mole></div>
+      </div>
+      <div class="tip"><b>How big is 6.02 × 10²³?</b>That many seconds is about 19 quadrillion years, more than a million times the age of the universe.</div>
+    </div>
+  </div>
+  <div class="qc" data-t="A9"></div>
+</section>
+
+<!-- STUDY HALL -->
+<div class="hall-band" id="hall">
+  <h2>Study hall</h2>
+  <p>A practice test, an endless problem gym, a sorting drill and flashcards.</p>
+</div>
+
+<section class="tool" id="test" data-t="test">
+  <h2>Practice test</h2>
+  <p>Questions drawn at random from a bank of <span id="bankn">0</span>, multiple choice and numerical response, all explained. Give calculated answers to three significant digits unless the question says otherwise. Molar masses here use atomic masses rounded to two decimal places.</p>
+  <div class="setup" id="testSetup">
+    <span class="chipset" role="group" aria-label="Length"><button class="chip" type="button" data-len="10" aria-pressed="false">10 questions</button><button class="chip" type="button" data-len="20" aria-pressed="true">20 questions</button><button class="chip" type="button" data-len="40" aria-pressed="false">40 questions</button></span>
+    <button class="btn pri" type="button" id="testGo">Start the test</button>
+    <span class="note" id="testBest"></span>
+  </div>
+  <div class="run" id="testRun" hidden></div>
+</section>
+
+<section class="tool" id="gym" data-t="gym">
+  <h2>Problem gym</h2>
+  <p>Fresh formulas, names, equations and mole problems every time. Pick a type or mix them all. Numerical answers within 1.5% are accepted.</p>
+  <div class="cls" id="gymBox"></div>
+</section>
+
+<section class="tool" id="sort" data-t="sort">
+  <h2>Which reaction type?</h2>
+  <p>Sort each reaction into one of the five types.</p>
+  <div class="cls" id="sortBox"></div>
+</section>
+
+<section class="tool" id="cards" data-t="cards">
+  <h2>Flashcards</h2>
+  <p>Say the answer before you flip. "Again" sends the card to the back; "Got it" removes it.</p>
+  <div id="fc"></div>
+</section>
+
+<section class="tool" id="sheet" data-t="sheet">
+  <h2>Your reference sheet, decoded</h2>
+  <p>The relationships and charts this unit leans on. Your teacher decides what you may bring to a test.</p>
+  <div class="sheet">
+    <div><span class="eq">n = m/M</span><small>Moles from mass in grams and molar mass in g/mol.</small></div>
+    <div><span class="eq">m = nM</span><small>The same relationship, rearranged for mass.</small></div>
+    <div><span class="eq">N = n × 6.02 × 10²³</span><small>Number of particles from moles.</small></div>
+    <div><span class="eq">A = Z + neutrons</span><small>Mass number = protons + neutrons.</small></div>
+    <div><span class="eq">charge = protons − electrons</span><small>For any atom or ion.</small></div>
+    <div><span class="eq">total charge = 0</span><small>The test for every ionic formula.</small></div>
+    <div><span class="eq">CₓHᵧ + O₂ → CO₂ + H₂O</span><small>Complete hydrocarbon combustion always gives these two products.</small></div>
+    <div><span class="eq">pH 7</span><small>Neutral at 25 °C. Below is acidic, above is basic.</small></div>
+  </div>
+  <h3 style="margin:26px 0 8px;font-size:19px">Notes on this first version</h3>
+  <ul class="refs">
+    <li>The program of studies covers simple molecular structure and lists the mole as a definition plus reading balanced equations in moles. The mass-to-mole problems here go with how the topic is usually taught, but check how far your teacher goes.</li>
+    <li>The solubility chart is a simplified summary. Your class chart may set the cut-off differently for a few compounds.</li>
+    <li>The atom diagrams are not to scale. In a real atom the nucleus would be far too small to see.</li>
+    <li>The atomic masses are rounded to two decimal places, so answers may differ from yours in the last digit.</li>
+  </ul>
+  <h3 style="margin:26px 0 8px;font-size:19px">Sources</h3>
+  <ul class="refs">
+    <li><a href="https://education.alberta.ca/media/159715/science10.pdf">Alberta Education: Science 10 Program of Studies</a> (Unit A outcomes)</li>
+    <li><a href="https://www.ccohs.ca/oshanswers/chemicals/whmis_ghs/pictograms.html">CCOHS: WHMIS pictograms</a> (hazard meanings)</li>
+    <li><a href="https://www.sturgeoncomp.ca/download/368542">Alberta Education: science data booklet, 2010</a> (ions and solubility)</li>
+  </ul>
+</section>
+
+<footer>
+  <p><b>Instant Prep</b> · Science 10, Unit A. Built from the public Alberta Science 10 program of studies. All questions are original. Not affiliated with or endorsed by Alberta Education.</p>
+  <p>Your progress is saved only in this browser.</p>
+</footer>
+</main>
+</div>
+<script>
+/* [topic, question, [CORRECT, wrong, wrong, wrong], explanation] or [topic, question, {n, u}, explanation]. */
+const Q = [
+/* A1 */
+["A1","Which WHMIS pictogram warns that a product makes other materials burn more fiercely?",["Flame over circle","Flame","Exploding bomb","Gas cylinder"],"A flame over a circle marks an oxidizer. A plain flame marks something that burns itself."],
+["A1","A bottle shows a skull and crossbones. This means…",["a small amount can poison you quickly","it may cause cancer after many years","it will burn if it is near a spark","it contains infectious bacteria"],"Skull and crossbones is for severe acute toxicity. Long-term harm uses the health hazard symbol."],
+["A1","Where would you look for full first-aid and storage instructions for a chemical?",["Its safety data sheet","The periodic table","The solubility chart","Its chemical formula"],"The SDS has hazards, first aid, handling, storage and disposal."],
+["A1","How should you dilute a concentrated acid?",["Add the acid slowly to water","Add the water slowly to acid","Pour both in at the same time","Heat the acid, then add water"],"Mixing gives off heat. With a lot of water already there, it spreads out safely instead of boiling and spitting."],
+["A1","Why does drying meat preserve it?",["Microbes need water to grow","Heat turns the meat into salt","Dry meat contains no energy","Air can no longer touch the meat"],"This was used for thousands of years before anyone knew about microbes."],
+["A1","Which material is abiotic?",["Flint stone","Animal hide","Birch bark","Goose fat"],"Abiotic means not from a living thing."],
+["A1","Which pair of household products must never be mixed?",["Bleach and ammonia","Salt and water","Vinegar and salad oil","Baking soda and flour"],"Bleach and ammonia make toxic chloramine gases."],
+["A1","Why are heavy metals such as mercury a concern in lakes?",["They build up in organisms through the food chain","They evaporate quickly and cool the surface water","They react with the water to make strong bases","They make the water too light for fish to swim in"],"Organisms can't break mercury down, so top predators, including people, get the most."],
+["A1","Which pictogram would you expect on a strong drain cleaner?",["Corrosion","Gas cylinder","Flame over circle","Biohazardous infectious materials"],"Drain cleaners often contain sodium hydroxide, which burns skin and eyes."],
+/* A2 */
+["A2","Which scientist's evidence showed that atoms contain negative particles?",["Thomson","Dalton","Rutherford","Bohr"],"He found that cathode rays are streams of electrons."],
+["A2","In the gold foil experiment, a few alpha particles bounced back. This showed that atoms have…",["a small, dense, positive nucleus","electrons in fixed energy levels","a positive ball filled with electrons","no empty space inside them"],"Only a tiny, heavy, positive target could turn an alpha particle around."],
+["A2","What did Bohr add to the model of the atom?",["Electrons are found only in certain energy levels","Atoms of an element are solid, identical balls","The nucleus contains neutral particles","Atoms contain smaller negative particles"],"He used the coloured lines in hydrogen's light as evidence."],
+["A2","Which idea of Dalton's was later shown to be wrong?",["Atoms can't be divided","Matter is made of atoms","Elements have different atoms","Atoms combine in fixed ratios"],"Atoms contain protons, neutrons and electrons."],
+["A2","Two atoms have the same number of protons but different numbers of neutrons. They are…",["isotopes of the same element","ions of the same element","atoms of different elements","molecules of one compound"],"Protons decide the element. Neutrons only change the mass."],
+["A2","Which particles are nucleons?",["Protons and neutrons","Protons and electrons","Neutrons and electrons","Electrons only"],"Nucleons are the particles in the nucleus."],
+["A2","Nearly all of an atom's mass is in its…",["nucleus","outer energy level","electrons","empty space"],"A proton or neutron is about 1800 times heavier than an electron."],
+["A2","How many neutrons are in an atom of phosphorus-31? The atomic number is 15. Answer to the nearest whole number.",{n:31-15,u:"neutrons"},"31 − 15 = 16."],
+["A2","An atom has 17 protons and 20 neutrons. What is its mass number, to the nearest whole number?",{n:37,u:""},"17 + 20 = 37. It is chlorine-37."],
+/* A3 */
+["A3","Elements in the same group react in similar ways because they have the same number of…",["outer electrons","neutrons","energy levels","protons"],"Outer electrons are the ones that are lost, gained or shared."],
+["A3","What ion does calcium (group 2) form?",["Ca²⁺","Ca²⁻","Ca⁺","Ca⁶⁻"],"It loses its two outer electrons."],
+["A3","What happens when a chlorine atom becomes a chloride ion?",["It gains one electron","It loses one electron","It gains one proton","It loses one proton"],"One more electron fills its outer level, giving Cl⁻."],
+["A3","Why do noble gases rarely react?",["Their outer energy level is full","They have no electrons at all","They have no protons","Their atoms are too heavy"],"A full outer level is stable, so there is no reason to lose, gain or share."],
+["A3","An ion has 11 protons and 10 electrons. It is…",["Na⁺","Na⁻","Ne⁺","Mg⁺"],"11 protons is sodium. One more proton than electrons gives 1+."],
+["A3","Which element is a metal?",["Potassium","Phosphorus","Bromine","Argon"],"Metals are left of the staircase line."],
+["A3","Which list contains only halogens?",["F, Cl, Br","Na, K, Li","He, Ne, Ar","O, S, Se"],"Halogens are group 17."],
+["A3","How many electrons are in an Al³⁺ ion? The atomic number of aluminium is 13. Answer to the nearest whole number.",{n:10,u:"electrons"},"13 − 3 = 10, the same as neon."],
+["A3","How many electrons are in a P³⁻ ion? The atomic number of phosphorus is 15. Answer to the nearest whole number.",{n:18,u:"electrons"},"15 + 3 = 18, the same as argon."],
+/* A4 */
+["A4","What is the formula for magnesium chloride?",["MgCl₂","MgCl","Mg₂Cl","Mg₂Cl₂"],"One Mg²⁺ needs two Cl⁻."],
+["A4","What is the formula for aluminium sulfide?",["Al₂S₃","Al₃S₂","AlS","AlS₃"],"Two Al³⁺ (6+) and three S²⁻ (6−)."],
+["A4","What is the name of CuO?",["Copper(II) oxide","Copper(I) oxide","Copper monoxide","Copper oxygen"],"Oxide is 2−, so the single copper is 2+."],
+["A4","What is the formula for iron(III) hydroxide?",["Fe(OH)₃","FeOH₃","Fe₃OH","Fe₃(OH)₂"],"Fe³⁺ needs three OH⁻. The brackets show that the 3 applies to the whole ion."],
+["A4","What is the name of (NH₄)₂CO₃?",["Ammonium carbonate","Ammonia carbonate","Diammonium carbonate","Nitrogen hydrogen carbonate"],"NH₄⁺ is ammonium. Ionic names never use prefixes."],
+["A4","What is the formula for sodium phosphate?",["Na₃PO₄","NaPO₄","Na(PO₄)₃","Na₂PO₄"],"Phosphate is 3−, so it needs three Na⁺."],
+["A4","Why do some metals need a Roman numeral in the name?",["They can form ions with different charges","They have more than one atomic number","They can only form molecular compounds","They have several atoms in each formula"],"Iron(II) and iron(III) compounds are different substances."],
+["A4","What is the name of Fe₂O₃?",["Iron(III) oxide","Iron(II) oxide","Diiron trioxide","Iron(VI) oxide"],"Three O²⁻ is 6−, shared by two irons: 3+ each."],
+["A4","Why do scientists use IUPAC names?",["So every scientist means the same substance","So names are as short as they can be","So formulas are no longer needed in reports","So each country can use its own names"],"Clear, precise communication."],
+["A4","How many chloride ions are needed to balance the charge of two Fe³⁺ ions? Answer to the nearest whole number.",{n:6,u:"ions"},"2 × 3 = 6 positive charges, so six Cl⁻."],
+["A4","How many oxygen atoms are in one formula unit of Al₂(SO₄)₃? Answer to the nearest whole number.",{n:12,u:"atoms"},"3 × 4 = 12."],
+/* A5 */
+["A5","What is the name of N₂O₅?",["Dinitrogen pentaoxide","Nitrogen(V) oxide","Nitrogen pentaoxide","Dinitrogen oxide"],"Two non-metals, so use prefixes for both."],
+["A5","What is the formula for sulfur trioxide?",["SO₃","S₃O","SO₂","S₃O₃"],"One sulfur (no prefix) and three oxygens."],
+["A5","Which compound's name needs prefixes?",["CCl₄","CaCl₂","NaCl","FeCl₃"],"Carbon and chlorine are both non-metals: carbon tetrachloride."],
+["A5","What is H₂SO₄(aq) called?",["Sulfuric acid","Hydrosulfuric acid","Sulfurous acid","Sulfate acid"],"The sulfate ion ends in -ate, so the acid ends in -ic."],
+["A5","What is the formula for hydrochloric acid?",["HCl(aq)","HClO₃(aq)","HNO₃(aq)","H₂Cl(aq)"],"It is hydrogen chloride dissolved in water."],
+["A5","Vinegar contains ethanoic acid. What is its formula?",["CH₃COOH(aq)","HNO₃(aq)","CH₃OH(aq)","C₆H₁₂O₆(aq)"],"Also called acetic acid."],
+["A5","Which element is found as a two-atom molecule when it is alone?",["Nitrogen","Helium","Sodium","Carbon"],"H₂, N₂, O₂, F₂, Cl₂, Br₂ and I₂."],
+["A5","What is the formula for ammonia?",["NH₃","NH₄⁺","N₂H₃","NO₃⁻"],"NH₄⁺ is the ammonium ion, which is different."],
+["A5","A student names MgBr₂ \"magnesium dibromide\". What is wrong?",["Ionic names don't use prefixes","It should be magnesium(II) bromide","The formula should be MgBr","It should be called dimagnesium bromide"],"Magnesium only forms 2+, so magnesium bromide already tells you everything."],
+["A5","How many atoms in total are in one molecule of glucose, C₆H₁₂O₆? Answer to the nearest whole number.",{n:24,u:"atoms"},"6 + 12 + 6 = 24."],
+/* A6 */
+["A6","A white solid has a high melting point. It does not conduct when solid but conducts when dissolved. It is most likely…",["ionic","molecular","a metal","a noble gas"],"The ions are locked in place in the solid and free to move in solution."],
+["A6","Which compound is only slightly soluble in water?",["AgCl","NaCl","KNO₃","NH₄Cl"],"Chlorides dissolve except with ions such as Ag⁺ and Pb²⁺."],
+["A6","Which solution turns red litmus blue?",["NaOH(aq)","HCl(aq)","NaCl(aq)","CH₃COOH(aq)"],"Bases turn red litmus blue."],
+["A6","A clear liquid has a pH of 2 and conducts electricity. It is…",["an acid","a base","pure water","a sugar solution"],"A low pH means acidic, and acids form ions in water."],
+["A6","Why does sugar solution not conduct electricity?",["Sugar dissolves as neutral molecules","Sugar doesn't dissolve in water","Sugar ions are too large to move","Sugar takes electrons from the water"],"No ions means no charges to carry the current."],
+["A6","Water is polar because…",["one end is slightly negative and the other slightly positive","it is made of positive ions and negative ions","its molecules always line up from north to south","it has equal charge spread evenly around it"],"Oxygen pulls the shared electrons closer than hydrogen does."],
+["A6","Coastal cities have milder weather partly because water…",["needs a lot of energy to change temperature","is a poor solvent for most of the salts","conducts electricity from the land","has a very low boiling point for its size"],"The strong attraction between its molecules gives it a high heat capacity."],
+["A6","Which sulfate is only slightly soluble?",["BaSO₄","Na₂SO₄","K₂SO₄","(NH₄)₂SO₄"],"Ba²⁺ is an exception for sulfates."],
+["A6","Which ion always makes a soluble compound?",["Nitrate","Carbonate","Hydroxide","Phosphate"],"All common nitrates dissolve."],
+/* A7 */
+["A7","Which is the best evidence of a chemical change?",["Two clear solutions mix and a yellow solid forms","Ice cubes melt in a glass of warm water","Sugar seems to vanish as you stir it into tea","A nail is bent into the shape of a hook"],"A precipitate is a new substance. The others are physical changes."],
+["A7","2 KClO₃ → 2 KCl + 3 O₂ is an example of…",["decomposition","formation","single replacement","combustion"],"One compound breaks into simpler substances."],
+["A7","Zn + 2 HCl → ZnCl₂ + H₂ is an example of…",["single replacement","double replacement","formation","decomposition"],"An element takes the place of another element in a compound."],
+["A7","What are the products when a hydrocarbon burns completely?",["Carbon dioxide and water","Carbon and hydrogen","Carbon monoxide and hydrogen","Oxygen and water"],"All the carbon ends up in CO₂ and all the hydrogen in H₂O."],
+["A7","Mixing two chemicals in a beaker makes the beaker feel cold. The reaction is…",["endothermic","exothermic","combustion","not a reaction"],"It takes energy from its surroundings."],
+["A7","Which process is endothermic?",["Photosynthesis","Respiration","Burning methane","A match burning"],"Plants need sunlight to supply the energy."],
+["A7","Chlorine gas is bubbled into potassium bromide solution. What forms?",["KCl and Br₂","KBr and Cl₂","KCl and K","BrCl and K"],"Chlorine is a non-metal, so it replaces the non-metal bromine."],
+["A7","Solutions of Na₂CO₃ and CaCl₂ are mixed. What is the precipitate?",["CaCO₃","NaCl","Na₂Ca","CaCl₂"],"Swap partners. Calcium carbonate is only slightly soluble; sodium chloride dissolves."],
+["A7","What product forms when aluminium reacts with bromine?",["AlBr₃","AlBr","Al₃Br","Al₂Br₃"],"Al³⁺ needs three Br⁻. Write the formula from the charges."],
+["A7","In baking, baking powder is useful because it…",["gives off carbon dioxide gas","absorbs carbon dioxide gas","burns to heat the batter","turns the starch into sugar"],"The gas makes the batter rise."],
+/* A8 */
+["A8","What must be equal on both sides of a balanced equation?",["The number of atoms of each element","The number of molecules in total","The number of moles in total","The number of different substances"],"Atoms are rearranged, never made or destroyed."],
+["A8","Which equation is balanced?",["N₂ + 3 H₂ → 2 NH₃","N₂ + H₂ → NH₃","N₂ + 2 H₂ → 2 NH₃","2 N₂ + 3 H₂ → 2 NH₃"],"N: 2 and 2. H: 6 and 6."],
+["A8","Why can't you balance an equation by changing a subscript?",["It changes the substance into a different one","It changes the coefficient by the same amount","It makes the equation too long to read","It changes the state of the substance"],"H₂O and H₂O₂ are not the same thing."],
+["A8","What does (aq) mean?",["Dissolved in water","A pure liquid","A solid precipitate","Heated strongly"],"Aqueous. A pure liquid is (l)."],
+["A8","\"Solid iron reacts with oxygen gas to form solid iron(III) oxide.\" Which balanced equation is correct?",["4 Fe + 3 O₂ → 2 Fe₂O₃","2 Fe + O₂ → 2 FeO","Fe + O₃ → FeO₃","3 Fe + 2 O₂ → Fe₃O₄"],"Iron(III) oxide is Fe₂O₃. Fe: 4 and 4. O: 6 and 6."],
+["A8","10.0 g of calcium carbonate is heated in an open dish and 5.6 g of solid is left. Where is the missing mass?",["It left as a gas","It was destroyed by heat","It turned into energy","It was never there"],"CaCO₃ → CaO + CO₂. The 4.4 g of carbon dioxide escaped."],
+["A8","__ C₂H₄ + __ O₂ → __ CO₂ + __ H₂O. When balanced with the smallest whole numbers, what is the coefficient of O₂? Answer to the nearest whole number.",{n:3,u:""},"C₂H₄ + 3 O₂ → 2 CO₂ + 2 H₂O."],
+["A8","__ Al + __ Cl₂ → __ AlCl₃. When balanced with the smallest whole numbers, what is the coefficient of Cl₂? Answer to the nearest whole number.",{n:3,u:""},"2 Al + 3 Cl₂ → 2 AlCl₃."],
+["A8","12.0 g of carbon burns completely in 32.0 g of oxygen, with nothing left over. What mass of carbon dioxide forms?",{n:44,u:"g"},"Mass is conserved: 12.0 + 32.0 = 44.0 g."],
+/* A9 */
+["A9","One mole of any substance contains…",["6.02 × 10²³ particles","6.02 × 10²³ grams","exactly 100 particles","1.00 gram of particles"],"That is Avogadro's number."],
+["A9","Which has the most atoms?",["1.0 mol of CH₄","1.0 mol of O₂","1.0 mol of He","1.0 mol of CO₂"],"Each methane molecule has 5 atoms."],
+["A9","In 2 H₂ + O₂ → 2 H₂O, how many moles of water form from 6 mol of hydrogen and plenty of oxygen?",["6 mol","3 mol","2 mol","12 mol"],"The H₂ to H₂O ratio is 2 to 2, so the amounts are the same."],
+["A9","In a balanced equation, which quantity is always conserved?",["Mass","Moles","Molecules","Volume"],"Two moles of H₂ and one of O₂ make only two moles of water, but the mass is the same."],
+["A9","What is the molar mass of carbon dioxide? (C 12.01, O 16.00) Answer to the nearest hundredth.",{n:12.01+32,u:"g/mol"},"12.01 + 2(16.00) = 44.01 g/mol."],
+["A9","What is the molar mass of magnesium nitrate, Mg(NO₃)₂? (Mg 24.31, N 14.01, O 16.00) Answer to the nearest hundredth.",{n:24.31+2*14.01+6*16,u:"g/mol"},"24.31 + 2(14.01) + 6(16.00) = 148.33 g/mol."],
+["A9","How many moles are in 100 g of calcium carbonate? (M = 100.09 g/mol)",{n:100/100.09,u:"mol"},"n = m/M = 100 ÷ 100.09 = 0.999 mol."],
+["A9","What is the mass of 2.50 mol of sodium chloride? (M = 58.44 g/mol)",{n:2.5*58.44,u:"g"},"m = nM = 2.50 × 58.44 = 146 g."],
+["A9","How many molecules are in 0.500 mol of water?",{n:3.01e23,u:"molecules"},"0.500 × 6.02 × 10²³ = 3.01 × 10²³."],
+["A9","What mass of water contains 6.02 × 10²³ water molecules? (M = 18.02 g/mol)",{n:18.02,u:"g"},"That is one mole: 18.0 g."],
+["A9","CH₄ + 2 O₂ → CO₂ + 2 H₂O. How many moles of oxygen are needed to burn 3.50 mol of methane?",{n:7,u:"mol"},"The ratio is 2 O₂ to 1 CH₄: 3.50 × 2 = 7.00 mol."]
+];
+
+const FC = [
+["WHMIS","Workplace Hazardous Materials Information System."],["SDS","Safety data sheet: hazards, first aid, storage and disposal."],["Flame over circle","Oxidizer: makes other things burn harder."],["Biotic and abiotic","From living things; from non-living things."],
+["Dalton","Atoms are solid balls that can't be divided."],["Thomson","Found the electron. Positive ball with electrons set in it."],["Rutherford","Tiny, dense, positive nucleus; mostly empty space."],["Bohr","Electrons are in fixed energy levels."],
+["Atomic number","Number of protons."],["Mass number","Protons + neutrons."],["Isotopes","Same number of protons, different number of neutrons."],["Group","A column: same number of outer electrons."],["Period","A row: same number of occupied energy levels."],
+["Cation","Positive ion. Lost electrons."],["Anion","Negative ion. Gained electrons."],["Ionic compound","Metal + non-metal (or polyatomic ions). Held by opposite charges."],["Molecular compound","Non-metals that share electrons."],["Roman numeral in a name","The charge on the metal ion."],
+["Ammonium","NH₄⁺"],["Hydroxide","OH⁻"],["Nitrate","NO₃⁻"],["Carbonate","CO₃²⁻"],["Sulfate","SO₄²⁻"],["Phosphate","PO₄³⁻"],["Prefixes 1 to 5","mono, di, tri, tetra, penta"],["Prefixes 6 to 10","hexa, hepta, octa, nona, deca"],
+["Seven elements found as pairs","H₂, N₂, O₂, F₂, Cl₂, Br₂, I₂"],["Hydrochloric acid","HCl(aq)"],["Nitric acid","HNO₃(aq)"],["Sulfuric acid","H₂SO₄(aq)"],["Ethanoic acid","CH₃COOH(aq)"],["pH of an acid and a base","Acid below 7, base above 7 (at 25 °C)."],
+["Polar molecule","One end slightly positive, the other slightly negative."],["Precipitate","A solid that forms when solutions mix."],["Exothermic","Gives out energy."],["Endothermic","Takes in energy."],["Formation","A + B → AB"],["Decomposition","AB → A + B"],["Hydrocarbon combustion","Hydrocarbon + O₂ → CO₂ + H₂O"],["Single replacement","Element + compound → new element + new compound"],["Double replacement","Two compounds swap partners."],
+["Conservation of mass","Mass of reactants = mass of products in a closed system."],["Avogadro's number","6.02 × 10²³ particles in one mole."],["Moles from mass","n = m/M"]
+];
+
+const SORT_NAMES = { f: 'Formation', d: 'Decomposition', c: 'Hydrocarbon combustion', s: 'Single replacement', w: 'Double replacement' };
+const SORT = [
+["2 Na + Cl₂ → 2 NaCl","f","Two elements join to make one compound."],
+["2 HgO → 2 Hg + O₂","d","One compound breaks into its elements."],
+["C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O","c","A hydrocarbon burns to give carbon dioxide and water."],
+["Mg + CuSO₄ → MgSO₄ + Cu","s","Magnesium takes copper's place."],
+["Pb(NO₃)₂ + 2 KI → PbI₂ + 2 KNO₃","w","Two compounds swap partners."],
+["4 Fe + 3 O₂ → 2 Fe₂O₃","f","It involves oxygen, but iron isn't a hydrocarbon. Two elements join."],
+["2 H₂O → 2 H₂ + O₂","d","Electrolysis splits water."],
+["2 C₂H₆ + 7 O₂ → 4 CO₂ + 6 H₂O","c","Ethane is a hydrocarbon."],
+["Cl₂ + 2 NaI → 2 NaCl + I₂","s","A non-metal replaces a non-metal."],
+["HCl + NaOH → NaCl + H₂O","w","H and Na swap partners. This one is also called neutralization."],
+["2 Al + 3 Br₂ → 2 AlBr₃","f","Two elements join."],
+["BaCl₂ + Na₂SO₄ → BaSO₄ + 2 NaCl","w","Partners swap and barium sulfate precipitates."],
+["CH₄ + 2 O₂ → CO₂ + 2 H₂O","c","This is what burns in a natural gas furnace."],
+["Zn + 2 HCl → ZnCl₂ + H₂","s","Zinc replaces hydrogen."]
+];
+
+/* problem gym: every problem is generated, and its answer is calculated from the same numbers */
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const SUP = n => String(n).replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]), SUB = n => String(n).replace(/\d/g, d => '₀₁₂₃₄₅₆₇₈₉'[d]);
+const gcd = (a, b) => b ? gcd(b, a % b) : a, ROM = ['', 'I', 'II', 'III', 'IV'];
+/* [symbol, name, charge, polyatomic?, multivalent?] */
+const CAT = [['Na', 'sodium', 1], ['K', 'potassium', 1], ['Li', 'lithium', 1], ['Mg', 'magnesium', 2], ['Ca', 'calcium', 2], ['Ba', 'barium', 2], ['Al', 'aluminium', 3], ['Zn', 'zinc', 2], ['Ag', 'silver', 1], ['NH₄', 'ammonium', 1, 1], ['Fe', 'iron', 2, 0, 1], ['Fe', 'iron', 3, 0, 1], ['Cu', 'copper', 1, 0, 1], ['Cu', 'copper', 2, 0, 1], ['Pb', 'lead', 2, 0, 1]];
+const ANI = [['Cl', 'chloride', 1], ['Br', 'bromide', 1], ['F', 'fluoride', 1], ['O', 'oxide', 2], ['S', 'sulfide', 2], ['N', 'nitride', 3], ['OH', 'hydroxide', 1, 1], ['NO₃', 'nitrate', 1, 1], ['CO₃', 'carbonate', 2, 1], ['SO₄', 'sulfate', 2, 1], ['PO₄', 'phosphate', 3, 1]];
+const part = (x, n) => n === 1 ? x[0] : x[3] ? `(${x[0]})${SUB(n)}` : x[0] + SUB(n);
+const counts = (c, a) => { const g = gcd(c[2], a[2]); return [a[2] / g, c[2] / g]; };
+const formula = (c, a) => { const [i, j] = counts(c, a); return part(c, i) + part(a, j); };
+const ionName = c => c[1] + (c[4] ? `(${ROM[c[2]]})` : '');
+const ionChg = (x, s) => x[0] + (x[2] > 1 ? SUP(x[2]) : '') + s;
+const cap = s => s[0].toUpperCase() + s.slice(1);
+/* keep the first (correct) option, then distinct wrong ones */
+const four = a => [...new Set(a)].slice(0, 4);
+const EQS = [['H₂', 'O₂', '→', 'H₂O', [2, 1, 2]], ['N₂', 'H₂', '→', 'NH₃', [1, 3, 2]], ['Al', 'O₂', '→', 'Al₂O₃', [4, 3, 2]], ['CH₄', 'O₂', '→', 'CO₂', 'H₂O', [1, 2, 1, 2]], ['C₃H₈', 'O₂', '→', 'CO₂', 'H₂O', [1, 5, 3, 4]], ['C₂H₆', 'O₂', '→', 'CO₂', 'H₂O', [2, 7, 4, 6]], ['Na', 'H₂O', '→', 'NaOH', 'H₂', [2, 2, 2, 1]], ['KClO₃', '→', 'KCl', 'O₂', [2, 2, 3]], ['Fe', 'Cl₂', '→', 'FeCl₃', [2, 3, 2]], ['Al', 'HCl', '→', 'AlCl₃', 'H₂', [2, 6, 2, 3]], ['AgNO₃', 'CaCl₂', '→', 'AgCl', 'Ca(NO₃)₂', [2, 1, 2, 1]], ['Na₃PO₄', 'MgCl₂', '→', 'Mg₃(PO₄)₂', 'NaCl', [2, 3, 1, 6]], ['P₄', 'O₂', '→', 'P₂O₅', [1, 5, 2]]];
+const eqText = (e, co) => { let k = 0, out = ''; e.slice(0, -1).forEach((t, i) => { if (t === '→') { out += ' → '; return; } const n = co ? co[k] : '__'; out += (i && e[i - 1] !== '→' ? ' + ' : '') + (n === 1 ? '' : n + ' ') + t; k++; }); return out; };
+const MM = [['water, H₂O', 18.02], ['carbon dioxide, CO₂', 44.01], ['methane, CH₄', 16.05], ['sodium chloride, NaCl', 58.44], ['glucose, C₆H₁₂O₆', 180.18], ['calcium carbonate, CaCO₃', 100.09], ['ammonia, NH₃', 17.04], ['oxygen, O₂', 32.00], ['magnesium oxide, MgO', 40.31]];
+const PRE = ['', 'mono', 'di', 'tri', 'tetra', 'penta', 'hexa'], MOL = [['C', 'carbon', 'O', 1, 1], ['C', 'carbon', 'O', 1, 2], ['N', 'nitrogen', 'O', 1, 2], ['N', 'nitrogen', 'O', 2, 1], ['N', 'nitrogen', 'O', 2, 4], ['N', 'nitrogen', 'O', 2, 5], ['S', 'sulfur', 'O', 1, 2], ['S', 'sulfur', 'O', 1, 3], ['P', 'phosphorus', 'Cl', 1, 3], ['P', 'phosphorus', 'Cl', 1, 5], ['C', 'carbon', 'Cl', 1, 4], ['S', 'sulfur', 'F', 1, 6], ['P', 'phosphorus', 'Br', 1, 3]];
+const IDE = { O: 'oxide', Cl: 'chloride', F: 'fluoride', Br: 'bromide' };
+const molName = ([, n, y, i, j]) => (i > 1 ? PRE[i] : '') + n + ' ' + (PRE[j] + IDE[y]).replace('monoox', 'monox');
+const molForm = ([x, , y, i, j]) => x + (i > 1 ? SUB(i) : '') + y + (j > 1 ? SUB(j) : '');
+const GYM = {
+  ionic: ['Ionic compounds', () => {
+    let c, a; do { c = pick(CAT); a = pick(ANI); } while (c[0] === 'NH₄' && (a[0] === 'O' || a[0] === 'N' || a[0] === 'OH') || c[0] === 'Ag' && a[0] === 'OH' || c[0] === 'Cu' && c[2] === 1 && a[3]);
+    const f = formula(c, a), nm = `${ionName(c)} ${a[1]}`, [i, j] = counts(c, a);
+    if (Math.random() < 0.5) return { q: `What is the formula for ${nm}?`, opts: four([f, part(c, j) + part(a, i), part(c, 1) + part(a, 1), part(c, i + 1) + part(a, j), part(c, i) + part(a, j + 1), part(c, i + 1) + part(a, j + 1)]), why: `The ions are ${ionChg(c, '⁺')} and ${ionChg(a, '⁻')}. ${i} × ${c[2]} positive balances ${j} × ${a[2]} negative: ${f}.` };
+    const others = c[4] ? [`${c[1]}(${ROM[c[2] === 1 ? 2 : c[2] - 1]}) ${a[1]}`, `${c[1]}(${ROM[c[2] + 1]}) ${a[1]}`, `${j > 1 ? PRE[i] : 'mono'}${c[1]} ${PRE[j]}${a[1]}`, `${c[1]} ${a[1]}`] : [`${c[1]}(${ROM[c[2]]}) ${a[1]}`, `${c[1]} ${PRE[Math.max(j, 2)]}${a[1]}`, `${a[1]} ${c[1]}`];
+    return { q: `What is the name of ${f}?`, opts: four([nm, ...others]).map(cap), why: c[4] ? `${cap(a[1])} is ${a[2]}−. To balance, each ${c[1]} must be ${c[2]}+, so the name needs (${ROM[c[2]]}).` : `Name the positive ion, then the negative ion. No prefixes, and ${c[1]} has only one charge, so no Roman numeral.` };
+  }],
+  mole: ['Molecular names', () => {
+    const m = pick(MOL), nm = molName(m), f = molForm(m);
+    if (Math.random() < 0.5) { const near = MOL.filter(x => x !== m && x[0] === m[0] && x[2] === m[2]).map(molForm); return { q: `What is the formula for ${nm}?`, opts: four([f, ...near, molForm([m[0], '', m[2], m[4] === m[3] ? 3 : m[4], m[4] === m[3] ? 1 : m[3]]), molForm([m[0], '', m[2], m[3], m[4] + 1]), molForm([m[0], '', m[2], m[3] + 1, m[4]]), molForm([m[0], '', m[2], m[3] + 1, m[4] + 1])]), why: `Read the prefixes: ${m[3]} ${m[1]}, ${m[4]} ${IDE[m[2]].replace('ide', m[2] === 'O' ? 'ygen' : 'ine')}.` }; }
+    return { q: `What is the name of ${f}?`, opts: four([nm, `${m[1]} ${IDE[m[2]]}`, `${PRE[m[4]]}${m[1]} ${PRE[m[3]]}${IDE[m[2]]}`.replace('monoox', 'monox'), molName([m[0], m[1], m[2], m[3], m[4] === 6 ? 5 : m[4] + 1]), `${m[1]}(${ROM[2]}) ${IDE[m[2]]}`]).map(cap), why: `Two non-metals, so use prefixes: ${nm}. Leave "mono" off the first element.` };
+  }],
+  bal: ['Balancing', () => {
+    const e = pick(EQS), co = e[e.length - 1], sp = e.slice(0, -1).filter(t => t !== '→'), k = Math.floor(Math.random() * sp.length);
+    return { q: `Balance with the smallest whole numbers: ${eqText(e)}. What is the coefficient of ${sp[k]}?`, n: co[k], u: '', why: `${eqText(e, co)}. ${co[k] === 1 ? 'A coefficient of 1 is usually left out.' : ''}` };
+  }],
+  amt: ['Moles and mass', () => {
+    const [nm, M] = pick(MM), n = pick([0.25, 0.5, 0.75, 1.5, 2, 2.5, 3, 4]), m = Number((n * M).toPrecision(3)), t = Math.random();
+    if (t < 0.35) return { q: `How many moles are in ${m} g of ${nm}? (M = ${M.toFixed(2)} g/mol)`, n: m / M, u: 'mol', why: `n = m/M = ${m} ÷ ${M.toFixed(2)} = ${fmt(m / M)} mol.` };
+    if (t < 0.7) return { q: `What is the mass of ${n.toFixed(2)} mol of ${nm}? (M = ${M.toFixed(2)} g/mol)`, n: n * M, u: 'g', why: `m = nM = ${n.toFixed(2)} × ${M.toFixed(2)} = ${fmt(n * M)} g.` };
+    return { q: `How many ${/NaCl|CaCO|MgO/.test(nm) ? 'formula units' : 'molecules'} are in ${n.toFixed(2)} mol of ${nm}?`, n: n * 6.02e23, u: '', why: `N = ${n.toFixed(2)} × 6.02 × 10²³ = ${fmt(n * 6.02e23)}.` };
+  }]
+};
+
+const GUIDE = "s10a", DECK = "Energy and matter in chemical change", TOPICS = {"A1":"Chemistry & safety","A2":"Models of the atom","A3":"The periodic table & ions","A4":"Ionic names & formulas","A5":"Molecular compounds & acids","A6":"Properties & solubility","A7":"Reactions & their types","A8":"Balancing equations","A9":"The mole"};
+</script>
+<script>
+/* ---------- shared helpers for every simulation ---------- */
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe = document.createElement('span'); probe.style.display = 'none'; document.body.appendChild(probe);
+const COLS = {};
+function readCols() {
+  for (const k of ['ink', 'ink2', 'rule', 'bg', 'bg2', 'panel', 'v', 'p', 'F', 'E', 'ok', 'bad', 'tan', 'red', 'cup', 'broth', 'pos', 'neg', 'B', 'fld']) {
+    probe.style.color = `var(--${k})`; COLS[k] = getComputedStyle(probe).color;
+  }
+}
+readCols();
+const REDRAW = new Set();
+const recolor = () => { readCols(); REDRAW.forEach(f => f()); };
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolor);
+new MutationObserver(recolor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+function fmt(x, sig = 3) {
+  if (!isFinite(x)) return '—';
+  if (x === 0) return '0';
+  const a = Math.abs(x);
+  if (a >= 1e4 || a < 1e-2) {
+    const e = Math.floor(Math.log10(a)); const m = x / 10 ** e;
+    return `${m.toFixed(sig - 1).replace('-', '−')} × 10${String(e).replace(/-/g, '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d])}`;
+  }
+  const d = Math.max(0, sig - 1 - Math.floor(Math.log10(a)));
+  return Number(Number(x.toPrecision(sig)).toFixed(Math.min(d, 6))).toLocaleString('en-CA', { minimumFractionDigits: Math.min(d, 6), maximumFractionDigits: Math.min(d, 6) }).replace('-', '−');
+}
+function setupCanvas(cv, draw) {
+  const ctx = cv.getContext('2d');
+  const size = () => {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw(r.width, r.height);
+  };
+  const ro = new ResizeObserver(size); ro.observe(cv);
+  REDRAW.add(() => { const r = cv.getBoundingClientRect(); draw(r.width, r.height); });
+  return { ctx, redraw: () => { const r = cv.getBoundingClientRect(); draw(r.width, r.height); } };
+}
+function arrow(ctx, x1, y1, x2, y2, col, w = 3, dash) {
+  const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
+  if (L < 1) return;
+  const h = Math.min(12, L * 0.45), ux = dx / L, uy = dy / L;
+  ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round';
+  if (dash) ctx.setLineDash(dash);
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - ux * h * .8, y2 - uy * h * .8); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - ux * h - uy * h * .55, y2 - uy * h + ux * h * .55); ctx.lineTo(x2 - ux * h + uy * h * .55, y2 - uy * h - ux * h * .55); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function label(ctx, txt, x, y, col, size = 13, align = 'left', weight = 700) {
+  ctx.save(); ctx.font = `${weight} ${size}px "Atkinson Hyperlegible Next", system-ui, sans-serif`; ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = 'middle';
+  ctx.fillText(txt, x, y); ctx.restore();
+}
+function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
+const $d = id => document.getElementById(id);
+
+
+/* shared: alpha version of a computed rgb colour */
+const alpha = (col, a) => col.replace('rgb(', 'rgba(').replace(')', `, ${a})`);
+/* shared: drag helper. pick(x,y) returns a handle or null; move(h,x,y) updates it */
+function draggable(cv, pick, move, done) {
+  let h = null;
+  cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); h = pick(e.clientX - r.left, e.clientY - r.top); if (h) { cv.setPointerCapture(e.pointerId); e.preventDefault(); cv.style.cursor = 'grabbing'; } });
+  cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; if (h) move(h, x, y); else cv.style.cursor = pick(x, y) ? 'grab' : 'default'; });
+  const end = () => { if (h) { h = null; cv.style.cursor = 'default'; done && done(); } };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+}
+/* shared: format a direction from x (east) and y (north) components */
+function compass(x, y) { if (Math.abs(y) < 1e-12 && Math.abs(x) < 1e-12) return '—'; if (Math.abs(y) < 1e-9 * Math.abs(x)) return x > 0 ? 'east' : 'west'; if (Math.abs(x) < 1e-9 * Math.abs(y)) return y > 0 ? 'north' : 'south'; return `${fmt(Math.atan(Math.abs(y) / Math.abs(x)) * 180 / Math.PI, 3)}° ${y > 0 ? 'N' : 'S'} of ${x > 0 ? 'E' : 'W'}`; }
+
+const QE = 1.60e-19, MEL = 9.11e-31, MPR = 1.67e-27, GRAV = 9.81;
+const ctrlHTML = (id, label, min, max, step, val) => `<label class="rg"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><output id="${id}-o"></output></label>`;
+const segHTML = (name, opts, cur) => `<div class="seg" role="group" aria-label="${name}">${opts.map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`;
+function segOn(el, cb) { el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); cb(b.dataset.k); }); }
+function dotX(c, x, y, out, col, r = 7) { c.save(); c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 1.6; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.stroke(); if (out) { c.beginPath(); c.arc(x, y, 2.2, 0, Math.PI * 2); c.fill(); } else { c.beginPath(); c.moveTo(x - r * .6, y - r * .6); c.lineTo(x + r * .6, y + r * .6); c.moveTo(x + r * .6, y - r * .6); c.lineTo(x - r * .6, y + r * .6); c.stroke(); } c.restore(); }
+function needle(c, x, y, ang, L = 15) { const dx = Math.cos(ang) * L, dy = Math.sin(ang) * L, px = -dy * .28, py = dx * .28; c.beginPath(); c.moveTo(x + dx, y + dy); c.lineTo(x + px, y + py); c.lineTo(x - px, y - py); c.closePath(); c.fillStyle = COLS.red; c.fill(); c.beginPath(); c.moveTo(x - dx, y - dy); c.lineTo(x + px, y + py); c.lineTo(x - px, y - py); c.closePath(); c.fillStyle = COLS.cup; c.fill(); c.strokeStyle = '#111'; c.lineWidth = 1; c.beginPath(); c.moveTo(x + dx, y + dy); c.lineTo(x + px, y + py); c.lineTo(x - dx, y - dy); c.lineTo(x - px, y - py); c.closePath(); c.stroke(); }
+const logMap = (s, lo, hi) => lo * (hi / lo) ** s, logInv = (v, lo, hi) => Math.log(v / lo) / Math.log(hi / lo);
+
+/* shared: colour of visible light, from its wavelength in nm */
+function lightRGB(nm) {
+  let r = 0, g = 0, b = 0;
+  if (nm < 380 || nm > 750) return null;
+  if (nm < 440) { r = (440 - nm) / 60; b = 1; } else if (nm < 490) { g = (nm - 440) / 50; b = 1; } else if (nm < 510) { g = 1; b = (510 - nm) / 20; } else if (nm < 580) { r = (nm - 510) / 70; g = 1; } else if (nm < 645) { r = 1; g = (645 - nm) / 65; } else r = 1;
+  const k = nm < 420 ? 0.45 + 0.55 * (nm - 380) / 40 : nm > 700 ? 0.45 + 0.55 * (750 - nm) / 50 : 1;
+  return [r, g, b].map(v => Math.round(255 * Math.pow(v * k, 0.8)));
+}
+const lightCol = (nm, a = 1) => { const c = lightRGB(nm); return c ? `rgba(${c.join(',')},${a})` : alpha(COLS.ink2, a); };
+const line = (c, x1, y1, x2, y2, col, w = 2, dash) => { c.save(); c.strokeStyle = col; c.lineWidth = w; if (dash) c.setLineDash(dash); c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); c.restore(); };
+/* shared: wire up sliders. Each id shows text from its formatter and calls back on change */
+function sliders(root, defs, cb) { const get = {}; for (const [id, f] of Object.entries(defs)) { const el = root.querySelector('#' + id), o = root.querySelector('#' + id + '-o'); get[id] = () => +el.value; el.addEventListener('input', () => { o.textContent = f(+el.value); cb(); }); o.textContent = f(+el.value); get[id].set = v => { el.value = v; o.textContent = f(+el.value); }; } return get; }
+const cells = o => Object.entries(o).map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join('');
+
+/* ---------- equation balancer (hero) ---------- */
+{
+  const root = document.querySelector('[data-bal]'); if (root) {
+    /* atoms: per species, a count of each element; r = number of reactants */
+    const LIST = [
+      { r: 2, s: [['H₂', { H: 2 }], ['O₂', { O: 2 }], ['H₂O', { H: 2, O: 1 }]] },
+      { r: 2, s: [['N₂', { N: 2 }], ['H₂', { H: 2 }], ['NH₃', { N: 1, H: 3 }]] },
+      { r: 2, s: [['CH₄', { C: 1, H: 4 }], ['O₂', { O: 2 }], ['CO₂', { C: 1, O: 2 }], ['H₂O', { H: 2, O: 1 }]] },
+      { r: 2, s: [['Al', { Al: 1 }], ['O₂', { O: 2 }], ['Al₂O₃', { Al: 2, O: 3 }]] },
+      { r: 1, s: [['KClO₃', { K: 1, Cl: 1, O: 3 }], ['KCl', { K: 1, Cl: 1 }], ['O₂', { O: 2 }]] },
+      { r: 2, s: [['C₃H₈', { C: 3, H: 8 }], ['O₂', { O: 2 }], ['CO₂', { C: 1, O: 2 }], ['H₂O', { H: 2, O: 1 }]] }];
+    let k = 0, co = [];
+    root.innerHTML = `<h3 style="font-size:18px;font-weight:800;margin:2px 4px 10px">Balance it</h3><div id="ba-e" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:14px 6px"></div><div class="tw"><table><thead><tr><th>Atom</th><th>In</th><th>Out</th><th></th></tr></thead><tbody id="ba-t"></tbody></table></div><p class="step-cap" id="ba-m" aria-live="polite"></p><div class="ctrl"><button class="btn sm" type="button" data-nx>Next equation</button><button class="btn sm" type="button" data-rs>Reset</button></div>`;
+    const eq = root.querySelector('#ba-e');
+    const load = () => {
+      co = LIST[k].s.map(() => 1);
+      eq.innerHTML = LIST[k].s.map(([f], i) => `${i === LIST[k].r ? '<b style="font-size:22px">→</b>' : i ? '<b>+</b>' : ''}<span style="display:grid;justify-items:center;gap:4px"><button class="ib" style="height:34px" type="button" data-i="${i}" data-d="1" aria-label="One more ${f}">+</button><span style="font-size:21px;font-weight:750;white-space:nowrap"><span style="color:var(--red-d)" data-c="${i}">1</span> ${f}</span><button class="ib" style="height:34px" type="button" data-i="${i}" data-d="-1" aria-label="One fewer ${f}">−</button></span>`).join('');
+      up();
+    };
+    function up() {
+      const { r, s } = LIST[k], els = [...new Set(s.flatMap(x => Object.keys(x[1])))], sum = (e, a, b) => s.slice(a, b).reduce((t, x, i) => t + (x[1][e] || 0) * co[a + i], 0);
+      co.forEach((c, i) => { eq.querySelector(`[data-c="${i}"]`).textContent = c; });
+      let ok = true;
+      root.querySelector('#ba-t').innerHTML = els.map(e => { const a = sum(e, 0, r), b = sum(e, r, s.length); if (a !== b) ok = false; return `<tr><th scope="row">${e}</th><td>${a}</td><td>${b}</td><td style="font-weight:800;color:var(--${a === b ? 'ok' : 'bad'})">${a === b ? 'equal' : 'not equal'}</td></tr>`; }).join('');
+      const g = co.reduce((a, b) => { while (b) [a, b] = [b, a % b]; return a; });
+      root.querySelector('#ba-m').textContent = !ok ? 'Change the numbers in front until every atom matches.' : g > 1 ? `The atoms match, but every number divides by ${g}. Reduce to the smallest whole numbers.` : 'Balanced. Same atoms in, same atoms out, so mass is conserved.';
+    }
+    root.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if ('nx' in b.dataset) { k = (k + 1) % LIST.length; load(); } else if ('rs' in b.dataset) load(); else { const i = +b.dataset.i; co[i] = Math.min(12, Math.max(1, co[i] + +b.dataset.d)); up(); }
+    });
+    load();
+  }
+}
+
+/* ---------- atomic models (A2) ---------- */
+{
+  const root = document.querySelector('[data-models]'); if (root) {
+    root.innerHTML = `<div class="fig" style="height:280px"><canvas aria-label="Drawing of the chosen model of the atom"></canvas></div><div class="ctrl">${segHTML('Model', [['d', 'Dalton'], ['t', 'Thomson'], ['r', 'Rutherford'], ['b', 'Bohr']], 'd')}</div><p class="note" id="mo-n" aria-live="polite"></p>`;
+    const cv = root.querySelector('canvas'); let m = 'd';
+    const TXT = { d: 'A solid ball. It explained fixed ratios in compounds, but nothing about charge.', t: 'Negative electrons set in a ball of positive charge. It explained cathode rays.', r: 'A tiny positive nucleus with electrons somewhere around it. It explained the alphas that bounced back.', b: 'Electrons in fixed energy levels. It explained the separate colours in hydrogen\'s light. This is carbon: 2 electrons, then 4.' };
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'), x = W / 2, y = H / 2, R = H * 0.4, ball = (a, b, r, f) => { c.beginPath(); c.arc(a, b, r, 0, 7); c.fillStyle = f; c.fill(); }; c.clearRect(0, 0, W, H);
+      if (m === 'd') { ball(x, y, R, COLS.tan); label(c, 'no parts inside', x, y, '#1d1712', 14, 'center'); }
+      if (m === 't') { ball(x, y, R, alpha(COLS.pos, 0.22)); for (let k = 0; k < 9; k++) { const a = k * 2.4, r = R * Math.sqrt((k + 0.5) / 9) * 0.86; ball(x + r * Math.cos(a), y + r * Math.sin(a), 9, COLS.neg); label(c, '−', x + r * Math.cos(a), y + r * Math.sin(a), COLS.panel, 14, 'center', 800); } label(c, 'positive ball', x + R + 8, y - R * 0.6, COLS.pos, 12.5); }
+      if (m === 'r') { ball(x, y, 6, COLS.pos); for (let k = 0; k < 6; k++) { const a = k * 2.1 + 0.4, r = R * (0.45 + 0.1 * (k * 3 % 6)); ball(x + r * Math.cos(a), y + r * Math.sin(a), 5, COLS.neg); } label(c, 'nucleus', x + 12, y, COLS.pos, 12.5); }
+      if (m === 'b') { c.strokeStyle = COLS.ink2; c.lineWidth = 1.5; [[0.45, 2], [0.95, 4]].forEach(([f, n]) => { c.beginPath(); c.arc(x, y, R * f, 0, 7); c.stroke(); for (let k = 0; k < n; k++) { const a = k * 2 * Math.PI / n + 0.6; ball(x + R * f * Math.cos(a), y + R * f * Math.sin(a), 6.5, COLS.neg); } }); ball(x, y, 14, COLS.pos); label(c, '6+', x, y, COLS.panel, 13, 'center', 800); }
+    });
+    const up = () => { root.querySelector('#mo-n').textContent = TXT[m] + ' (Not to scale.)'; redraw(); };
+    segOn(root.querySelector('.seg'), k => { m = k; up(); }); up();
+  }
+}
+
+/* ---------- ion maker (A3) ---------- */
+{
+  const root = document.querySelector('[data-ion]'); if (root) {
+    const EL = 'H hydrogen,He helium,Li lithium,Be beryllium,B boron,C carbon,N nitrogen,O oxygen,F fluorine,Ne neon,Na sodium,Mg magnesium,Al aluminium,Si silicon,P phosphorus,S sulfur,Cl chlorine,Ar argon,K potassium,Ca calcium'.split(',').map(s => s.split(' '));
+    /* usual ion charge; null = shares electrons or does not react */
+    const CH = [1, null, 1, 2, null, null, -3, -2, -1, null, 1, 2, 3, null, -3, -2, -1, null, 1, 2];
+    root.innerHTML = `<div class="fig" style="height:290px"><canvas aria-label="Electrons in energy levels for the chosen atom or ion"></canvas></div><div class="ctrl">${ctrlHTML('io-z', 'Element', 1, 20, 1, 11)}</div><div class="ctrl">${segHTML('Form', [['a', 'Neutral atom'], ['i', 'Ion']], 'a')}</div><div class="readout" id="io-r"></div><p class="note" id="io-n" aria-live="polite"></p>`;
+    const cv = root.querySelector('canvas'); let form = 'a'; const g = sliders(root, { 'io-z': v => `${EL[v - 1][0]} (${v})` }, () => up());
+    const shells = n => { const o = []; for (const m of [2, 8, 8, 2]) { if (n <= 0) break; o.push(Math.min(n, m)); n -= m; } return o; };
+    const ne = () => { const z = g['io-z'](); return form === 'i' && CH[z - 1] ? z - CH[z - 1] : z; };
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'), x = W / 2, y = H / 2, sh = shells(ne()), z = g['io-z'](), R = H * 0.45; c.clearRect(0, 0, W, H);
+      sh.forEach((n, i) => { const r = 32 + (R - 32) * (i + 1) / 4; c.beginPath(); c.arc(x, y, r, 0, 7); c.strokeStyle = i === sh.length - 1 ? COLS.ink : COLS.ink2; c.lineWidth = i === sh.length - 1 ? 2 : 1; c.stroke(); for (let k = 0; k < n; k++) { const a = k * 2 * Math.PI / n - Math.PI / 2; c.beginPath(); c.arc(x + r * Math.cos(a), y + r * Math.sin(a), 5.5, 0, 7); c.fillStyle = COLS.neg; c.fill(); } });
+      c.beginPath(); c.arc(x, y, 22, 0, 7); c.fillStyle = COLS.pos; c.fill(); label(c, z + '+', x, y, COLS.panel, 14, 'center', 800);
+    });
+    function up() {
+      const z = g['io-z'](), q = CH[z - 1], n = ne(), d = z - n, [s, nm] = EL[z - 1], full = [2, 10, 18].includes(n) || n === 0, mag = Math.abs(d) > 1 ? '⁰¹²³'[Math.abs(d)] : '';
+      root.querySelector('#io-r').innerHTML = cells({ Protons: z, Electrons: n, Charge: d ? `${Math.abs(d)}${d > 0 ? '+' : '−'}` : '0', Symbol: s + (d ? mag + (d > 0 ? '⁺' : '⁻') : '') });
+      const last = shells(n).at(-1);
+      root.querySelector('#io-n').textContent = form === 'i' && q === null ? (full ? `${nm[0].toUpperCase() + nm.slice(1)} already has a full outer level, so it doesn't form an ion.` : `${nm[0].toUpperCase() + nm.slice(1)} usually shares electrons instead of forming a simple ion.`) : form === 'i' ? (z === 1 ? 'Hydrogen lost its only electron, leaving a bare proton.' : `It ${d > 0 ? 'lost' : 'gained'} ${Math.abs(d)}, so now its outer level is full, like ${EL[n - 1][1]}.`) : full ? 'The outer level is full: a noble gas.' : `${last} outer electron${last > 1 ? 's' : ''}. Switch to "Ion" to see what it does.`; redraw();
+    }
+    segOn(root.querySelector('.seg'), k => { form = k; up(); }); up();
+  }
+}
+
+/* ---------- formula builder (A4) ---------- */
+{
+  const root = document.querySelector('[data-form]'); if (root) {
+    const opt = (l, s) => l.map((x, i) => `<option value="${i}">${ionChg(x, s)} ${ionName(x)}</option>`).join('');
+    const sel = 'style="min-height:44px;width:100%;border:2px solid var(--rule);border-radius:8px;background:var(--panel);padding:0 10px"';
+    root.innerHTML = `<div class="fig" style="height:230px"><canvas aria-label="Positive and negative charges lined up as blocks"></canvas></div><div class="ctrl"><label style="flex:1 1 150px"><span class="note" style="margin:0">Positive ion</span><select id="fo-c" ${sel}>${opt(CAT, '⁺')}</select></label><label style="flex:1 1 150px"><span class="note" style="margin:0">Negative ion</span><select id="fo-a" ${sel}>${opt(ANI, '⁻')}</select></label></div><div class="readout" id="fo-r" aria-live="polite"></div><p class="note" id="fo-n"></p>`;
+    const cv = root.querySelector('canvas'), cs = root.querySelector('#fo-c'), as = root.querySelector('#fo-a'); cs.value = 6; as.value = 3;
+    const cur = () => [CAT[+cs.value], ANI[+as.value]];
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'), [p, a] = cur(), [i, j] = counts(p, a), tot = i * p[2], u = Math.min(70, (W - 40) / tot), x0 = (W - u * tot) / 2; c.clearRect(0, 0, W, H);
+      const row = (x, n, y, col, s) => { for (let k = 0; k < n; k++) { const w = u * x[2]; c.fillStyle = alpha(col, 0.18); c.strokeStyle = col; c.lineWidth = 2; rrect(c, x0 + k * w + 2, y, w - 4, 62, 8); c.fill(); c.stroke(); label(c, ionChg(x, s), x0 + (k + 0.5) * w, y + 22, COLS.ink, w < 46 ? 12 : 16, 'center', 800); for (let q = 0; q < x[2]; q++) label(c, s === '⁺' ? '+' : '−', x0 + k * w + u * (q + 0.5), y + 46, col, 18, 'center', 800); } };
+      row(p, i, 38, COLS.pos, '⁺'); row(a, j, 112, COLS.neg, '⁻'); label(c, `${tot}+ and ${tot}−: total zero`, W / 2, H - 22, COLS.ink2, 13.5, 'center'); label(c, 'Each block is one ion. Its width is its charge.', W / 2, 18, COLS.ink2, 12, 'center');
+    });
+    function up() { const [p, a] = cur(), [i, j] = counts(p, a); root.querySelector('#fo-r').innerHTML = cells({ Formula: formula(p, a), Name: cap(ionName(p) + ' ' + a[1]) }); root.querySelector('#fo-n').textContent = `${i} positive ion${i > 1 ? 's' : ''} and ${j} negative ion${j > 1 ? 's' : ''}.${(p[3] && i > 1) || (a[3] && j > 1) ? ' The brackets keep the polyatomic ion together.' : ''} The builder will pair any two ions, but a few pairs are not stable in real life.`; redraw(); }
+    cs.addEventListener('change', up); as.addEventListener('change', up); up();
+  }
+}
+
+/* ---------- naming route (A5) ---------- */
+{
+  const root = document.querySelector('[data-route]'); if (root) {
+    const X = [['K₂S', 'i', 'Potassium is a metal, so it is ionic: potassium sulfide.'], ['SF₆', 'm', 'Two non-metals, so it is molecular: sulfur hexafluoride.'], ['HNO₃(aq)', 'a', 'It starts with H and is dissolved: nitric acid.'], ['FeCl₂', 'v', 'Iron has more than one charge, so it needs a Roman numeral: iron(II) chloride.'], ['N₂O', 'm', 'Two non-metals: dinitrogen monoxide.'], ['NH₄Cl', 'i', 'Ammonium is a polyatomic ion, so it is ionic: ammonium chloride.'], ['HCl(aq)', 'a', 'Dissolved in water it is hydrochloric acid.'], ['Cu₂O', 'v', 'Oxide is 2−, shared by two coppers: copper(I) oxide.'], ['CaCO₃', 'i', 'Calcium and the carbonate ion: calcium carbonate.'], ['P₂O₅', 'm', 'Two non-metals: diphosphorus pentaoxide.'], ['CH₃COOH(aq)', 'a', 'Ethanoic acid. It is the exception that doesn\'t start with H.']];
+    const N = [['i', 'Ionic, one charge'], ['v', 'Ionic, Roman numeral'], ['m', 'Molecular, prefixes'], ['a', 'Acid']]; let k = 0;
+    const draw = () => { root.innerHTML = `<div class="fig" style="display:grid;place-items:center;min-height:120px;font-size:38px;font-weight:800">${X[k][0]}</div><p class="note">How would you name this one?</p><div class="opts">${N.map(([v, t], i) => `<button class="opt" type="button" data-v="${v}"><span class="k">${i + 1}</span><span>${t}</span><span class="mk"></span></button>`).join('')}</div><div id="ro-o" aria-live="polite"></div>`; };
+    root.addEventListener('click', e => { if (e.target.closest('[data-nx]')) { k = (k + 1) % X.length; draw(); root.querySelector('.opt').focus({ preventScroll: true }); return; } const b = e.target.closest('.opt'); if (!b || b.disabled) return; root.querySelectorAll('.opt').forEach(o => { o.disabled = true; o.classList.add(o.dataset.v === X[k][1] ? 'ok' : o === b ? 'no' : 'dim'); }); root.querySelector('#ro-o').innerHTML = `<p class="why"><b>${b.dataset.v === X[k][1] ? 'Correct.' : 'Not quite.'}</b> ${X[k][2]}</p><button class="btn sm" style="margin-top:10px" type="button" data-nx>Next compound</button>`; });
+    draw();
+  }
+}
+
+/* ---------- mystery sample tester (A6) ---------- */
+{
+  const root = document.querySelector('[data-lab]'); if (root) {
+    const S = [['Table salt, NaCl', 1, 1, 7, 'Ionic and soluble. Free ions carry the current.'], ['Table sugar', 1, 0, 7, 'Molecular. It dissolves as neutral molecules, so nothing carries the current.'], ['Vinegar', 1, 0.45, 2.8, 'An acid. Only some of its molecules form ions, so the bulb is dim.'], ['Hydrochloric acid', 1, 1, 1, 'A strong acid: low pH and a bright bulb.'], ['Sodium hydroxide', 1, 1, 13, 'A soluble ionic base: high pH and a bright bulb.'], ['Chalk, CaCO₃', 0, 0.06, 8.3, 'Ionic, but it barely dissolves, so there are almost no free ions. The little that dissolves makes the water slightly basic.'], ['Ethanol', 1, 0, 7, 'Molecular. It mixes with water but makes no ions.']];
+    root.innerHTML = `<div class="fig" style="height:260px"><canvas aria-label="A beaker with two electrodes and a light bulb"></canvas></div><div class="ctrl">${ctrlHTML('la-k', 'Sample', 0, S.length - 1, 1, 0)}</div><div class="readout" id="la-r"></div><p class="note" id="la-n" aria-live="polite"></p>`;
+    const cv = root.querySelector('canvas'), g = sliders(root, { 'la-k': v => `${v + 1} of ${S.length}` }, () => up());
+    const phCol = p => p < 3 ? COLS.pos : p < 6.5 ? COLS.p : p < 7.5 ? COLS.ok : COLS.F;
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'), s = S[g['la-k']()], x = W / 2, bw = Math.min(200, W * 0.6), l = x - bw / 2, r = x + bw / 2; c.clearRect(0, 0, W, H);
+      c.fillStyle = alpha(COLS.B, 0.22); c.fillRect(l, 140, bw, H - 156);
+      c.strokeStyle = COLS.ink; c.lineWidth = 3; c.beginPath(); c.moveTo(l, 112); c.lineTo(l, H - 15); c.lineTo(r, H - 15); c.lineTo(r, 112); c.stroke();
+      if (s[2]) { c.beginPath(); c.arc(x, 44, 22 + 20 * s[2], 0, 7); c.fillStyle = `rgba(244,178,60,${0.35 * s[2]})`; c.fill(); }
+      c.beginPath(); c.arc(x, 44, 19, 0, 7); c.fillStyle = s[2] ? `rgba(244,178,60,${s[2]})` : COLS.panel; c.fill(); c.lineWidth = 2; c.stroke();
+      for (const e of [-1, 1]) { line(c, x + e * 19, 44, x + e * 50, 44, COLS.ink, 2); line(c, x + e * 50, 44, x + e * 50, 130, COLS.ink, 2); c.fillStyle = COLS.ink2; c.fillRect(x + e * 50 - 5, 128, 10, 80); }
+      const n = Math.round(6 * s[2]); for (let k = 0; k < n; k++) { label(c, '+', x - 34 + k * 14, 170 + (k * 29 % 52), COLS.pos, 18, 'center', 800); label(c, '−', x - 28 + k * 13, 192 + (k * 17 % 40), COLS.neg, 18, 'center', 800); }
+      if (!s[1]) { c.fillStyle = COLS.cup; c.beginPath(); c.ellipse(x, H - 24, bw * 0.38, 9, 0, 0, 7); c.fill(); }
+      c.fillStyle = phCol(s[3]); c.fillRect(l + 14, 132, 12, 60); label(c, 'pH strip', l - 6, 124, COLS.ink2, 11.5, 'right');
+    });
+    function up() { const s = S[g['la-k']()]; root.querySelector('#la-r').innerHTML = cells({ Sample: s[0], Dissolves: s[1] ? 'Yes' : 'Barely', Bulb: s[2] > 0.9 ? 'Bright' : s[2] > 0.2 ? 'Dim' : 'Off', pH: s[3] === 7 ? 'About 7' : 'About ' + s[3] }); root.querySelector('#la-n').textContent = s[4]; redraw(); }
+    up();
+  }
+}
+
+/* ---------- reaction patterns (A7) ---------- */
+{
+  const root = document.querySelector('[data-rxn]'); if (root) {
+    const R = { f: [['A'], ['B'], null, ['A', 'B']], d: [['A', 'B'], null, ['A'], ['B']], c: [['C', 'H'], ['O', 'O'], null, ['C', 'O', 'O'], ['H', 'O', 'H']], s: [['A'], ['B', 'C'], null, ['A', 'C'], ['B']], w: [['A', 'B'], ['C', 'D'], null, ['A', 'D'], ['C', 'B']] };
+    const TX = { f: 'Two substances join into one.', d: 'One compound splits into two or more simpler substances.', c: 'Always oxygen in, always carbon dioxide and water out. (Not balanced: this shows only what goes where.)', s: 'A lone element kicks one out. Here A and B are metals.', w: 'The positive ions trade negative partners. One product is often a precipitate, a gas or water.' };
+    root.innerHTML = `<div class="fig" style="height:190px"><canvas aria-label="Coloured blocks showing how atoms rearrange"></canvas></div><div class="ctrl">${segHTML('Reaction type', [['f', 'Formation'], ['d', 'Decomposition'], ['c', 'Combustion'], ['s', 'Single'], ['w', 'Double']], 'f')}</div><p class="note" id="rx-n" aria-live="polite"></p>`;
+    const cv = root.querySelector('canvas'); let m = 'f';
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'), P = R[m], col = { A: COLS.pos, B: COLS.v, C: COLS.p, D: COLS.F, H: COLS.v, O: COLS.pos }; c.clearRect(0, 0, W, H);
+      const units = P.reduce((t, x) => t + (x ? x.length : 1.1), 0) + (P.filter((g, i) => g && i && P[i - 1]).length) * 0.62, r = Math.min(24, (W - 24) / units / 2); let x = (W - units * 2 * r) / 2; const y = H / 2;
+      P.forEach((g, i) => { if (!g) { arrow(c, x + 5, y, x + 2.2 * r - 5, y, COLS.ink, 3); x += 2.2 * r; return; } if (i && P[i - 1]) { label(c, '+', x + 0.62 * r, y, COLS.ink, 20, 'center', 800); x += 1.24 * r; } g.forEach(a => { c.beginPath(); c.arc(x + r, y, r, 0, 7); c.fillStyle = col[a]; c.fill(); c.strokeStyle = COLS.bg; c.lineWidth = 2; c.stroke(); label(c, a, x + r, y, COLS.panel, Math.max(12, r * 0.8), 'center', 800); x += 2 * r; }); });
+    });
+    const up = () => { root.querySelector('#rx-n').textContent = TX[m]; redraw(); };
+    segOn(root.querySelector('.seg'), k => { m = k; up(); }); up();
+  }
+}
+
+/* ---------- mole converter (A9) ---------- */
+{
+  const root = document.querySelector('[data-mole]'); if (root) {
+    const S = [['Water, H₂O', 18.02, 'molecules'], ['Carbon, C', 12.01, 'atoms'], ['Table salt, NaCl', 58.44, 'formula units'], ['Carbon dioxide, CO₂', 44.01, 'molecules'], ['Glucose, C₆H₁₂O₆', 180.18, 'molecules'], ['Iron, Fe', 55.85, 'atoms']];
+    root.innerHTML = `<div class="fig" style="height:230px"><canvas aria-label="A balance showing the mass of the sample"></canvas></div><div class="ctrl">${ctrlHTML('mo-s', 'Substance', 0, S.length - 1, 1, 0)}${ctrlHTML('mo-a', 'Amount', 0.1, 5, 0.1, 1)}</div><div class="readout" id="mo-r"></div><p class="note" id="mo-m"></p>`;
+    const cv = root.querySelector('canvas'), g = sliders(root, { 'mo-s': v => S[v][0].split(', ')[1], 'mo-a': v => `${v.toFixed(1)} mol` }, () => up());
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'), s = S[g['mo-s']()], n = g['mo-a'](), x = W / 2; c.clearRect(0, 0, W, H);
+      const h = 14 + 92 * Math.cbrt(n * s[1] / 900.9), w = h * 1.35; c.fillStyle = COLS.tan; c.strokeStyle = COLS.ink; c.lineWidth = 2; rrect(c, x - w / 2, 150 - h, w, h, 8); c.fill(); c.stroke();
+      c.fillStyle = COLS.cup; c.fillRect(x - 92, 150, 184, 9); c.fillStyle = COLS.ink2; rrect(c, x - 72, 159, 144, 48, 8); c.fill(); c.fillStyle = COLS.bg; rrect(c, x - 58, 168, 116, 30, 5); c.fill(); label(c, `${fmt(n * s[1])} g`, x, 183, COLS.ink, 17, 'center', 800);
+    });
+    function up() { const s = S[g['mo-s']()], n = g['mo-a'](); root.querySelector('#mo-r').innerHTML = cells({ Substance: s[0], 'Molar mass': s[1].toFixed(2) + ' g/mol', [s[2][0].toUpperCase() + s[2].slice(1)]: fmt(n * 6.02e23) }); root.querySelector('#mo-m').textContent = `m = nM = ${n.toFixed(1)} × ${s[1].toFixed(2)} = ${fmt(n * s[1])} g. One mole of anything has the same number of particles, but not the same mass.`; redraw(); }
+    up();
+  }
+}
+</script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const icon = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const TNAME = TOPICS;
+
+/* storage (optional) */
+const KEY = 'instantprep-' + GUIDE + '-v1';
+let S = { v: {}, qc: {}, test: null, tools: {} };
+try { const r = localStorage.getItem(KEY); if (r) S = Object.assign(S, JSON.parse(r)); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+function paint() {
+  for (const a of $$('.plan a[data-t]')) {
+    const t = a.dataset.t, d = $('.dot', a), sc = $('.sc', a);
+    const done = S.qc[t] || S.tools[t];
+    d.className = 'dot' + (done ? ' d' : S.v[t] ? ' v' : '') + (S.qc[t] && S.qc[t][0] === S.qc[t][1] ? ' p' : '');
+    if (sc) sc.textContent = S.qc[t] ? `${S.qc[t][0]}/${S.qc[t][1]}` : t === 'test' && S.test != null ? `${S.test}%` : '';
+  }
+  const tb = $('#testBest'); if (tb) tb.textContent = S.test != null ? `Best so far: ${S.test}%` : '';
+}
+
+/* notes get icons */
+$$('.trap>b:first-child').forEach(b => b.insertAdjacentHTML('afterbegin', icon('warn')));
+
+/* recall mode */
+const covers = $$('.cv'); let recall = false;
+function setRecall(on) {
+  recall = on; document.body.classList.toggle('recall', on);
+  $$('[data-recall]').forEach(b => b.setAttribute('aria-pressed', on));
+  covers.forEach(c => { c.classList.remove('shown'); if (on) { c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-label', 'Covered answer. Press to uncover.'); } else { c.removeAttribute('tabindex'); c.removeAttribute('role'); c.removeAttribute('aria-label'); } });
+}
+const uncover = c => { c.classList.add('shown'); c.removeAttribute('tabindex'); c.removeAttribute('role'); c.removeAttribute('aria-label'); };
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-recall]')) return setRecall(!recall);
+  if (recall) { const c = e.target.closest('.cv:not(.shown)'); if (c) { e.preventDefault(); uncover(c); } }
+});
+document.addEventListener('keydown', e => { if (!recall) return; const c = e.target.closest && e.target.closest('.cv:not(.shown)'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); uncover(c); } });
+
+/* drawer */
+const rail = $('#rail'), scrim = $('#scrim'), mb = $('#menuBtn');
+const drawer = on => { rail.classList.toggle('open', on); scrim.classList.toggle('on', on); mb.setAttribute('aria-expanded', on); };
+mb.addEventListener('click', () => drawer(!rail.classList.contains('open')));
+scrim.addEventListener('click', () => drawer(false));
+rail.addEventListener('click', e => { if (e.target.closest('a') && matchMedia('(max-width:900px)').matches) drawer(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && rail.classList.contains('open')) { drawer(false); mb.focus(); } });
+
+/* where am I */
+const secs = $$('[data-t]').filter(x => x.matches('section'));
+const io = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting) {
+    const t = e.target.dataset.t;
+    if (!S.v[t]) { S.v[t] = 1; save(); paint(); }
+    $$('.plan a').forEach(a => a.setAttribute('aria-current', a.dataset.t === t));
+  }
+}, { rootMargin: '-40% 0px -55% 0px' });
+secs.forEach(s => io.observe(s));
+
+/* worked examples, one step at a time */
+for (const w of $$('.work')) {
+  const steps = $$('ol li', w); let n = 0;
+  steps.forEach(li => li.hidden = true);
+  const sb = $('[data-step]', w), ab = $('[data-all]', w);
+  const show = k => { n = k; steps.forEach((li, i) => li.hidden = i >= n); w.classList.toggle('done', n >= steps.length); sb.textContent = n >= steps.length ? 'Hide steps' : n ? 'Next step' : 'Show first step'; ab.hidden = n >= steps.length; };
+  sb.addEventListener('click', () => { show(n >= steps.length ? 0 : n + 1); if (n) steps[n - 1].setAttribute('tabindex', '-1'), steps[n - 1].focus({ preventScroll: true }); });
+  ab.addEventListener('click', () => show(steps.length));
+  show(0);
+}
+
+/* search */
+const idx = [];
+let k = 0;
+for (const s of secs) {
+  const h = $('h2', s); if (!h) continue;
+  const tag = TOPICS[s.dataset.t] ? `Topic ${s.dataset.t}` : 'Study hall';
+  idx.push({ t: h.textContent, s: tag, id: s.id, b: s.textContent });
+  for (const el of $$('.bite, .work, .trap, .tip, .fix, tbody tr', s)) {
+    const title = $('b, h4, th', el); if (!title) continue;
+    if (!el.id) el.id = 'x' + (++k);
+    idx.push({ t: title.textContent.replace(/^Worked/, '').trim(), s: `${tag} · ${h.textContent}`, id: el.id, b: el.textContent });
+  }
+}
+const qi = $('#q'), res = $('#results');
+qi.addEventListener('input', () => {
+  const q = qi.value.trim().toLowerCase();
+  if (q.length < 2) { res.innerHTML = ''; return; }
+  const hits = idx.map(x => ({ x, s: x.t.toLowerCase().includes(q) ? 2 : x.b.toLowerCase().includes(q) ? 1 : 0 })).filter(o => o.s).sort((a, b) => b.s - a.s).slice(0, 8);
+  res.innerHTML = hits.length ? hits.map(({ x }) => `<li><a href="#${x.id}" data-j="${x.id}">${esc(x.t)}<small>${esc(x.s)}</small></a></li>`).join('') : `<li class="none">Nothing found for "${esc(qi.value.trim())}".</li>`;
+});
+res.addEventListener('click', e => { const a = e.target.closest('[data-j]'); if (!a) return; const t = document.getElementById(a.dataset.j); if (t) setTimeout(() => { t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); }, 350); });
+
+/* question rendering shared by quick checks and the test */
+const isNR = q => !Array.isArray(q[2]);
+function qHTML(q, i) {
+  if (isNR(q)) return `<div class="q" data-i="${i}"><p class="qq" id="qq${i}-${uid}">${esc(q[1])}</p><form class="nr" data-nr><label class="sr" for="nr${i}-${uid}">Your answer</label><input id="nr${i}-${uid}" inputmode="decimal" autocomplete="off" placeholder="e.g. 4.32 or 4.32e3"><span class="u">${esc(q[2].u)}</span><button class="btn sm" type="submit">Check</button></form></div>`;
+  return `<div class="q" data-i="${i}"><p class="qq" id="qq${i}-${uid}">${esc(q[1])}</p><div class="opts" role="group" aria-labelledby="qq${i}-${uid}">${shuffle([0, 1, 2, 3]).map((o, n) => `<button class="opt" type="button" data-o="${o}"><span class="k">${'ABCD'[n]}</span><span>${esc(q[2][o])}</span><span class="mk"></span></button>`).join('')}</div></div>`;
+}
+let uid = 0;
+const parseNum = s => { s = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/[×x*]10\^?/i, 'e').replace(/−/g, '-'); return s === '' ? NaN : Number(s); };
+/* significant digits the student typed: 13 -> 2, 0.0114 -> 3, 1.1e-2 -> 2 */
+const sigFigs = s => { const m = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/−/g, '-').split(/[eE]|[×x*]10/)[0].replace(/^[-+]/, ''); const d = m.replace('.', '').replace(/^0+/, ''); return m.includes('.') ? d.length : d.replace(/0+$/, '').length || 1; };
+/* "to the nearest tenth" and similar: how many decimal places the question asks for, or null */
+const places = q => { const m = /nearest (whole|tenth|hundredth|thousandth)/i.exec(q[1]); return m ? { whole: 0, tenth: 1, hundredth: 2, thousandth: 3 }[m[1].toLowerCase()] : null; };
+const roundTo = (x, d) => Math.round(x * 10 ** d + (x >= 0 ? 1e-9 : -1e-9)) / 10 ** d;
+const ansText = q => { const d = places(q); return (d == null ? fmt(q[2].n, 3) : roundTo(q[2].n, d).toFixed(d).replace('-', '−')) + (q[2].u ? ' ' + q[2].u : ''); };
+function grade(box, q, ans) {
+  let ok;
+  if (isNR(q)) {
+    const x = parseNum(ans), sf = sigFigs(ans), n = q[2].n, d = places(q);
+    ok = isFinite(x) && (d != null
+      ? Math.abs(roundTo(x, d) - roundTo(n, d)) < 10 ** -d / 2
+      : Math.abs(x - n) <= Math.max(Math.abs(n) * 0.01, 1e-9) || (sf >= 2 && Math.abs(Number(n.toPrecision(sf)) - x) <= Math.abs(x) * 1e-9));
+    const f = $('form', box); f.classList.add(ok ? 'ok' : 'no'); $$('input,button', f).forEach(el => el.disabled = true);
+    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : `Not quite. The answer is ${esc(ansText(q))}.`}</b> ${esc(q[3])}</p>`);
+  } else {
+    ok = ans === 0;
+    $$('.opt', box).forEach(b => { b.disabled = true; const o = +b.dataset.o; if (o === 0) { b.classList.add('ok'); $('.mk', b).innerHTML = icon('check'); } else if (o === ans) { b.classList.add('no'); $('.mk', b).innerHTML = icon('x'); } else b.classList.add('dim'); });
+    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(q[3])}</p>`);
+  }
+  return ok;
+}
+function answerFrom(e, box) {
+  const b = e.target.closest('.opt'); if (b && !b.disabled) return +b.dataset.o;
+  return null;
+}
+
+/* quick checks */
+for (const host of $$('.qc')) {
+  const t = host.dataset.t, pool = Q.filter(q => q[0] === t);
+  const draw = () => {
+    uid++;
+    const mc = shuffle(pool.filter(q => !isNR(q))).slice(0, 3), nr = shuffle(pool.filter(isNR)).slice(0, 1);
+    const set = shuffle(mc.concat(nr)); let n = 0, right = 0;
+    host.innerHTML = `<div class="qbox"><div class="qhead"><h3>Quick check</h3><span>${set.length} questions from a pool of ${pool.length}</span></div>${set.map(qHTML).join('')}<div class="qfoot" aria-live="polite">Answer all ${set.length} to see your score.</div></div>`;
+    const done = () => {
+      if (++n < set.length) return;
+      const prev = S.qc[t]; if (!prev || right / set.length >= prev[0] / prev[1]) S.qc[t] = [right, set.length]; save(); paint();
+      $('.qfoot', host).innerHTML = `<span>You got ${right} of ${set.length}.</span><span>${right === set.length ? 'All right. On to the next topic.' : 'Reread the cards above with Recall mode on, then try a new set.'}</span><button class="btn sm" type="button" data-again>Try a new set</button>`;
+    };
+    host.onclick = e => {
+      if (e.target.closest('[data-again]')) { draw(); $('.opt, input', host).focus(); return; }
+      const o = answerFrom(e); if (o == null) return;
+      const box = e.target.closest('.q'); if (grade(box, set[+box.dataset.i], o)) right++; done();
+    };
+    host.onsubmit = e => { e.preventDefault(); const box = e.target.closest('.q'); const inp = $('input', box); if (inp.disabled || !inp.value.trim()) return; if (grade(box, set[+box.dataset.i], inp.value)) right++; done(); };
+  };
+  draw();
+}
+
+/* practice test */
+{
+  const setup = $('#testSetup'), run = $('#testRun'); let len = 20, T = null;
+  $('#bankn').textContent = Q.length;
+  setup.addEventListener('click', e => { const c = e.target.closest('[data-len]'); if (c) { len = +c.dataset.len; $$('[data-len]', setup).forEach(x => x.setAttribute('aria-pressed', x === c)); } });
+  const start = (list, full) => { T = { list, i: 0, ans: [], full }; run.hidden = false; show(); run.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  $('#testGo').addEventListener('click', () => {
+    const nr = shuffle(Q.filter(isNR)), mc = shuffle(Q.filter(q => !isNR(q)));
+    /* about 28% numerical response, but never fewer questions than chosen when a bank has few NR items */
+    const nNR = Math.min(nr.length, Math.round(len * 0.28)), list = nr.slice(0, nNR).concat(mc.slice(0, len - nNR));
+    start(shuffle(list), true);
+  });
+  function show() {
+    uid++;
+    const q = T.list[T.i];
+    run.innerHTML = `<div class="ebar"><span>Question ${T.i + 1} of ${T.list.length}</span><span>Topic ${q[0]} · ${TNAME[q[0]]}</span><span class="sp"></span><span>${isNR(q) ? 'Numerical response' : 'Multiple choice'}</span></div><div class="prog"><span style="width:${T.i / T.list.length * 100}%"></span></div>${qHTML(q, 0).replace('class="q"', 'class="q tq"')}<div class="qfoot" id="tnav"></div>`;
+    const f = $('.opt, input', run); if (f) f.focus({ preventScroll: true });
+  }
+  const after = ok => {
+    T.ans[T.i] = ok;
+    $('#tnav', run).innerHTML = `<button class="btn pri" type="button" data-next>${T.i === T.list.length - 1 ? 'See my results' : 'Next question'} ${icon('arrow')}</button>`;
+    $('[data-next]', run).focus({ preventScroll: true });
+  };
+  run.addEventListener('click', e => {
+    if (e.target.closest('[data-next]')) { if (++T.i < T.list.length) show(); else results(); return; }
+    if (e.target.closest('[data-retry]')) return start(shuffle(T.missed), false);
+    if (e.target.closest('[data-new]')) return $('#testGo').click();
+    const o = answerFrom(e); if (o == null || T.ans[T.i] != null) return;
+    T.pick = o; after(grade($('.q', run), T.list[T.i], o));
+  });
+  run.addEventListener('submit', e => { e.preventDefault(); const inp = $('input', run); if (inp.disabled || !inp.value.trim()) return; T.pick = inp.value; after(grade($('.q', run), T.list[T.i], inp.value)); });
+  function results() {
+    const n = T.list.length, r = T.ans.filter(Boolean).length, pct = Math.round(r / n * 100);
+    if (T.full) S.test = Math.max(S.test || 0, pct); S.tools.test = 1; save(); paint();
+    const by = {}; T.list.forEach((q, i) => { by[q[0]] = by[q[0]] || [0, 0]; by[q[0]][1]++; if (T.ans[i]) by[q[0]][0]++; });
+    const miss = T.list.filter((q, i) => !T.ans[i]); T.missed = miss;
+    run.innerHTML = `<div class="big">${r}<small> / ${n}</small></div><p style="font-weight:700;margin:10px 0 4px">${T.full ? '' : 'Retry of missed questions (doesn\'t change your best score). '}${pct}%. ${pct >= 80 ? 'Strong. Review any misses and you are ready.' : pct >= 60 ? 'Getting there. Revisit the weakest topic below, then retry your misses.' : 'Go back to the topics with the shortest bars, use Recall mode, then try again.'}</p>
+      <div class="bars">${Object.keys(by).sort().map(t => `<div><span>${t} · ${TNAME[t]}</span><span class="tr"><span style="width:${by[t][0] / by[t][1] * 100}%"></span></span><b>${by[t][0]}/${by[t][1]}</b></div>`).join('')}</div>
+      <div class="btns">${miss.length ? '<button class="btn pri" type="button" data-retry>Retry the ones I missed</button>' : ''}<button class="btn" type="button" data-new>New test</button></div>
+      ${miss.length ? `<h3 style="margin:22px 0 10px;font-size:19px">Review (${miss.length})</h3><ol class="miss">${miss.map(q => `<li><p class="mq">${esc(q[1])}</p><p class="rt">${icon('check')} ${isNR(q) ? esc(ansText(q)) : esc(q[2][0])}</p><p>${esc(q[3])}</p></li>`).join('')}</ol>` : ''}`;
+    run.scrollIntoView({ block: 'start' });
+  }
+}
+
+/* flashcards */
+{
+  const host = $('#fc'); let q = shuffle(FC), got = 0, flip = false;
+  function draw() {
+    if (!q.length) { S.tools.cards = 1; save(); paint(); host.innerHTML = `<div class="tip" style="max-width:760px"><b>Deck finished</b>Every card sorted into "Got it".<div class="btns" style="margin-top:10px"><button class="btn pri" type="button" data-re>Shuffle and go again</button></div></div>`; return; }
+    const c = q[0];
+    host.innerHTML = `<div class="card-wrap"><button class="card${flip ? ' flip' : ''}" type="button" aria-label="${flip ? 'Answer: ' + esc(c[1]) : 'Term: ' + esc(c[0]) + '. Press to flip.'}"><span class="face front"><span class="fg"><span>${esc(DECK)}</span><span>${q.length} left</span></span><strong>${esc(c[0])}</strong><span class="hint">Click or press Space to flip</span></span><span class="face back"><span class="fg"><span>${esc(c[0])}</span><span>${q.length} left</span></span><p>${esc(c[1])}</p></span></button></div>
+      <div class="fcbar"><button class="btn" type="button" data-ag>Again</button><button class="btn pri" type="button" data-got>Got it</button><span class="sp"></span><span class="note" style="margin:0">${got} got it · ${q.length} to go</span></div>`;
+  }
+  host.addEventListener('click', e => {
+    if (e.target.closest('[data-re]')) { q = shuffle(FC); got = 0; flip = false; draw(); return; }
+    if (e.target.closest('.card')) { flip = !flip; const c = $('.card', host); c.classList.toggle('flip', flip); c.setAttribute('aria-label', flip ? 'Answer: ' + q[0][1] : 'Term: ' + q[0][0] + '. Press to flip.'); return; }
+    if (e.target.closest('[data-got]')) { q.shift(); got++; flip = false; draw(); const c = $('.card', host); if (c) c.focus(); return; }
+    if (e.target.closest('[data-ag]')) { q.push(q.shift()); flip = false; draw(); $('.card', host).focus(); }
+  });
+  draw();
+}
+
+/* step sorter */
+if (typeof STEPS !== 'undefined' && document.getElementById('ord')) {
+  const host = $('#ord'); let order;
+  const fresh = () => { do order = shuffle(STEPS.map((_, i) => i)); while (order.every((v, i) => v === i)); draw(); };
+  const okAt = (i) => { const v = order[i]; if (v === i) return true; return SWAPS.some(([a, b]) => (i === a && v === b && order[b] === a) || (i === b && v === a && order[a] === b)); };
+  function draw(msg = '', marks = false) {
+    host.innerHTML = `<p class="msg" aria-live="polite">${msg}</p><ol class="olist">${order.map((v, i) => `<li class="orow${marks ? okAt(i) ? ' ok' : ' no' : ''}"><span class="pos">${i + 1}</span><span>${esc(STEPS[v])}</span><span class="mv"><button class="ib" type="button" data-up aria-label="Move earlier: ${esc(STEPS[v])}" ${i ? '' : 'disabled'}>${icon('up')}</button><button class="ib" type="button" data-dn aria-label="Move later: ${esc(STEPS[v])}" ${i < order.length - 1 ? '' : 'disabled'}>${icon('down')}</button></span></li>`).join('')}</ol>
+      <div class="btns"><button class="btn pri" type="button" data-chk>Check my order</button><button class="btn" type="button" data-sol>Show a correct order</button><button class="btn" type="button" data-new>Shuffle</button></div>`;
+  }
+  host.addEventListener('click', e => {
+    const row = e.target.closest('.orow'), i = row ? $$('.orow', host).indexOf(row) : -1;
+    if (e.target.closest('[data-up]') && i > 0) { [order[i - 1], order[i]] = [order[i], order[i - 1]]; draw(); $$('.orow', host)[i - 1].querySelector(i - 1 ? '[data-up]' : '[data-dn]').focus(); return; }
+    if (e.target.closest('[data-dn]') && i < order.length - 1) { [order[i + 1], order[i]] = [order[i], order[i + 1]]; draw(); $$('.orow', host)[i + 1].querySelector(i + 1 < order.length - 1 ? '[data-dn]' : '[data-up]').focus(); return; }
+    if (e.target.closest('[data-chk]')) { const n = order.filter((_, i) => okAt(i)).length; S.tools.order = 1; save(); paint(); draw(n === order.length ? 'That order works.' : `${n} of ${order.length} steps are in a working position. Red ones need to move.`, true); return; }
+    if (e.target.closest('[data-sol]')) { order = STEPS.map((_, i) => i); draw(typeof STEPS_NOTE !== 'undefined' ? STEPS_NOTE : 'One correct order.', true); return; }
+    if (e.target.closest('[data-new]')) fresh();
+  });
+  fresh();
+}
+
+window.IP = { $, $$, esc, icon, shuffle, save, paint, get S() { return S; } };
+paint();
+}
+
+</script>
+<script>
+{
+const { $, $$, esc, icon, shuffle, save, paint } = IP; const S = IP.S;
+
+/* ---------- sorting drill ---------- */
+{
+const box = $('#sortBox'), KEYS = Object.keys(SORT_NAMES);
+let deck, i, right;
+function start() { deck = shuffle(SORT); i = 0; right = 0; show(); }
+function show() {
+  if (i >= deck.length) {
+    S.tools.sort = 1; save(); paint();
+    box.innerHTML = `<div class="tip" style="max-width:760px"><b>${right} of ${deck.length} sorted correctly</b>${right === deck.length ? 'A clean sweep.' : 'Go round again and watch the ones that tripped you up.'}<div class="btns" style="margin-top:10px"><button class="btn pri" type="button" data-re>Shuffle and go again</button></div></div>`;
+    return;
+  }
+  box.innerHTML = `<p class="note" style="margin:0 2px 6px">Statement ${i + 1} of ${deck.length}</p><p class="qq">${esc(deck[i][0])}</p>
+    <div class="opts" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))">${KEYS.map((k, n) => `<button class="opt" type="button" data-k="${k}"><span class="k">${n + 1}</span><span>${SORT_NAMES[k]}</span><span class="mk"></span></button>`).join('')}</div><div class="so-out" aria-live="polite"></div>`;
+}
+box.addEventListener('click', e => {
+  if (e.target.closest('[data-re]')) { start(); $('.opt', box).focus(); return; }
+  if (e.target.closest('[data-more]')) { i++; show(); const f = $('.opt', box) || $('[data-re]', box); f && f.focus(); return; }
+  const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+  const [, ans, why] = deck[i], ok = b.dataset.k === ans; if (ok) right++;
+  $$('.opt', box).forEach(x => { x.disabled = true; if (x.dataset.k === ans) { x.classList.add('ok'); $('.mk', x).innerHTML = icon('check'); } else if (x === b) { x.classList.add('no'); $('.mk', x).innerHTML = icon('x'); } else x.classList.add('dim'); });
+  $('.so-out', box).innerHTML = `<p class="why"><b>${ok ? 'Correct.' : `It's "${SORT_NAMES[ans]}".`}</b> ${esc(why)}</p><div class="qfoot"><span>${right} of ${i + 1} right</span><button class="btn pri sm" type="button" data-more>${i + 1 < deck.length ? 'Next statement' : 'See your score'}</button></div>`;
+  $('[data-more]', box).focus({ preventScroll: true });
+});
+start();
+}
+
+/* ---------- problem gym: GYM = { key: [label, generator] }; a generator returns { q, n, u, why } or { q, opts: [correct, ...wrong], why } ---------- */
+{
+const box = $('#gymBox'); let kind = 'mix', cur, streak = 0, best = 0;
+box.innerHTML = `${segHTML('Problem type', [['mix', 'Mix'], ...Object.entries(GYM).map(([k, v]) => [k, v[0]])], 'mix')}<div class="gy-q" style="margin-top:14px"></div>`;
+const host = $('.gy-q', box);
+function next() {
+  const ks = Object.keys(GYM), k = kind === 'mix' ? ks[Math.floor(Math.random() * ks.length)] : kind;
+  cur = GYM[k][1]();
+  host.innerHTML = `<p class="qq">${esc(cur.q)}</p>` + (cur.opts
+    ? `<div class="opts">${shuffle(cur.opts.map((_, i) => i)).map((o, n) => `<button class="opt" type="button" data-o="${o}"><span class="k">${'ABCD'[n]}</span><span>${esc(cur.opts[o])}</span><span class="mk"></span></button>`).join('')}</div>`
+    : `<form class="nr"><label class="sr" for="gyIn">Your answer</label><input id="gyIn" inputmode="decimal" autocomplete="off" placeholder="e.g. 4.32 or 4.32e3"><span class="u">${esc(cur.u)}</span><button class="btn sm" type="submit">Check</button></form>`) + '<div class="gy-out" aria-live="polite"></div>';
+}
+function finish(ok) {
+  streak = ok ? streak + 1 : 0; best = Math.max(best, streak); S.tools.gym = 1; save(); paint();
+  $('.gy-out', host).innerHTML = `<p class="why"><b>${ok ? 'Correct.' : cur.opts ? 'Not quite.' : `Not quite. The answer is ${esc(fmt(cur.n) + (cur.u ? ' ' + cur.u : ''))}.`}</b> ${esc(cur.why)}</p><div class="qfoot"><span>Streak: ${streak} · best ${best}</span><button class="btn pri sm" type="button" data-more>Next problem</button></div>`;
+  $('[data-more]', host).focus({ preventScroll: true });
+}
+segOn($('.seg', box), k => { kind = k; next(); });
+host.addEventListener('click', e => {
+  if (e.target.closest('[data-more]')) { next(); const f = $('.opt, input', host); f && f.focus({ preventScroll: true }); return; }
+  const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+  $$('.opt', host).forEach(x => { x.disabled = true; if (x.dataset.o === '0') { x.classList.add('ok'); $('.mk', x).innerHTML = icon('check'); } else if (x === b) { x.classList.add('no'); $('.mk', x).innerHTML = icon('x'); } else x.classList.add('dim'); });
+  finish(b.dataset.o === '0');
+});
+host.addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target, inp = $('input', f); if (inp.disabled || !inp.value.trim()) return;
+  const x = Number(inp.value.replace(/[\s,]/g, '').replace(/[×x*]10\^?/i, 'e').replace(/−/g, '-'));
+  const ok = isFinite(x) && Math.abs(x - cur.n) <= Math.abs(cur.n) * 0.015;
+  f.classList.add(ok ? 'ok' : 'no'); $$('input,button', f).forEach(el => el.disabled = true); finish(ok);
+});
+next();
+}
+}
+</script>
+</body>
+</html>
