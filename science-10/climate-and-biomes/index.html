@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Climate &amp; biomes · Instant Prep</title>
+<meta name="description" content="Science 10 Unit D study guide: solar energy, albedo, the greenhouse effect, winds and currents, heat calculations, phase changes, biomes, climatographs and climate change, with live models and practice questions.">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Instant Prep">
+<meta property="og:title" content="Climate &amp; biomes · Instant Prep">
+<meta property="og:description" content="Science 10 Unit D study guide: solar energy, albedo, the greenhouse effect, winds and currents, heat calculations, phase changes, biomes, climatographs and climate change, with live models and practice questions.">
+<meta property="og:url" content="https://justinryblob.github.io/instant-prep/science-10/climate-and-biomes/">
+<meta property="og:image" content="https://justinryblob.github.io/instant-prep/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..600&display=swap">
+<style>
+/*
+VOICE: a friendly older student who is good at science: short sentences, exact numbers, warns you before the trap.
+IDEA: the Instant Prep cup on a lab bench: each topic is a bite, most with a working model beside it.
+PICTURE: a live one-layer greenhouse model in the hero, then a model per topic; sunlight, infrared and water colours stay fixed across every diagram.
+COLOUR and TYPE: logo palette (ink, sleeve tan, sleeve red, broth, cup grey) plus fixed diagram colours; Bungee for loud lines, Atkinson Hyperlegible Next for reading.
+LAYOUT: sticky floor-plan rail of topics with progress dots, topics as notes beside a sticky demo, study hall at the end.
+*/
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#161514);
+  --bg2:light-dark(#f4f4f2,#201f1d);
+  --panel:light-dark(#ffffff,#2a2826);
+  --ink:light-dark(#1d1712,#f2f1ee);
+  --ink2:light-dark(#5f5b57,#a9a59f);
+  --rule:light-dark(#e4e2de,#3a3835);
+  --tan:#f4b266; --red:light-dark(#b23a26,#c2452f); --red-d:light-dark(#b23a26,#f08a74); --broth:#ce7249; --cup:#d8d8d8;
+  --tan-soft:light-dark(#fbefdd,#2a2418);
+  --sheet:light-dark(#d4d2cd,#3b3b3b); --sheet2:light-dark(#c6c4be,#474747);
+  /* vector colours, fixed meaning in every diagram */
+  --v:light-dark(#1f5fa8,#7db4f2);
+  --p:light-dark(#b9501a,#f29a62);
+  --F:light-dark(#7a3fb0,#c49af0);
+  --E:light-dark(#8a6a00,#e6c24e);
+  --pos:light-dark(#c62f3b,#ff6b74);
+  --neg:light-dark(#1d5fd8,#72a3ff);
+  --B:light-dark(#0f766e,#5ad1c4);
+  --fld:light-dark(#4b5563,#aab3c0);
+  --ok:light-dark(#2f6b4a,#6fc293); --ok-bg:light-dark(#f1f7f2,#17291f);
+  --bad:light-dark(#b23a26,#f08a74); --bad-bg:light-dark(#fbf0ee,#2e1a17);
+  --loud:"Bungee","Arial Black",Impact,sans-serif;
+  --sans:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,"Segoe UI",Arial,sans-serif;
+  --math:"Cambria Math","STIX Two Math","Times New Roman",serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+::selection{background:var(--tan);color:#111}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--broth);outline-offset:2px}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+p{margin:0 0 12px}
+sub,sup{line-height:0}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:60;background:#111;color:#fff;padding:10px 14px}
+.skip:focus{top:12px}
+.eq{font-family:var(--math);font-style:italic;font-size:1.08em;white-space:nowrap}
+.eqb{display:block;font-family:var(--math);font-size:22px;text-align:center;padding:12px 10px;margin:12px 0;background:var(--bg2);border-radius:12px;overflow-x:auto;white-space:nowrap}
+.cv-v{color:var(--v);font-weight:700}.pos{color:var(--pos);font-weight:800}.neg{color:var(--neg);font-weight:800}.cv-p{color:var(--p);font-weight:700}.cv-F{color:var(--F);font-weight:700}.cv-E{color:var(--E);font-weight:700}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top-in{display:flex;align-items:center;gap:14px;height:62px;padding:0 18px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;flex:none}
+.brand img{width:36px;height:auto}
+.brand span{font:18px/1 var(--loud)}
+.crumb{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink2);white-space:nowrap;overflow:hidden}
+.crumb b{color:var(--ink)}
+.top .sp{flex:1}
+.menu-btn{display:none}
+.rc{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:6px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--panel);font-weight:700;font-size:15px;cursor:pointer}
+.rc .sw{width:34px;height:20px;border-radius:10px;border:2px solid currentColor;position:relative}
+.rc .sw::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:currentColor;transition:transform .25s var(--ease)}
+.rc[aria-pressed=true]{background:var(--tan);color:#111;border-color:#111}
+.rc[aria-pressed=true] .sw::after{transform:translateX(14px)}
+
+/* frame */
+.site{display:grid;grid-template-columns:280px minmax(0,1fr)}
+.rail{position:sticky;top:62px;height:calc(100vh - 62px);overflow:auto;border-right:1px solid var(--rule);background:var(--bg2);padding:18px 14px 30px;z-index:20}
+.rail h2{font:15px/1.2 var(--loud);margin:0 6px 10px}
+.search{position:relative;margin-bottom:16px}
+.search input{width:100%;height:44px;padding:0 12px 0 38px;border:2px solid var(--rule);border-radius:10px;background:var(--panel);font-size:16px}
+.search input:focus{border-color:var(--ink)}
+.search svg{position:absolute;left:11px;top:12px;color:var(--ink2)}
+.results{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
+.results a{display:block;padding:7px 10px;border-radius:8px;text-decoration:none;font-size:14.5px;line-height:1.3;background:var(--panel)}
+.results a:hover,.results a:focus-visible{background:var(--tan);color:#111}
+.results small{display:block;color:var(--ink2);font-size:12.5px}
+.results .none{font-size:14px;color:var(--ink2);padding:4px}
+.plan{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.plan a{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 8px;border-radius:10px;text-decoration:none;font-size:15px;line-height:1.25}
+.plan a:hover{background:var(--panel)}
+.plan a[aria-current=true]{background:var(--panel);box-shadow:inset 0 0 0 2px var(--ink)}
+.plan .n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font:13px/1 var(--loud)}
+.plan .hall .n{background:var(--tan);color:#111}
+.plan .st{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink2)}
+.dot.v{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 30%,transparent)}
+.dot.d{border-color:var(--ink);background:var(--ink)}
+.dot.p{border-color:var(--ok);background:var(--ok)}
+.plan-sep{margin:14px 8px 6px;font-size:13px;font-weight:700;color:var(--ink2)}
+.legend{margin:20px 6px 0;padding-top:14px;border-top:1px solid var(--rule);display:grid;gap:6px;font-size:13.5px}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend b{width:24px;height:4px;border-radius:2px;display:inline-block}
+.scrim{display:none}
+
+/* hero sleeve */
+.sleeve{background:var(--tan);color:#111;border-block:18px solid var(--red)}
+.sleeve-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,3vw,40px);align-items:center;padding:clamp(26px,3vw,40px) clamp(18px,3.4vw,48px)}
+.course{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:#111;color:#fff;font-weight:700;font-size:14px}
+.sleeve h1{font:clamp(34px,4.4vw,58px)/1.02 var(--loud);margin:14px 0 12px}
+.sleeve .lede{font-size:17.5px;max-width:52ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.chips>span{padding:6px 12px;border-radius:10px;background:rgb(255 255 255/.55);font-size:14.5px;font-weight:600}
+.chips .eq{font-size:16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:10px 18px;border:2px solid var(--ink);border-radius:12px;background:var(--panel);color:var(--ink);font-weight:750;font-size:15.5px;text-decoration:none;cursor:pointer;transition:transform .15s var(--ease),background .15s}
+.btn:hover{background:var(--bg2)}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:#111;color:#fff;border-color:#111}
+.btn.pri:hover{background:#2b2b2b}
+.sleeve .btn{border-color:#111;color:#111;background:rgb(255 255 255/.4)}
+.sleeve .btn.pri{background:#111;color:#fff}
+.btn.sm{min-height:40px;padding:7px 13px;font-size:14.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero-lab{background:var(--panel);color:var(--ink);border:2px solid #111;border-radius:18px;padding:12px}
+
+/* topics */
+.topic{padding:clamp(34px,4.5vw,64px) clamp(18px,3.4vw,48px);border-bottom:1px solid var(--rule)}
+.topic:nth-of-type(even){background:var(--bg2)}
+.topic:nth-of-type(even) .demo,.topic:nth-of-type(even) .work,.topic:nth-of-type(even) .qbox{background:var(--panel)}
+.thead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:12px}
+.thead .n{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;font:19px/1 var(--loud);flex:none}
+.thead h2{font:clamp(26px,3vw,38px)/1.05 var(--loud)}
+.meter{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--ink2);margin-left:auto}
+.meter i{width:10px;height:16px;border-radius:3px;background:var(--rule)}
+.meter i.on{background:var(--ink)}
+.meter.hot i.on{background:var(--red)}
+.out{font-size:14px;color:var(--ink2);margin:0 0 6px}
+.intro{font-size:18.5px;max-width:68ch;margin-bottom:22px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(22px,3vw,44px);align-items:start}
+@media(min-width:1000px){.cols>.stick{position:sticky;top:80px}}
+.notes h3{font-size:21px;font-weight:800;margin:24px 0 8px}
+.notes h3:first-child{margin-top:0}
+.notes ul,.notes ol{padding-left:1.25em;margin:0 0 14px}
+.notes li{margin-bottom:6px}
+.notes li::marker{color:var(--red)}
+
+/* bites: key fact cards, coverable */
+.bites{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin:8px 0 18px}
+.bite{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:13px 15px}
+.bite>b{display:block;font-weight:800;font-size:16.5px;margin-bottom:3px}
+.bite p{margin:0;font-size:15.5px;line-height:1.5}
+.trap,.tip,.fix{border-radius:14px;padding:13px 16px;margin:14px 0;font-size:16px}
+.trap{background:var(--tan-soft);border:2px solid var(--tan)}
+.tip{background:var(--panel);border:2px solid var(--rule)}
+.fix{background:light-dark(#e8f0f8,#17222c);border:2px solid light-dark(#9db8d2,#34506a)}
+.trap>b:first-child,.tip>b:first-child,.fix>b:first-child{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:4px}
+.trap>b:first-child svg{color:var(--red-d)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;background:var(--panel);border-radius:12px;overflow:hidden}
+th,td{padding:9px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+thead th{background:var(--bg2);font-weight:800;font-size:14.5px}
+tbody tr:last-child>*{border-bottom:0}
+.tw{overflow-x:auto;margin:10px 0 16px;border:2px solid var(--rule);border-radius:14px}
+
+/* demos */
+.demo{background:var(--bg2);border:2px solid var(--rule);border-radius:18px;padding:12px}
+.demo h3{font-size:18px;font-weight:800;margin:2px 4px 10px}
+.fig{position:relative;border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--rule)}
+.fig canvas{display:block;width:100%;height:100%;touch-action:none}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:10px}
+.rg{display:grid;grid-template-columns:7.6em minmax(0,1fr) 6.6em;align-items:center;gap:8px;width:100%;font-size:14.5px}
+.rg output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--broth);height:28px;margin:0}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;border-right:1px solid var(--rule);background:transparent;min-height:40px;padding:6px 12px;font-size:14.5px;font-weight:650;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:#111;color:#fff}
+:root[data-theme=dark] .seg button[aria-pressed=true]{background:var(--tan);color:#111}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .seg button[aria-pressed=true]{background:var(--tan);color:#111}}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;margin-top:10px}
+.readout div{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:7px 10px;font-size:13px;color:var(--ink2);line-height:1.35}
+.readout b{display:block;font-size:16.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+.note{font-size:14.5px;color:var(--ink2);margin:10px 4px 2px}
+.warn{color:var(--bad);font-weight:700}
+
+/* worked examples */
+.work{background:var(--bg2);border:2px solid var(--ink);border-radius:16px;padding:16px 18px 18px;margin:18px 0}
+.work h4{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;margin-bottom:6px}
+.work h4 span{font:12.5px/1 var(--loud);background:var(--tan);color:#111;padding:6px 9px;border-radius:8px}
+.work .prob{font-size:16.5px;margin-bottom:10px}
+.work ol{margin:0 0 10px;padding-left:1.35em}
+.work li{margin-bottom:6px;font-size:16px}
+.work li[hidden]{display:none}
+.work li::marker{font-weight:800}
+.work .ans{display:none;background:var(--panel);border:2px solid var(--ok);border-radius:10px;padding:9px 12px;font-weight:750}
+.work.done .ans{display:block}
+.work .wb{display:flex;gap:8px;flex-wrap:wrap}
+
+/* recall */
+.recall .cv:not(.shown){color:transparent;background:var(--sheet);border-radius:6px;cursor:pointer;user-select:none;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.recall .cv:not(.shown) *{color:transparent!important;border-color:transparent!important}
+.recall .cv:not(.shown):hover{background:var(--sheet2)}
+.cv.shown{animation:unc .5s var(--ease)}
+@keyframes unc{from{background:color-mix(in srgb,var(--tan) 70%,transparent)}to{background:transparent}}
+
+/* quick check + test */
+.qbox{background:var(--bg2);border:2px solid var(--ink);border-radius:18px;padding:18px 20px 20px;margin-top:22px;max-width:860px}
+.qhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px}
+.qhead h3{font:20px/1.2 var(--loud)}
+.qhead span{font-size:14px;color:var(--ink2)}
+.q{padding-top:14px;margin-top:14px;border-top:1px solid var(--rule)}
+.qhead+.q{border-top:0;margin-top:4px}
+.qq{font-weight:750;font-size:17px;line-height:1.45;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:30px minmax(0,1fr) 22px;align-items:center;gap:10px;width:100%;min-height:48px;padding:9px 12px;border:2px solid var(--rule);border-radius:12px;background:var(--panel);text-align:left;font-size:16px;line-height:1.4;cursor:pointer;transition:border-color .15s,background .15s}
+.opt .k{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--bg2);font-weight:800;font-size:13.5px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.ok .k{background:var(--ok);color:var(--panel)}
+.opt.no{border-color:var(--bad);background:var(--bad-bg)}
+.opt.no .k{background:var(--bad);color:var(--panel)}
+.opt.dim{opacity:.55}
+.opt .mk svg{width:20px;height:20px}
+.opt.ok .mk{color:var(--ok)}.opt.no .mk{color:var(--bad)}
+.nr{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nr input{width:11em;height:48px;padding:0 12px;border:2px solid var(--rule);border-radius:12px;background:var(--panel);font-size:17px;font-variant-numeric:tabular-nums}
+.nr input:focus{border-color:var(--ink)}
+.nr .u{font-weight:700}
+.nr.ok input{border-color:var(--ok);background:var(--ok-bg)}
+.nr.no input{border-color:var(--bad);background:var(--bad-bg)}
+.why{margin:12px 0 0;padding:11px 14px;border-radius:10px;background:var(--panel);border:1px solid var(--rule);font-size:15.5px}
+.qfoot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);font-weight:700}
+
+/* study hall */
+.hall-band{background:var(--tan);color:#111;border-top:18px solid var(--red);padding:clamp(30px,4vw,52px) clamp(18px,3.4vw,48px)}
+.hall-band h2{font:clamp(30px,3.6vw,46px)/1.04 var(--loud)}
+.hall-band p{max-width:62ch;font-size:18px;margin:10px 0 0}
+.tool{padding:clamp(30px,4vw,52px) clamp(18px,3.4vw,48px);border-bottom:1px solid var(--rule)}
+.tool:nth-of-type(even){background:var(--bg2)}
+.tool>h2{font:clamp(24px,2.6vw,32px)/1.1 var(--loud);margin-bottom:8px}
+.tool>p{max-width:68ch;color:var(--ink2)}
+.setup{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0}
+.run{max-width:860px;background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:20px 22px 22px}
+.ebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-weight:650;font-size:14.5px;color:var(--ink2);margin-bottom:8px}
+.ebar .sp{flex:1}
+.prog{height:8px;border-radius:4px;background:var(--bg2);margin-bottom:18px;overflow:hidden}
+.prog span{display:block;height:100%;background:var(--red);transition:width .4s var(--ease)}
+.big{font:clamp(44px,6vw,72px)/1 var(--loud);font-variant-numeric:tabular-nums}
+.big small{font-size:.45em;color:var(--ink2)}
+.bars{display:grid;gap:8px;margin:12px 0 20px}
+.bars div{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 54px;gap:12px;align-items:center;font-size:14.5px}
+.bars .tr{height:14px;border-radius:7px;background:var(--bg2);overflow:hidden;border:1px solid var(--rule)}
+.bars .tr span{display:block;height:100%;background:var(--red)}
+.bars b{text-align:right;font-variant-numeric:tabular-nums}
+.miss{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.miss li{background:var(--bg2);border-radius:12px;padding:12px 14px}
+.miss p{margin:0 0 5px;font-size:15.5px}
+.miss .mq{font-weight:750}
+.miss .yo{color:var(--bad);font-weight:700}.miss .rt{color:var(--ok);font-weight:700}
+.chipset{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:6px 13px;border:2px solid var(--rule);border-radius:999px;background:var(--panel);font-weight:650;font-size:14.5px;cursor:pointer}
+.chip[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:var(--tan);color:#111;border-color:var(--tan)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true]{background:var(--tan);color:#111;border-color:var(--tan)}}
+/* flashcards */
+.card-wrap{perspective:1400px;max-width:760px;margin-top:14px}
+.card{position:relative;display:block;width:100%;height:280px;border:0;padding:0;background:none;cursor:pointer;color:var(--ink);transform-style:preserve-3d;transition:transform .55s var(--ease)}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:26px 30px;border-radius:18px;border:2px solid var(--ink);background:var(--panel);text-align:left}
+.face .fg{position:absolute;top:14px;left:30px;right:30px;display:flex;justify-content:space-between;font-size:13.5px;color:var(--ink2)}
+.face strong{font:clamp(26px,3.4vw,40px)/1.08 var(--loud)}
+.face.back{transform:rotateY(180deg);background:var(--tan-soft)}
+.face.back p{margin:0;font-size:clamp(18px,1.9vw,22px);line-height:1.5}
+.face .hint{position:absolute;bottom:14px;left:30px;font-size:13px;color:var(--ink2)}
+.fcbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;max-width:760px}
+.fcbar .sp{flex:1}
+/* classifier */
+.cls{max-width:860px;background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:18px 20px 20px}
+.cls table{margin:6px 0 12px}
+.cls td,.cls th{font-variant-numeric:tabular-nums}
+/* order steps */
+.olist{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:6px;max-width:860px}
+.orow{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:52px;padding:6px 8px 6px 10px;background:var(--panel);border:2px solid var(--rule);border-radius:12px;font-size:15.5px;line-height:1.35}
+.orow .pos{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--bg2);font-weight:800;font-size:13.5px}
+.orow.ok{border-color:var(--ok);background:var(--ok-bg)}
+.orow.no{border-color:var(--bad);background:var(--bad-bg)}
+.mv{display:flex;gap:4px}
+.ib{display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--rule);border-radius:10px;background:var(--bg2);cursor:pointer}
+.ib:hover{border-color:var(--ink)}
+.ib:disabled{opacity:.35;cursor:default}
+.msg{font-weight:700;min-height:26px;margin:6px 0}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;max-width:1000px}
+.sheet div{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:12px 14px}
+.sheet .eq{font-size:21px}
+.sheet small{display:block;color:var(--ink2);font-size:14px;margin-top:4px}
+.refs{max-width:860px;font-size:15px}
+.refs li{margin-bottom:4px}
+footer{background:#111;color:#d8d8d8;padding:30px clamp(18px,3.4vw,48px) 40px;font-size:14.5px}
+footer p{margin:0 0 6px;max-width:80ch}
+.flash{animation:fl 1.6s var(--ease)}
+@keyframes fl{0%,30%{box-shadow:0 0 0 4px var(--broth)}100%{box-shadow:0 0 0 12px transparent}}
+
+@media (max-width:1100px){
+  .sleeve-in{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:1000px){
+  .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:900px){
+  .site{grid-template-columns:minmax(0,1fr)}
+  .menu-btn{display:grid}
+  .crumb{display:none}
+  .rail{position:fixed;top:0;left:0;bottom:0;height:100vh;width:min(320px,86vw);transform:translateX(-102%);transition:transform .35s var(--ease);box-shadow:0 0 40px rgb(0 0 0/.3);z-index:50}
+  .rail.open{transform:none}
+  .scrim{display:block;position:fixed;inset:0;background:rgb(0 0 0/.4);z-index:45;opacity:0;pointer-events:none;transition:opacity .3s}
+  .scrim.on{opacity:1;pointer-events:auto}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .top-in{padding:0 10px;gap:8px}
+  .brand span{display:none}
+  .rc{padding:6px 9px}
+  .rc .lbl{display:none}
+  .rg{grid-template-columns:6.2em minmax(0,1fr) 5.6em;font-size:13.5px}
+  .meter{margin-left:0;width:100%}
+  .bars div{grid-template-columns:minmax(0,1fr) 54px}
+  .bars .tr{grid-column:1/-1;grid-row:2}
+  .card{height:320px}
+  .face{padding:24px 20px}
+  .face .fg,.face .hint{left:20px;right:20px}
+  .eqb{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .card.flip{transform:none}.card .back{transform:none;opacity:0}.card.flip .back{opacity:1}.card.flip .front{opacity:0}
+}
+
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:14.5px;font-weight:600}
+.chk input{width:20px;height:20px;accent-color:var(--broth)}
+.demo-in .fig{margin-bottom:0}
+.hero-lab .fig{border:0}
+.step-cap{font-weight:700;margin:10px 4px 0;min-height:48px}
+/* ---------- Cup & Ink (December 2026 redesign) ----------
+   Calm grounds, ink text; chili for the main action and wrong answers, scallion for correct,
+   noodle gold for highlights. The tan-and-red sleeve no longer sits behind reading;
+   diagram vector colours above are unchanged. */
+:root{--rule2:light-dark(#d3d0cb,#4a4743);--action:light-dark(#b23a26,#c2452f);--shadow:light-dark(#1d1712,#000000)}
+::selection{color:#1d1712}
+.skip{background:var(--ink);color:var(--bg)}
+.sleeve{background:var(--bg2);color:var(--ink);border-block:0;border-bottom:1px solid var(--rule)}
+.course{background:var(--ink);color:var(--bg);border-radius:6px}
+.btn{border-width:1.5px;border-radius:8px}
+.sleeve .btn{border-color:var(--ink);color:var(--ink);background:var(--panel)}
+.btn.pri,.sleeve .btn.pri{background:var(--action);color:#fff;border-color:var(--shadow);box-shadow:3px 3px 0 var(--shadow);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+.btn.pri:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow)}
+.btn.pri:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.hero-lab{border:1.5px solid var(--rule2);border-radius:12px}
+.hall-band{background:var(--bg2);color:var(--ink);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.chips>span{background:var(--panel);border:1px solid var(--rule);border-radius:6px}
+.rc[aria-pressed=true]{color:#1d1712;border-color:#1d1712}
+.qbox,.run,.cls,.work{border:1.5px solid var(--rule2);border-radius:12px}
+.demo,.face{border-radius:12px}
+.bite,.trap,.tip,.fix,.tw,.case,.sheet div{border-radius:10px}
+.opt,.orow,.seg,.chip{border-radius:8px}
+.succ-p{background:var(--ink);color:var(--bg)}
+footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
+.cols>.stick.tall{position:static}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 10 6 6 6-6"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5 2.8 19.5h18.4Z"/><path d="M12 10v4.2M12 17.2v.1"/></symbol>
+
+</svg>
+<header class="top">
+  <div class="top-in">
+    <button class="ib menu-btn" id="menuBtn" type="button" aria-controls="rail" aria-expanded="false" aria-label="Open the topic list"><svg class="i"><use href="#i-menu"/></svg></button>
+    <a class="brand" href="../../"><img src="data:image/png;base64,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" alt=""><span>Instant Prep</span></a>
+    <span class="crumb">Science 10 › <b>Unit D: Energy flow in global systems</b></span>
+    <span class="sp"></span>
+    <button class="rc" type="button" data-recall aria-pressed="false"><span class="lbl">Recall mode</span><span class="sr">Recall mode</span><span class="sw" aria-hidden="true"></span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="site">
+<aside class="rail" id="rail" aria-label="Topics">
+  <div class="search" role="search">
+    <label class="sr" for="q">Search this unit</label>
+    <svg class="i"><use href="#i-search"/></svg>
+    <input id="q" type="search" placeholder="Search: albedo, biome…" autocomplete="off">
+    <ul class="results" id="results" aria-live="polite"></ul>
+  </div>
+  <h2>Topics</h2>
+  <ol class="plan">
+    <li><a href="#d1" data-t="D1"><span class="n">D1</span><span>Climate &amp; the biosphere</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#d2" data-t="D2"><span class="n">D2</span><span>Sunlight &amp; albedo</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#d3" data-t="D3"><span class="n">D3</span><span>Greenhouse effect</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#d4" data-t="D4"><span class="n">D4</span><span>Winds &amp; ocean currents</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#d5" data-t="D5"><span class="n">D5</span><span>Heat calculations</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#d6" data-t="D6"><span class="n">D6</span><span>Phase changes &amp; the water cycle</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#d7" data-t="D7"><span class="n">D7</span><span>Biomes &amp; climatographs</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#d8" data-t="D8"><span class="n">D8</span><span>Climate change evidence</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#d9" data-t="D9"><span class="n">D9</span><span>Research &amp; choices</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+  </ol>
+  <p class="plan-sep">Study hall</p>
+  <ol class="plan">
+    <li class="hall"><a href="#test" data-t="test"><span class="n">T</span><span>Practice test</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#gym" data-t="gym"><span class="n">G</span><span>Problem gym</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#sort" data-t="sort"><span class="n">S</span><span>Which biome?</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#cards" data-t="cards"><span class="n">F</span><span>Flashcards</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#sheet" data-t="sheet"><span class="n">D</span><span>Formula sheet</span><span class="st"><i class="dot"></i></span></a></li>
+  </ol>
+  <div class="legend" aria-label="Colours used in the diagrams"><span><b style="background:var(--E)"></b>Sunlight</span><span><b style="background:var(--bad)"></b>Infrared and heat</span><span><b style="background:var(--B)"></b>Water and precipitation</span><span><b style="background:var(--v)"></b>Cold</span></div>
+</aside>
+<main id="main">
+<div class="sleeve" id="top">
+  <div class="sleeve-in">
+    <div>
+      <span class="course">Science 10 · Unit D</span>
+      <h1>Climate &amp; biomes</h1>
+      <p class="lede">Where Earth's energy comes from, how it moves around the planet, and why that decides what lives where. Nine bite-sized topics, live models, a problem gym and a practice test that explains every answer.</p>
+      <div class="chips"><span>Unit D of Science 10</span><span><span class="eq">Q = mcΔt</span></span><span><span class="eq">Q = nH<sub>vap</sub></span></span></div>
+      <div class="btns"><a class="btn pri" href="#d1">Start with topic 1</a><a class="btn" href="#test">Take the practice test</a></div>
+    </div>
+    <div class="hero-lab">
+      <div class="demo-in" data-green></div>
+    </div>
+  </div>
+</div>
+
+<!-- D1 -->
+<section class="topic" id="d1" data-t="D1">
+  <div class="thead"><span class="n">D1</span><h2>Climate &amp; the biosphere</h2><span class="meter" aria-label="Difficulty 1 of 5"><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
+  <p class="out">You need to know: how climate affects people and other species; the atmosphere, hydrosphere, lithosphere and biosphere; the Sun as the source of energy.</p>
+  <p class="intro">Climate is what you expect. Weather is what you get. One cold day in January says almost nothing about climate.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="bites">
+        <div class="bite"><b>Weather</b><p class="cv">Conditions at one place and time: today's temperature, wind and rain.</p></div>
+        <div class="bite"><b>Climate</b><p class="cv">The average pattern over many years, usually <b>30</b>.</p></div>
+        <div class="bite"><b>Biosphere</b><p class="cv">The thin layer of Earth where life exists.</p></div>
+        <div class="bite"><b>The Sun</b><p class="cv">The source of nearly all the energy that drives climate and life. (A small amount comes from inside Earth.)</p></div>
+      </div>
+      <h3>The parts of the biosphere</h3>
+      <div class="tw"><table><thead><tr><th>Part</th><th>What it is</th><th>Role in climate</th></tr></thead><tbody>
+        <tr><th scope="row">Atmosphere</th><td class="cv">The layer of gases: 78% nitrogen, 21% oxygen, 1% argon and others</td><td class="cv">Moves heat; traps some infrared</td></tr>
+        <tr><th scope="row">Hydrosphere</th><td class="cv">All the water, 97% of it in the oceans</td><td class="cv">Stores a huge amount of heat; moves it in currents</td></tr>
+        <tr><th scope="row">Lithosphere</th><td class="cv">Solid rock and soil: the crust and upper mantle</td><td class="cv">Warms up and cools down quickly</td></tr>
+      </tbody></table></div>
+      <h3>Layers of the atmosphere</h3>
+      <div class="tw"><table><thead><tr><th>Layer (from the ground up)</th><th>What to know</th></tr></thead><tbody>
+        <tr><th scope="row">Troposphere (to about 10 km)</th><td class="cv">Most of the air and nearly all the weather. Gets colder as you go up.</td></tr>
+        <tr><th scope="row">Stratosphere (to about 50 km)</th><td class="cv">Holds the <b>ozone layer</b>, which absorbs harmful ultraviolet.</td></tr>
+        <tr><th scope="row">Mesosphere</th><td class="cv">Coldest layer. Most meteors burn up here.</td></tr>
+        <tr><th scope="row">Thermosphere</th><td class="cv">Very thin. Auroras happen here.</td></tr>
+      </tbody></table></div>
+      <h3>Adapting to climate</h3>
+      <div class="bites">
+        <div class="bite"><b>Arctic fox</b><p class="cv">Thick white fur, small ears: loses little heat.</p></div>
+        <div class="bite"><b>Desert hare</b><p class="cv">Huge ears that give off heat.</p></div>
+        <div class="bite"><b>Bears</b><p class="cv">Hibernate through the cold season.</p></div>
+        <div class="bite"><b>People</b><p class="cv">Snow houses and parkas in the Arctic; thick walls and light, loose clothing in deserts; steep roofs where snow is heavy.</p></div>
+      </div>
+      <div class="trap"><b>Watch out: don't use one event as proof of climate</b>A single heat wave or cold snap is weather. Evidence about climate needs a <b>trend</b> over decades.</div>
+    </div>
+    <div class="stick">
+      <div class="tip"><b>A quick test</b>Ask "would I pack for this, or plan a house for it?" You pack for <b>weather</b>. You build for <b>climate</b>.</div>
+      <div class="tip"><b>Why investigate climate change?</b>Farms, forests, fisheries, water supplies and homes are all built around the climate we have had. If the pattern shifts, all of them have to change too.</div>
+    </div>
+  </div>
+  <div class="qc" data-t="D1"></div>
+</section>
+
+<!-- D2 -->
+<section class="topic" id="d2" data-t="D2">
+  <div class="thead"><span class="n">D2</span><h2>Sunlight, angle &amp; albedo</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <p class="out">You need to know: how solar energy reaching the surface depends on time of year, angle of inclination, daylight, clouds, albedo and particles in the air.</p>
+  <p class="intro">It is hot at the equator because sunlight lands straight on, not because it is closer to the Sun. In fact, Earth is closest to the Sun in early January.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="bites">
+        <div class="bite"><b>Insolation</b><p class="cv">The amount of solar energy an area receives.</p></div>
+        <div class="bite"><b>Angle of incidence</b><p class="cv">The angle between a ray and a line perpendicular to the surface. It is 0° when the Sun is straight overhead.</p></div>
+        <div class="bite"><b>Low Sun</b><p class="cv">The same light spreads over a <b>larger</b> area, so each square metre gets less. It also passes through more air.</p></div>
+        <div class="bite"><b>Angle of inclination</b><p class="cv">Earth's axis is tilted <b>23.5°</b>. This causes the seasons.</p></div>
+      </div>
+      <div class="tw"><table><thead><tr><th>Date (Northern Hemisphere)</th><th>Event</th><th>Daylight in Alberta</th></tr></thead><tbody>
+        <tr><th scope="row">About June 21</th><td class="cv">Summer solstice: tilted toward the Sun</td><td class="cv">Longest</td></tr>
+        <tr><th scope="row">About September 22</th><td class="cv">Autumn equinox</td><td class="cv">About 12 hours</td></tr>
+        <tr><th scope="row">About December 21</th><td class="cv">Winter solstice: tilted away</td><td class="cv">Shortest</td></tr>
+        <tr><th scope="row">About March 20</th><td class="cv">Spring equinox</td><td class="cv">About 12 hours</td></tr>
+      </tbody></table></div>
+      <h3>Albedo</h3>
+      <p><b>Albedo</b> is the percentage of light a surface <b>reflects</b>. Earth's average is about 30%.</p>
+      <div class="tw"><table><thead><tr><th>Surface</th><th>Typical albedo</th></tr></thead><tbody>
+        <tr><th scope="row">Fresh snow</th><td class="cv">80 to 90%</td></tr>
+        <tr><th scope="row">Desert sand</th><td class="cv">30 to 40%</td></tr>
+        <tr><th scope="row">Grassland</th><td class="cv">About 25%</td></tr>
+        <tr><th scope="row">Forest</th><td class="cv">10 to 20%</td></tr>
+        <tr><th scope="row">Open ocean (Sun high)</th><td class="cv">Under 10%</td></tr>
+      </tbody></table></div>
+      <div class="bites">
+        <div class="bite"><b>Clouds</b><p class="cv">Reflect sunlight by day, but hold heat in at night.</p></div>
+        <div class="bite"><b>Aerosols</b><p class="cv">Tiny particles from volcanoes, smoke and dust. Most reflect sunlight and cool the surface; dark soot absorbs it.</p></div>
+        <div class="bite"><b>A feedback</b><p class="cv">Ice melts → darker ocean → absorbs more → warms → more ice melts.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>How much is absorbed?</h4>
+        <p class="prob">A snowfield with an albedo of 85% receives 400 W/m² of sunlight. How much does it absorb?</p>
+        <ol>
+          <li>Reflected: 85%. Absorbed: 100% − 85% = 15%.</li>
+          <li>0.15 × 400 = 60 W/m².</li>
+        </ol>
+        <div class="ans">60 W/m²</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: high albedo means cooler</b>Albedo is what is <b>reflected</b>, not absorbed. White snow has a high albedo and stays cold. Black pavement has a low one and burns your feet.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Sunlight through the year</h3>
+        <div class="demo-in" data-sun></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="D2"></div>
+</section>
+
+<!-- D3 -->
+<section class="topic" id="d3" data-t="D3">
+  <div class="thead"><span class="n">D3</span><h2>The greenhouse effect &amp; net radiation</h2><span class="meter hot" aria-label="Difficulty 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+  <p class="out">You need to know: the radiation budget in percentages; net radiant energy; the greenhouse effect and the roles of water vapour, carbon dioxide and methane.</p>
+  <p class="intro">Without greenhouse gases, Earth's average temperature would be about −18 °C instead of about 15 °C. The greenhouse effect is natural, and we need it.</p>
+  <div class="cols">
+    <div class="notes">
+      <h3>Earth's radiation budget</h3>
+      <div class="tw"><table><thead><tr><th>What happens to incoming sunlight</th><th>Roughly</th></tr></thead><tbody>
+        <tr><th scope="row">Reflected by clouds, air and the surface</th><td class="cv">30%</td></tr>
+        <tr><th scope="row">Absorbed by the atmosphere and clouds</th><td class="cv">20%</td></tr>
+        <tr><th scope="row">Absorbed by the surface</th><td class="cv">50%</td></tr>
+      </tbody></table></div>
+      <span class="eqb">net radiant energy = incoming − outgoing</span>
+      <div class="bites">
+        <div class="bite"><b>For the whole Earth</b><p class="cv">Close to zero over a year, if the climate is steady: 70% absorbed, 70% sent back out as infrared.</p></div>
+        <div class="bite"><b>Near the equator</b><p class="cv"><b>Surplus</b>: more comes in than goes out.</p></div>
+        <div class="bite"><b>Near the poles</b><p class="cv"><b>Deficit</b>: more goes out than comes in.</p></div>
+        <div class="bite"><b>Right now</b><p class="cv">A small surplus overall, because greenhouse gases have increased. That is why Earth is warming.</p></div>
+      </div>
+      <h3>How the greenhouse effect works</h3>
+      <ol>
+        <li>Sunlight passes through the atmosphere and warms the surface.</li>
+        <li>The warm surface gives off <b>infrared</b>.</li>
+        <li>Greenhouse gases <b>absorb</b> much of that infrared.</li>
+        <li>They give it off again in all directions, including back down.</li>
+        <li>The surface ends up warmer than it would be without them.</li>
+      </ol>
+      <div class="tw"><table><thead><tr><th>Gas</th><th>Main sources</th><th>Note</th></tr></thead><tbody>
+        <tr><th scope="row">Water vapour, H₂O</th><td class="cv">Evaporation</td><td class="cv">The largest natural effect</td></tr>
+        <tr><th scope="row">Carbon dioxide, CO₂</th><td class="cv">Respiration, burning fossil fuels, deforestation</td><td class="cv">The largest human-caused effect</td></tr>
+        <tr><th scope="row">Methane, CH₄</th><td class="cv">Wetlands, livestock, landfills, gas leaks</td><td class="cv">Much less of it, but stronger per molecule</td></tr>
+        <tr><th scope="row">Nitrous oxide, N₂O</th><td class="cv">Soil bacteria, fertilizer</td><td class="cv">Lasts about a century</td></tr>
+      </tbody></table></div>
+      <div class="bites">
+        <div class="bite"><b>Natural greenhouse effect</b><p class="cv">Has kept Earth warm enough for life for billions of years.</p></div>
+        <div class="bite"><b>Enhanced greenhouse effect</b><p class="cv">The <b>extra</b> warming caused by gases people have added.</p></div>
+        <div class="bite"><b>Carbon sink</b><p class="cv">Takes in more CO₂ than it gives off: oceans, growing forests, soils.</p></div>
+        <div class="bite"><b>Carbon source</b><p class="cv">Gives off more CO₂ than it takes in.</p></div>
+      </div>
+      <div class="trap"><b>Watch out: this is not the ozone layer</b>The ozone hole lets in more <b>ultraviolet</b> and was caused by CFCs. The greenhouse effect is about <b>infrared</b> being held in. They are different problems with different causes.</div>
+    </div>
+    <div class="stick">
+      <div class="tip"><b>Use the model at the top</b>Set the greenhouse gases to zero and see −18 °C. Bring them back to today's value. Then raise the albedo and watch it cool.</div>
+      <div class="tip"><b>Why does sunlight get in but infrared not get out?</b>Greenhouse gas molecules let visible light through but absorb infrared. The Sun is hot, so it sends mostly visible light and near infrared. Earth is cool, so it sends only longer infrared.</div>
+    </div>
+  </div>
+  <div class="qc" data-t="D3"></div>
+</section>
+
+<!-- D4 -->
+<section class="topic" id="d4" data-t="D4">
+  <div class="thead"><span class="n">D4</span><h2>Winds &amp; ocean currents</h2><span class="meter hot" aria-label="Difficulty 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+  <p class="out">You need to know: how thermal energy moves from surplus to deficit latitudes through global winds, the jet stream, the Coriolis effect, weather systems and ocean currents.</p>
+  <p class="intro">The equator keeps gaining energy and the poles keep losing it. Yet neither runs away, because air and water carry the difference.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="bites">
+        <div class="bite"><b>Radiation</b><p class="cv">Energy carried by waves. No matter needed. This is how the Sun warms us.</p></div>
+        <div class="bite"><b>Conduction</b><p class="cv">Particle hits particle. Works best in solids.</p></div>
+        <div class="bite"><b>Convection</b><p class="cv">A moving fluid carries the heat. Warm fluid rises; cool fluid sinks.</p></div>
+        <div class="bite"><b>Wind</b><p class="cv">Air moving from <b>high</b> pressure (cool, sinking) to <b>low</b> pressure (warm, rising).</p></div>
+      </div>
+      <h3>Global winds</h3>
+      <p>Earth spins, so moving air seems to curve: <b>right</b> in the Northern Hemisphere, <b>left</b> in the Southern. This is the <b>Coriolis effect</b>.</p>
+      <div class="tw"><table><thead><tr><th>Latitude</th><th>Wind belt</th><th>Blows from</th></tr></thead><tbody>
+        <tr><th scope="row">0° to 30°</th><td class="cv">Trade winds</td><td class="cv">The east</td></tr>
+        <tr><th scope="row">30° to 60°</th><td class="cv"><b>Westerlies</b> (most of Canada)</td><td class="cv">The west</td></tr>
+        <tr><th scope="row">60° to 90°</th><td class="cv">Polar easterlies</td><td class="cv">The east</td></tr>
+      </tbody></table></div>
+      <div class="bites">
+        <div class="bite"><b>Jet stream</b><p class="cv">A fast, narrow river of air near the top of the troposphere. It steers weather systems across Canada from west to east.</p></div>
+        <div class="bite"><b>Ocean currents</b><p class="cv">Driven mostly by wind and shaped by Coriolis and coastlines. They carry heat from the tropics.</p></div>
+        <div class="bite"><b>Example</b><p class="cv">The North Atlantic Drift helps keep western Europe milder than Labrador at the same latitude.</p></div>
+        <div class="bite"><b>Climate zones</b><p class="cv">Polar, temperate and tropical: the result of all this sharing.</p></div>
+      </div>
+      <h3>Local effects</h3>
+      <div class="bites">
+        <div class="bite"><b>Sea breeze</b><p class="cv">Land warms faster by day, so its air rises and cool sea air blows in. At night it reverses.</p></div>
+        <div class="bite"><b>Mountains</b><p class="cv">Air rises, cools and drops rain on the windward side. The far side is a dry <b>rain shadow</b>.</p></div>
+        <div class="bite"><b>Chinook</b><p class="cv">Air that lost its moisture over the Rockies sinks and warms quickly as it reaches southern Alberta.</p></div>
+        <div class="bite"><b>Coast or inland?</b><p class="cv">Water changes temperature slowly, so Vancouver has milder winters and cooler summers than Calgary.</p></div>
+      </div>
+      <div class="trap"><b>Watch out: winds are named for where they come from</b>A westerly blows <b>from</b> the west, toward the east. Ocean currents are named the other way, for where they are going.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Wind belts</h3>
+        <div class="demo-in" data-globe></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="D4"></div>
+</section>
+
+<!-- D5 -->
+<section class="topic" id="d5" data-t="D5">
+  <div class="thead"><span class="n">D5</span><h2>Heating things up</h2><span class="meter hot" aria-label="Difficulty 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+  <p class="out">You need to know: how thermal properties of materials cause uneven heating; quantity of thermal energy, Q = mcΔt.</p>
+  <p class="intro">On a hot day the sand burns your feet and the lake is still freezing. Same Sun, same hour. The difference is specific heat capacity.</p>
+  <div class="cols">
+    <div class="notes">
+      <span class="eqb">Q = mcΔt</span>
+      <div class="bites">
+        <div class="bite"><b><span class="eq">Q</span></b><p class="cv">Thermal energy gained or lost, in joules.</p></div>
+        <div class="bite"><b><span class="eq">m</span></b><p class="cv">Mass in <b>grams</b> (if <span class="eq">c</span> is per gram).</p></div>
+        <div class="bite"><b><span class="eq">c</span></b><p class="cv"><b>Specific heat capacity</b>: energy to warm 1 g by 1 °C.</p></div>
+        <div class="bite"><b><span class="eq">Δt</span></b><p class="cv">Change in temperature: final − initial.</p></div>
+      </div>
+      <div class="tw"><table><thead><tr><th>Substance</th><th>c, in J/(g·°C)</th></tr></thead><tbody>
+        <tr><th scope="row">Water (liquid)</th><td class="cv">4.19</td></tr>
+        <tr><th scope="row">Ice</th><td class="cv">2.10</td></tr>
+        <tr><th scope="row">Air</th><td class="cv">1.01</td></tr>
+        <tr><th scope="row">Aluminium</th><td class="cv">0.897</td></tr>
+        <tr><th scope="row">Sand</th><td class="cv">About 0.84</td></tr>
+        <tr><th scope="row">Iron</th><td class="cv">0.449</td></tr>
+        <tr><th scope="row">Copper</th><td class="cv">0.385</td></tr>
+      </tbody></table></div>
+      <div class="work">
+        <h4><span>Worked</span>A cup of water</h4>
+        <p class="prob">How much energy warms 250 g of water from 20.0 °C to 95.0 °C?</p>
+        <ol>
+          <li><span class="eq">Δt</span> = 95.0 − 20.0 = 75.0 °C.</li>
+          <li><span class="eq">Q = mcΔt</span> = 250 × 4.19 × 75.0.</li>
+          <li><span class="eq">Q</span> = 7.86 × 10⁴ J.</li>
+        </ol>
+        <div class="ans">7.86 × 10⁴ J, or 78.6 kJ</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Find the temperature change</h4>
+        <p class="prob">9000 J is added to 500 g of iron. How much does its temperature rise?</p>
+        <ol>
+          <li><span class="eq">Δt = Q/(mc)</span></li>
+          <li>9000 ÷ (500 × 0.449) = 9000 ÷ 224.5 = 40.1 °C.</li>
+        </ol>
+        <div class="ans">40.1 °C</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <h3>Why it matters for climate</h3>
+      <ul>
+        <li>High <span class="eq">c</span> (water): warms slowly, cools slowly, stores lots of energy. Coasts are <b>mild</b>.</li>
+        <li>Low <span class="eq">c</span> (rock, sand): warms and cools fast. Inland places and deserts have big swings.</li>
+      </ul>
+      <div class="trap"><b>Watch out: heat and temperature are different</b>A bathtub of warm water holds far more thermal energy than a cup of boiling water. Temperature is how fast the particles move on average. Thermal energy also depends on <b>how many</b> there are.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Same energy, different materials</h3>
+        <div class="demo-in" data-heat></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="D5"></div>
+</section>
+
+<!-- D6 -->
+<section class="topic" id="d6" data-t="D6">
+  <div class="thead"><span class="n">D6</span><h2>Phase changes &amp; the water cycle</h2><span class="meter hot" aria-label="Difficulty 5 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+  <p class="out">You need to know: how evaporation, condensation, freezing and melting transfer thermal energy; heat of fusion and heat of vaporization; the hydrologic cycle.</p>
+  <p class="intro">Put a thermometer in melting ice and keep heating. The temperature sticks at 0 °C until the last bit melts. The energy is going somewhere else.</p>
+  <div class="cols">
+    <div class="notes">
+      <span class="eqb">Q = nH<sub>fus</sub> &nbsp;&nbsp;&nbsp; Q = nH<sub>vap</sub></span>
+      <div class="bites">
+        <div class="bite"><b>Heat of fusion</b><p class="cv">Energy to <b>melt</b> 1 mol. Water: 6.01 kJ/mol. Freezing gives the same amount back.</p></div>
+        <div class="bite"><b>Heat of vaporization</b><p class="cv">Energy to <b>vaporize</b> 1 mol. Water: 40.66 kJ/mol. Condensing gives it back.</p></div>
+        <div class="bite"><b>During a phase change</b><p class="cv">Temperature stays the same. The energy goes into pulling particles apart, not speeding them up.</p></div>
+        <div class="bite"><b>Why is vaporizing so costly?</b><p class="cv">Every molecule has to break completely free of the others.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Melting ice</h4>
+        <p class="prob">How much energy melts 100 g of ice at 0 °C?</p>
+        <ol>
+          <li>Grams to moles: <span class="eq">n = m/M</span> = 100 ÷ 18.02 = 5.549 mol.</li>
+          <li><span class="eq">Q = nH<sub>fus</sub></span> = 5.549 × 6.01 = 33.4 kJ.</li>
+        </ol>
+        <div class="ans">33.4 kJ</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Ice to warm water</h4>
+        <p class="prob">How much energy turns 50.0 g of ice at 0 °C into water at 30.0 °C?</p>
+        <ol>
+          <li>Melt: 50.0 ÷ 18.02 = 2.775 mol. 2.775 × 6.01 = 16.68 kJ.</li>
+          <li>Warm: 50.0 × 4.19 × 30.0 = 6285 J = 6.285 kJ.</li>
+          <li>Add, in the same units: 16.68 + 6.285 = 22.96 kJ.</li>
+        </ol>
+        <div class="ans">23.0 kJ</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <h3>The hydrologic cycle moves energy too</h3>
+      <div class="tw"><table><thead><tr><th>Step</th><th>Energy</th></tr></thead><tbody>
+        <tr><th scope="row">Evaporation and transpiration</th><td class="cv"><b>Absorbed</b>: cools the surface</td></tr>
+        <tr><th scope="row">Condensation into clouds</th><td class="cv"><b>Released</b>: warms the air and powers storms</td></tr>
+        <tr><th scope="row">Precipitation</th><td class="cv">Water returns to the surface</td></tr>
+        <tr><th scope="row">Freezing</th><td class="cv">Released</td></tr>
+        <tr><th scope="row">Melting</th><td class="cv">Absorbed</td></tr>
+      </tbody></table></div>
+      <p>Water evaporates in the tropics, travels as vapour, and condenses somewhere cooler. The energy goes with it. That is one of the main ways heat reaches the higher latitudes.</p>
+      <div class="trap"><b>Watch out: joules and kilojoules</b>Q = mcΔt gives <b>joules</b>. Q = nH gives <b>kilojoules</b>. Change one before you add them, or your answer will be out by a factor of 1000.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Heating curve of water</h3>
+        <div class="demo-in" data-phase></div>
+      </div>
+      <div class="tip"><b>Which equation?</b>Temperature is <b>changing</b>: <span class="eq">Q = mcΔt</span>. Temperature is <b>stuck</b> at a melting or boiling point: <span class="eq">Q = nH</span>. A long problem may need both.</div>
+    </div>
+  </div>
+  <div class="qc" data-t="D6"></div>
+</section>
+
+<!-- D7 -->
+<section class="topic" id="d7" data-t="D7">
+  <div class="thead"><span class="n">D7</span><h2>Biomes &amp; climatographs</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <p class="out">You need to know: a biome as an open system; how net radiant energy, climate and landforms shape biomes; reading climatographs.</p>
+  <p class="intro">Tell a biologist only the temperature and rainfall of a place, and they can usually tell you what grows there.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="bites">
+        <div class="bite"><b>Biome</b><p class="cv">A large region with its own climate, plants and animals.</p></div>
+        <div class="bite"><b>Open system</b><p class="cv">Like a cell, it exchanges both matter and energy with its surroundings.</p></div>
+        <div class="bite"><b>Main controls</b><p class="cv">Latitude, altitude, distance from water, mountains and winds.</p></div>
+        <div class="bite"><b>Same biome, different places</b><p class="cv">Similar climates give similar biomes. Climbing a mountain is like travelling toward the pole.</p></div>
+      </div>
+      <div class="tw"><table><thead><tr><th>Biome</th><th>Climate</th><th>Life</th></tr></thead><tbody>
+        <tr><th scope="row">Tundra</th><td class="cv">Very cold, dry; ground stays frozen (<b>permafrost</b>)</td><td class="cv">Moss, lichen, caribou, no trees</td></tr>
+        <tr><th scope="row">Taiga (boreal forest)</th><td class="cv">Long cold winters, short summers</td><td class="cv">Spruce, pine, moose, wolves</td></tr>
+        <tr><th scope="row">Deciduous forest</th><td class="cv">Four seasons, rain all year</td><td class="cv">Maple, oak, deer</td></tr>
+        <tr><th scope="row">Grassland</th><td class="cv">Warm summers, cold winters, too dry for many trees</td><td class="cv">Deep-rooted grasses, bison, gophers</td></tr>
+        <tr><th scope="row">Desert</th><td class="cv">Under about 25 cm of rain a year; hot days, cool nights</td><td class="cv">Cacti, lizards, night-active animals</td></tr>
+        <tr><th scope="row">Tropical rain forest</th><td class="cv">Hot and wet all year, near the equator</td><td class="cv">The greatest variety of life</td></tr>
+      </tbody></table></div>
+      <p><b>In Alberta:</b> grassland in the southeast, boreal forest (taiga) across most of the north, and mountain tundra high in the Rockies.</p>
+      <h3>Reading a climatograph</h3>
+      <ol>
+        <li><b>Line</b> = average temperature. <b>Bars</b> = precipitation. Check which scale goes with which.</li>
+        <li>Is the line flat (near the equator) or steep (far from it, inland)?</li>
+        <li>Does it go below 0 °C? For how long?</li>
+        <li>How tall are the bars, and is there a dry season?</li>
+        <li>If the line peaks in <b>January</b>, you are in the Southern Hemisphere.</li>
+      </ol>
+      <div class="trap"><b>Watch out: deserts are defined by dryness, not heat</b>The tundra gets about as little precipitation as some deserts. It stays soggy in summer because meltwater can't drain through permafrost and little evaporates.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Climatograph viewer</h3>
+        <div class="demo-in" data-biome></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="D7"></div>
+</section>
+
+<!-- D8 -->
+<section class="topic" id="d8" data-t="D8">
+  <div class="thead"><span class="n">D8</span><h2>Climate change: the evidence</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <p class="out">You need to know: human actions that affect climate; evidence for their role; evidence of past change such as ice cores and tree rings; effects on sensitive biomes.</p>
+  <p class="intro">Climate has always changed. What is different now is the speed, and that scientists can trace the cause.</p>
+  <div class="cols">
+    <div class="notes">
+      <h3>How do we know about the past?</h3>
+      <div class="bites">
+        <div class="bite"><b>Ice cores</b><p class="cv">Trapped air bubbles hold old air. They go back about <b>800 000 years</b>.</p></div>
+        <div class="bite"><b>Tree rings</b><p class="cv">Wide rings mean good growing years; narrow ones mean cold or dry.</p></div>
+        <div class="bite"><b>Sediments and pollen</b><p class="cv">Layers in lakes and oceans show which plants grew.</p></div>
+        <div class="bite"><b>Coral and fossils</b><p class="cv">Growth bands and species point to past temperatures.</p></div>
+      </div>
+      <h3>What has changed</h3>
+      <div class="tw"><table><thead><tr><th>Measurement</th><th>Value</th></tr></thead><tbody>
+        <tr><th scope="row">CO₂ before industry (1750)</th><td class="cv">About 280 ppm</td></tr>
+        <tr><th scope="row">CO₂ in 2025, global average</th><td class="cv"><b>426.8 ppm</b> (WMO)</td></tr>
+        <tr><th scope="row">CO₂ in 800 000 years of ice cores</th><td class="cv">Between about 170 and 300 ppm</td></tr>
+        <tr><th scope="row">Methane in 2025</th><td class="cv">1948 ppb, more than 2.5 times the 1750 level</td></tr>
+        <tr><th scope="row">Warming, 1850–1900 to 2011–2020</th><td class="cv">About 1.1 °C (IPCC)</td></tr>
+        <tr><th scope="row">Sea level, 1901 to 2018</th><td class="cv">Up about 0.20 m (IPCC)</td></tr>
+        <tr><th scope="row">September Arctic sea ice, 1980s to 2010s</th><td class="cv">Down about 40% (IPCC)</td></tr>
+      </tbody></table></div>
+      <h3>What people do that matters</h3>
+      <div class="bites">
+        <div class="bite"><b>Burning fossil fuels</b><p class="cv">The largest source of added CO₂.</p></div>
+        <div class="bite"><b>Deforestation</b><p class="cv">Removes a carbon sink and releases stored carbon.</p></div>
+        <div class="bite"><b>Draining wetlands</b><p class="cv">Stored carbon in peat turns into CO₂.</p></div>
+        <div class="bite"><b>Farming and landfills</b><p class="cv">Methane from cattle and waste; nitrous oxide from fertilizer.</p></div>
+      </div>
+      <p>In its 2021 report, the IPCC called it "unequivocal" that human influence has warmed the atmosphere, ocean and land. Natural causes such as volcanoes and changes in the Sun can't explain the warming since the mid-1900s.</p>
+      <h3>Who is affected</h3>
+      <div class="bites">
+        <div class="bite"><b>The Arctic</b><p class="cv">Warming several times faster than the global average. Less sea ice harms polar bears and seals, and makes travel and hunting more dangerous for Inuit communities.</p></div>
+        <div class="bite"><b>Permafrost</b><p class="cv">Thawing damages roads and buildings, and can release more CO₂ and methane.</p></div>
+        <div class="bite"><b>The Prairies</b><p class="cv">Longer growing season, but more drought and wildfire risk.</p></div>
+        <div class="bite"><b>Coasts</b><p class="cv">Flooding as sea level rises.</p></div>
+      </div>
+      <div class="trap"><b>Watch out: melting sea ice barely changes sea level</b>It is already floating. Sea level rises because <b>land</b> ice melts and because warmer water <b>expands</b>.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Carbon dioxide since 1750</h3>
+        <div class="demo-in" data-co2></div>
+      </div>
+      <div class="tip"><b>Correlation or cause?</b>CO₂ and temperature rising together isn't proof on its own. The case is strong because the physics of infrared absorption is measured in labs, the added carbon carries the chemical fingerprint of fossil fuels, and natural causes don't fit.</div>
+    </div>
+  </div>
+  <div class="qc" data-t="D8"></div>
+</section>
+
+<!-- D9 -->
+<section class="topic" id="d9" data-t="D9">
+  <div class="thead"><span class="n">D9</span><h2>Science, limits &amp; choices</h2><span class="meter" aria-label="Difficulty 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+  <p class="out">You need to know: international research programs; how technology measures and models climate; the limits of prediction; weighing perspectives on action.</p>
+  <p class="intro">No single country can measure the whole atmosphere, so climate science is one of the largest team projects in history.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="tw"><table><thead><tr><th>Who</th><th>What they do</th></tr></thead><tbody>
+        <tr><th scope="row">WMO (World Meteorological Organization)</th><td class="cv">United Nations agency for weather, climate and water. Runs <b>World Weather Watch</b> and <b>Global Atmosphere Watch</b>.</td></tr>
+        <tr><th scope="row">IPCC (Intergovernmental Panel on Climate Change)</th><td class="cv"><b>Reviews</b> published research and reports to governments. It doesn't do its own experiments.</td></tr>
+        <tr><th scope="row">SHEBA project (1997–98)</th><td class="cv">Froze a Canadian icebreaker into Arctic ice for a year to study how heat moves there.</td></tr>
+      </tbody></table></div>
+      <h3>Tools</h3>
+      <div class="bites">
+        <div class="bite"><b>Satellites</b><p class="cv">Measure ice, clouds, sea level and temperature everywhere.</p></div>
+        <div class="bite"><b>Weather stations, balloons and buoys</b><p class="cv">Direct readings on land, in the air and at sea.</p></div>
+        <div class="bite"><b>Gas analysers</b><p class="cv">Track CO₂ and methane, on Mauna Loa in Hawaii since 1958.</p></div>
+        <div class="bite"><b>Computer models</b><p class="cv">Split the planet into boxes and calculate how each affects its neighbours. Tested by "predicting" the past.</p></div>
+      </div>
+      <h3>Limits</h3>
+      <div class="bites">
+        <div class="bite"><b>Weather</b><p class="cv">Useful for about 10 days. Tiny differences grow quickly.</p></div>
+        <div class="bite"><b>Climate</b><p class="cv">Predicts <b>averages</b>, not a particular day. Clouds, small regions and future human choices are the hardest parts.</p></div>
+        <div class="bite"><b>Uncertain isn't unknown</b><p class="cv">Models give a <b>range</b>. The direction is clear even when the exact number isn't.</p></div>
+      </div>
+      <h3>Agreements</h3>
+      <div class="tw"><table><thead><tr><th>Agreement</th><th>Goal</th></tr></thead><tbody>
+        <tr><th scope="row">Montreal Protocol (1987)</th><td class="cv">Phase out CFCs to protect the <b>ozone layer</b></td></tr>
+        <tr><th scope="row">Kyoto Protocol (1997)</th><td class="cv">First targets for greenhouse gases. Canada withdrew in 2011.</td></tr>
+        <tr><th scope="row">Paris Agreement (2015)</th><td class="cv">Hold warming well below 2 °C and try for 1.5 °C. Each country sets its own target.</td></tr>
+      </tbody></table></div>
+      <h3>Weighing perspectives</h3>
+      <div class="bites">
+        <div class="bite"><b>Economic</b><p class="cv">Cost of change now, against cost of damage later. Jobs in old and new industries.</p></div>
+        <div class="bite"><b>Environmental</b><p class="cv">Species, water, forests.</p></div>
+        <div class="bite"><b>Social</b><p class="cv">Health, fairness, who caused it and who is hurt.</p></div>
+        <div class="bite"><b>Gaia hypothesis</b><p class="cv">James Lovelock's idea that living things and Earth act together as one self-regulating system.</p></div>
+        <div class="bite"><b>Indigenous perspectives</b><p class="cv">Many teach that people are part of the land and responsible to future generations. Like Gaia, this sees Earth as connected, but it includes a <b>duty</b> to care for it.</p></div>
+        <div class="bite"><b>Sustainable development</b><p class="cv">Meeting today's needs without taking away from people later.</p></div>
+      </div>
+      <div class="trap"><b>Watch out: the Montreal Protocol was not about climate</b>It was for ozone. It did help the climate as well, because CFCs are also greenhouse gases.</div>
+    </div>
+    <div class="stick">
+      <div class="tip"><b>Risk and benefit answers</b>Name a specific action. Give one benefit and one risk, each from a <b>named perspective</b>. Then make a choice and say which reason weighed most.</div>
+      <div class="tip"><b>Mitigate or adapt?</b><b>Mitigation</b> cuts the cause: fewer emissions, more trees. <b>Adaptation</b> copes with the effects: flood walls, drought-resistant crops. Good plans use both.</div>
+    </div>
+  </div>
+  <div class="qc" data-t="D9"></div>
+</section>
+
+<!-- STUDY HALL -->
+<div class="hall-band" id="hall">
+  <h2>Study hall</h2>
+  <p>A practice test, an endless problem gym, a sorting drill and flashcards.</p>
+</div>
+
+<section class="tool" id="test" data-t="test">
+  <h2>Practice test</h2>
+  <p>Questions drawn at random from a bank of <span id="bankn">0</span>, multiple choice and numerical response, all explained. Give calculated answers to three significant digits unless the question says otherwise. Use <span class="eq">c</span> = 4.19 J/(g·°C), <span class="eq">H<sub>fus</sub></span> = 6.01 kJ/mol, <span class="eq">H<sub>vap</sub></span> = 40.66 kJ/mol and <span class="eq">M</span> = 18.02 g/mol for water.</p>
+  <div class="setup" id="testSetup">
+    <span class="chipset" role="group" aria-label="Length"><button class="chip" type="button" data-len="10" aria-pressed="false">10 questions</button><button class="chip" type="button" data-len="20" aria-pressed="true">20 questions</button><button class="chip" type="button" data-len="40" aria-pressed="false">40 questions</button></span>
+    <button class="btn pri" type="button" id="testGo">Start the test</button>
+    <span class="note" id="testBest"></span>
+  </div>
+  <div class="run" id="testRun" hidden></div>
+</section>
+
+<section class="tool" id="gym" data-t="gym">
+  <h2>Problem gym</h2>
+  <p>Fresh heating, melting, boiling, sunlight and biome problems every time. Pick a type or mix them all. Numerical answers within 1.5% are accepted.</p>
+  <div class="cls" id="gymBox"></div>
+</section>
+
+<section class="tool" id="sort" data-t="sort">
+  <h2>Which biome?</h2>
+  <p>Match each description to one of six biomes.</p>
+  <div class="cls" id="sortBox"></div>
+</section>
+
+<section class="tool" id="cards" data-t="cards">
+  <h2>Flashcards</h2>
+  <p>Say the answer before you flip. "Again" sends the card to the back; "Got it" removes it.</p>
+  <div id="fc"></div>
+</section>
+
+<section class="tool" id="sheet" data-t="sheet">
+  <h2>Your formula sheet, decoded</h2>
+  <p>The equations and values this unit uses. Your class may use slightly different rounded values, so check your own data sheet.</p>
+  <div class="sheet">
+    <div><span class="eq">Q = mcΔt</span><small>Warming or cooling without a phase change. Answer in J.</small></div>
+    <div><span class="eq">Q = nH<sub>fus</sub></span><small>Melting (absorbs) or freezing (releases). Answer in kJ.</small></div>
+    <div><span class="eq">Q = nH<sub>vap</sub></span><small>Vaporizing (absorbs) or condensing (releases). Answer in kJ.</small></div>
+    <div><span class="eq">n = m/M</span><small>For water, <span class="eq">M</span> = 18.02 g/mol.</small></div>
+    <div><span class="eq">c<sub>water</sub> = 4.19 J/(g·°C)</span><small>Higher than almost any other common substance.</small></div>
+    <div><span class="eq">H<sub>fus</sub> = 6.01 kJ/mol</span><small>For water.</small></div>
+    <div><span class="eq">H<sub>vap</sub> = 40.66 kJ/mol</span><small>For water. Some sheets print 40.65 or 40.7.</small></div>
+    <div><span class="eq">net = incoming − outgoing</span><small>Net radiant energy. Positive is a surplus.</small></div>
+    <div><span class="eq">absorbed = 100% − albedo</span><small>For light that doesn't pass through.</small></div>
+    <div><span class="eq">1 kJ = 1000 J</span><small>Convert before you add.</small></div>
+  </div>
+  <h3 style="margin:26px 0 8px;font-size:19px">Notes on this first version</h3>
+  <ul class="refs">
+    <li>Climatograph values are rounded, typical figures for one place in each biome. Treat them as approximate and use your class graphs for exact readings.</li>
+    <li>The greenhouse model at the top is a simple one-layer model. It gives about the right temperatures but leaves out clouds, winds and oceans.</li>
+    <li>The sunlight lab calculates energy at the top of the atmosphere. Clouds and air reduce what reaches the ground.</li>
+    <li>The radiation budget is rounded to 30, 20 and 50 percent. Sources differ by a few percent.</li>
+    <li>CO₂ values on the graph before 1958 come from ice cores and are rounded.</li>
+  </ul>
+  <h3 style="margin:26px 0 8px;font-size:19px">Sources</h3>
+  <ul class="refs">
+    <li><a href="https://education.alberta.ca/media/159715/science10.pdf">Alberta Education: Science 10 Program of Studies</a> (Unit D outcomes)</li>
+    <li><a href="https://wmo.int/news/media-centre/greenhouse-gas-levels-once-again-reach-record-high">World Meteorological Organization: Greenhouse gas levels once again reach record high</a> (October 2026; 2025 gas levels)</li>
+    <li><a href="https://ipcc.ch/report/ar6/wg1/chapter/summary-for-policymakers">IPCC: Sixth Assessment Report, Working Group I, Summary for Policymakers</a> (2021; warming, sea level and ice)</li>
+    <li><a href="https://www.sturgeoncomp.ca/download/368542">Alberta Education: science data booklet, 2010</a> (heat values for water)</li>
+  </ul>
+</section>
+
+<footer>
+  <p><b>Instant Prep</b> · Science 10, Unit D. Built from the public Alberta Science 10 program of studies. All questions are original. Not affiliated with or endorsed by Alberta Education.</p>
+  <p>Your progress is saved only in this browser.</p>
+</footer>
+</main>
+</div>
+<script>
+/* [topic, question, [CORRECT, wrong, wrong, wrong], explanation] or [topic, question, {n, u}, explanation]. */
+const Q = [
+/* D1 */
+["D1","Which statement describes climate rather than weather?",["Summers in Lethbridge are usually warm and dry","It will rain in Lethbridge tomorrow afternoon","A thunderstorm hit Lethbridge last night","It is 31 °C in Lethbridge right now"],"Climate is the usual pattern over many years."],
+["D1","Almost all weather happens in the…",["troposphere","stratosphere","mesosphere","thermosphere"],"It holds most of the air and nearly all the water vapour."],
+["D1","The ozone layer is important because it…",["absorbs harmful ultraviolet radiation","absorbs most of the infrared from Earth","reflects visible light back to space","supplies most of the oxygen we breathe"],"It is in the stratosphere."],
+["D1","Which gas makes up most of the atmosphere?",["Nitrogen","Oxygen","Carbon dioxide","Water vapour"],"About 78%."],
+["D1","The hydrosphere includes…",["oceans, lakes, ice and groundwater","rock, soil, sand and gravel","nitrogen, oxygen and argon gas","forests, fungi, fish and birds"],"Hydro means water."],
+["D1","How do an Arctic fox's small ears help it survive?",["They lose less heat","They hear better in wind","They absorb more sunlight","They store fat for winter"],"Less surface area means less heat lost."],
+["D1","Why does one very cold week not disprove global warming?",["Climate is judged from trends over decades","Cold weeks happen only when the climate is cooling","Thermometers don't work well in the cold","Global warming affects only the oceans"],"One week is weather."],
+["D1","What is the source of nearly all the energy that drives Earth's climate?",["The Sun","Volcanoes","Ocean tides","Burning fuels"],"Heat from inside Earth is tiny by comparison."],
+/* D2 */
+["D2","Why is it warmer at the equator than at the poles?",["Sunlight strikes the surface more directly","The equator is much closer to the Sun","The equator spins more slowly","The poles have no atmosphere"],"The same energy is spread over a smaller area."],
+["D2","What causes the seasons?",["The tilt of Earth's axis","Earth's changing distance from the Sun","Changes in the Sun's brightness","The speed of Earth's spin"],"Earth is actually closest to the Sun in early January."],
+["D2","Which surface has the highest albedo?",["Fresh snow","Open ocean","Spruce forest","Black pavement"],"It reflects 80 to 90% of the light."],
+["D2","Arctic sea ice melts and leaves open water. The area then absorbs…",["more sunlight, which causes more warming","less sunlight, which causes some cooling","the same amount of sunlight as before","only the ultraviolet part of sunlight"],"Dark water has a much lower albedo: a feedback loop."],
+["D2","A large volcanic eruption puts particles high in the atmosphere. For a year or two, the surface is usually…",["slightly cooler","much warmer","unchanged","permanently colder"],"The particles reflect sunlight. After Pinatubo in 1991, Earth cooled by about half a degree."],
+["D2","On about June 21, Alberta has…",["its longest day","its shortest day","equal day and night","its warmest day every year"],"It is the summer solstice. The warmest days usually come a few weeks later."],
+["D2","Why is a cloudy night often warmer than a clear one?",["Clouds absorb infrared and send some back down","Clouds reflect moonlight toward the ground","Clouds make heat as they move","Clouds block the cold coming from space"],"Less heat escapes. \"Cold\" isn't something that comes in."],
+["D2","A desert with an albedo of 35.0% receives 800 W/m² of sunlight. How much does it absorb?",{n:520,u:"W/m²"},"100% − 35.0% = 65.0%. 0.650 × 800 = 520 W/m²."],
+["D2","A field receives 600 W/m² and reflects 150 W/m². What is its albedo?",{n:25,u:"%"},"150 ÷ 600 × 100% = 25.0%."],
+/* D3 */
+["D3","What do greenhouse gases do?",["Absorb infrared and give it off again","Absorb most incoming visible light","Reflect ultraviolet back to space","Turn infrared into visible light"],"Some of it goes back down and keeps the surface warmer."],
+["D3","Without any greenhouse effect, Earth would be…",["too cold for most life","about the same as now","slightly warmer","hot and dry"],"The average would be about −18 °C."],
+["D3","Which gas causes the largest part of the natural greenhouse effect?",["Water vapour","Carbon dioxide","Methane","Nitrogen"],"Carbon dioxide is the largest human-caused part."],
+["D3","About what percentage of incoming sunlight does Earth reflect?",["30%","5%","50%","70%"],"That is Earth's average albedo."],
+["D3","Near the poles, net radiant energy over a year is…",["negative: more leaves than arrives","positive: more arrives than leaves","exactly zero all the time","highest on Earth"],"They have a deficit, made up by heat from lower latitudes."],
+["D3","Which of these is a carbon sink?",["A growing forest","A cattle feedlot","A coal power plant","A forest fire"],"It takes in more CO₂ than it gives off."],
+["D3","How is the enhanced greenhouse effect different from the natural one?",["It is the extra warming from gases people add","It involves ultraviolet instead of infrared","It cools the surface instead of warming it","It happens only above the ozone layer"],"The process is the same. There is just more of it."],
+["D3","A student says the ozone hole causes global warming by letting heat in. What is the best correction?",["The ozone hole lets in ultraviolet; warming is mainly from trapped infrared","The ozone hole lets in infrared; warming is mainly from ultraviolet","There has never been an ozone hole over any part of Earth","The ozone hole closes whenever greenhouse gases increase"],"They are separate problems."],
+["D3","A region receives 240 W/m² and gives off 190 W/m². What is its net radiant energy?",{n:50,u:"W/m²"},"240 − 190 = +50.0 W/m²: a surplus."],
+["D3","Of 340 W/m² of incoming sunlight, 30.0% is reflected. How much is absorbed by Earth and its atmosphere?",{n:238,u:"W/m²"},"0.700 × 340 = 238 W/m²."],
+/* D4 */
+["D4","In the Northern Hemisphere, the Coriolis effect makes moving air curve…",["to its right","to its left","straight up","back toward its source"],"In the Southern Hemisphere it curves left."],
+["D4","Heat reaches Earth from the Sun by…",["radiation","conduction","convection","condensation"],"Only radiation can cross empty space."],
+["D4","Why does weather in Alberta usually arrive from the west?",["Canada lies in the belt of westerlies","The trade winds blow over Canada","The Rockies push air to the west","Storms always move toward warm water"],"The westerlies and the jet stream steer systems eastward."],
+["D4","Wind blows from…",["high pressure to low pressure","low pressure to high pressure","warm places to cold places at the surface","the equator to the poles at every height"],"Cool air sinks and makes high pressure. Warm air rises and makes low pressure."],
+["D4","On a sunny afternoon at the beach, a breeze usually blows…",["from the sea to the land","from the land to the sea","along the shore only","straight down"],"The land heats faster, its air rises, and cooler sea air moves in."],
+["D4","Why is the land just east of a western mountain range often dry?",["Air drops its rain climbing the western side","The mountains absorb water from the air","No wind can pass over the mountains","The eastern side is always at sea level"],"It is a rain shadow."],
+["D4","Why does Vancouver have milder winters than Calgary?",["The ocean stores heat and releases it slowly","Vancouver is much closer to the equator","Calgary receives no sunlight in the winter","The mountains warm the air over Vancouver"],"Water has a high specific heat capacity."],
+["D4","What would happen if winds and ocean currents stopped moving heat?",["The tropics would get hotter and the poles colder","The tropics would get colder and the poles hotter","The whole Earth would reach one temperature","Nothing, because the Sun heats evenly"],"They even out the surplus and the deficit."],
+["D4","A pot of soup warms from the bottom and the hot soup rises. This is…",["convection","conduction","radiation","evaporation"],"The fluid itself moves."],
+/* D5 */
+["D5","Sand gets hotter than lake water on the same sunny day mainly because sand has…",["a lower specific heat capacity","a higher specific heat capacity","a higher albedo","more thermal energy to begin with"],"It takes less energy to raise its temperature. Water also mixes and lets light in deeper."],
+["D5","Equal masses of copper and water get the same amount of heat. Which warms up more?",["Copper","Water","They warm equally","Neither changes temperature"],"Copper's c is about eleven times smaller."],
+["D5","Which has the most thermal energy?",["A lake at 10 °C","A cup of water at 90 °C","A spark at 1000 °C","A bucket of water at 40 °C"],"Temperature is lower, but there are vastly more particles."],
+["D5","The mass of a sample is doubled. The energy needed for the same temperature rise…",["doubles","halves","stays the same","is four times as much"],"Q is proportional to m."],
+["D5","How much energy warms 200 g of water by 15.0 °C?",{n:200*4.19*15,u:"J"},"Q = mcΔt = 200 × 4.19 × 15.0 = 1.26 × 10⁴ J."],
+["D5","How much energy warms 1.50 kg of aluminium (c = 0.897 J/(g·°C)) from 20.0 °C to 80.0 °C?",{n:1500*0.897*60,u:"J"},"1.50 kg = 1500 g. Q = 1500 × 0.897 × 60.0 = 8.07 × 10⁴ J."],
+["D5","5.00 × 10³ J is added to 100 g of water. How much does its temperature rise?",{n:5000/419,u:"°C"},"Δt = Q/(mc) = 5000 ÷ (100 × 4.19) = 11.9 °C."],
+["D5","1840 J warms 80.0 g of a metal by 60.0 °C. What is its specific heat capacity?",{n:1840/4800,u:"J/(g·°C)"},"c = Q/(mΔt) = 1840 ÷ (80.0 × 60.0) = 0.383 J/(g·°C). It is probably copper."],
+["D5","How much energy does 350 g of water release as it cools from 90.0 °C to 25.0 °C? Give a positive number.",{n:350*4.19*65,u:"J"},"350 × 4.19 × 65.0 = 9.53 × 10⁴ J."],
+/* D6 */
+["D6","While ice is melting at 0 °C, the energy added…",["pulls the molecules apart","raises the temperature","is destroyed","makes the molecules lighter"],"So the temperature stays the same until all the ice is gone."],
+["D6","Sweating cools you because…",["evaporating water absorbs energy from your skin","sweat is always colder than the air around you","condensing water releases energy into your skin","water blocks the infrared leaving your skin"],"It takes 40.66 kJ to vaporize each mole."],
+["D6","When water vapour condenses into a cloud, energy is…",["released into the air","absorbed from the air","destroyed","unchanged"],"This is what powers thunderstorms and hurricanes."],
+["D6","Why is heat of vaporization much larger than heat of fusion for water?",["Molecules must separate completely","Steam has more mass than ice","Boiling breaks the water into H₂ and O₂","Melting needs no energy at all"],"In melting, the molecules only loosen."],
+["D6","Fruit growers spray water on trees before a frost. This helps because…",["water releases energy as it freezes","water absorbs energy as it freezes","ice has a very high temperature","ice stops the wind from blowing"],"Freezing releases 6.01 kJ for every mole."],
+["D6","How much energy is needed to melt 250 g of ice at 0 °C, in kJ?",{n:250/18.02*6.01,u:"kJ"},"n = 250 ÷ 18.02 = 13.87 mol. Q = 13.87 × 6.01 = 83.4 kJ."],
+["D6","How much energy is needed to vaporize 36.04 g of water at 100 °C, in kJ?",{n:2*40.66,u:"kJ"},"n = 36.04 ÷ 18.02 = 2.000 mol. Q = 2.000 × 40.66 = 81.3 kJ."],
+["D6","How much energy is released when 3.50 mol of water vapour condenses, in kJ? Give a positive number.",{n:3.5*40.66,u:"kJ"},"Q = 3.50 × 40.66 = 142 kJ."],
+["D6","How much energy turns 100 g of ice at 0 °C into water at 20.0 °C, in kJ?",{n:100/18.02*6.01+100*4.19*20/1000,u:"kJ"},"Melt: 5.549 × 6.01 = 33.35 kJ. Warm: 100 × 4.19 × 20.0 = 8380 J = 8.38 kJ. Total: 41.7 kJ."],
+["D6","It takes 12.02 kJ to melt a sample of ice at 0 °C. How many moles of water are in the sample?",{n:2,u:"mol"},"n = Q/H = 12.02 ÷ 6.01 = 2.00 mol."],
+/* D7 */
+["D7","Which biome has permafrost, no trees and very little precipitation?",["Tundra","Taiga","Desert","Grassland"],"Roots can't go deep and the growing season is very short."],
+["D7","Which biome covers most of northern Alberta?",["Taiga (boreal forest)","Tundra","Grassland","Deciduous forest"],"Spruce, pine and poplar."],
+["D7","A climatograph has a nearly flat temperature line at 27 °C and tall bars all year. The biome is…",["tropical rain forest","deciduous forest","desert","taiga"],"Steady heat means it is near the equator."],
+["D7","On a climatograph, the bars usually show…",["precipitation","temperature","hours of daylight","wind speed"],"The line is temperature."],
+["D7","A climatograph shows its warmest month in January. The place is…",["in the Southern Hemisphere","in the Northern Hemisphere","exactly at the North Pole","in Alberta"],"Seasons are reversed."],
+["D7","Why can tundra be found on high mountains near the equator?",["It gets colder as altitude increases","Mountains are closer to the poles","No sunlight reaches high mountains","The air is thicker higher up"],"Similar climates give similar biomes."],
+["D7","Why is a biome an open system?",["It exchanges matter and energy with its surroundings","It exchanges energy but never any matter","It never lets anything enter or leave its area","It has no living things anywhere near its edges"],"Rivers, winds, animals and sunlight all cross its edges."],
+["D7","Why are there few trees in southeastern Alberta?",["There is too little precipitation","It is too close to the equator","The ground is frozen all year","The soil contains no nutrients"],"Grasses cope with drought better, and fires and grazing also keep trees out."],
+["D7","A place has monthly precipitation of 10, 10, 15, 20, 40, 60, 40, 35, 30, 15, 10 and 15 mm. What is the yearly total?",{n:300,u:"mm"},"Add the twelve bars: 300 mm. That is typical of dry grassland."],
+/* D8 */
+["D8","How do ice cores tell us about past air?",["They contain trapped bubbles of ancient air","They melt at a rate that depends on CO₂","They change colour when it is warmer","They contain layers of tree rings"],"The record goes back about 800 000 years."],
+["D8","A tree has several very narrow rings in a row. This suggests…",["several cold or dry years","several warm, wet years","the tree was very young","the tree was planted recently"],"The tree grew slowly."],
+["D8","What is the largest source of the CO₂ that people add to the air?",["Burning fossil fuels","Breathing","Volcanoes","Using aerosol cans"],"Deforestation is also important."],
+["D8","How has CO₂ changed since 1750?",["From about 280 ppm to over 420 ppm","From about 400 ppm to about 280 ppm","From about 100 ppm to about 200 ppm","It has stayed close to 280 ppm"],"The 2025 global average was 426.8 ppm."],
+["D8","Which would raise sea level the most?",["Melting of ice sheets on land","Melting of floating sea ice","Evaporation from the oceans","More rain over the oceans"],"Floating ice already displaces its own mass of water."],
+["D8","Why does warming water raise sea level even if no ice melts?",["Water expands as it warms","Warm water has more mass","Warm water absorbs more salt","Water shrinks as it warms"],"This is called thermal expansion."],
+["D8","How does draining a wetland affect the climate?",["Stored carbon in the peat is released as CO₂","The dry land absorbs more CO₂ than before","The peat turns into water vapour and ozone","It has no effect, because peat has no carbon"],"Wetlands are important carbon stores."],
+["D8","How does shrinking sea ice affect Inuit communities?",["Travel and hunting become less safe","Travel over the ice becomes easier","There is no effect on daily life","Seals and polar bears become more common"],"Thinner ice is dangerous, and the animals that depend on it decline."],
+["D8","CO₂ rose from 280 ppm to 426.8 ppm. What is the percent increase?",{n:146.8/280*100,u:"%"},"(426.8 − 280) ÷ 280 × 100% = 52.4%."],
+["D8","Sea level rises 3.7 mm each year. How much does it rise in 20 years, in centimetres?",{n:7.4,u:"cm"},"3.7 × 20 = 74 mm = 7.40 cm."],
+/* D9 */
+["D9","What does the IPCC do?",["Reviews climate research and reports to governments","Launches the satellites that measure climate","Sets the climate laws that countries must follow","Runs the daily weather forecast for Canada"],"It doesn't carry out its own research."],
+["D9","The Montreal Protocol was an agreement to…",["phase out chemicals that harm the ozone layer","limit global warming to well below 2 °C","protect the Arctic from oil drilling","share satellite data between countries"],"It is one of the most successful environmental agreements."],
+["D9","How do scientists test a climate model?",["They check whether it matches past climate records","They wait one hundred years to see the result","They compare it with tomorrow's weather forecast","They ask governments to vote on it"],"If it can reproduce the past, it is more trustworthy about the future."],
+["D9","Why can climate be projected decades ahead when weather can't be forecast a month ahead?",["Climate is about averages, not single days","Climate depends on nothing that can change","Weather isn't affected by physics","Weather satellites are switched off at night"],"You can't predict one coin flip, but you can predict the average of a thousand."],
+["D9","Which is an example of adaptation, not mitigation?",["Building higher flood walls","Switching to electric buses","Planting forests to store carbon","Insulating homes to burn less gas"],"Adaptation copes with the effects. The others cut the cause."],
+["D9","The Gaia hypothesis suggests that…",["living things and Earth act as one self-regulating system","Earth's climate has never changed in its history","people are separate from the natural world","the Sun controls every part of living systems"],"James Lovelock proposed it in the 1970s."],
+["D9","A worker says a carbon tax could cost jobs in their town. This is mainly a…",["economic perspective","scientific law","ecological perspective","technological limit"],"It is about money and jobs."],
+["D9","Which part of climate modelling is the most uncertain?",["How clouds and human choices will change","Whether CO₂ absorbs infrared","Whether ice melts when it is heated","Which direction Earth spins"],"The others are settled physics."]
+];
+
+const FC = [
+["Weather and climate","Weather: now. Climate: the average pattern over about 30 years."],["Troposphere","Lowest layer: most of the air, nearly all weather."],["Stratosphere","Holds the ozone layer."],["Hydrosphere","All of Earth's water."],["Lithosphere","Solid rock and soil."],["Biosphere","The thin zone where life exists."],["Insolation","Solar energy an area receives."],["Angle of inclination","Earth's tilt: 23.5°. It causes seasons."],["Solstice","Longest or shortest day of the year."],["Equinox","Day and night are about equal."],["Albedo","Percentage of light a surface reflects. Earth: about 30%."],["Aerosols","Tiny particles in the air; most cool the surface."],
+["Net radiant energy","Incoming minus outgoing."],["Greenhouse effect","Gases absorb infrared from the surface and send some back."],["Main greenhouse gases","Water vapour, carbon dioxide, methane, nitrous oxide."],["Enhanced greenhouse effect","Extra warming from gases people add."],["Carbon sink","Takes in more CO₂ than it gives off."],["Conduction","Heat passed from particle to particle."],["Convection","Heat carried by a moving fluid."],["Radiation","Energy carried by waves; no matter needed."],["Coriolis effect","Moving air curves right in the Northern Hemisphere, left in the Southern."],["Westerlies","Winds from the west between 30° and 60°."],["Jet stream","A fast band of high-altitude wind that steers weather."],["Rain shadow","The dry side of a mountain range."],
+["Q = mcΔt","Energy to change temperature."],["Specific heat capacity of water","4.19 J/(g·°C)"],["Heat of fusion of water","6.01 kJ/mol"],["Heat of vaporization of water","40.66 kJ/mol"],["Temperature during a phase change","Stays the same."],["Evaporation","Absorbs energy: cools the surface."],["Condensation","Releases energy: warms the air."],
+["Biome","A large region with its own climate and life."],["Permafrost","Ground that stays frozen all year."],["Climatograph","Bars: precipitation. Line: temperature."],["Tundra","Cold, dry, permafrost, no trees."],["Taiga","Long cold winters, conifers."],["Desert","Less than about 25 cm of precipitation a year."],["Ice core","Trapped air bubbles going back 800 000 years."],["CO₂ in 1750 and 2025","About 280 ppm; 426.8 ppm."],["Why sea level rises","Land ice melts and warm water expands."],["IPCC","Reviews climate research for governments."],["Montreal Protocol","1987: protects the ozone layer."],["Paris Agreement","2015: hold warming well below 2 °C."],["Mitigation","Cutting the cause."],["Adaptation","Coping with the effects."],["Gaia hypothesis","Life and Earth work together as one self-regulating system."]
+];
+
+const SORT_NAMES = { tu: 'Tundra', ta: 'Taiga', g: 'Grassland', de: 'Desert', df: 'Deciduous forest', r: 'Rain forest' };
+const SORT = [
+["Permafrost, moss and caribou","tu","The ground stays frozen all year."],["Spruce trees and moose","ta","The boreal forest of northern Canada."],["Deep-rooted grasses and bison","g","Too dry for many trees."],["Cacti that store water","de","They survive long dry spells."],["Maples that drop their leaves in autumn","df","Losing leaves saves water and energy in winter."],["More kinds of living things than any other land biome","r","Warm, wet and sunny all year."],["Southeastern Alberta","g","Around Medicine Hat."],["Most of northern Alberta","ta","It is Alberta's largest natural region."],["Southern Ontario","df","Four seasons and steady rain."],["Hot days, cold nights, almost no clouds","de","Dry, clear air lets heat escape after sunset."],["The far north of Nunavut","tu","Too cold for trees."],["Near the equator, about 27 °C every month","r","There is no winter."],["Conifers with needles and a waxy coating","ta","Needles shed snow and save water."],["High in the Rockies, above the tree line","tu","Mountain (alpine) tundra."]
+];
+
+/* problem gym: every problem is generated, and its answer is calculated from the same numbers */
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const ri = (a, b, s = 1) => a + s * Math.floor(Math.random() * (Math.floor((b - a) / s) + 1));
+const CS = [['water', 4.19], ['ice', 2.10], ['aluminium', 0.897], ['iron', 0.449], ['copper', 0.385], ['sand', 0.84]], HF = 6.01, HV = 40.66, MW = 18.02;
+const MO = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+/* rounded typical monthly values: temperature in °C, precipitation in mm */
+const BIO = [
+  { k: 'Tundra', at: 'Iqaluit, Nunavut', t: [-27, -28, -23, -14, -4, 4, 8, 7, 3, -4, -12, -21], p: [20, 19, 19, 28, 29, 53, 52, 70, 55, 33, 27, 19], n: 'Only about four months average above freezing.' },
+  { k: 'Taiga', at: 'Fort McMurray, Alberta', t: [-17, -14, -7, 3, 10, 15, 17, 15, 9, 3, -9, -15], p: [18, 13, 17, 21, 37, 73, 81, 57, 39, 23, 20, 18], n: 'Long cold winter, short summer with most of the rain.' },
+  { k: 'Grassland', at: 'Medicine Hat, Alberta', t: [-9, -7, -1, 6, 12, 17, 20, 19, 13, 6, -2, -8], p: [15, 9, 18, 22, 40, 63, 36, 33, 34, 16, 15, 15], n: 'A big temperature swing and too little rain for forest.' },
+  { k: 'Deciduous forest', at: 'Toronto, Ontario', t: [-4, -3, 1, 8, 14, 20, 22, 21, 17, 11, 5, -1], p: [62, 55, 54, 68, 82, 71, 64, 81, 85, 64, 84, 62], n: 'Four clear seasons with rain or snow in every month.' },
+  { k: 'Desert', at: 'Phoenix, Arizona', t: [14, 15, 19, 23, 28, 33, 35, 34, 32, 25, 18, 13], p: [23, 23, 25, 7, 3, 1, 27, 25, 16, 15, 17, 22], n: 'Every bar is tiny. Under 25 cm in a whole year.' },
+  { k: 'Tropical rain forest', at: 'Manaus, Brazil', t: [26, 26, 26, 26, 27, 27, 27, 28, 28, 28, 27, 27], p: [264, 290, 335, 311, 279, 115, 85, 47, 74, 113, 174, 220], n: 'The temperature line is almost flat, and there is a wet season.' }];
+const sum = a => a.reduce((x, y) => x + y, 0);
+const GYM = {
+  heat: ['Q = mcΔt', () => {
+    const [s, c] = pick(CS), m = ri(50, 800, 50), a = s === 'ice' ? -ri(12, 40, 2) : ri(10, 25, 5), d = s === 'ice' ? ri(4, 10, 2) : ri(10, 60, 5), Qj = m * c * d, k = pick(s === 'ice' ? [0, 2, 3] : [0, 1, 2, 3]), T = x => String(x).replace('-', '−');
+    if (k === 0) return { q: `How much energy warms ${m} g of ${s} from ${T(a)} °C to ${T(a + d)} °C? (c = ${c} J/(g·°C))`, n: Qj, u: 'J', why: `Q = ${m} × ${c} × ${d} = ${fmt(Qj)} J.` };
+    if (k === 1) { const q = ri(1000, 9000, 500), dt = q / (m * c); return { q: `${q} J is added to ${m} g of ${s}. By how much does its temperature rise? (c = ${c} J/(g·°C)) Assume it doesn't change state.`, n: dt, u: '°C', why: `Δt = Q/(mc) = ${q} ÷ (${m} × ${c}) = ${fmt(dt)} °C.` }; }
+    if (k === 2) return { q: `${fmt(Qj)} J warms a sample of ${s} by ${d} °C. What is its mass? (c = ${c} J/(g·°C))`, n: m, u: 'g', why: `m = Q/(cΔt) = ${fmt(Qj)} ÷ (${c} × ${d}) = ${fmt(m)} g.` };
+    return { q: `${fmt(Qj)} J warms ${m} g of a substance by ${d} °C. What is its specific heat capacity?`, n: c, u: 'J/(g·°C)', why: `c = Q/(mΔt) = ${fmt(Qj)} ÷ (${m} × ${d}) = ${fmt(c)} J/(g·°C).` };
+  }],
+  phase: ['Phase changes', () => {
+    const m = ri(20, 400, 20), n = m / MW, v = Math.random() < 0.5, h = v ? HV : HF, k = Math.floor(Math.random() * 3);
+    if (k === 0) return { q: `How much energy does it take to ${v ? 'vaporize' : 'melt'} ${m} g of ${v ? 'water at 100 °C' : 'ice at 0 °C'}, in kJ?`, n: n * h, u: 'kJ', why: `n = ${m} ÷ 18.02 = ${fmt(n, 4)} mol. Q = n × ${h} = ${fmt(n * h)} kJ.` };
+    if (k === 1) return { q: `How much energy is released when ${m} g of ${v ? 'steam condenses at 100 °C' : 'water freezes at 0 °C'}, in kJ? Give a positive number.`, n: n * h, u: 'kJ', why: `n = ${m} ÷ 18.02 = ${fmt(n, 4)} mol. Q = n × ${h} = ${fmt(n * h)} kJ.` };
+    const t = ri(10, 90, 10), a = n * HF, b = m * 4.19 * t / 1000; return { q: `How much energy turns ${m} g of ice at 0 °C into water at ${t} °C, in kJ?`, n: a + b, u: 'kJ', why: `Melt: ${fmt(a, 4)} kJ. Warm: ${m} × 4.19 × ${t} = ${fmt(b, 4)} kJ. Total: ${fmt(a + b)} kJ.` };
+  }],
+  rad: ['Sunlight', () => {
+    const I = ri(200, 900, 50), al = pick([10, 15, 20, 25, 30, 35, 80, 85]), k = Math.floor(Math.random() * 3);
+    if (k === 0) return { q: `A surface with an albedo of ${al}% receives ${I} W/m² of sunlight. How much does it absorb?`, n: I * (100 - al) / 100, u: 'W/m²', why: `It absorbs ${100 - al}%: ${(100 - al) / 100} × ${I} = ${fmt(I * (100 - al) / 100)} W/m².` };
+    if (k === 1) return { q: `A surface receives ${I} W/m² and reflects ${I * al / 100} W/m². What is its albedo?`, n: al, u: '%', why: `${I * al / 100} ÷ ${I} × 100% = ${al}%.` };
+    const a = ri(100, 300, 10), b = a + pick([-60, -40, -20, 20, 40, 60]); return { q: `A region absorbs ${a} W/m² and gives off ${b} W/m². What is its net radiant energy? Include the sign.`, n: a - b, u: 'W/m²', why: `${a} − ${b} = ${fmt(a - b)} W/m²: a ${a > b ? 'surplus' : 'deficit'}.` };
+  }],
+  bio: ['Climatographs', () => {
+    const b = pick(BIO), k = Math.floor(Math.random() * 3), lo = Math.min(...b.t), hi = Math.max(...b.t), M = x => String(x).replace('-', '−');
+    if (k === 0) return { q: `A place has a coldest month of ${M(lo)} °C, a warmest month of ${M(hi)} °C and ${sum(b.p)} mm of precipitation a year. Which biome is it?`, opts: [b.k, ...BIO.filter(x => x !== b).map(x => [Math.random(), x.k]).sort((x, y) => x[0] - y[0]).slice(0, 3).map(x => x[1])], why: `${b.n} (These are typical values for ${b.at}.)` };
+    if (k === 1) return { q: `On a climatograph the coldest month averages ${M(lo)} °C and the warmest averages ${M(hi)} °C. What is the yearly temperature range?`, n: hi - lo, u: '°C', why: `${M(hi)} − ${lo < 0 ? `(${M(lo)})` : lo} = ${hi - lo} °C. ${hi - lo > 25 ? 'A big range means far from the equator, usually inland.' : 'A smaller range means nearer the equator or the coast.'}` };
+    const s = pick([0, 3, 6, 9]), v = b.p.slice(s, s + 3); return { q: `Three bars on a climatograph read ${v.join(' mm, ')} mm. What is the total precipitation for those months?`, n: sum(v), u: 'mm', why: `${v.join(' + ')} = ${sum(v)} mm.` };
+  }]
+};
+
+const GUIDE = "s10d", DECK = "Energy flow in global systems", TOPICS = {"D1":"Climate & the biosphere","D2":"Sunlight & albedo","D3":"Greenhouse effect","D4":"Winds & ocean currents","D5":"Heat calculations","D6":"Phase changes & the water cycle","D7":"Biomes & climatographs","D8":"Climate change evidence","D9":"Research & choices"};
+</script>
+<script>
+/* ---------- shared helpers for every simulation ---------- */
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe = document.createElement('span'); probe.style.display = 'none'; document.body.appendChild(probe);
+const COLS = {};
+function readCols() {
+  for (const k of ['ink', 'ink2', 'rule', 'bg', 'bg2', 'panel', 'v', 'p', 'F', 'E', 'ok', 'bad', 'tan', 'red', 'cup', 'broth', 'pos', 'neg', 'B', 'fld']) {
+    probe.style.color = `var(--${k})`; COLS[k] = getComputedStyle(probe).color;
+  }
+}
+readCols();
+const REDRAW = new Set();
+const recolor = () => { readCols(); REDRAW.forEach(f => f()); };
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolor);
+new MutationObserver(recolor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+function fmt(x, sig = 3) {
+  if (!isFinite(x)) return '—';
+  if (x === 0) return '0';
+  const a = Math.abs(x);
+  if (a >= 1e4 || a < 1e-2) {
+    const e = Math.floor(Math.log10(a)); const m = x / 10 ** e;
+    return `${m.toFixed(sig - 1).replace('-', '−')} × 10${String(e).replace(/-/g, '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d])}`;
+  }
+  const d = Math.max(0, sig - 1 - Math.floor(Math.log10(a)));
+  return Number(Number(x.toPrecision(sig)).toFixed(Math.min(d, 6))).toLocaleString('en-CA', { minimumFractionDigits: Math.min(d, 6), maximumFractionDigits: Math.min(d, 6) }).replace('-', '−');
+}
+function setupCanvas(cv, draw) {
+  const ctx = cv.getContext('2d');
+  const size = () => {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw(r.width, r.height);
+  };
+  const ro = new ResizeObserver(size); ro.observe(cv);
+  REDRAW.add(() => { const r = cv.getBoundingClientRect(); draw(r.width, r.height); });
+  return { ctx, redraw: () => { const r = cv.getBoundingClientRect(); draw(r.width, r.height); } };
+}
+function arrow(ctx, x1, y1, x2, y2, col, w = 3, dash) {
+  const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
+  if (L < 1) return;
+  const h = Math.min(12, L * 0.45), ux = dx / L, uy = dy / L;
+  ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round';
+  if (dash) ctx.setLineDash(dash);
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - ux * h * .8, y2 - uy * h * .8); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - ux * h - uy * h * .55, y2 - uy * h + ux * h * .55); ctx.lineTo(x2 - ux * h + uy * h * .55, y2 - uy * h - ux * h * .55); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function label(ctx, txt, x, y, col, size = 13, align = 'left', weight = 700) {
+  ctx.save(); ctx.font = `${weight} ${size}px "Atkinson Hyperlegible Next", system-ui, sans-serif`; ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = 'middle';
+  ctx.fillText(txt, x, y); ctx.restore();
+}
+function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
+const $d = id => document.getElementById(id);
+
+
+/* shared: alpha version of a computed rgb colour */
+const alpha = (col, a) => col.replace('rgb(', 'rgba(').replace(')', `, ${a})`);
+/* shared: drag helper. pick(x,y) returns a handle or null; move(h,x,y) updates it */
+function draggable(cv, pick, move, done) {
+  let h = null;
+  cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); h = pick(e.clientX - r.left, e.clientY - r.top); if (h) { cv.setPointerCapture(e.pointerId); e.preventDefault(); cv.style.cursor = 'grabbing'; } });
+  cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; if (h) move(h, x, y); else cv.style.cursor = pick(x, y) ? 'grab' : 'default'; });
+  const end = () => { if (h) { h = null; cv.style.cursor = 'default'; done && done(); } };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+}
+/* shared: format a direction from x (east) and y (north) components */
+function compass(x, y) { if (Math.abs(y) < 1e-12 && Math.abs(x) < 1e-12) return '—'; if (Math.abs(y) < 1e-9 * Math.abs(x)) return x > 0 ? 'east' : 'west'; if (Math.abs(x) < 1e-9 * Math.abs(y)) return y > 0 ? 'north' : 'south'; return `${fmt(Math.atan(Math.abs(y) / Math.abs(x)) * 180 / Math.PI, 3)}° ${y > 0 ? 'N' : 'S'} of ${x > 0 ? 'E' : 'W'}`; }
+
+const QE = 1.60e-19, MEL = 9.11e-31, MPR = 1.67e-27, GRAV = 9.81;
+const ctrlHTML = (id, label, min, max, step, val) => `<label class="rg"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><output id="${id}-o"></output></label>`;
+const segHTML = (name, opts, cur) => `<div class="seg" role="group" aria-label="${name}">${opts.map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`;
+function segOn(el, cb) { el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); cb(b.dataset.k); }); }
+function dotX(c, x, y, out, col, r = 7) { c.save(); c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 1.6; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.stroke(); if (out) { c.beginPath(); c.arc(x, y, 2.2, 0, Math.PI * 2); c.fill(); } else { c.beginPath(); c.moveTo(x - r * .6, y - r * .6); c.lineTo(x + r * .6, y + r * .6); c.moveTo(x + r * .6, y - r * .6); c.lineTo(x - r * .6, y + r * .6); c.stroke(); } c.restore(); }
+function needle(c, x, y, ang, L = 15) { const dx = Math.cos(ang) * L, dy = Math.sin(ang) * L, px = -dy * .28, py = dx * .28; c.beginPath(); c.moveTo(x + dx, y + dy); c.lineTo(x + px, y + py); c.lineTo(x - px, y - py); c.closePath(); c.fillStyle = COLS.red; c.fill(); c.beginPath(); c.moveTo(x - dx, y - dy); c.lineTo(x + px, y + py); c.lineTo(x - px, y - py); c.closePath(); c.fillStyle = COLS.cup; c.fill(); c.strokeStyle = '#111'; c.lineWidth = 1; c.beginPath(); c.moveTo(x + dx, y + dy); c.lineTo(x + px, y + py); c.lineTo(x - dx, y - dy); c.lineTo(x - px, y - py); c.closePath(); c.stroke(); }
+const logMap = (s, lo, hi) => lo * (hi / lo) ** s, logInv = (v, lo, hi) => Math.log(v / lo) / Math.log(hi / lo);
+
+/* shared: colour of visible light, from its wavelength in nm */
+function lightRGB(nm) {
+  let r = 0, g = 0, b = 0;
+  if (nm < 380 || nm > 750) return null;
+  if (nm < 440) { r = (440 - nm) / 60; b = 1; } else if (nm < 490) { g = (nm - 440) / 50; b = 1; } else if (nm < 510) { g = 1; b = (510 - nm) / 20; } else if (nm < 580) { r = (nm - 510) / 70; g = 1; } else if (nm < 645) { r = 1; g = (645 - nm) / 65; } else r = 1;
+  const k = nm < 420 ? 0.45 + 0.55 * (nm - 380) / 40 : nm > 700 ? 0.45 + 0.55 * (750 - nm) / 50 : 1;
+  return [r, g, b].map(v => Math.round(255 * Math.pow(v * k, 0.8)));
+}
+const lightCol = (nm, a = 1) => { const c = lightRGB(nm); return c ? `rgba(${c.join(',')},${a})` : alpha(COLS.ink2, a); };
+const line = (c, x1, y1, x2, y2, col, w = 2, dash) => { c.save(); c.strokeStyle = col; c.lineWidth = w; if (dash) c.setLineDash(dash); c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); c.restore(); };
+/* shared: wire up sliders. Each id shows text from its formatter and calls back on change */
+function sliders(root, defs, cb) { const get = {}; for (const [id, f] of Object.entries(defs)) { const el = root.querySelector('#' + id), o = root.querySelector('#' + id + '-o'); get[id] = () => +el.value; el.addEventListener('input', () => { o.textContent = f(+el.value); cb(); }); o.textContent = f(+el.value); get[id].set = v => { el.value = v; o.textContent = f(+el.value); }; } return get; }
+const cells = o => Object.entries(o).map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join('');
+
+/* ---------- one-layer greenhouse model (hero) ---------- */
+{
+  const root = document.querySelector('[data-green]'); if (root) {
+    root.innerHTML = `<div class="fig" style="height:280px"><canvas aria-label="Sunlight arriving and infrared leaving Earth, with some sent back by greenhouse gases"></canvas></div><div class="ctrl">${ctrlHTML('gr-e', 'Greenhouse gases', 0, 130, 1, 100)}${ctrlHTML('gr-a', 'Albedo', 10, 60, 1, 30)}</div><div class="ctrl"><button class="btn sm" type="button" data-s="0,30">No greenhouse gases</button><button class="btn sm" type="button" data-s="100,30">Like today</button><button class="btn sm" type="button" data-s="100,45">Snowy Earth</button></div><div class="readout" id="gr-r"></div><p class="note">A simple one-layer model. "Greenhouse gases" sets how much infrared the air absorbs, compared with today; it is not a CO₂ level.</p>`;
+    const cv = root.querySelector('canvas'), g = sliders(root, { 'gr-e': v => `${v}%`, 'gr-a': v => `${v}%` }, () => up());
+    const calc = () => { const e = 0.78 * g['gr-e']() / 100, a = g['gr-a']() / 100, abs = 340.25 * (1 - a), s = abs / (1 - e / 2); return { e, a, abs, s, back: e * s / 2, T: (s / 5.67e-8) ** 0.25 - 273.15 }; };
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'), q = calc(), gy = H - 44, ay = H * 0.42, w = v => 2 + 13 * v / 400, hot = Math.min(1, Math.max(0, (q.T + 40) / 90)); c.clearRect(0, 0, W, H);
+      c.fillStyle = alpha(COLS.B, 0.08 + 0.32 * q.e); c.fillRect(0, ay - 17, W, 34); label(c, 'atmosphere', 8, ay, COLS.ink2, 12); c.fillStyle = alpha(COLS.v, 0.55 * (1 - hot)); c.fillRect(0, gy, W, 44); c.fillStyle = alpha(COLS.bad, 0.65 * hot); c.fillRect(0, gy, W, 44); label(c, `surface: ${q.T.toFixed(0).replace('-', '−')} °C`, W / 2, gy + 22, COLS.ink, 17, 'center', 800);
+      arrow(c, W * 0.12, 24, W * 0.28, gy - 4, COLS.E, w(340)); arrow(c, W * 0.31, gy - 6, W * 0.42, 28, COLS.E, w(340 * q.a)); label(c, 'sunlight', 8, 12, COLS.E, 12.5); label(c, 'reflected', W * 0.36, 14, COLS.E, 12.5);
+      arrow(c, W * 0.62, gy - 4, W * 0.62, ay + 20, COLS.bad, w(q.s)); arrow(c, W * 0.62, ay - 20, W * 0.62, 28, COLS.bad, w(q.s - q.back)); label(c, 'infrared out', W * 0.62, 14, COLS.bad, 12.5, 'center'); if (q.e > 0.02) { arrow(c, W * 0.84, ay + 20, W * 0.84, gy - 4, COLS.bad, w(q.back)); label(c, 'sent back', W * 0.84, ay + 8, COLS.bad, 12.5, 'center'); }
+    });
+    function up() { const q = calc(); root.querySelector('#gr-r').innerHTML = cells({ 'Average surface temperature': q.T.toFixed(1).replace('-', '−') + ' °C', 'Sunlight absorbed': fmt(q.abs) + ' W/m²', 'Leaving to space': fmt(q.s - q.back) + ' W/m²', 'Sent back down': fmt(q.back) + ' W/m²' }); redraw(); }
+    root.addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; const [x, y] = b.dataset.s.split(',').map(Number); g['gr-e'].set(x); g['gr-a'].set(y); up(); }); up();
+  }
+}
+
+/* ---------- sunlight through the year (D2) ---------- */
+{
+  const root = document.querySelector('[data-sun]'); if (root) {
+    const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], R = Math.PI / 180, dec = m => 23.44 * Math.sin(2 * Math.PI * (m * 30.44 + 21 - 81) / 365.25);
+    /* daily average at the top of the atmosphere, W/m² */
+    const day = (la, m) => { const p = la * R, d = dec(m) * R, x = -Math.tan(p) * Math.tan(d), h = x >= 1 ? 0 : x <= -1 ? Math.PI : Math.acos(x); return { hours: h / Math.PI * 24, I: Math.max(0, 1361 / Math.PI * (h * Math.sin(p) * Math.sin(d) + Math.cos(p) * Math.cos(d) * Math.sin(h))), alt: 90 - Math.abs(la - dec(m)) }; };
+    root.innerHTML = `<div class="fig" style="height:300px"><canvas aria-label="Noon sunlight angle, and a graph of energy received each month"></canvas></div><div class="ctrl">${ctrlHTML('su-l', 'Latitude', -80, 80, 1, 53)}${ctrlHTML('su-m', 'Month', 0, 11, 1, 5)}</div><div class="readout" id="su-r"></div><p class="note" id="su-n"></p>`;
+    const cv = root.querySelector('canvas'), g = sliders(root, { 'su-l': v => v ? `${Math.abs(v)}° ${v > 0 ? 'N' : 'S'}` : 'equator', 'su-m': v => `${M[v]} 21` }, () => up());
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'), la = g['su-l'](), m = g['su-m'](), q = day(la, m), gy = 118; c.clearRect(0, 0, W, H); line(c, 10, gy, W - 10, gy, COLS.ink, 3); label(c, 'Sun at noon', 10, 12, COLS.ink2, 12);
+      if (q.alt > 1) { const a = q.alt * R, L = 88, bw = 34, foot = Math.min(W * 0.42, bw / Math.sin(a)), x = W * 0.32; for (const k of [-0.5, 0, 0.5]) { const fx = x + k * foot; line(c, fx + Math.cos(a) * L, gy - Math.sin(a) * L, fx, gy, COLS.E, 3); } c.fillStyle = COLS.E; c.fillRect(x - foot / 2, gy, foot, 9); label(c, 'the beam covers this much ground', x, gy + 20, COLS.ink2, 11.5, 'center'); } else label(c, 'The Sun doesn\'t rise.', W / 2, 66, COLS.ink, 15, 'center');
+      const y0 = H - 22, hh = y0 - 168, bw = (W - 24) / 12; label(c, 'energy received each day, by month', 12, 154, COLS.ink2, 11.5); for (let i = 0; i < 12; i++) { const z = hh * day(la, i).I / 560; c.fillStyle = i === m ? COLS.E : alpha(COLS.E, 0.35); c.fillRect(12 + i * bw + 2, y0 - z, bw - 4, z); label(c, M[i][0], 12 + (i + 0.5) * bw, H - 10, COLS.ink2, 11, 'center'); }
+    });
+    function up() { const la = g['su-l'](), q = day(la, g['su-m']()); root.querySelector('#su-r').innerHTML = cells({ 'Noon Sun above horizon': q.alt > 0 ? `${fmt(q.alt, 2)}°` : 'below', Daylight: `${q.hours.toFixed(1)} h`, 'Average over the day': `${Math.round(q.I)} W/m²` }); root.querySelector('#su-n').textContent = (Math.abs(la) < 12 ? 'Near the equator, the energy hardly changes all year: no real winter.' : Math.abs(la) > 66 ? 'Past the polar circles there are days with no sunrise and days with no sunset.' : 'Two things change together: the Sun gets lower and the day gets shorter.') + ' Edmonton is at about 53.5° N.'; redraw(); }
+    up();
+  }
+}
+
+/* ---------- wind belts (D4) ---------- */
+{
+  const root = document.querySelector('[data-globe]'); if (root) {
+    root.innerHTML = `<div class="fig" style="height:320px"><canvas aria-label="A globe with arrows for the main winds"></canvas></div><div class="ctrl">${segHTML('Earth', [['s', 'Spinning'], ['n', 'If it didn\'t spin']], 's')}</div><div class="ctrl">${ctrlHTML('gl-l', 'Latitude', -85, 85, 5, 50)}</div><div class="readout" id="gl-r"></div><p class="note" id="gl-n" aria-live="polite"></p>`;
+    const cv = root.querySelector('canvas'); let spin = true; const g = sliders(root, { 'gl-l': v => v ? `${Math.abs(v)}° ${v > 0 ? 'N' : 'S'}` : 'equator' }, () => up()), R = Math.PI / 180;
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'), r = H / 2 - 16, x = W / 2, y = H / 2, Y = l => y - r * Math.sin(l * R), X = l => r * Math.cos(l * R), la = g['gl-l'](); c.clearRect(0, 0, W, H); c.save(); c.beginPath(); c.arc(x, y, r, 0, 7); c.clip(); c.fillStyle = alpha(COLS.v, 0.2); c.fillRect(0, 0, W, H); c.fillStyle = alpha(COLS.bad, 0.22); c.fillRect(0, Y(37), W, Y(-37) - Y(37)); c.restore(); c.beginPath(); c.arc(x, y, r, 0, 7); c.strokeStyle = COLS.ink; c.lineWidth = 2; c.stroke();
+      for (const l of [-60, -30, 0, 30, 60]) { line(c, x - X(l), Y(l), x + X(l), Y(l), COLS.ink2, 1, l ? [4, 5] : null); label(c, l ? `${Math.abs(l)}°` : '0°', x + X(l) + 6, Y(l), COLS.ink2, 11.5); }
+      /* surface winds: [latitude centre, x direction, y direction (up is +)] */
+      const belts = spin ? [[15, -1, -0.6], [45, 1, 0.6], [72, -1, -0.5], [-15, -1, 0.6], [-45, 1, -0.6], [-72, -1, 0.5]] : [[20, 0, -1], [50, 0, -1], [-20, 0, 1], [-50, 0, 1]];
+      for (const [l, dx, dy] of belts) for (const k of [-0.62, 0, 0.62]) { const px = x + X(l) * k, py = Y(l), n = Math.hypot(dx, dy), s = l === 72 || l === -72 ? 11 : 20; arrow(c, px - dx / n * s, py + dy / n * s, px + dx / n * s, py - dy / n * s, COLS.ink, 3); }
+      line(c, x - X(la), Y(la), x + X(la), Y(la), COLS.red, 3.5);
+    });
+    function up() { const l = g['gl-l'](), a = Math.abs(l), N = l >= 0; root.querySelector('#gl-r').innerHTML = cells({ 'Net radiant energy': a < 35 ? 'Surplus' : a > 40 ? 'Deficit' : 'About balanced', 'Wind belt': !spin ? 'None' : a < 5 ? 'Doldrums (light winds)' : a < 30 ? 'Trade winds' : a === 30 ? 'Light winds' : a < 60 ? 'Westerlies' : a === 60 ? 'Stormy boundary' : 'Polar easterlies' }); root.querySelector('#gl-n').textContent = spin ? `The Coriolis effect turns moving air to the ${N ? 'right' : 'left'} in this hemisphere. Red band: surplus. Blue: deficit.` : 'Without spin, cold air would slide straight from the poles to the equator along the ground, and warm air would return high above.'; redraw(); }
+    segOn(root.querySelector('.seg'), k => { spin = k === 's'; up(); }); up();
+  }
+}
+
+/* ---------- same energy, different materials (D5) ---------- */
+{
+  const root = document.querySelector('[data-heat]'); if (root) {
+    root.innerHTML = `<div class="fig" style="height:270px"><canvas aria-label="Thermometers for equal masses of water, sand, aluminium and iron"></canvas></div><div class="ctrl">${ctrlHTML('he-q', 'Energy added', 0, 20, 0.5, 8)}${ctrlHTML('he-m', 'Mass of each', 100, 1000, 50, 500)}</div><p class="note" id="he-n"></p>`;
+    const S = [['Water', 4.19, 'B'], ['Sand', 0.84, 'E'], ['Aluminium', 0.897, 'ink2'], ['Iron', 0.449, 'bad']], cv = root.querySelector('canvas'), g = sliders(root, { 'he-q': v => `${v.toFixed(1)} kJ`, 'he-m': v => `${v} g` }, () => up()), dt = c => g['he-q']() * 1000 / (g['he-m']() * c);
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'), b = H - 74, top = 34, mx = Math.max(100, Math.ceil(dt(0.449) / 100) * 100); c.clearRect(0, 0, W, H); label(c, `rise in temperature (top of tube = ${mx} °C)`, 8, 12, COLS.ink2, 11.5);
+      S.forEach(([n, k, col], i) => { const x = W * (i + 0.5) / 4, z = (b - top) * dt(k) / mx; c.fillStyle = COLS.bg2; rrect(c, x - 9, top, 18, b - top + 6, 9); c.fill(); c.strokeStyle = COLS.ink2; c.lineWidth = 1; c.stroke(); c.fillStyle = COLS[col]; c.fillRect(x - 6, b - z, 12, z + 8); c.beginPath(); c.arc(x, b + 14, 16, 0, 7); c.fill(); label(c, `+${fmt(dt(k))} °C`, x, H - 32, COLS.ink, 13, 'center', 800); label(c, n, x, H - 14, COLS.ink2, 12, 'center'); });
+    });
+    function up() { root.querySelector('#he-n').textContent = `Δt = Q/(mc). The same ${g['he-q']().toFixed(1)} kJ warms the sand about ${(4.19 / 0.84).toFixed(0)} times as much as the water.`; redraw(); } up();
+  }
+}
+
+/* ---------- heating curve (D6) ---------- */
+{
+  const root = document.querySelector('[data-phase]'); if (root) {
+    root.innerHTML = `<div class="fig" style="height:280px"><canvas aria-label="Graph of temperature against energy added for water"></canvas></div><div class="ctrl">${ctrlHTML('ph-q', 'Energy added', 0, 100, 0.5, 14)}</div><div class="readout" id="ph-r"></div><p class="note" id="ph-n" aria-live="polite"></p>`;
+    /* one mole of water, 18.02 g, from -20 °C to 120 °C; energies in kJ */
+    const m = 18.02 / 1000, SEG = [[m * 2.10 * 20, -20, 0, 'Ice, warming', 'Q = mcΔt'], [6.01, 0, 0, 'Melting', 'Q = nHfus'], [m * 4.19 * 100, 0, 100, 'Water, warming', 'Q = mcΔt'], [40.66, 100, 100, 'Boiling', 'Q = nHvap'], [m * 2.08 * 20, 100, 120, 'Steam, warming', 'Q = mcΔt']], TOT = SEG.reduce((t, s) => t + s[0], 0);
+    const at = q => { let u = q; for (const s of SEG) { if (u <= s[0] + 1e-9) return { s, f: u / s[0], T: s[1] + (s[2] - s[1]) * u / s[0] }; u -= s[0]; } return { s: SEG[4], f: 1, T: 120 }; };
+    const cv = root.querySelector('canvas'), E = v => TOT * v / 100, g = sliders(root, { 'ph-q': v => `${E(v).toFixed(1)} kJ` }, () => up());
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'), X = q => 42 + (W - 56) * q / TOT, Y = T => 24 + (H - 66) * (130 - T) / 160; c.clearRect(0, 0, W, H); for (const T of [0, 50, 100]) { line(c, 42, Y(T), W - 12, Y(T), COLS.rule, 1); label(c, String(T), 36, Y(T), COLS.ink2, 11.5, 'right'); } for (const q of [0, 10, 20, 30, 40, 50]) label(c, String(q), X(q), H - 30, COLS.ink2, 11, 'center'); line(c, 42, 14, 42, H - 40, COLS.ink, 2); line(c, 42, H - 40, W - 10, H - 40, COLS.ink, 2); label(c, 'temperature (°C)', 48, 11, COLS.ink2, 11.5); label(c, 'energy added to 1 mol (kJ)', W - 12, H - 11, COLS.ink2, 11.5, 'right');
+      let q = 0; for (const s of SEG) { const flat = s[1] === s[2]; line(c, X(q), Y(s[1]), X(q + s[0]), Y(s[2]), flat ? COLS.bad : COLS.v, 4); q += s[0]; } label(c, 'melting', X(3.8), Y(0) + 15, COLS.bad, 12, 'center'); label(c, 'boiling', X(34), Y(100) + 15, COLS.bad, 12, 'center');
+      const p = at(E(g['ph-q']())); c.beginPath(); c.arc(X(E(g['ph-q']())), Y(p.T), 8, 0, 7); c.fillStyle = COLS.ink; c.fill();
+    });
+    function up() { const p = at(E(g['ph-q']())), flat = p.s[1] === p.s[2]; root.querySelector('#ph-r').innerHTML = cells({ Temperature: p.T.toFixed(0).replace('-', '−') + ' °C', 'What is happening': p.s[3], 'Equation to use': p.s[4].replace('Hfus', 'H<sub>fus</sub>').replace('Hvap', 'H<sub>vap</sub>') }); root.querySelector('#ph-n').textContent = flat ? `The temperature is stuck. ${Math.round(p.f * 100)}% has ${p.s[3] === 'Melting' ? 'melted' : 'turned to steam'}. The energy is separating molecules.` : 'The temperature is changing, so the energy is speeding the molecules up. Notice how long the boiling line is.'; redraw(); } up();
+  }
+}
+
+/* ---------- climatographs (D7) ---------- */
+{
+  const root = document.querySelector('[data-biome]'); if (root) {
+    root.innerHTML = `<div class="fig" style="height:300px"><canvas aria-label="Climatograph with bars for precipitation and a line for temperature"></canvas></div><div class="ctrl">${ctrlHTML('bm-k', 'Place', 0, BIO.length - 1, 1, 2)}<label class="chk"><input type="checkbox" id="bm-h"> Hide the name so I can guess</label></div><div class="readout" id="bm-r"></div><p class="note" id="bm-n" aria-live="polite"></p>`;
+    const cv = root.querySelector('canvas'), hd = root.querySelector('#bm-h'), g = sliders(root, { 'bm-k': v => `${v + 1} of ${BIO.length}` }, () => up());
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'), b = BIO[g['bm-k']()], x0 = 34, x1 = W - 36, y0 = H - 26, y1 = 28, bw = (x1 - x0) / 12, P = v => y0 - (y0 - y1) * v / 350, Y = t => y0 - (y0 - y1) * (t + 30) / 70; c.clearRect(0, 0, W, H);
+      for (const t of [-30, -20, -10, 0, 10, 20, 30, 40]) { line(c, x0, Y(t), x1, Y(t), t ? COLS.rule : COLS.ink2, t ? 1 : 1.5); label(c, String(t).replace('-', '−'), x0 - 5, Y(t), COLS.bad, 11, 'right'); } for (const p of [0, 50, 100, 150, 200, 250, 300, 350]) label(c, String(p), x1 + 5, P(p), COLS.B, 11);
+      b.p.forEach((v, i) => { c.fillStyle = alpha(COLS.B, 0.6); c.fillRect(x0 + i * bw + 3, P(v), bw - 6, y0 - P(v)); label(c, MO[i], x0 + (i + 0.5) * bw, H - 12, COLS.ink2, 11.5, 'center'); }); c.beginPath(); b.t.forEach((v, i) => c[i ? 'lineTo' : 'moveTo'](x0 + (i + 0.5) * bw, Y(v))); c.strokeStyle = COLS.bad; c.lineWidth = 3; c.stroke(); b.t.forEach((v, i) => { c.beginPath(); c.arc(x0 + (i + 0.5) * bw, Y(v), 4, 0, 7); c.fillStyle = COLS.bad; c.fill(); });
+      label(c, 'line: °C', 6, 11, COLS.bad, 12); label(c, 'bars: mm', W - 6, 11, COLS.B, 12, 'right');
+    });
+    function up() { const b = BIO[g['bm-k']()], h = hd.checked; root.querySelector('#bm-r').innerHTML = cells({ Biome: h ? '?' : b.k, 'Total precipitation': `${sum(b.p)} mm`, 'Temperature range': `${Math.max(...b.t) - Math.min(...b.t)} °C` }); root.querySelector('#bm-n').textContent = h ? 'Decide on the biome from the graph, then untick the box.' : `${b.at}. ${b.n} Every place uses the same scales here, so you can compare. Values are rounded.`; redraw(); }
+    hd.addEventListener('change', up); up();
+  }
+}
+
+/* ---------- carbon dioxide since 1750 (D8) ---------- */
+{
+  const root = document.querySelector('[data-co2]'); if (root) {
+    /* ice cores to 1950 (rounded), Mauna Loa annual means 1960 to 2020, WMO global mean for 2025 */
+    const D = [[1750, 278], [1800, 283], [1850, 285], [1900, 296], [1950, 311], [1960, 317], [1970, 326], [1980, 339], [1990, 354], [2000, 370], [2010, 390], [2020, 414], [2025, 426.8]];
+    root.innerHTML = `<div class="fig" style="height:280px"><canvas aria-label="Graph of carbon dioxide level from 1750 to 2025"></canvas></div><div class="ctrl">${ctrlHTML('cb-k', 'Year', 0, D.length - 1, 1, D.length - 1)}</div><div class="readout" id="cb-r"></div><p class="note">The green band is the whole range found in 800 000 years of ice cores before industry. The scale starts at 150 ppm.</p>`;
+    const cv = root.querySelector('canvas'), g = sliders(root, { 'cb-k': v => String(D[v][0]) }, () => up());
+    const { redraw } = setupCanvas(cv, (W, H) => {
+      const c = cv.getContext('2d'), X = y => 42 + (W - 60) * (y - 1750) / 275, Y = p => 24 + (H - 58) * (450 - p) / 300; c.clearRect(0, 0, W, H); c.fillStyle = alpha(COLS.ok, 0.16); c.fillRect(42, Y(300), W - 54, Y(170) - Y(300)); label(c, 'natural range', 50, Y(185), COLS.ok, 12); for (const p of [150, 200, 250, 300, 350, 400, 450]) { line(c, 42, Y(p), W - 12, Y(p), COLS.rule, 1); label(c, String(p), 36, Y(p), COLS.ink2, 11, 'right'); } for (const y of [1750, 1800, 1850, 1900, 1950, 2000]) label(c, String(y), X(y) + (y === 1750 ? 6 : 0), H - 18, COLS.ink2, 11, 'center'); label(c, 'CO₂ (ppm)', 6, 10, COLS.ink2, 11.5);
+      c.beginPath(); D.forEach(([y, p], i) => c[i ? 'lineTo' : 'moveTo'](X(y), Y(p))); c.strokeStyle = COLS.red; c.lineWidth = 3.5; c.stroke(); const [y, p] = D[g['cb-k']()]; c.beginPath(); c.arc(X(y), Y(p), 7, 0, 7); c.fillStyle = COLS.red; c.fill();
+    });
+    function up() { const [y, p] = D[g['cb-k']()]; root.querySelector('#cb-r').innerHTML = cells({ Year: y, 'CO₂': `${p === 426.8 ? p : 'about ' + p} ppm`, 'Compared with 1750': y === 1750 ? 'Starting point' : `+${Math.round((p / 278 - 1) * 100)}%` }); redraw(); } up();
+  }
+}
+</script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const icon = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const TNAME = TOPICS;
+
+/* storage (optional) */
+const KEY = 'instantprep-' + GUIDE + '-v1';
+let S = { v: {}, qc: {}, test: null, tools: {} };
+try { const r = localStorage.getItem(KEY); if (r) S = Object.assign(S, JSON.parse(r)); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+function paint() {
+  for (const a of $$('.plan a[data-t]')) {
+    const t = a.dataset.t, d = $('.dot', a), sc = $('.sc', a);
+    const done = S.qc[t] || S.tools[t];
+    d.className = 'dot' + (done ? ' d' : S.v[t] ? ' v' : '') + (S.qc[t] && S.qc[t][0] === S.qc[t][1] ? ' p' : '');
+    if (sc) sc.textContent = S.qc[t] ? `${S.qc[t][0]}/${S.qc[t][1]}` : t === 'test' && S.test != null ? `${S.test}%` : '';
+  }
+  const tb = $('#testBest'); if (tb) tb.textContent = S.test != null ? `Best so far: ${S.test}%` : '';
+}
+
+/* notes get icons */
+$$('.trap>b:first-child').forEach(b => b.insertAdjacentHTML('afterbegin', icon('warn')));
+
+/* recall mode */
+const covers = $$('.cv'); let recall = false;
+function setRecall(on) {
+  recall = on; document.body.classList.toggle('recall', on);
+  $$('[data-recall]').forEach(b => b.setAttribute('aria-pressed', on));
+  covers.forEach(c => { c.classList.remove('shown'); if (on) { c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-label', 'Covered answer. Press to uncover.'); } else { c.removeAttribute('tabindex'); c.removeAttribute('role'); c.removeAttribute('aria-label'); } });
+}
+const uncover = c => { c.classList.add('shown'); c.removeAttribute('tabindex'); c.removeAttribute('role'); c.removeAttribute('aria-label'); };
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-recall]')) return setRecall(!recall);
+  if (recall) { const c = e.target.closest('.cv:not(.shown)'); if (c) { e.preventDefault(); uncover(c); } }
+});
+document.addEventListener('keydown', e => { if (!recall) return; const c = e.target.closest && e.target.closest('.cv:not(.shown)'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); uncover(c); } });
+
+/* drawer */
+const rail = $('#rail'), scrim = $('#scrim'), mb = $('#menuBtn');
+const drawer = on => { rail.classList.toggle('open', on); scrim.classList.toggle('on', on); mb.setAttribute('aria-expanded', on); };
+mb.addEventListener('click', () => drawer(!rail.classList.contains('open')));
+scrim.addEventListener('click', () => drawer(false));
+rail.addEventListener('click', e => { if (e.target.closest('a') && matchMedia('(max-width:900px)').matches) drawer(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && rail.classList.contains('open')) { drawer(false); mb.focus(); } });
+
+/* where am I */
+const secs = $$('[data-t]').filter(x => x.matches('section'));
+const io = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting) {
+    const t = e.target.dataset.t;
+    if (!S.v[t]) { S.v[t] = 1; save(); paint(); }
+    $$('.plan a').forEach(a => a.setAttribute('aria-current', a.dataset.t === t));
+  }
+}, { rootMargin: '-40% 0px -55% 0px' });
+secs.forEach(s => io.observe(s));
+
+/* worked examples, one step at a time */
+for (const w of $$('.work')) {
+  const steps = $$('ol li', w); let n = 0;
+  steps.forEach(li => li.hidden = true);
+  const sb = $('[data-step]', w), ab = $('[data-all]', w);
+  const show = k => { n = k; steps.forEach((li, i) => li.hidden = i >= n); w.classList.toggle('done', n >= steps.length); sb.textContent = n >= steps.length ? 'Hide steps' : n ? 'Next step' : 'Show first step'; ab.hidden = n >= steps.length; };
+  sb.addEventListener('click', () => { show(n >= steps.length ? 0 : n + 1); if (n) steps[n - 1].setAttribute('tabindex', '-1'), steps[n - 1].focus({ preventScroll: true }); });
+  ab.addEventListener('click', () => show(steps.length));
+  show(0);
+}
+
+/* search */
+const idx = [];
+let k = 0;
+for (const s of secs) {
+  const h = $('h2', s); if (!h) continue;
+  const tag = TOPICS[s.dataset.t] ? `Topic ${s.dataset.t}` : 'Study hall';
+  idx.push({ t: h.textContent, s: tag, id: s.id, b: s.textContent });
+  for (const el of $$('.bite, .work, .trap, .tip, .fix, tbody tr', s)) {
+    const title = $('b, h4, th', el); if (!title) continue;
+    if (!el.id) el.id = 'x' + (++k);
+    idx.push({ t: title.textContent.replace(/^Worked/, '').trim(), s: `${tag} · ${h.textContent}`, id: el.id, b: el.textContent });
+  }
+}
+const qi = $('#q'), res = $('#results');
+qi.addEventListener('input', () => {
+  const q = qi.value.trim().toLowerCase();
+  if (q.length < 2) { res.innerHTML = ''; return; }
+  const hits = idx.map(x => ({ x, s: x.t.toLowerCase().includes(q) ? 2 : x.b.toLowerCase().includes(q) ? 1 : 0 })).filter(o => o.s).sort((a, b) => b.s - a.s).slice(0, 8);
+  res.innerHTML = hits.length ? hits.map(({ x }) => `<li><a href="#${x.id}" data-j="${x.id}">${esc(x.t)}<small>${esc(x.s)}</small></a></li>`).join('') : `<li class="none">Nothing found for "${esc(qi.value.trim())}".</li>`;
+});
+res.addEventListener('click', e => { const a = e.target.closest('[data-j]'); if (!a) return; const t = document.getElementById(a.dataset.j); if (t) setTimeout(() => { t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); }, 350); });
+
+/* question rendering shared by quick checks and the test */
+const isNR = q => !Array.isArray(q[2]);
+function qHTML(q, i) {
+  if (isNR(q)) return `<div class="q" data-i="${i}"><p class="qq" id="qq${i}-${uid}">${esc(q[1])}</p><form class="nr" data-nr><label class="sr" for="nr${i}-${uid}">Your answer</label><input id="nr${i}-${uid}" inputmode="decimal" autocomplete="off" placeholder="e.g. 4.32 or 4.32e3"><span class="u">${esc(q[2].u)}</span><button class="btn sm" type="submit">Check</button></form></div>`;
+  return `<div class="q" data-i="${i}"><p class="qq" id="qq${i}-${uid}">${esc(q[1])}</p><div class="opts" role="group" aria-labelledby="qq${i}-${uid}">${shuffle([0, 1, 2, 3]).map((o, n) => `<button class="opt" type="button" data-o="${o}"><span class="k">${'ABCD'[n]}</span><span>${esc(q[2][o])}</span><span class="mk"></span></button>`).join('')}</div></div>`;
+}
+let uid = 0;
+const parseNum = s => { s = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/[×x*]10\^?/i, 'e').replace(/−/g, '-'); return s === '' ? NaN : Number(s); };
+/* significant digits the student typed: 13 -> 2, 0.0114 -> 3, 1.1e-2 -> 2 */
+const sigFigs = s => { const m = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/−/g, '-').split(/[eE]|[×x*]10/)[0].replace(/^[-+]/, ''); const d = m.replace('.', '').replace(/^0+/, ''); return m.includes('.') ? d.length : d.replace(/0+$/, '').length || 1; };
+/* "to the nearest tenth" and similar: how many decimal places the question asks for, or null */
+const places = q => { const m = /nearest (whole|tenth|hundredth|thousandth)/i.exec(q[1]); return m ? { whole: 0, tenth: 1, hundredth: 2, thousandth: 3 }[m[1].toLowerCase()] : null; };
+const roundTo = (x, d) => Math.round(x * 10 ** d + (x >= 0 ? 1e-9 : -1e-9)) / 10 ** d;
+const ansText = q => { const d = places(q); return (d == null ? fmt(q[2].n, 3) : roundTo(q[2].n, d).toFixed(d).replace('-', '−')) + (q[2].u ? ' ' + q[2].u : ''); };
+function grade(box, q, ans) {
+  let ok;
+  if (isNR(q)) {
+    const x = parseNum(ans), sf = sigFigs(ans), n = q[2].n, d = places(q);
+    ok = isFinite(x) && (d != null
+      ? Math.abs(roundTo(x, d) - roundTo(n, d)) < 10 ** -d / 2
+      : Math.abs(x - n) <= Math.max(Math.abs(n) * 0.01, 1e-9) || (sf >= 2 && Math.abs(Number(n.toPrecision(sf)) - x) <= Math.abs(x) * 1e-9));
+    const f = $('form', box); f.classList.add(ok ? 'ok' : 'no'); $$('input,button', f).forEach(el => el.disabled = true);
+    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : `Not quite. The answer is ${esc(ansText(q))}.`}</b> ${esc(q[3])}</p>`);
+  } else {
+    ok = ans === 0;
+    $$('.opt', box).forEach(b => { b.disabled = true; const o = +b.dataset.o; if (o === 0) { b.classList.add('ok'); $('.mk', b).innerHTML = icon('check'); } else if (o === ans) { b.classList.add('no'); $('.mk', b).innerHTML = icon('x'); } else b.classList.add('dim'); });
+    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(q[3])}</p>`);
+  }
+  return ok;
+}
+function answerFrom(e, box) {
+  const b = e.target.closest('.opt'); if (b && !b.disabled) return +b.dataset.o;
+  return null;
+}
+
+/* quick checks */
+for (const host of $$('.qc')) {
+  const t = host.dataset.t, pool = Q.filter(q => q[0] === t);
+  const draw = () => {
+    uid++;
+    const mc = shuffle(pool.filter(q => !isNR(q))).slice(0, 3), nr = shuffle(pool.filter(isNR)).slice(0, 1);
+    const set = shuffle(mc.concat(nr)); let n = 0, right = 0;
+    host.innerHTML = `<div class="qbox"><div class="qhead"><h3>Quick check</h3><span>${set.length} questions from a pool of ${pool.length}</span></div>${set.map(qHTML).join('')}<div class="qfoot" aria-live="polite">Answer all ${set.length} to see your score.</div></div>`;
+    const done = () => {
+      if (++n < set.length) return;
+      const prev = S.qc[t]; if (!prev || right / set.length >= prev[0] / prev[1]) S.qc[t] = [right, set.length]; save(); paint();
+      $('.qfoot', host).innerHTML = `<span>You got ${right} of ${set.length}.</span><span>${right === set.length ? 'All right. On to the next topic.' : 'Reread the cards above with Recall mode on, then try a new set.'}</span><button class="btn sm" type="button" data-again>Try a new set</button>`;
+    };
+    host.onclick = e => {
+      if (e.target.closest('[data-again]')) { draw(); $('.opt, input', host).focus(); return; }
+      const o = answerFrom(e); if (o == null) return;
+      const box = e.target.closest('.q'); if (grade(box, set[+box.dataset.i], o)) right++; done();
+    };
+    host.onsubmit = e => { e.preventDefault(); const box = e.target.closest('.q'); const inp = $('input', box); if (inp.disabled || !inp.value.trim()) return; if (grade(box, set[+box.dataset.i], inp.value)) right++; done(); };
+  };
+  draw();
+}
+
+/* practice test */
+{
+  const setup = $('#testSetup'), run = $('#testRun'); let len = 20, T = null;
+  $('#bankn').textContent = Q.length;
+  setup.addEventListener('click', e => { const c = e.target.closest('[data-len]'); if (c) { len = +c.dataset.len; $$('[data-len]', setup).forEach(x => x.setAttribute('aria-pressed', x === c)); } });
+  const start = (list, full) => { T = { list, i: 0, ans: [], full }; run.hidden = false; show(); run.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  $('#testGo').addEventListener('click', () => {
+    const nr = shuffle(Q.filter(isNR)), mc = shuffle(Q.filter(q => !isNR(q)));
+    /* about 28% numerical response, but never fewer questions than chosen when a bank has few NR items */
+    const nNR = Math.min(nr.length, Math.round(len * 0.28)), list = nr.slice(0, nNR).concat(mc.slice(0, len - nNR));
+    start(shuffle(list), true);
+  });
+  function show() {
+    uid++;
+    const q = T.list[T.i];
+    run.innerHTML = `<div class="ebar"><span>Question ${T.i + 1} of ${T.list.length}</span><span>Topic ${q[0]} · ${TNAME[q[0]]}</span><span class="sp"></span><span>${isNR(q) ? 'Numerical response' : 'Multiple choice'}</span></div><div class="prog"><span style="width:${T.i / T.list.length * 100}%"></span></div>${qHTML(q, 0).replace('class="q"', 'class="q tq"')}<div class="qfoot" id="tnav"></div>`;
+    const f = $('.opt, input', run); if (f) f.focus({ preventScroll: true });
+  }
+  const after = ok => {
+    T.ans[T.i] = ok;
+    $('#tnav', run).innerHTML = `<button class="btn pri" type="button" data-next>${T.i === T.list.length - 1 ? 'See my results' : 'Next question'} ${icon('arrow')}</button>`;
+    $('[data-next]', run).focus({ preventScroll: true });
+  };
+  run.addEventListener('click', e => {
+    if (e.target.closest('[data-next]')) { if (++T.i < T.list.length) show(); else results(); return; }
+    if (e.target.closest('[data-retry]')) return start(shuffle(T.missed), false);
+    if (e.target.closest('[data-new]')) return $('#testGo').click();
+    const o = answerFrom(e); if (o == null || T.ans[T.i] != null) return;
+    T.pick = o; after(grade($('.q', run), T.list[T.i], o));
+  });
+  run.addEventListener('submit', e => { e.preventDefault(); const inp = $('input', run); if (inp.disabled || !inp.value.trim()) return; T.pick = inp.value; after(grade($('.q', run), T.list[T.i], inp.value)); });
+  function results() {
+    const n = T.list.length, r = T.ans.filter(Boolean).length, pct = Math.round(r / n * 100);
+    if (T.full) S.test = Math.max(S.test || 0, pct); S.tools.test = 1; save(); paint();
+    const by = {}; T.list.forEach((q, i) => { by[q[0]] = by[q[0]] || [0, 0]; by[q[0]][1]++; if (T.ans[i]) by[q[0]][0]++; });
+    const miss = T.list.filter((q, i) => !T.ans[i]); T.missed = miss;
+    run.innerHTML = `<div class="big">${r}<small> / ${n}</small></div><p style="font-weight:700;margin:10px 0 4px">${T.full ? '' : 'Retry of missed questions (doesn\'t change your best score). '}${pct}%. ${pct >= 80 ? 'Strong. Review any misses and you are ready.' : pct >= 60 ? 'Getting there. Revisit the weakest topic below, then retry your misses.' : 'Go back to the topics with the shortest bars, use Recall mode, then try again.'}</p>
+      <div class="bars">${Object.keys(by).sort().map(t => `<div><span>${t} · ${TNAME[t]}</span><span class="tr"><span style="width:${by[t][0] / by[t][1] * 100}%"></span></span><b>${by[t][0]}/${by[t][1]}</b></div>`).join('')}</div>
+      <div class="btns">${miss.length ? '<button class="btn pri" type="button" data-retry>Retry the ones I missed</button>' : ''}<button class="btn" type="button" data-new>New test</button></div>
+      ${miss.length ? `<h3 style="margin:22px 0 10px;font-size:19px">Review (${miss.length})</h3><ol class="miss">${miss.map(q => `<li><p class="mq">${esc(q[1])}</p><p class="rt">${icon('check')} ${isNR(q) ? esc(ansText(q)) : esc(q[2][0])}</p><p>${esc(q[3])}</p></li>`).join('')}</ol>` : ''}`;
+    run.scrollIntoView({ block: 'start' });
+  }
+}
+
+/* flashcards */
+{
+  const host = $('#fc'); let q = shuffle(FC), got = 0, flip = false;
+  function draw() {
+    if (!q.length) { S.tools.cards = 1; save(); paint(); host.innerHTML = `<div class="tip" style="max-width:760px"><b>Deck finished</b>Every card sorted into "Got it".<div class="btns" style="margin-top:10px"><button class="btn pri" type="button" data-re>Shuffle and go again</button></div></div>`; return; }
+    const c = q[0];
+    host.innerHTML = `<div class="card-wrap"><button class="card${flip ? ' flip' : ''}" type="button" aria-label="${flip ? 'Answer: ' + esc(c[1]) : 'Term: ' + esc(c[0]) + '. Press to flip.'}"><span class="face front"><span class="fg"><span>${esc(DECK)}</span><span>${q.length} left</span></span><strong>${esc(c[0])}</strong><span class="hint">Click or press Space to flip</span></span><span class="face back"><span class="fg"><span>${esc(c[0])}</span><span>${q.length} left</span></span><p>${esc(c[1])}</p></span></button></div>
+      <div class="fcbar"><button class="btn" type="button" data-ag>Again</button><button class="btn pri" type="button" data-got>Got it</button><span class="sp"></span><span class="note" style="margin:0">${got} got it · ${q.length} to go</span></div>`;
+  }
+  host.addEventListener('click', e => {
+    if (e.target.closest('[data-re]')) { q = shuffle(FC); got = 0; flip = false; draw(); return; }
+    if (e.target.closest('.card')) { flip = !flip; const c = $('.card', host); c.classList.toggle('flip', flip); c.setAttribute('aria-label', flip ? 'Answer: ' + q[0][1] : 'Term: ' + q[0][0] + '. Press to flip.'); return; }
+    if (e.target.closest('[data-got]')) { q.shift(); got++; flip = false; draw(); const c = $('.card', host); if (c) c.focus(); return; }
+    if (e.target.closest('[data-ag]')) { q.push(q.shift()); flip = false; draw(); $('.card', host).focus(); }
+  });
+  draw();
+}
+
+/* step sorter */
+if (typeof STEPS !== 'undefined' && document.getElementById('ord')) {
+  const host = $('#ord'); let order;
+  const fresh = () => { do order = shuffle(STEPS.map((_, i) => i)); while (order.every((v, i) => v === i)); draw(); };
+  const okAt = (i) => { const v = order[i]; if (v === i) return true; return SWAPS.some(([a, b]) => (i === a && v === b && order[b] === a) || (i === b && v === a && order[a] === b)); };
+  function draw(msg = '', marks = false) {
+    host.innerHTML = `<p class="msg" aria-live="polite">${msg}</p><ol class="olist">${order.map((v, i) => `<li class="orow${marks ? okAt(i) ? ' ok' : ' no' : ''}"><span class="pos">${i + 1}</span><span>${esc(STEPS[v])}</span><span class="mv"><button class="ib" type="button" data-up aria-label="Move earlier: ${esc(STEPS[v])}" ${i ? '' : 'disabled'}>${icon('up')}</button><button class="ib" type="button" data-dn aria-label="Move later: ${esc(STEPS[v])}" ${i < order.length - 1 ? '' : 'disabled'}>${icon('down')}</button></span></li>`).join('')}</ol>
+      <div class="btns"><button class="btn pri" type="button" data-chk>Check my order</button><button class="btn" type="button" data-sol>Show a correct order</button><button class="btn" type="button" data-new>Shuffle</button></div>`;
+  }
+  host.addEventListener('click', e => {
+    const row = e.target.closest('.orow'), i = row ? $$('.orow', host).indexOf(row) : -1;
+    if (e.target.closest('[data-up]') && i > 0) { [order[i - 1], order[i]] = [order[i], order[i - 1]]; draw(); $$('.orow', host)[i - 1].querySelector(i - 1 ? '[data-up]' : '[data-dn]').focus(); return; }
+    if (e.target.closest('[data-dn]') && i < order.length - 1) { [order[i + 1], order[i]] = [order[i], order[i + 1]]; draw(); $$('.orow', host)[i + 1].querySelector(i + 1 < order.length - 1 ? '[data-dn]' : '[data-up]').focus(); return; }
+    if (e.target.closest('[data-chk]')) { const n = order.filter((_, i) => okAt(i)).length; S.tools.order = 1; save(); paint(); draw(n === order.length ? 'That order works.' : `${n} of ${order.length} steps are in a working position. Red ones need to move.`, true); return; }
+    if (e.target.closest('[data-sol]')) { order = STEPS.map((_, i) => i); draw(typeof STEPS_NOTE !== 'undefined' ? STEPS_NOTE : 'One correct order.', true); return; }
+    if (e.target.closest('[data-new]')) fresh();
+  });
+  fresh();
+}
+
+window.IP = { $, $$, esc, icon, shuffle, save, paint, get S() { return S; } };
+paint();
+}
+
+</script>
+<script>
+{
+const { $, $$, esc, icon, shuffle, save, paint } = IP; const S = IP.S;
+
+/* ---------- sorting drill ---------- */
+{
+const box = $('#sortBox'), KEYS = Object.keys(SORT_NAMES);
+let deck, i, right;
+function start() { deck = shuffle(SORT); i = 0; right = 0; show(); }
+function show() {
+  if (i >= deck.length) {
+    S.tools.sort = 1; save(); paint();
+    box.innerHTML = `<div class="tip" style="max-width:760px"><b>${right} of ${deck.length} sorted correctly</b>${right === deck.length ? 'A clean sweep.' : 'Go round again and watch the ones that tripped you up.'}<div class="btns" style="margin-top:10px"><button class="btn pri" type="button" data-re>Shuffle and go again</button></div></div>`;
+    return;
+  }
+  box.innerHTML = `<p class="note" style="margin:0 2px 6px">Statement ${i + 1} of ${deck.length}</p><p class="qq">${esc(deck[i][0])}</p>
+    <div class="opts" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))">${KEYS.map((k, n) => `<button class="opt" type="button" data-k="${k}"><span class="k">${n + 1}</span><span>${SORT_NAMES[k]}</span><span class="mk"></span></button>`).join('')}</div><div class="so-out" aria-live="polite"></div>`;
+}
+box.addEventListener('click', e => {
+  if (e.target.closest('[data-re]')) { start(); $('.opt', box).focus(); return; }
+  if (e.target.closest('[data-more]')) { i++; show(); const f = $('.opt', box) || $('[data-re]', box); f && f.focus(); return; }
+  const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+  const [, ans, why] = deck[i], ok = b.dataset.k === ans; if (ok) right++;
+  $$('.opt', box).forEach(x => { x.disabled = true; if (x.dataset.k === ans) { x.classList.add('ok'); $('.mk', x).innerHTML = icon('check'); } else if (x === b) { x.classList.add('no'); $('.mk', x).innerHTML = icon('x'); } else x.classList.add('dim'); });
+  $('.so-out', box).innerHTML = `<p class="why"><b>${ok ? 'Correct.' : `It's "${SORT_NAMES[ans]}".`}</b> ${esc(why)}</p><div class="qfoot"><span>${right} of ${i + 1} right</span><button class="btn pri sm" type="button" data-more>${i + 1 < deck.length ? 'Next statement' : 'See your score'}</button></div>`;
+  $('[data-more]', box).focus({ preventScroll: true });
+});
+start();
+}
+
+/* ---------- problem gym: GYM = { key: [label, generator] }; a generator returns { q, n, u, why } or { q, opts: [correct, ...wrong], why } ---------- */
+{
+const box = $('#gymBox'); let kind = 'mix', cur, streak = 0, best = 0;
+box.innerHTML = `${segHTML('Problem type', [['mix', 'Mix'], ...Object.entries(GYM).map(([k, v]) => [k, v[0]])], 'mix')}<div class="gy-q" style="margin-top:14px"></div>`;
+const host = $('.gy-q', box);
+function next() {
+  const ks = Object.keys(GYM), k = kind === 'mix' ? ks[Math.floor(Math.random() * ks.length)] : kind;
+  cur = GYM[k][1]();
+  host.innerHTML = `<p class="qq">${esc(cur.q)}</p>` + (cur.opts
+    ? `<div class="opts">${shuffle(cur.opts.map((_, i) => i)).map((o, n) => `<button class="opt" type="button" data-o="${o}"><span class="k">${'ABCD'[n]}</span><span>${esc(cur.opts[o])}</span><span class="mk"></span></button>`).join('')}</div>`
+    : `<form class="nr"><label class="sr" for="gyIn">Your answer</label><input id="gyIn" inputmode="decimal" autocomplete="off" placeholder="e.g. 4.32 or 4.32e3"><span class="u">${esc(cur.u)}</span><button class="btn sm" type="submit">Check</button></form>`) + '<div class="gy-out" aria-live="polite"></div>';
+}
+function finish(ok) {
+  streak = ok ? streak + 1 : 0; best = Math.max(best, streak); S.tools.gym = 1; save(); paint();
+  $('.gy-out', host).innerHTML = `<p class="why"><b>${ok ? 'Correct.' : cur.opts ? 'Not quite.' : `Not quite. The answer is ${esc(fmt(cur.n) + (cur.u ? ' ' + cur.u : ''))}.`}</b> ${esc(cur.why)}</p><div class="qfoot"><span>Streak: ${streak} · best ${best}</span><button class="btn pri sm" type="button" data-more>Next problem</button></div>`;
+  $('[data-more]', host).focus({ preventScroll: true });
+}
+segOn($('.seg', box), k => { kind = k; next(); });
+host.addEventListener('click', e => {
+  if (e.target.closest('[data-more]')) { next(); const f = $('.opt, input', host); f && f.focus({ preventScroll: true }); return; }
+  const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+  $$('.opt', host).forEach(x => { x.disabled = true; if (x.dataset.o === '0') { x.classList.add('ok'); $('.mk', x).innerHTML = icon('check'); } else if (x === b) { x.classList.add('no'); $('.mk', x).innerHTML = icon('x'); } else x.classList.add('dim'); });
+  finish(b.dataset.o === '0');
+});
+host.addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target, inp = $('input', f); if (inp.disabled || !inp.value.trim()) return;
+  const x = Number(inp.value.replace(/[\s,]/g, '').replace(/[×x*]10\^?/i, 'e').replace(/−/g, '-'));
+  const ok = isFinite(x) && Math.abs(x - cur.n) <= Math.abs(cur.n) * 0.015;
+  f.classList.add(ok ? 'ok' : 'no'); $$('input,button', f).forEach(el => el.disabled = true); finish(ok);
+});
+next();
+}
+}
+</script>
+</body>
+</html>
