@@ -19,6 +19,10 @@ Free, interactive study guides for the Alberta curriculum. Studying made quick a
 | Math 30-1 | Trigonometry: equations and identities | `math-30-1/equations-identities/` |
 | Math 30-1 | Exponents and logarithms | `math-30-1/exponents-logarithms/` |
 | Social Studies 20-1 | National interest (Related Issue 2) | `social-20-1/national-interest/` |
+| Social Studies 30-1 | Ideology and identity (Related Issue 1) | `social-30-1/ideology-identity/` |
+| Social Studies 30-1 | Resistance to liberalism (Related Issue 2) | `social-30-1/resistance-to-liberalism/` |
+| Social Studies 30-1 | Is liberalism viable? (Related Issue 3) | `social-30-1/viability-of-liberalism/` |
+| Social Studies 30-1 | Citizenship and ideology (Related Issue 4) | `social-30-1/citizenship-ideology/` |
 
 ## Essay Lab
 

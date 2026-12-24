@@ -635,7 +635,7 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
     </div>
     <div class="stick">
       <div class="demo">
-        <h3>Four countries on one scale</h3>
+        <h3>Five countries on one scale</h3>
         <div data-model="econ"></div>
         <p class="note">Positions are rough estimates to compare, not measurements.</p>
       </div>
@@ -675,7 +675,7 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
     </div>
     <div class="stick">
       <div class="demo">
-        <h3>Individual, collective or both?</h3>
+        <h3>Individual or collective?</h3>
         <div data-model="sortR"></div>
       </div>
     </div>
@@ -1141,7 +1141,7 @@ function sorter(name, bins, items) {
     const out = root.querySelector('.el'), read = root.querySelector('.mtr-read'), segs = root.querySelectorAll('.seg');
     function paint() {
       const e = E[yr], [y, total, ps] = e, seats = sys === 'fptp' ? ps.map(x => x[2]) : share(e), maj = Math.floor(total / 2) + 1, order = ps.map((_, i) => i).sort((a, b) => seats[b] - seats[a]);
-      out.innerHTML = ps.map((x, i) => `<div class="el-r"><b>${x[0]}</b><span class="el-b"><i style="width:${x[1] * 1.6}%;background:var(${COL[i]});opacity:.45"></i><em>${x[1].toFixed(1)}% of votes</em></span><span class="el-b"><i style="width:${seats[i] / total * 160}%;background:var(${COL[i]})"></i><em>${seats[i]} seats (${(seats[i] / total * 100).toFixed(1)}%)</em></span></div>`).join('');
+      out.innerHTML = ps.map((x, i) => `<div class="el-r"><b>${x[0]}</b><span class="el-b"><i style="width:${x[1] * 1.25}%;background:var(${COL[i]});opacity:.45"></i><em>${x[1].toFixed(1)}% of votes</em></span><span class="el-b"><i style="width:${seats[i] / total * 125}%;background:var(${COL[i]})"></i><em>${seats[i]} seats (${(seats[i] / total * 100).toFixed(1)}%)</em></span></div>`).join('');
       const top = order[0], mostVotes = ps.map((x, i) => [x[1], i]).sort((a, b) => b[0] - a[0])[0][1];
       read.innerHTML = `<b>${y}, ${sys === 'fptp' ? 'actual result' : 'proportional'}:</b> ${ps[top][0]}s have the most seats, ${seats[top]} of ${total}. A majority needs ${maj}, so this is a <b>${seats[top] >= maj ? 'majority' : 'minority'}</b>.${top !== mostVotes ? ` The ${ps[mostVotes][0]}s won more votes but fewer seats.` : ''}`;
     }
@@ -1214,7 +1214,7 @@ explorer('sec', 'Measure', [
     function paint() {
       let fish = 100, total = 0; const per = RULE[rule][1], hist = [100];
       for (let y = 0; y < 8; y++) { const c = Math.min(fish, per * 5); total += c; fish = Math.min(100, Math.round((fish - c) * 1.5)); hist.push(fish); }
-      const box = root.querySelector('.cmn'); box.innerHTML = hist.map((v, i) => `<span><b>${v}</b><i style="height:${v}%"></i><small>${i ? 'Yr ' + i : 'Start'}</small></span>`).join('');
+      const box = root.querySelector('.cmn'); box.innerHTML = hist.map((v, i) => `<span><b>${v}</b><i style="height:${v * 1.2}px"></i><small>${i ? 'Yr ' + i : 'Start'}</small></span>`).join('');
       box.setAttribute('aria-label', `Fish left each year: ${hist.join(', ')}`);
       const txt = { free: 'Each family takes 10 fish because the others will. The lake collapses, and everyone loses. This is Hardin\'s warning about self-interest.', quota: 'The families meet and agree on 6 each. The lake stays full for years. This is what Elinor Ostrom found in many real communities.', state: 'Government sets and enforces 5 each. The lake is safe, the catch is a little smaller, and people have less say.' };
       read.innerHTML = `<b>${total} fish caught in 8 years, ${fish} left.</b> ${txt[rule]}`;
