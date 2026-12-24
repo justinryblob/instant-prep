@@ -11,6 +11,7 @@ Free, interactive study guides for the Alberta curriculum. Studying made quick a
 | Physics 30 | Magnetism, electric motors and generators | `physics-30/magnetism/` |
 | Math 30-1 | Trigonometry: unit circle and graphs | `math-30-1/unit-circle/` |
 | Math 30-1 | Trigonometry: equations and identities | `math-30-1/equations-identities/` |
+| Math 30-1 | Exponents and logarithms | `math-30-1/exponents-logarithms/` |
 | Social Studies 20-1 | National interest (Related Issue 2) | `social-20-1/national-interest/` |
 
 ## Essay Lab
