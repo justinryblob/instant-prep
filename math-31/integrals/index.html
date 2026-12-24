@@ -753,6 +753,18 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
 /* [topic, question, [CORRECT, wrong, wrong, wrong], explanation] or [topic, question, {n, u}, explanation] for numerical response.
    Every question is original. ^{…} and _{…} are shown as superscripts and subscripts (see the last script). */
 const Q = [
+/* N3 area as a limit */
+["N3","f is decreasing on [a, b]. Which rectangles give an underestimate?",["Right-hand","Left-hand","Both","Neither"],"The right end of each strip is its lowest point."],
+
+/* N2 initial conditions */
+["N2","What is the general solution of dy/dx = −x/y?",["x² + y² = C","x² − y² = C","y = −x²/2 + C","xy = C"],"y dy = −x dx gives y²/2 = −x²/2 + C: circles."],
+
+/* N4 the fundamental theorem */
+["N4","What is ∫_{0}^{1} (x² + 1)² dx? Expand first.",["28/15","8/3","4/3","7/3"],"x⁴ + 2x² + 1 gives 1/5 + 2/3 + 1."],
+
+/* N3 area as a limit */
+["N3","Which limit gives the area under y = x³ from 0 to 1?",["lim_{n → ∞} Σ (i/n)³(1/n)","lim_{n → ∞} Σ (i/n)³","lim_{n → ∞} Σ i³/n","lim_{n → ∞} Σ (1/n)³"],"Height f(i/n) times width 1/n."],
+
 /* N1 antiderivatives */
 ["N1","What is ∫ 8x³ dx?",["2x^{4} + C","24x² + C","8x^{4} + C","4x^{4} + C"],"8x⁴/4 = 2x⁴."],
 ["N1","What is ∫ sin x dx?",["−cos x + C","cos x + C","−sin x + C","sec x + C"],"The derivative of −cos x is sin x."],
