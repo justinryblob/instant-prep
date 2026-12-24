@@ -22,6 +22,10 @@ Free, interactive study guides for the Alberta curriculum. Studying made quick a
 | Biology 20 | Ecosystems and population change | `biology-20/ecosystems/` |
 | Biology 20 | Photosynthesis and cellular respiration | `biology-20/photosynthesis-respiration/` |
 | Biology 20 | Human systems | `biology-20/human-systems/` |
+| Chemistry 30 | Thermochemical changes | `chemistry-30/thermochemistry/` |
+| Chemistry 30 | Electrochemical changes | `chemistry-30/electrochemistry/` |
+| Chemistry 30 | Organic chemistry | `chemistry-30/organic-chemistry/` |
+| Chemistry 30 | Equilibrium and acid-base systems | `chemistry-30/equilibrium-acids-bases/` |
 | Physics 30 | Momentum and impulse | `physics-30/momentum/` |
 | Physics 30 | Electric forces and fields | `physics-30/electrostatics/` |
 | Physics 30 | Magnetism, electric motors and generators | `physics-30/magnetism/` |
