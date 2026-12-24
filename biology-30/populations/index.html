@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Population and Community Dynamics · Instant Prep</title>
+<meta name="description" content="Biology 30 Unit D study guide: Hardy-Weinberg, causes of gene pool change, predators and prey, symbiosis, succession, population growth and r- and K-selected strategies, with live models and practice questions.">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Instant Prep">
+<meta property="og:title" content="Population and Community Dynamics · Instant Prep">
+<meta property="og:description" content="Biology 30 Unit D study guide: Hardy-Weinberg, causes of gene pool change, predators and prey, symbiosis, succession, population growth and r- and K-selected strategies, with live models and practice questions.">
+<meta property="og:url" content="https://justinryblob.github.io/instant-prep/biology-30/populations/">
+<meta property="og:image" content="https://justinryblob.github.io/instant-prep/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..600&display=swap">
+<style>
+/*
+VOICE: a friendly older student who is good at biology: short sentences, exact words, warns you before the trap.
+IDEA: the Instant Prep cup on a biology lab bench: the tan-and-red sleeve frames the unit, each topic is a bite with a working experiment beside it.
+PICTURE: one live model in the hero, then a diagram or model per topic; colours keep one meaning inside a guide.
+COLOUR and TYPE: logo palette (ink, sleeve tan, sleeve red, broth, cup grey) plus fixed vector colours; Bungee for loud lines, Atkinson Hyperlegible Next for reading.
+LAYOUT: sticky floor-plan rail of topics with progress dots, topics as notes beside a sticky demo, study hall at the end.
+*/
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#161514);
+  --bg2:light-dark(#f4f4f2,#201f1d);
+  --panel:light-dark(#ffffff,#2a2826);
+  --ink:light-dark(#1d1712,#f2f1ee);
+  --ink2:light-dark(#5f5b57,#a9a59f);
+  --rule:light-dark(#e4e2de,#3a3835);
+  --tan:#f4b266; --red:light-dark(#b23a26,#c2452f); --red-d:light-dark(#b23a26,#f08a74); --broth:#ce7249; --cup:#d8d8d8;
+  --tan-soft:light-dark(#fbefdd,#2a2418);
+  --sheet:light-dark(#d4d2cd,#3b3b3b); --sheet2:light-dark(#c6c4be,#474747);
+  /* diagram colours, fixed meaning inside a guide (see the legend) */
+  --v:light-dark(#1f5fa8,#7db4f2);
+  --p:light-dark(#b9501a,#f29a62);
+  --F:light-dark(#7a3fb0,#c49af0);
+  --E:light-dark(#8a6a00,#e6c24e);
+  --pos:light-dark(#c62f3b,#ff6b74);
+  --neg:light-dark(#1d5fd8,#72a3ff);
+  --B:light-dark(#0f766e,#5ad1c4);
+  --fld:light-dark(#4b5563,#aab3c0);
+  --ok:light-dark(#2f6b4a,#6fc293); --ok-bg:light-dark(#f1f7f2,#17291f);
+  --bad:light-dark(#b23a26,#f08a74); --bad-bg:light-dark(#fbf0ee,#2e1a17);
+  --loud:"Bungee","Arial Black",Impact,sans-serif;
+  --sans:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,"Segoe UI",Arial,sans-serif;
+  --math:"Cambria Math","STIX Two Math","Times New Roman",serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+::selection{background:var(--tan);color:#111}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--broth);outline-offset:2px}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+p{margin:0 0 12px}
+sub,sup{line-height:0}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:60;background:#111;color:#fff;padding:10px 14px}
+.skip:focus{top:12px}
+.eq{font-family:var(--math);font-style:italic;font-size:1.08em;white-space:nowrap}
+.eqb{display:block;font-family:var(--math);font-size:22px;text-align:center;padding:12px 10px;margin:12px 0;background:var(--bg2);border-radius:12px;overflow-x:auto;white-space:nowrap}
+.cv-v{color:var(--v);font-weight:700}.pos{color:var(--pos);font-weight:800}.neg{color:var(--neg);font-weight:800}.cv-p{color:var(--p);font-weight:700}.cv-F{color:var(--F);font-weight:700}.cv-E{color:var(--E);font-weight:700}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top-in{display:flex;align-items:center;gap:14px;height:62px;padding:0 18px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;flex:none}
+.brand img{width:36px;height:auto}
+.brand span{font:18px/1 var(--loud)}
+.crumb{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink2);white-space:nowrap;overflow:hidden}
+.crumb b{color:var(--ink)}
+.top .sp{flex:1}
+.menu-btn{display:none}
+.rc{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:6px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--panel);font-weight:700;font-size:15px;cursor:pointer}
+.rc .sw{width:34px;height:20px;border-radius:10px;border:2px solid currentColor;position:relative}
+.rc .sw::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:currentColor;transition:transform .25s var(--ease)}
+.rc[aria-pressed=true]{background:var(--tan);color:#111;border-color:#111}
+.rc[aria-pressed=true] .sw::after{transform:translateX(14px)}
+
+/* frame */
+.site{display:grid;grid-template-columns:280px minmax(0,1fr)}
+.rail{position:sticky;top:62px;height:calc(100vh - 62px);overflow:auto;border-right:1px solid var(--rule);background:var(--bg2);padding:18px 14px 30px;z-index:20}
+.rail h2{font:15px/1.2 var(--loud);margin:0 6px 10px}
+.search{position:relative;margin-bottom:16px}
+.search input{width:100%;height:44px;padding:0 12px 0 38px;border:2px solid var(--rule);border-radius:10px;background:var(--panel);font-size:16px}
+.search input:focus{border-color:var(--ink)}
+.search svg{position:absolute;left:11px;top:12px;color:var(--ink2)}
+.results{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
+.results a{display:block;padding:7px 10px;border-radius:8px;text-decoration:none;font-size:14.5px;line-height:1.3;background:var(--panel)}
+.results a:hover,.results a:focus-visible{background:var(--tan);color:#111}
+.results small{display:block;color:var(--ink2);font-size:12.5px}
+.results .none{font-size:14px;color:var(--ink2);padding:4px}
+.plan{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.plan a{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 8px;border-radius:10px;text-decoration:none;font-size:15px;line-height:1.25}
+.plan a:hover{background:var(--panel)}
+.plan a[aria-current=true]{background:var(--panel);box-shadow:inset 0 0 0 2px var(--ink)}
+.plan .n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font:13px/1 var(--loud)}
+.plan .hall .n{background:var(--tan);color:#111}
+.plan .st{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink2)}
+.dot.v{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 30%,transparent)}
+.dot.d{border-color:var(--ink);background:var(--ink)}
+.dot.p{border-color:var(--ok);background:var(--ok)}
+.plan-sep{margin:14px 8px 6px;font-size:13px;font-weight:700;color:var(--ink2)}
+.legend{margin:20px 6px 0;padding-top:14px;border-top:1px solid var(--rule);display:grid;gap:6px;font-size:13.5px}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend b{width:24px;height:4px;border-radius:2px;display:inline-block}
+.scrim{display:none}
+
+/* hero sleeve */
+.sleeve{background:var(--tan);color:#111;border-block:18px solid var(--red)}
+.sleeve-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,3vw,40px);align-items:center;padding:clamp(26px,3vw,40px) clamp(18px,3.4vw,48px)}
+.course{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:#111;color:#fff;font-weight:700;font-size:14px}
+.sleeve h1{font:clamp(34px,4.4vw,58px)/1.02 var(--loud);margin:14px 0 12px}
+.sleeve .lede{font-size:17.5px;max-width:52ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.chips>span{padding:6px 12px;border-radius:10px;background:rgb(255 255 255/.55);font-size:14.5px;font-weight:600}
+.chips .eq{font-size:16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:10px 18px;border:2px solid var(--ink);border-radius:12px;background:var(--panel);color:var(--ink);font-weight:750;font-size:15.5px;text-decoration:none;cursor:pointer;transition:transform .15s var(--ease),background .15s}
+.btn:hover{background:var(--bg2)}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:#111;color:#fff;border-color:#111}
+.btn.pri:hover{background:#2b2b2b}
+.sleeve .btn{border-color:#111;color:#111;background:rgb(255 255 255/.4)}
+.sleeve .btn.pri{background:#111;color:#fff}
+.btn.sm{min-height:40px;padding:7px 13px;font-size:14.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero-lab{background:var(--panel);color:var(--ink);border:2px solid #111;border-radius:18px;padding:12px}
+
+/* topics */
+.topic{padding:clamp(34px,4.5vw,64px) clamp(18px,3.4vw,48px);border-bottom:1px solid var(--rule)}
+.topic:nth-of-type(even){background:var(--bg2)}
+.topic:nth-of-type(even) .demo,.topic:nth-of-type(even) .work,.topic:nth-of-type(even) .qbox{background:var(--panel)}
+.thead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:12px}
+.thead .n{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;font:19px/1 var(--loud);flex:none}
+.thead h2{font:clamp(26px,3vw,38px)/1.05 var(--loud)}
+.meter{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--ink2);margin-left:auto}
+.meter i{width:10px;height:16px;border-radius:3px;background:var(--rule)}
+.meter i.on{background:var(--ink)}
+.meter.hot i.on{background:var(--red)}
+.out{font-size:14px;color:var(--ink2);margin:0 0 6px}
+.intro{font-size:18.5px;max-width:68ch;margin-bottom:22px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(22px,3vw,44px);align-items:start}
+@media(min-width:1000px){.cols>.stick{position:sticky;top:80px}}
+.notes h3{font-size:21px;font-weight:800;margin:24px 0 8px}
+.notes h3:first-child{margin-top:0}
+.notes ul,.notes ol{padding-left:1.25em;margin:0 0 14px}
+.notes li{margin-bottom:6px}
+.notes li::marker{color:var(--red)}
+
+/* bites: key fact cards, coverable */
+.bites{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin:8px 0 18px}
+.bite{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:13px 15px}
+.bite>b{display:block;font-weight:800;font-size:16.5px;margin-bottom:3px}
+.bite p{margin:0;font-size:15.5px;line-height:1.5}
+.trap,.tip,.fix{border-radius:14px;padding:13px 16px;margin:14px 0;font-size:16px}
+.trap{background:var(--tan-soft);border:2px solid var(--tan)}
+.tip{background:var(--panel);border:2px solid var(--rule)}
+.fix{background:light-dark(#e8f0f8,#17222c);border:2px solid light-dark(#9db8d2,#34506a)}
+.trap>b:first-child,.tip>b:first-child,.fix>b:first-child{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:4px}
+.trap>b:first-child svg{color:var(--red-d)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;background:var(--panel);border-radius:12px;overflow:hidden}
+th,td{padding:9px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+thead th{background:var(--bg2);font-weight:800;font-size:14.5px}
+tbody tr:last-child>*{border-bottom:0}
+.tw{overflow-x:auto;margin:10px 0 16px;border:2px solid var(--rule);border-radius:14px}
+
+/* demos */
+.demo{background:var(--bg2);border:2px solid var(--rule);border-radius:18px;padding:12px}
+.demo h3{font-size:18px;font-weight:800;margin:2px 4px 10px}
+.fig{position:relative;border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--rule)}
+.fig canvas{display:block;width:100%;height:100%;touch-action:none}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:10px}
+.rg{display:grid;grid-template-columns:7.6em minmax(0,1fr) 6.6em;align-items:center;gap:8px;width:100%;font-size:14.5px}
+.rg output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--broth);height:28px;margin:0}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;border-right:1px solid var(--rule);background:transparent;min-height:40px;padding:6px 12px;font-size:14.5px;font-weight:650;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:#111;color:#fff}
+:root[data-theme=dark] .seg button[aria-pressed=true]{background:var(--tan);color:#111}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .seg button[aria-pressed=true]{background:var(--tan);color:#111}}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;margin-top:10px}
+.readout div{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:7px 10px;font-size:13px;color:var(--ink2);line-height:1.35}
+.readout b{display:block;font-size:16.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+.note{font-size:14.5px;color:var(--ink2);margin:10px 4px 2px}
+.warn{color:var(--bad);font-weight:700}
+
+/* worked examples */
+.work{background:var(--bg2);border:2px solid var(--ink);border-radius:16px;padding:16px 18px 18px;margin:18px 0}
+.work h4{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;margin-bottom:6px}
+.work h4 span{font:12.5px/1 var(--loud);background:var(--tan);color:#111;padding:6px 9px;border-radius:8px}
+.work .prob{font-size:16.5px;margin-bottom:10px}
+.work ol{margin:0 0 10px;padding-left:1.35em}
+.work li{margin-bottom:6px;font-size:16px}
+.work li[hidden]{display:none}
+.work li::marker{font-weight:800}
+.work .ans{display:none;background:var(--panel);border:2px solid var(--ok);border-radius:10px;padding:9px 12px;font-weight:750}
+.work.done .ans{display:block}
+.work .wb{display:flex;gap:8px;flex-wrap:wrap}
+
+/* recall */
+.recall .cv:not(.shown){color:transparent;background:var(--sheet);border-radius:6px;cursor:pointer;user-select:none;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.recall .cv:not(.shown) *{color:transparent!important;border-color:transparent!important}
+.recall .cv:not(.shown):hover{background:var(--sheet2)}
+.cv.shown{animation:unc .5s var(--ease)}
+@keyframes unc{from{background:color-mix(in srgb,var(--tan) 70%,transparent)}to{background:transparent}}
+
+/* quick check + test */
+.qbox{background:var(--bg2);border:2px solid var(--ink);border-radius:18px;padding:18px 20px 20px;margin-top:22px;max-width:860px}
+.qhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px}
+.qhead h3{font:20px/1.2 var(--loud)}
+.qhead span{font-size:14px;color:var(--ink2)}
+.q{padding-top:14px;margin-top:14px;border-top:1px solid var(--rule)}
+.qhead+.q{border-top:0;margin-top:4px}
+.qq{font-weight:750;font-size:17px;line-height:1.45;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:30px minmax(0,1fr) 22px;align-items:center;gap:10px;width:100%;min-height:48px;padding:9px 12px;border:2px solid var(--rule);border-radius:12px;background:var(--panel);text-align:left;font-size:16px;line-height:1.4;cursor:pointer;transition:border-color .15s,background .15s}
+.opt .k{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--bg2);font-weight:800;font-size:13.5px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.ok .k{background:var(--ok);color:var(--panel)}
+.opt.no{border-color:var(--bad);background:var(--bad-bg)}
+.opt.no .k{background:var(--bad);color:var(--panel)}
+.opt.dim{opacity:.55}
+.opt .mk svg{width:20px;height:20px}
+.opt.ok .mk{color:var(--ok)}.opt.no .mk{color:var(--bad)}
+.nr{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nr input{width:11em;height:48px;padding:0 12px;border:2px solid var(--rule);border-radius:12px;background:var(--panel);font-size:17px;font-variant-numeric:tabular-nums}
+.nr input:focus{border-color:var(--ink)}
+.nr .u{font-weight:700}
+.nr.ok input{border-color:var(--ok);background:var(--ok-bg)}
+.nr.no input{border-color:var(--bad);background:var(--bad-bg)}
+.why{margin:12px 0 0;padding:11px 14px;border-radius:10px;background:var(--panel);border:1px solid var(--rule);font-size:15.5px}
+.qfoot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);font-weight:700}
+
+/* study hall */
+.hall-band{background:var(--tan);color:#111;border-top:18px solid var(--red);padding:clamp(30px,4vw,52px) clamp(18px,3.4vw,48px)}
+.hall-band h2{font:clamp(30px,3.6vw,46px)/1.04 var(--loud)}
+.hall-band p{max-width:62ch;font-size:18px;margin:10px 0 0}
+.tool{padding:clamp(30px,4vw,52px) clamp(18px,3.4vw,48px);border-bottom:1px solid var(--rule)}
+.tool:nth-of-type(even){background:var(--bg2)}
+.tool>h2{font:clamp(24px,2.6vw,32px)/1.1 var(--loud);margin-bottom:8px}
+.tool>p{max-width:68ch;color:var(--ink2)}
+.setup{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0}
+.run{max-width:860px;background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:20px 22px 22px}
+.ebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-weight:650;font-size:14.5px;color:var(--ink2);margin-bottom:8px}
+.ebar .sp{flex:1}
+.prog{height:8px;border-radius:4px;background:var(--bg2);margin-bottom:18px;overflow:hidden}
+.prog span{display:block;height:100%;background:var(--red);transition:width .4s var(--ease)}
+.big{font:clamp(44px,6vw,72px)/1 var(--loud);font-variant-numeric:tabular-nums}
+.big small{font-size:.45em;color:var(--ink2)}
+.bars{display:grid;gap:8px;margin:12px 0 20px}
+.bars div{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 54px;gap:12px;align-items:center;font-size:14.5px}
+.bars .tr{height:14px;border-radius:7px;background:var(--bg2);overflow:hidden;border:1px solid var(--rule)}
+.bars .tr span{display:block;height:100%;background:var(--red)}
+.bars b{text-align:right;font-variant-numeric:tabular-nums}
+.miss{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.miss li{background:var(--bg2);border-radius:12px;padding:12px 14px}
+.miss p{margin:0 0 5px;font-size:15.5px}
+.miss .mq{font-weight:750}
+.miss .yo{color:var(--bad);font-weight:700}.miss .rt{color:var(--ok);font-weight:700}
+.chipset{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:6px 13px;border:2px solid var(--rule);border-radius:999px;background:var(--panel);font-weight:650;font-size:14.5px;cursor:pointer}
+.chip[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:var(--tan);color:#111;border-color:var(--tan)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true]{background:var(--tan);color:#111;border-color:var(--tan)}}
+/* flashcards */
+.card-wrap{perspective:1400px;max-width:760px;margin-top:14px}
+.card{position:relative;display:block;width:100%;height:280px;border:0;padding:0;background:none;cursor:pointer;color:var(--ink);transform-style:preserve-3d;transition:transform .55s var(--ease)}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:26px 30px;border-radius:18px;border:2px solid var(--ink);background:var(--panel);text-align:left}
+.face .fg{position:absolute;top:14px;left:30px;right:30px;display:flex;justify-content:space-between;font-size:13.5px;color:var(--ink2)}
+.face strong{font:clamp(26px,3.4vw,40px)/1.08 var(--loud)}
+.face.back{transform:rotateY(180deg);background:var(--tan-soft)}
+.face.back p{margin:0;font-size:clamp(18px,1.9vw,22px);line-height:1.5}
+.face .hint{position:absolute;bottom:14px;left:30px;font-size:13px;color:var(--ink2)}
+.fcbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;max-width:760px}
+.fcbar .sp{flex:1}
+/* classifier */
+.cls{max-width:860px;background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:18px 20px 20px}
+.cls table{margin:6px 0 12px}
+.cls td,.cls th{font-variant-numeric:tabular-nums}
+/* order steps */
+.olist{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:6px;max-width:860px}
+.orow{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:52px;padding:6px 8px 6px 10px;background:var(--panel);border:2px solid var(--rule);border-radius:12px;font-size:15.5px;line-height:1.35}
+.orow .pos{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--bg2);font-weight:800;font-size:13.5px}
+.orow.ok{border-color:var(--ok);background:var(--ok-bg)}
+.orow.no{border-color:var(--bad);background:var(--bad-bg)}
+.mv{display:flex;gap:4px}
+.ib{display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--rule);border-radius:10px;background:var(--bg2);cursor:pointer}
+.ib:hover{border-color:var(--ink)}
+.ib:disabled{opacity:.35;cursor:default}
+.msg{font-weight:700;min-height:26px;margin:6px 0}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;max-width:1000px}
+.sheet div{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:12px 14px}
+.sheet .eq{font-size:21px}
+.sheet small{display:block;color:var(--ink2);font-size:14px;margin-top:4px}
+.refs{max-width:860px;font-size:15px}
+.refs li{margin-bottom:4px}
+footer{background:#111;color:#d8d8d8;padding:30px clamp(18px,3.4vw,48px) 40px;font-size:14.5px}
+footer p{margin:0 0 6px;max-width:80ch}
+.flash{animation:fl 1.6s var(--ease)}
+@keyframes fl{0%,30%{box-shadow:0 0 0 4px var(--broth)}100%{box-shadow:0 0 0 12px transparent}}
+
+@media (max-width:1100px){
+  .sleeve-in{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:1000px){
+  .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:900px){
+  .site{grid-template-columns:minmax(0,1fr)}
+  .menu-btn{display:grid}
+  .crumb{display:none}
+  .rail{position:fixed;top:0;left:0;bottom:0;height:100vh;width:min(320px,86vw);transform:translateX(-102%);transition:transform .35s var(--ease);box-shadow:0 0 40px rgb(0 0 0/.3);z-index:50}
+  .rail.open{transform:none}
+  .scrim{display:block;position:fixed;inset:0;background:rgb(0 0 0/.4);z-index:45;opacity:0;pointer-events:none;transition:opacity .3s}
+  .scrim.on{opacity:1;pointer-events:auto}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .top-in{padding:0 10px;gap:8px}
+  .brand span{display:none}
+  .rc{padding:6px 9px}
+  .rc .lbl{display:none}
+  .rg{grid-template-columns:6.2em minmax(0,1fr) 5.6em;font-size:13.5px}
+  .meter{margin-left:0;width:100%}
+  .bars div{grid-template-columns:minmax(0,1fr) 54px}
+  .bars .tr{grid-column:1/-1;grid-row:2}
+  .card{height:320px}
+  .face{padding:24px 20px}
+  .face .fg,.face .hint{left:20px;right:20px}
+  .eqb{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .card.flip{transform:none}.card .back{transform:none;opacity:0}.card.flip .back{opacity:1}.card.flip .front{opacity:0}
+}
+
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:14.5px;font-weight:600}
+.chk input{width:20px;height:20px;accent-color:var(--broth)}
+.demo-in .fig{margin-bottom:0}
+.hero-lab .fig{border:0}
+.step-cap{font-weight:700;margin:10px 4px 0;min-height:48px}
+/* ---------- Cup & Ink (December 2026 redesign) ----------
+   Calm grounds, ink text; chili for the main action and wrong answers, scallion for correct,
+   noodle gold for highlights. The tan-and-red sleeve no longer sits behind reading;
+   diagram vector colours above are unchanged. */
+:root{--rule2:light-dark(#d3d0cb,#4a4743);--action:light-dark(#b23a26,#c2452f);--shadow:light-dark(#1d1712,#000000)}
+::selection{color:#1d1712}
+.skip{background:var(--ink);color:var(--bg)}
+.sleeve{background:var(--bg2);color:var(--ink);border-block:0;border-bottom:1px solid var(--rule)}
+.course{background:var(--ink);color:var(--bg);border-radius:6px}
+.btn{border-width:1.5px;border-radius:8px}
+.sleeve .btn{border-color:var(--ink);color:var(--ink);background:var(--panel)}
+.btn.pri,.sleeve .btn.pri{background:var(--action);color:#fff;border-color:var(--shadow);box-shadow:3px 3px 0 var(--shadow);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+.btn.pri:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow)}
+.btn.pri:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.hero-lab{border:1.5px solid var(--rule2);border-radius:12px}
+.hall-band{background:var(--bg2);color:var(--ink);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.chips>span{background:var(--panel);border:1px solid var(--rule);border-radius:6px}
+.rc[aria-pressed=true]{color:#1d1712;border-color:#1d1712}
+.qbox,.run,.cls,.work{border:1.5px solid var(--rule2);border-radius:12px}
+.demo,.face{border-radius:12px}
+.bite,.trap,.tip,.fix,.tw,.case,.sheet div{border-radius:10px}
+.opt,.orow,.seg,.chip{border-radius:8px}
+.succ-p{background:var(--ink);color:var(--bg)}
+footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
+.cols>.stick.tall{position:static}
+/* ---------- biology diagrams ---------- */
+.dg{background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:6px}
+.dg svg{display:block;width:100%;height:auto;max-height:470px;font-family:var(--sans)}
+.dg text{fill:var(--ink);font-weight:700}
+.dg [data-p]{cursor:pointer;transition:opacity .2s}
+.dg.sel [data-p]:not(.on):not(:has(.on)){opacity:.5}
+.ctrl[hidden]{display:none}
+.dg [data-p]:focus-visible{outline:3px solid var(--broth)}
+.ex-out{min-height:92px;margin:10px 4px 0;font-size:15.5px;line-height:1.5}
+.ex-out b{display:block;font-size:17px}
+.parts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.parts .chip{min-height:36px;padding:4px 11px;font-size:14px}
+.st-bar{display:flex;align-items:center;gap:10px;margin-top:10px}
+.st-bar .sp{flex:1}
+.st-cap{min-height:104px;margin:10px 4px 0;font-size:15.5px;line-height:1.5}
+.st-cap b{display:block;font-size:17px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 10 6 6 6-6"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5 2.8 19.5h18.4Z"/><path d="M12 10v4.2M12 17.2v.1"/></symbol>
+
+</svg>
+<header class="top">
+  <div class="top-in">
+    <button class="ib menu-btn" id="menuBtn" type="button" aria-controls="rail" aria-expanded="false" aria-label="Open the topic list"><svg class="i"><use href="#i-menu"/></svg></button>
+    <a class="brand" href="../../"><img src="data:image/png;base64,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" alt=""><span>Instant Prep</span></a>
+    <span class="crumb">Biology 30 › <b>Unit D: Population and community dynamics</b></span>
+    <span class="sp"></span>
+    <button class="rc" type="button" data-recall aria-pressed="false"><span class="lbl">Recall mode</span><span class="sr">Recall mode</span><span class="sw" aria-hidden="true"></span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="site">
+<aside class="rail" id="rail" aria-label="Topics">
+  <div class="search" role="search">
+    <label class="sr" for="q">Search this unit</label>
+    <svg class="i"><use href="#i-search"/></svg>
+    <input id="q" type="search" placeholder="Search: 2pq, carrying capacity…" autocomplete="off">
+    <ul class="results" id="results" aria-live="polite"></ul>
+  </div>
+  <h2>Topics</h2>
+  <ol class="plan">
+    <li><a href="#d1" data-t="D1"><span class="n">D1</span><span>Hardy–Weinberg</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#d2" data-t="D2"><span class="n">D2</span><span>Gene pool change</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#d3" data-t="D3"><span class="n">D3</span><span>Species interactions</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#d4" data-t="D4"><span class="n">D4</span><span>Succession</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#d5" data-t="D5"><span class="n">D5</span><span>Growth calculations</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li><a href="#d6" data-t="D6"><span class="n">D6</span><span>Curves, r and K</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+  </ol>
+  <p class="plan-sep">Study hall</p>
+  <ol class="plan">
+    <li class="hall"><a href="#test" data-t="test"><span class="n">T</span><span>Practice test</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#gym" data-t="gym"><span class="n">G</span><span>Problem gym</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#sort" data-t="sort"><span class="n">S</span><span>Which interaction is it?</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#order" data-t="order"><span class="n">O</span><span>Bare rock to forest, in order</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#cards" data-t="cards"><span class="n">F</span><span>Flashcards</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#sheet" data-t="sheet"><span class="n">D</span><span>Data sheet</span><span class="st"><i class="dot"></i></span></a></li>
+  </ol>
+  <div class="legend" aria-label="Colours used in the diagrams"><span><b style="background:var(--v)"></b>Allele A; prey</span><span><b style="background:var(--red)"></b>Allele a; predators</span><span><b style="background:var(--F)"></b>Heterozygotes; limits</span><span><b style="background:var(--ok)"></b>Growth</span></div>
+</aside>
+<main id="main">
+<div class="sleeve" id="top">
+  <div class="sleeve-in">
+    <div>
+      <span class="course">Biology 30 · Unit D</span>
+      <h1>Population and community dynamics</h1>
+      <p class="lede">Why gene pools drift, why hares and lynx rise and fall, and why nothing grows forever. Six bite-sized topics, an evolution simulator, an endless problem gym and a practice test that explains every answer.</p>
+      <div class="chips"><span>15–20% of the exam</span><span>Formulas are on the data sheet</span><span>Lots of numerical response</span></div>
+      <div class="btns"><a class="btn pri" href="#d1">Start with topic 1</a><a class="btn" href="#test">Take the practice test</a></div>
+    </div>
+    <div class="hero-lab">
+      <div class="demo-in" data-evo></div>
+    </div>
+  </div>
+</div>
+
+<!-- D1 -->
+<section class="topic" id="d1" data-t="D1">
+  <div class="thead"><span class="n">D1</span><h2>Hardy–Weinberg</h2><span class="meter hot" aria-label="Difficulty 5 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+  <p class="out">Outcomes 30–D1.1k and D1.3k: describe the Hardy–Weinberg principle and explain its importance to population gene-pool stability and the significance of nonequilibrium values; calculate gene frequencies.</p>
+  <p class="intro">It looks like algebra, but it answers one lovely question: how many people carry an allele that you can't see?</p>
+  <div class="cols">
+    <div class="notes">
+      <span class="eqb">p + q = 1 &nbsp;&nbsp;&nbsp; p² + 2pq + q² = 1</span>
+      <div class="tw"><table><thead><tr><th>Symbol</th><th>Means</th></tr></thead><tbody>
+        <tr><th scope="row">p</th><td class="cv">Frequency of the dominant <b>allele</b></td></tr>
+        <tr><th scope="row">q</th><td class="cv">Frequency of the recessive <b>allele</b></td></tr>
+        <tr><th scope="row">p²</th><td class="cv">Fraction of <b>individuals</b> that are AA</td></tr>
+        <tr><th scope="row">2pq</th><td class="cv">Fraction that are Aa (carriers)</td></tr>
+        <tr><th scope="row">q²</th><td class="cv">Fraction that are aa: the only group you can <b>see</b></td></tr>
+      </tbody></table></div>
+      <p>A <b>gene pool</b> is all the alleles in a population. It stays the same from one generation to the next only if there is:</p>
+      <ul><li>a very large population</li><li>random mating</li><li>no mutation</li><li>no migration</li><li>no natural selection</li></ul>
+      <div class="work">
+        <h4><span>Worked</span>How many carriers?</h4>
+        <p class="prob">In a population of 2000, 80 people have a recessive condition. How many are carriers?</p>
+        <ol>
+          <li>Start with q²: 80 ÷ 2000 = 0.04</li>
+          <li>q = √0.04 = 0.2, so p = 0.8</li>
+          <li>2pq = 2 × 0.8 × 0.2 = 0.32</li>
+          <li>0.32 × 2000 = 640</li>
+        </ol>
+        <div class="ans">640 people</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: start from recessives</b>You can't take p² from the dominant-looking group, because it mixes AA and Aa. Find q² first, every time.</div>
+      <div class="work">
+        <h4><span>Worked</span>Is it changing?</h4>
+        <p class="prob">p was 0.60 ten generations ago and is 0.72 now. What does that show?</p>
+        <ol>
+          <li>The allele frequency changed, so at least one condition isn't met.</li>
+        </ol>
+        <div class="ans">The population is evolving</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Slide the alleles, watch the people</h3>
+        <div class="demo-in" data-hw></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="D1"></div>
+</section>
+
+<!-- D2 -->
+<section class="topic" id="d2" data-t="D2">
+  <div class="thead"><span class="n">D2</span><h2>Why gene pools change</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <p class="out">Outcomes 30–D1.2k and D1.4k: describe the factors that cause the gene pool diversity to change (natural selection, genetic drift, gene flow, nonrandom mating, bottleneck and founder effects, migration, mutation); molecular basis of gene-pool change.</p>
+  <p class="intro">Evolution isn't only survival of the fittest. Sometimes it is just luck, and luck matters most when there aren't many of you.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="tw"><table><thead><tr><th>Cause</th><th>What happens</th></tr></thead><tbody>
+        <tr><th scope="row">Natural selection</th><td class="cv">Some alleles help their owners leave more offspring. The only cause that <b>adapts</b> a population.</td></tr>
+        <tr><th scope="row">Genetic drift</th><td class="cv">Random change. Strong in <b>small</b> populations.</td></tr>
+        <tr><th scope="row">Bottleneck effect</th><td class="cv">A disaster leaves few survivors, so variety is lost</td></tr>
+        <tr><th scope="row">Founder effect</th><td class="cv">A few individuals start a new population</td></tr>
+        <tr><th scope="row">Gene flow</th><td class="cv">Migration moves alleles between populations and makes them more alike</td></tr>
+        <tr><th scope="row">Nonrandom mating</th><td class="cv">Inbreeding or choosing mates. Raises homozygotes.</td></tr>
+        <tr><th scope="row">Mutation</th><td class="cv">The only source of <b>new</b> alleles</td></tr>
+      </tbody></table></div>
+      <div class="bites">
+        <div class="bite"><b>Heterozygote advantage</b><p class="cv">Carriers of the sickle cell allele are protected from severe malaria. So the allele stays common where malaria is common.</p></div>
+        <div class="bite"><b>Molecular basis</b><p class="cv">A change in DNA can change a protein, then a phenotype, then an individual's chance to reproduce.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Which effect?</h4>
+        <p class="prob">Fewer than about 100 northern elephant seals survived hunting. Today there are well over 100 000, with almost no genetic variety. Why?</p>
+        <ol>
+          <li>Few survivors means few alleles.</li>
+          <li>Numbers came back, but lost alleles didn't.</li>
+        </ol>
+        <div class="ans">Bottleneck effect</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: individuals don't evolve</b>Populations do. A moth doesn't turn dark; dark moths leave more offspring.</div>
+    </div>
+    <div class="stick">
+      <div class="tip"><b>Use the simulator at the top</b>Set the population to 10 and press "Run again" a few times. Then try 500. Six populations start the same, but the small ones go their separate ways.</div>
+      <div class="tip"><b>Try it yourself</b>Put 5 red and 5 blue beads in a cup. Draw 5 without looking. Refill the cup with double what you drew, so it holds 10 again, and repeat. Expect one colour to take over after roughly a dozen rounds, with no selection at all.</div>
+    </div>
+  </div>
+  <div class="qc" data-t="D2"></div>
+</section>
+
+<!-- D3 -->
+<section class="topic" id="d3" data-t="D3">
+  <div class="thead"><span class="n">D3</span><h2>How species interact</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+  <p class="out">Outcomes 30–D2.1k and D2.2k: describe the basis of species interactions and symbiotic relationships and their influence on population changes (predator–prey, producer–consumer, commensalism, mutualism, parasitism, interspecific and intraspecific competition); defence mechanisms.</p>
+  <p class="intro">Every neighbour is a partner, a rival, a landlord or lunch.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="tw"><table><thead><tr><th>Interaction</th><th>Species 1</th><th>Species 2</th><th>Example</th></tr></thead><tbody>
+        <tr><th scope="row">Mutualism</th><td class="cv">+</td><td class="cv">+</td><td class="cv">Bees and flowers; lichens</td></tr>
+        <tr><th scope="row">Commensalism</th><td class="cv">+</td><td class="cv">0</td><td class="cv">Barnacles on a whale</td></tr>
+        <tr><th scope="row">Parasitism</th><td class="cv">+</td><td class="cv">−</td><td class="cv">Ticks on a moose</td></tr>
+        <tr><th scope="row">Predation</th><td class="cv">+</td><td class="cv">−</td><td class="cv">Lynx and hare</td></tr>
+        <tr><th scope="row">Interspecific competition</th><td class="cv">−</td><td class="cv">−</td><td class="cv">Coyote and fox after the same mice</td></tr>
+      </tbody></table></div>
+      <div class="bites">
+        <div class="bite"><b><b>Intra</b>specific competition</b><p class="cv"><b>Within</b> one species. Usually the strongest, since needs are identical.</p></div>
+        <div class="bite"><b><b>Inter</b>specific competition</b><p class="cv"><b>Between</b> species.</p></div>
+        <div class="bite"><b>Competitive exclusion</b><p class="cv">Two species can't share exactly the same niche for long. One loses out.</p></div>
+        <div class="bite"><b>Resource partitioning</b><p class="cv">They split it instead: different heights, foods or times of day.</p></div>
+      </div>
+      <div class="tw"><table><thead><tr><th>Defence</th><th>How it works</th><th>Example</th></tr></thead><tbody>
+        <tr><th scope="row">Camouflage</th><td class="cv">Blends in</td><td class="cv">Snowshoe hare</td></tr>
+        <tr><th scope="row">Warning colours</th><td class="cv">Says "I'm toxic"</td><td class="cv">Monarch butterfly</td></tr>
+        <tr><th scope="row">Batesian mimicry</th><td class="cv"><b>Harmless</b> copies harmful</td><td class="cv">Hoverfly looks like a wasp</td></tr>
+        <tr><th scope="row">Müllerian mimicry</th><td class="cv"><b>Harmful</b> species look alike</td><td class="cv">Bees and wasps</td></tr>
+        <tr><th scope="row">Chemical and physical</th><td class="cv">Toxins, spines, thorns</td><td class="cv">Porcupine, thistle</td></tr>
+      </tbody></table></div>
+      <div class="trap"><b>Watch out: living side by side isn't mutualism</b>Exam reports say students often call it mutualism when two species use the same food. If both are worse off, it is <b>interspecific competition</b>.</div>
+      <p><b>Predator lags prey.</b> On a graph, the peak in prey comes first, and the predator peak follows. Food runs short, predators fall, and prey recover.</p>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Predator and prey</h3>
+        <div class="demo-in" data-lv></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="D3"></div>
+</section>
+
+<!-- D4 -->
+<section class="topic" id="d4" data-t="D4">
+  <div class="thead"><span class="n">D4</span><h2>Succession</h2><span class="meter" aria-label="Difficulty 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+  <p class="out">Outcome 30–D2.3k: explain the process of succession, distinguishing between primary and secondary.</p>
+  <p class="intro">Leave a parking lot alone for a century and it will try to become a forest. The order of arrivals is surprisingly regular.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="tw"><table><thead><tr><th></th><th>Primary</th><th>Secondary</th></tr></thead><tbody>
+        <tr><th scope="row">Starts with</th><td class="cv">Bare rock, <b>no soil</b></td><td class="cv"><b>Soil</b> already there</td></tr>
+        <tr><th scope="row">After</th><td class="cv">Glacier melts, lava cools</td><td class="cv">Fire, logging, abandoned field</td></tr>
+        <tr><th scope="row">First to arrive</th><td class="cv">Lichens and mosses</td><td class="cv">Grasses, fireweed, seeds in the soil</td></tr>
+        <tr><th scope="row">Speed</th><td class="cv">Very slow (hundreds of years)</td><td class="cv">Much faster</td></tr>
+      </tbody></table></div>
+      <div class="bites">
+        <div class="bite"><b>Pioneer species</b><p class="cv">First in. Hardy, fast to spread. They build soil.</p></div>
+        <div class="bite"><b>Climax community</b><p class="cv">Fairly stable final stage. In much of Alberta's boreal forest, white spruce.</p></div>
+        <div class="bite"><b>Each stage changes the place</b><p class="cv">Aspens cast shade; spruce seedlings can live in it, aspen seedlings can't.</p></div>
+        <div class="bite"><b>Diversity and biomass</b><p class="cv">Both rise overall as succession goes on.</p></div>
+      </div>
+      <p><b>Fire is part of the cycle.</b> Lodgepole pine cones are sealed with resin and open in the heat. Putting out every fire lets fuel build up, which can make the next one worse.</p>
+      <div class="trap"><b>Watch out: look for the soil</b>Before you decide, ask: is there soil? After a forest fire there is, so it is <b>secondary</b>, however black it looks.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>From rock to forest</h3>
+        <div class="demo-in" data-succ></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="D4"></div>
+</section>
+
+<!-- D5 -->
+<section class="topic" id="d5" data-t="D5">
+  <div class="thead"><span class="n">D5</span><h2>Measuring population change</h2><span class="meter hot" aria-label="Difficulty 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+  <p class="out">Outcomes 30–D3.1k and D3.2k: describe and explain, quantitatively, factors that influence population growth (natality, mortality, immigration, emigration); growth rate, per capita rate of growth, population density.</p>
+  <p class="intro">Four things change a population: births, deaths, arrivals and departures. Everything else is dividing by the right number.</p>
+  <div class="cols">
+    <div class="notes">
+      <span class="eqb">ΔN = (births + immigration) − (deaths + emigration)</span>
+      <span class="eqb">gr = ΔN ÷ Δt &nbsp;&nbsp;&nbsp; cgr = ΔN ÷ N &nbsp;&nbsp;&nbsp; D<sub>p</sub> = N ÷ A</span>
+      <div class="bites">
+        <div class="bite"><b>Growth rate (gr)</b><p class="cv">Individuals per unit of time.</p></div>
+        <div class="bite"><b>Per capita growth rate (cgr)</b><p class="cv">Change <b>per individual</b>. Lets you compare populations of different sizes.</p></div>
+        <div class="bite"><b>Density (D<sub>p</sub>)</b><p class="cv">Individuals per area or volume.</p></div>
+        <div class="bite"><b>Open or closed</b><p class="cv"><b>Open</b>: individuals can move in or out. <b>Closed</b>: only births and deaths count.</p></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Elk</h4>
+        <p class="prob">A herd of 250 elk has 60 births, 35 deaths, 10 arrivals and 15 departures in 2 years. Find ΔN, gr and cgr.</p>
+        <ol>
+          <li>ΔN = (60 + 10) − (35 + 15) = 20</li>
+          <li>gr = 20 ÷ 2 = 10 elk per year</li>
+          <li>cgr = 20 ÷ 250 = 0.08 over the two years</li>
+        </ol>
+        <div class="ans">+20; 10 elk/a; 0.08</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Work backward</h4>
+        <p class="prob">A population of 400 has a cgr of −0.15 for one year. How many are there at the end?</p>
+        <ol>
+          <li>ΔN = −0.15 × 400 = −60</li>
+          <li>400 − 60 = 340</li>
+        </ol>
+        <div class="ans">340</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: divide by the starting N</b>For cgr, use the population at the <b>start</b>, not the end.</div>
+    </div>
+    <div class="stick">
+      <div class="demo">
+        <h3>Four doors</h3>
+        <div class="demo-in" data-doors></div>
+      </div>
+      <div class="tip"><b>Distribution</b><b>Clumped</b>: around resources or in herds (the most common). <b>Uniform</b>: evenly spaced, from competing for territory. <b>Random</b>: when nothing pushes them together or apart.</div>
+    </div>
+  </div>
+  <div class="qc" data-t="D5"></div>
+</section>
+
+<!-- D6 -->
+<section class="topic" id="d6" data-t="D6">
+  <div class="thead"><span class="n">D6</span><h2>Growth curves &amp; strategies</h2><span class="meter hot" aria-label="Difficulty 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+  <p class="out">Outcomes 30–D3.2k to D3.4k: carrying capacity, biotic potential, environmental resistance; growth in open and closed populations (logistic and exponential); r-selected and K-selected reproductive strategies.</p>
+  <p class="intro">One bacterium dividing every 20 minutes would outweigh the Earth in two days. The reasons it doesn't are what this topic is about.</p>
+  <div class="cols">
+    <div class="notes">
+      <div class="tw"><table><thead><tr><th></th><th>J-curve (exponential)</th><th>S-curve (logistic)</th></tr></thead><tbody>
+        <tr><th scope="row">When</th><td class="cv">Plenty of everything</td><td class="cv">Resources run short</td></tr>
+        <tr><th scope="row">Slows down?</th><td class="cv">Not until it crashes</td><td class="cv">Yes, near K</td></tr>
+        <tr><th scope="row">Fastest at</th><td class="cv">The end</td><td class="cv">About half of K</td></tr>
+        <tr><th scope="row">Phases</th><td class="cv">Lag, exponential</td><td class="cv">Lag, exponential, stationary</td></tr>
+      </tbody></table></div>
+      <div class="bites">
+        <div class="bite"><b>Biotic potential (r)</b><p class="cv">The most offspring a species could have in ideal conditions.</p></div>
+        <div class="bite"><b>Environmental resistance</b><p class="cv">Everything that holds growth back: food, space, disease, predators, waste.</p></div>
+        <div class="bite"><b>Carrying capacity (K)</b><p class="cv">The number the environment can support over time.</p></div>
+        <div class="bite"><b>Density-<b>dependent</b> factors</b><p class="cv">Hit harder when crowded: disease, food, predators, stress.</p></div>
+        <div class="bite"><b>Density-<b>independent</b> factors</b><p class="cv">Same at any size: fire, flood, frost.</p></div>
+      </div>
+      <div class="tw"><table><thead><tr><th></th><th>r-selected</th><th>K-selected</th></tr></thead><tbody>
+        <tr><th scope="row">Lives in</th><td class="cv">Unstable places</td><td class="cv">Stable places, near K</td></tr>
+        <tr><th scope="row">Offspring</th><td class="cv">Many, small</td><td class="cv">Few, large</td></tr>
+        <tr><th scope="row">Parental care</th><td class="cv">Little</td><td class="cv">A lot</td></tr>
+        <tr><th scope="row">Life span</th><td class="cv">Short</td><td class="cv">Long</td></tr>
+        <tr><th scope="row">Survivorship</th><td class="cv">Most die young</td><td class="cv">Most live to old age</td></tr>
+        <tr><th scope="row">Examples</th><td class="cv">Mosquitoes, dandelions</td><td class="cv">Bears, whales, humans</td></tr>
+      </tbody></table></div>
+      <p>It is a scale, not two boxes. Rabbits are closer to r than wolves are, but closer to K than houseflies.</p>
+      <div class="trap"><b>Watch out: K can move</b>A drought lowers K. A wet year raises it. And when environmental resistance goes <b>up</b>, growth goes <b>down</b>.</div>
+    </div>
+    <div class="stick tall">
+      <div class="demo">
+        <h3>J-curve and S-curve</h3>
+        <div class="demo-in" data-grow></div>
+      </div>
+      <div class="demo">
+        <h3>Survivorship curves</h3>
+        <div class="demo-in" data-surv></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc" data-t="D6"></div>
+</section>
+
+<!-- STUDY HALL -->
+<div class="hall-band" id="hall">
+  <h2>Study hall</h2>
+  <p>A practice test, an endless problem gym, a "which interaction?" sorting drill, a succession line-up and flashcards.</p>
+</div>
+
+<section class="tool" id="test" data-t="test">
+  <h2>Practice test</h2>
+  <p>Questions drawn at random from a bank of <span id="bankn">0</span>, multiple choice and numerical response, all explained. Formulas are below, as on the diploma. Frequencies go from 0 to 1.</p>
+  <div class="setup" id="testSetup">
+    <span class="chipset" role="group" aria-label="Length"><button class="chip" type="button" data-len="10" aria-pressed="false">10 questions</button><button class="chip" type="button" data-len="20" aria-pressed="true">20 questions</button><button class="chip" type="button" data-len="40" aria-pressed="false">40 questions</button></span>
+    <button class="btn pri" type="button" id="testGo">Start the test</button>
+    <span class="note" id="testBest"></span>
+  </div>
+  <div class="run" id="testRun" hidden></div>
+</section>
+
+<section class="tool" id="gym" data-t="gym">
+  <h2>Problem gym</h2>
+  <p>Fresh gene pools, growth rates and densities every time. Pick a type or mix them all. Numerical answers within 1.5% are accepted.</p>
+  <div class="cls" id="gymBox"></div>
+</section>
+
+<section class="tool" id="sort" data-t="sort">
+  <h2>Which interaction is it?</h2>
+  <p>Two species meet. Who wins, who loses?</p>
+  <div class="cls" id="sortBox"></div>
+</section>
+
+<section class="tool" id="order" data-t="order">
+  <h2>Bare rock to forest, in order</h2>
+  <p>Primary succession, from the start.</p>
+  <div id="ord"></div>
+</section>
+
+<section class="tool" id="cards" data-t="cards">
+  <h2>Flashcards</h2>
+  <p>Say the answer before you flip. "Again" sends the card to the back; "Got it" removes it.</p>
+  <div id="fc"></div>
+</section>
+
+<section class="tool" id="sheet" data-t="sheet">
+  <h2>Formulas for this unit</h2>
+  <p>These are on the diploma data sheet with the same symbols.</p>
+  <div class="sheet">
+    <div><b>Hardy–Weinberg</b><small>p² + 2pq + q² = 1</small></div>
+    <div><b>Alleles</b><small>p + q = 1</small></div>
+    <div><b>Population density</b><small>D<sub>p</sub> = N ÷ A &nbsp;or&nbsp; N ÷ V</small></div>
+    <div><b>Change in size</b><small>ΔN = (factors that increase) − (factors that decrease)</small></div>
+    <div><b>Growth rate</b><small>gr = ΔN ÷ Δt</small></div>
+    <div><b>Per capita growth rate</b><small>cgr = ΔN ÷ N</small></div>
+    <div><b>Symbols</b><small>N: number of individuals. A: area. V: volume. t: time. K: carrying capacity.</small></div>
+  </div>
+  <h3 style="margin:26px 0 8px;font-size:19px">Notes on this first version</h3>
+  <ul class="refs">
+    <li>The evolution simulator draws each new generation at random from the last. Selection removes 20% of aa individuals each generation, and gene flow replaces 5% with migrants from a population where p is 0.90. Those numbers were chosen to make the effect easy to see.</li>
+    <li>The predator and prey curves come from a standard simple model (Lotka–Volterra). Real hare and lynx numbers are less regular, and plants matter too.</li>
+    <li>Growth curves use the logistic equation. You don't need that equation for the diploma.</li>
+    <li>Times for succession are rough and depend on climate.</li>
+    <li>The animal numbers in the worked examples and practice questions are invented unless a species note says otherwise.</li>
+  </ul>
+  <h3 style="margin:26px 0 8px;font-size:19px">Sources</h3>
+  <ul class="refs">
+    <li><a href="https://open.alberta.ca/publications/3950373-updated-2014">Alberta Education: Biology 20–30 Program of Studies (2007, updated 2014)</a> (Unit D outcomes)</li>
+    <li><a href="https://www.alberta.ca/system/files/ecc-biology-30-info-bulletin.pdf">Alberta Education and Childcare: Biology 30 Information Bulletin 2026–2027</a> (exam weighting)</li>
+    <li><a href="https://open.alberta.ca/dataset/aa71608a-6b86-450f-8163-1fadea3bd051/resource/064a5cef-0890-4f31-b904-73d6efb48ed7/download/bio30-performance-standards-2018-19.pdf">Alberta Education: Biology 30 performance standards 2018–19</a> (what each outcome expects)</li>
+    <li><a href="https://education.alberta.ca/media/3272912/13-bio30-infobull-2016-17_20160829.pdf">Alberta Education: Biology 30 Information Bulletin 2016–2017</a> (common student errors)</li>
+  </ul>
+</section>
+
+<footer>
+  <p><b>Instant Prep</b> · Biology 30, Unit D (outcomes D1 to D3). Built from the public Alberta Biology 20–30 program of studies and the Biology 30 information bulletin. All questions are original. Not affiliated with or endorsed by Alberta Education.</p>
+  <p>Your progress is saved only in this browser.</p>
+</footer>
+</main>
+</div>
+<script>
+/* [topic, question, [CORRECT, wrong, wrong, wrong], explanation] or [topic, question, {n, u}, explanation]. */
+const Q = [
+/* D1 */
+["D1","In a population, 9% of people show a recessive trait. What is q? Answer to two decimal places.",{n:0.30,u:"(0 to 1)"},"q² = 0.09, so q = 0.30."],
+["D1","If q = 0.40, what fraction of the population is heterozygous? Answer to two decimal places.",{n:0.48,u:"(0 to 1)"},"2pq = 2 × 0.60 × 0.40 = 0.48."],
+["D1","In a herd of 500 bison, 20 show a recessive trait. If the herd is in equilibrium, how many are carriers?",{n:160,u:"bison"},"q² = 0.04, q = 0.2, p = 0.8, 2pq = 0.32. 0.32 × 500 = 160."],
+["D1","Which term is the frequency of homozygous dominant individuals?",["p²","p","2pq","q²"],"p is the frequency of the allele, not the individuals."],
+["D1","In a population, 84% show the dominant trait. What is p? Answer to two decimal places.",{n:0.60,u:"(0 to 1)"},"q² = 1 − 0.84 = 0.16, q = 0.40, p = 0.60."],
+["D1","Which condition is needed for Hardy–Weinberg equilibrium?",["Random mating","A small population","Steady migration","Natural selection"],"Also a large population and no mutation, migration or selection."],
+["D1","Over 20 years, the frequency of an allele changes from 0.30 to 0.45. What can you conclude?",["The population isn't in equilibrium","The allele must be dominant","The population is in equilibrium","The allele must be harmful"],"Changing allele frequencies mean the gene pool is evolving."],
+["D1","Why do harmful recessive alleles rarely disappear?",["They hide in heterozygotes","They are copied more often in meiosis","They turn into dominant alleles","They can't be passed to offspring"],"Selection acts on phenotypes, and carriers look unaffected."],
+/* D2 */
+["D2","A storm kills most of a bird population at random. The survivors have less variety. This is…",["a bottleneck effect","gene flow","natural selection","mutation"],"Few survivors, few alleles."],
+["D2","Genetic drift has its greatest effect in…",["small populations","large populations","populations with migration","populations that reproduce asexually"],"Chance matters more with fewer individuals."],
+["D2","Which process makes brand new alleles?",["Mutation","Gene flow","Genetic drift","Nonrandom mating"],"The rest only rearrange or remove existing ones."],
+["D2","Pollen blows from one field of canola to another. The gene pools become…",["more alike, through gene flow","more different, through gene flow","more alike, through mutation","more different, through selection"],"Alleles are being shared."],
+["D2","Twenty people settle an island. Many of their descendants have a condition that is rare elsewhere. This is…",["the founder effect","gene flow","competitive exclusion","convergent evolution"],"The small starting group happened to carry the allele."],
+["D2","Why is the sickle cell allele common in regions with malaria?",["Heterozygotes are protected from severe malaria","Malaria causes the mutation in blood cells","The allele is dominant, so it spreads quickly","People with two copies can't get malaria or anemia"],"This is heterozygote advantage."],
+["D2","Bacteria become resistant to an antibiotic mainly because…",["resistant ones survive and reproduce","each one learns to resist the drug","the drug causes useful mutations on purpose","all bacteria change a little each day"],"The variation existed first; selection acts on it."],
+["D2","Close relatives often mate in a small, isolated herd of caribou. What happens?",["The share of homozygotes rises","New alleles appear quickly","The share of heterozygotes rises","The gene pool stays in equilibrium"],"Inbreeding brings matching alleles together."],
+/* D3 */
+["D3","Hawks and owls hunt the same mice in one meadow. This is…",["interspecific competition","mutualism","commensalism","intraspecific competition"],"Two species, same food, both worse off."],
+["D3","Two bull elk fight over a mate. This is…",["intraspecific competition","interspecific competition","parasitism","predation"],"Same species."],
+["D3","Orchids grow high on trees to reach light and don't harm the tree. This is…",["commensalism","mutualism","parasitism","competition"],"One gains and the other isn't affected."],
+["D3","A harmless fly has the yellow and black stripes of a wasp. This is…",["Batesian mimicry","Müllerian mimicry","camouflage","mutualism"],"A harmless species copies a harmful one."],
+["D3","On a graph of hares and lynx, which peaks first?",["Hares","Lynx","Both at the same time","Neither has peaks"],"Lynx rise after their food does."],
+["D3","Five species of warbler feed at different heights in the same spruce. This is…",["resource partitioning","competitive exclusion","mutualism","commensalism"],"Splitting the niche reduces competition."],
+["D3","Two species of Paramecium are grown together with one food source. One dies out. This shows…",["competitive exclusion","resource partitioning","commensalism","succession"],"They can't share exactly the same niche."],
+["D3","Bacteria in a moose's gut digest cellulose, and both benefit. This is…",["mutualism","parasitism","commensalism","predation"],"The moose gets nutrients; the bacteria get food and shelter."],
+/* D4 */
+["D4","Which event would lead to primary succession?",["Lava cools into new rock","A forest is burned","A farm field is abandoned","A forest is logged"],"No soil is present."],
+["D4","A forest fire is followed by fireweed, then aspen, then spruce. This is…",["secondary succession","primary succession","a climax community","competitive exclusion"],"The soil was still there."],
+["D4","What do lichens do in primary succession?",["Help break rock into soil","Shade out the spruce seedlings","Fix sunlight into the soil","Form the climax community"],"They are pioneers."],
+["D4","Why does secondary succession go faster than primary?",["Soil and seeds are already present","There are no plants competing for light","Lichens grow faster on burned ground","The climate becomes warmer after a fire"],"Building soil is the slow part."],
+["D4","Why do spruce replace aspen in many boreal forests?",["Spruce seedlings can grow in shade","Spruce seedlings need full sun","Aspen can't grow in soil","Aspen are pioneers on bare rock"],"Aspen seedlings can't."],
+["D4","Lodgepole pine cones open in fire. What advantage is this?",["Seeds fall on open, sunny ground","Seeds are carried away by lynx","Adult trees can't be burned","The cones cool the forest floor"],"Little competition, plenty of light and ash nutrients."],
+["D4","Which usually increases as succession goes on?",["Species diversity","Amount of bare rock","Number of pioneer species only","Light at ground level"],"So does total biomass."],
+/* D5 */
+["D5","There are 180 ground squirrels in a 12 ha field. What is the population density?",{n:15,u:"squirrels/ha"},"180 ÷ 12 = 15.0."],
+["D5","A population has 45 births, 20 deaths, 5 immigrants and 12 emigrants. What is the change in population size?",{n:18,u:"individuals"},"(45 + 5) − (20 + 12) = 18."],
+["D5","A population of 400 geese grows by 60 in one year. What is the per capita growth rate? Answer to two decimal places.",{n:0.15,u:"per year"},"60 ÷ 400 = 0.15."],
+["D5","A trout population goes from 900 to 1500 in 4 years. What is the average growth rate?",{n:150,u:"trout/a"},"600 ÷ 4 = 150."],
+["D5","A closed population of 1200 has a cgr of 0.05 for one year. How many are there at the end?",{n:1260,u:"individuals"},"ΔN = 0.05 × 1200 = 60."],
+["D5","Which would you count in a closed population?",["Births and deaths only","Births and immigration only","Immigration and emigration only","Births, deaths and emigration"],"Nothing gets in or out."],
+["D5","Why use per capita growth rate rather than growth rate?",["To compare populations of different sizes","To find the area of a habitat","To find the carrying capacity directly","To count only the immigrants"],"It gives the change per individual."],
+["D5","Penguins nest just out of pecking reach of each other. Their distribution is…",["uniform","clumped","random","logistic"],"Territories space them out evenly."],
+/* D6 */
+["D6","A population growing logistically levels off at its…",["carrying capacity","biotic potential","growth rate","lag phase"],"K is what the environment can support."],
+["D6","Which is a density-dependent factor?",["Disease spreading through a crowded herd","A spring flood","A forest fire","An early frost"],"It spreads more easily when individuals are close."],
+["D6","A species has many tiny offspring and gives no care. It is…",["r-selected","K-selected","a climax species","an example of commensalism"],"Most offspring die young."],
+["D6","Food becomes scarce for a population of deer. What happens to environmental resistance and growth?",["Resistance rises, growth falls","Resistance falls, growth falls","Resistance rises, growth rises","Resistance falls, growth rises"],"Resistance is anything that holds growth back."],
+["D6","When is a logistic population growing fastest?",["At about half its carrying capacity","At its carrying capacity","During the lag phase","During the stationary phase"],"Many individuals and still enough resources."],
+["D6","Yeast in a sealed flask grow quickly, then die off. Why?",["Food runs out and wastes build up","They become K-selected","Immigration stops the growth","Their biotic potential rises"],"A closed system can't be refilled or cleaned."],
+["D6","Which set describes a K-selected species?",["Long life, few offspring, much care","Short life, many offspring, little care","Long life, many offspring, no care","Short life, few offspring, much care"],"Bears and whales, for example."],
+["D6","A population is above its carrying capacity. What is expected next?",["Deaths exceed births","Births exceed deaths","Growth becomes exponential","The lag phase begins"],"The population falls back toward K."]
+];
+
+const FC = [["Gene pool","All the alleles in a population."],["p and q","Frequencies of the dominant and recessive alleles."],["p²","Fraction that is homozygous dominant."],["2pq","Fraction that is heterozygous."],["q²","Fraction that is homozygous recessive. Start here."],["Hardy–Weinberg conditions","Large, random mating, no mutation, migration or selection."],["Genetic drift","Random change, strong in small populations."],["Bottleneck effect","Few survivors after a disaster."],["Founder effect","A few start a new population."],["Gene flow","Alleles move with migrants."],["Heterozygote advantage","Carriers do best, as with sickle cell and malaria."],["Mutualism","Both benefit."],["Commensalism","One benefits, the other isn't affected."],["Parasitism","One benefits, the other is harmed."],["Interspecific competition","Between species."],["Intraspecific competition","Within one species."],["Competitive exclusion","Two species can't keep the same niche."],["Batesian mimicry","Harmless copies harmful."],["Müllerian mimicry","Harmful species look alike."],["Primary succession","Starts without soil."],["Secondary succession","Starts with soil."],["Pioneer species","First to arrive."],["Climax community","Fairly stable final stage."],["gr","ΔN ÷ Δt"],["cgr","ΔN ÷ N, using the starting N."],["Biotic potential","Greatest possible reproduction."],["Environmental resistance","All limits on growth."],["Carrying capacity","K: the number the environment can support."],["Density-dependent","Stronger when crowded."],["r-selected","Many offspring, little care."],["K-selected","Few offspring, much care."]];
+
+const SORT_NAMES = { m: 'Mutualism', c: 'Commensalism', p: 'Parasitism', d: 'Predation', i: 'Competition' };
+const SORT = [["A bee takes nectar and carries pollen","m","Both gain."],["An alga and a fungus live together as lichen","m","The alga makes sugar; the fungus holds water."],["Barnacles ride on a whale","c","The whale isn't affected much."],["A bird nests in a spruce tree","c","The tree isn't harmed."],["A tick feeds on a moose","p","The host is harmed but usually not killed."],["A tapeworm lives in a dog","p","It takes the dog's food."],["A wolf eats a caribou","d","The prey is killed."],["A great horned owl catches a hare","d","The prey is killed."],["Foxes and coyotes hunt the same voles","i","Between species: interspecific."],["Spruce seedlings crowd each other for light","i","Within a species: intraspecific."],["Cleaner fish eat parasites off a larger fish","m","One gets food, the other gets clean."],["Two species of barnacle fight for space on a rock","i","One may exclude the other."]];
+
+const STEPS = ["A glacier leaves bare rock","Lichens settle on the rock","Mosses trap dust and the first soil","Grasses and herbs take root","Shrubs move in","Aspen form a sunny forest","Spruce seedlings grow in the shade","Spruce form the climax community"], SWAPS = [], STEPS_NOTE = 'Each stage makes the place better for the next.';
+
+/* problem gym: every problem is generated, and its answer is calculated from the same numbers */
+const pick = a => a[Math.floor(Math.random() * a.length)], rint = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), mix = a => a.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]), r2 = x => Math.round(x * 100) / 100, sg = v => (v < 0 ? '−' : '') + Math.abs(v);
+const AN = ['elk', 'geese', 'trout', 'bison', 'frogs', 'hares', 'moose'];
+const GYM = {
+  hw: ['Hardy–Weinberg', () => { const k = rint(1, 9), q = k / 10, p = (10 - k) / 10, N = pick([200, 500, 1000, 2000, 5000]), aa = Math.round(q * q * N), het = Math.round(2 * p * q * N), t = rint(0, 3), S = `q² = ${aa} ÷ ${N} = ${r2(q * q)}, so q = ${q} and p = ${p}. `, a = pick(AN); return [{ q: `In a population of ${N} ${a}, ${aa} show a recessive trait. What is the frequency of the recessive allele? Answer to one decimal place.`, n: q, u: '(0 to 1)', why: S }, { q: `In a population of ${N} ${a} in equilibrium, ${aa} show a recessive trait. How many are heterozygous?`, n: het, u: a, why: S + `2pq = ${r2(2 * p * q)}. Times ${N} gives ${het}.` }, { q: `In a population of ${N} ${a} in equilibrium, ${N - aa} show the dominant trait. What is p? Answer to one decimal place.`, n: p, u: '(0 to 1)', why: `The rest, ${aa}, are recessive. ` + S }, { q: `The frequency of a dominant allele is ${p}. What fraction of the population is homozygous dominant? Answer to two decimal places.`, n: r2(p * p), u: '(0 to 1)', why: `p² = ${p}² = ${r2(p * p)}.` }][t]; }],
+  dn: ['Change in size', () => { const a = pick(AN), N = 50 * rint(4, 20), b = rint(20, 90), d = rint(10, 80), i = rint(0, 20), e = rint(0, 20), v = b + i - d - e; return Math.random() < .5 ? { q: `A population of ${N} ${a} has ${b} births, ${d} deaths, ${i} immigrants and ${e} emigrants. What is the new population size?`, n: N + v, u: a, why: `ΔN = (${b} + ${i}) − (${d} + ${e}) = ${sg(v)}. ${N} ${v < 0 ? '−' : '+'} ${Math.abs(v)} = ${N + v}.` } : { q: `After ${b} births, ${d} deaths and ${i} immigrants, with no emigration, a population of ${N} ${a} changes to what size?`, n: N + b + i - d, u: a, why: `ΔN = (${b} + ${i}) − ${d} = ${sg(b + i - d)}. The new size is ${N + b + i - d}.` }; }],
+  cgr: ['Growth rates', () => { const a = pick(AN), N = pick([200, 400, 500, 800, 1000]), c = rint(2, 30), d = N * c / 100, t = rint(2, 5), g = rint(5, 60), k = rint(0, 2); return [{ q: `A population of ${N} ${a} grows by ${d} in one year. What is the per capita growth rate? Answer to two decimal places.`, n: c / 100, u: 'per year', why: `cgr = ΔN ÷ N = ${d} ÷ ${N} = ${c / 100}.` }, { q: `A population of ${N} ${a} has a per capita growth rate of ${c / 100} for one year. How many ${a} are there at the end of the year?`, n: N + d, u: a, why: `ΔN = ${c / 100} × ${N} = ${d}. ${N} + ${d} = ${N + d}.` }, { q: `A population grows from ${N} to ${N + g * t} ${a} in ${t} years. What is the average growth rate?`, n: g, u: a + ' per year', why: `gr = ${g * t} ÷ ${t} = ${g} per year.` }][k]; }],
+  den: ['Density', () => { const a = pick(AN), A = rint(4, 40), D = rint(3, 25); return Math.random() < .6 ? { q: `There are ${A * D} ${a} in an area of ${A} km². What is the population density?`, n: D, u: 'per km²', why: `D = N ÷ A = ${A * D} ÷ ${A} = ${D}.` } : { q: `A habitat of ${A} km² has a density of ${D} ${a} per km². How many ${a} live there?`, n: A * D, u: a, why: `N = D × A = ${D} × ${A} = ${A * D}.` }; }],
+  cause: ['Name the cause', () => { const [q, a] = pick([['A flood leaves 12 of 3000 mice alive', 'Bottleneck effect'], ['Three seeds blow to an empty island and start a population', 'Founder effect'], ['Wolves from B.C. move into Alberta and breed with the local pack', 'Gene flow'], ['Darker mice are eaten less often on dark lava', 'Natural selection'], ['UV light changes one base in a cell that becomes an egg', 'Mutation'], ['Peahens choose only males with the largest tails', 'Nonrandom mating']]); return { q: `${q}. What is changing the gene pool?`, opts: [a, ...mix(['Bottleneck effect', 'Founder effect', 'Gene flow', 'Natural selection', 'Mutation', 'Nonrandom mating'].filter(x => x !== a)).slice(0, 3)], why: { 'Bottleneck effect': 'A disaster leaves few survivors.', 'Founder effect': 'A few individuals start a new population.', 'Gene flow': 'Alleles arrive with migrants.', 'Natural selection': 'One phenotype leaves more offspring.', Mutation: 'A new allele is made.', 'Nonrandom mating': 'Mates are chosen, not random.' }[a] }; }],
+  fac: ['What limits it?', () => { const [q, d] = pick([['A disease that spreads by touch', 1], ['A forest fire', 0], ['Running short of nesting sites', 1], ['A sudden hailstorm', 0], ['Predators that switch to the most common prey', 1], ['A volcanic eruption', 0], ['Stress from overcrowding', 1], ['A very late frost', 0]]); return { q: `${q} lowers a population. What kind of factor is it?`, opts: d ? ['Density-dependent', 'Density-independent', 'Biotic potential'] : ['Density-independent', 'Density-dependent', 'Biotic potential'], why: d ? 'It has more effect when the population is crowded.' : 'It has the same effect whether there are many or few.' }; }]
+};
+
+const GUIDE = "b30d", DECK = "Population and community dynamics", TOPICS = {"D1":"Hardy–Weinberg","D2":"Gene pool change","D3":"Species interactions","D4":"Succession","D5":"Growth calculations","D6":"Curves, r and K"};
+</script>
+<script>
+/* ---------- shared helpers for every simulation ---------- */
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe = document.createElement('span'); probe.style.display = 'none'; document.body.appendChild(probe);
+const COLS = {};
+function readCols() {
+  for (const k of ['ink', 'ink2', 'rule', 'bg', 'bg2', 'panel', 'v', 'p', 'F', 'E', 'ok', 'bad', 'tan', 'red', 'cup', 'broth', 'pos', 'neg', 'B', 'fld']) {
+    probe.style.color = `var(--${k})`; COLS[k] = getComputedStyle(probe).color;
+  }
+}
+readCols();
+const REDRAW = new Set();
+const recolor = () => { readCols(); REDRAW.forEach(f => f()); };
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolor);
+new MutationObserver(recolor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+function fmt(x, sig = 3) {
+  if (!isFinite(x)) return '—';
+  if (x === 0) return '0';
+  const a = Math.abs(x);
+  if (a >= 1e4 || a < 1e-2) {
+    const e = Math.floor(Math.log10(a)); const m = x / 10 ** e;
+    return `${m.toFixed(sig - 1).replace('-', '−')} × 10${String(e).replace(/-/g, '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d])}`;
+  }
+  const d = Math.max(0, sig - 1 - Math.floor(Math.log10(a)));
+  return Number(Number(x.toPrecision(sig)).toFixed(Math.min(d, 6))).toLocaleString('en-CA', { minimumFractionDigits: Math.min(d, 6), maximumFractionDigits: Math.min(d, 6) }).replace('-', '−');
+}
+function setupCanvas(cv, draw) {
+  const ctx = cv.getContext('2d');
+  const size = () => {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw(r.width, r.height);
+  };
+  const ro = new ResizeObserver(size); ro.observe(cv);
+  REDRAW.add(() => { const r = cv.getBoundingClientRect(); draw(r.width, r.height); });
+  return { ctx, redraw: () => { const r = cv.getBoundingClientRect(); draw(r.width, r.height); } };
+}
+function arrow(ctx, x1, y1, x2, y2, col, w = 3, dash) {
+  const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
+  if (L < 1) return;
+  const h = Math.min(12, L * 0.45), ux = dx / L, uy = dy / L;
+  ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round';
+  if (dash) ctx.setLineDash(dash);
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - ux * h * .8, y2 - uy * h * .8); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - ux * h - uy * h * .55, y2 - uy * h + ux * h * .55); ctx.lineTo(x2 - ux * h + uy * h * .55, y2 - uy * h - ux * h * .55); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function label(ctx, txt, x, y, col, size = 13, align = 'left', weight = 700) {
+  ctx.save(); ctx.font = `${weight} ${size}px "Atkinson Hyperlegible Next", system-ui, sans-serif`; ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = 'middle';
+  ctx.fillText(txt, x, y); ctx.restore();
+}
+function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
+const $d = id => document.getElementById(id);
+
+
+/* shared: alpha version of a computed rgb colour */
+const alpha = (col, a) => col.replace('rgb(', 'rgba(').replace(')', `, ${a})`);
+/* shared: drag helper. pick(x,y) returns a handle or null; move(h,x,y) updates it */
+function draggable(cv, pick, move, done) {
+  let h = null;
+  cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); h = pick(e.clientX - r.left, e.clientY - r.top); if (h) { cv.setPointerCapture(e.pointerId); e.preventDefault(); cv.style.cursor = 'grabbing'; } });
+  cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; if (h) move(h, x, y); else cv.style.cursor = pick(x, y) ? 'grab' : 'default'; });
+  const end = () => { if (h) { h = null; cv.style.cursor = 'default'; done && done(); } };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+}
+/* shared: format a direction from x (east) and y (north) components */
+function compass(x, y) { if (Math.abs(y) < 1e-12 && Math.abs(x) < 1e-12) return '—'; if (Math.abs(y) < 1e-9 * Math.abs(x)) return x > 0 ? 'east' : 'west'; if (Math.abs(x) < 1e-9 * Math.abs(y)) return y > 0 ? 'north' : 'south'; return `${fmt(Math.atan(Math.abs(y) / Math.abs(x)) * 180 / Math.PI, 3)}° ${y > 0 ? 'N' : 'S'} of ${x > 0 ? 'E' : 'W'}`; }
+const ctrlHTML = (id, label, min, max, step, val) => `<label class="rg"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><output id="${id}-o"></output></label>`;
+const segHTML = (name, opts, cur) => `<div class="seg" role="group" aria-label="${name}">${opts.map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`;
+function segOn(el, cb) { el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); cb(b.dataset.k); }); }
+const line = (c, x1, y1, x2, y2, col, w = 2, dash) => { c.save(); c.strokeStyle = col; c.lineWidth = w; if (dash) c.setLineDash(dash); c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); c.restore(); };
+function sliders(root, defs, cb) { const get = {}; for (const [id, f] of Object.entries(defs)) { const el = root.querySelector('#' + id), o = root.querySelector('#' + id + '-o'); get[id] = () => +el.value; el.addEventListener('input', () => { o.textContent = f(+el.value); cb(); }); o.textContent = f(+el.value); get[id].set = v => { el.value = v; o.textContent = f(+el.value); }; } return get; }
+const cells = o => Object.entries(o).map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join('');
+
+/* shared: a labelled diagram. parts = { key: [name, text] }; shapes in the svg carry data-p="key" */
+function explorer(key, { svg, parts, start, quiz = true }) {
+  const root = document.querySelector(`[data-${key}]`); if (!root) return;
+  const ks = Object.keys(parts); let ask = null, bag = [], hit = 0, seen = 0;
+  root.innerHTML = `<div class="ctrl" style="margin:0 0 10px"${quiz ? '' : ' hidden'}>${segHTML('Mode', [['look', 'Explore'], ['quiz', 'Quiz me']], 'look')}</div><div class="dg">${svg}</div><div class="parts">${ks.map(k => `<button class="chip" type="button" data-p="${k}" aria-pressed="false">${parts[k][0]}</button>`).join('')}</div><div class="ex-out" aria-live="polite"></div>`;
+  const dg = root.querySelector('.dg'), out = root.querySelector('.ex-out'), chips = root.querySelector('.parts');
+  const mark = k => { dg.classList.toggle('sel', !!k); root.querySelectorAll('[data-p]').forEach(e => { e.classList.toggle('on', e.dataset.p === k); if (e.matches('.chip')) e.setAttribute('aria-pressed', e.dataset.p === k); }); };
+  const look = k => { mark(k); out.innerHTML = `<b>${parts[k][0]}</b>${parts[k][1]}`; };
+  const next = pre => { if (!bag.length) bag = ks.filter(k => dg.querySelector(`[data-p="${k}"]`)).sort(() => Math.random() - 0.5); ask = bag.pop(); mark(null); out.innerHTML = `${pre || ''}<b>Click on the diagram: ${parts[ask][0]}</b>${seen ? `${hit} of ${seen} right so far.` : 'Part names are hidden while you play.'}`; };
+  segOn(root.querySelector('.seg'), m => { const q = m === 'quiz'; chips.hidden = q; chips.style.display = q ? 'none' : ''; dg.querySelectorAll('[data-name]').forEach(t => t.style.visibility = q ? 'hidden' : ''); if (q) { hit = seen = 0; bag = []; next(); } else { ask = null; look(start || ks[0]); } });
+  root.addEventListener('click', e => { const p = e.target.closest('[data-p]'); if (!p) return; const k = p.dataset.p; if (!ask) return look(k); seen++; if (k === ask) { hit++; next('<span style="color:var(--ok);font-weight:700">Yes. </span>'); } else { const w = ask; seen && next(`<span class="warn">That was ${parts[k][0].toLowerCase()}, not ${parts[w][0].toLowerCase()}. </span>`); } });
+  look(start || ks[0]);
+}
+/* shared: a process, one step at a time. frames = [[title, text, svg]] */
+function stepper(key, frames, loop) {
+  const root = document.querySelector(`[data-${key}]`); if (!root) return; let i = 0;
+  root.innerHTML = `<div class="dg"></div><div class="st-cap" aria-live="polite"></div><div class="st-bar"><button class="btn sm" type="button" data-b="-1">Back</button><button class="btn sm" type="button" data-b="1">Next step</button><span class="sp"></span><span class="note" style="margin:0"></span></div>`;
+  const [dg, cap, n] = ['.dg', '.st-cap', '.note'].map(s => root.querySelector(s)), [bk, fw] = root.querySelectorAll('[data-b]');
+  const show = () => { const f = frames[i]; dg.innerHTML = f[2]; cap.innerHTML = `<b>${f[0]}</b>${f[1]}`; n.textContent = `${i + 1} of ${frames.length}`; bk.disabled = !i; fw.textContent = i === frames.length - 1 ? (loop || 'Start again') : 'Next step'; };
+  root.addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (!b) return; i = (i + +b.dataset.b + frames.length) % frames.length; show(); }); show();
+}
+/* shared: a canvas model with sliders. draw(c, W, H, g, mode); read and note return text for the values */
+function lab(key, { h = 280, aria, seg, sl = {}, btn, draw, read, note }) {
+  const root = document.querySelector(`[data-${key}]`); if (!root) return; let mode = seg ? seg[2] : null;
+  root.innerHTML = `<div class="fig" style="height:${h}px"><canvas role="img" aria-label="${aria}"></canvas></div>${seg ? `<div class="ctrl">${segHTML(...seg)}</div>` : ''}<div class="ctrl">${Object.entries(sl).map(([k, s]) => ctrlHTML(key + '-' + k, ...s.slice(0, 5))).join('')}${btn ? `<button class="btn sm" type="button" data-go>${btn[0]}</button>` : ''}</div><div class="readout"></div><p class="note" aria-live="polite"></p>`;
+  const cv = root.querySelector('canvas'), g = {}, raw = sliders(root, Object.fromEntries(Object.entries(sl).map(([k, s]) => [key + '-' + k, s[5]])), () => up());
+  for (const k in sl) Object.defineProperty(g, k, { get: () => raw[key + '-' + k]() });
+  const { redraw } = setupCanvas(cv, (W, H) => { const c = cv.getContext('2d'); c.clearRect(0, 0, W, H); draw(c, W, H, g, mode); });
+  const up = () => { root.querySelector('.readout').innerHTML = read ? cells(read(g, mode)) : ''; root.querySelector('.note').textContent = note ? note(g, mode) : ''; redraw(); };
+  if (seg) segOn(root.querySelector('.seg'), k => { mode = k; up(); });
+  if (btn) root.querySelector('[data-go]').addEventListener('click', () => { btn[1](g, mode); up(); });
+  up();
+}
+/* shared: graph axes. Returns the two scale functions */
+function axes(c, W, H, { x: [x0, x1], y: [y0, y1], xt = [], yt = [], xl = '', yl = '', l = 46 }) {
+  const X = v => l + (W - l - 14) * (v - x0) / (x1 - x0), Y = v => H - 40 - (H - 66) * (v - y0) / (y1 - y0);
+  line(c, l, 18, l, H - 40, COLS.ink, 1.6); line(c, l, H - 40, W - 8, H - 40, COLS.ink, 1.6);
+  for (const t of xt) { const [v, s] = Array.isArray(t) ? t : [t, t]; label(c, String(s), X(v), H - 28, COLS.ink2, 11, 'center'); }
+  for (const t of yt) { const [v, s] = Array.isArray(t) ? t : [t, t]; label(c, String(s), l - 6, Y(v), COLS.ink2, 11, 'right'); line(c, l, Y(v), W - 10, Y(v), COLS.rule, 1); }
+  label(c, xl, W - 10, H - 10, COLS.ink2, 11.5, 'right'); label(c, yl, l + 6, 10, COLS.ink2, 11.5);
+  return { X, Y };
+}
+const curve = (c, X, Y, f, a, b, col, w = 3, n = 160, dash) => { c.save(); c.strokeStyle = col; c.lineWidth = w; if (dash) c.setLineDash(dash); c.beginPath(); for (let i = 0; i <= n; i++) { const v = a + (b - a) * i / n; c[i ? 'lineTo' : 'moveTo'](X(v), Y(f(v))); } c.stroke(); c.restore(); };
+const blob = (c, x, y, r, col) => { c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = col; c.fill(); };
+/* shared: small svg pieces */
+const vb = (w, h, s) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Diagram"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="context-stroke"/></marker></defs>${s}</svg>`;
+const tx = (x, y, s, o = '') => `<text x="${x}" y="${y}" font-size="14" text-anchor="middle" ${o}>${s}</text>`;
+const nm = (x, y, s, o = '') => tx(x, y, s, 'data-name ' + o);
+const ar = (d, col = 'ink2', o = '') => `<path d="${d}" fill="none" stroke="var(--${col})" stroke-width="3" marker-end="url(#ah)" ${o}/>`;
+const bx = (x, y, w, h, s, col = 'panel', o = '') => `<g ${o}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="var(--${col})" stroke="var(--ink)" stroke-width="2"/>${s.split('|').map((t, i, a) => tx(x + w / 2, y + h / 2 + 5 + (i - (a.length - 1) / 2) * 17, t)).join('')}</g>`;
+
+/* ---------- evolution simulator (hero) ---------- */
+{
+  let seed = 1, key = '', runs = []; const G = 60, L = ['v', 'red', 'F', 'ok', 'p', 'tan'];
+  const sim = (n, m) => { const k = [n, m, seed].join(); if (k === key) return runs; key = k; runs = L.map(() => { const o = [.5]; for (let t = 0; t < G; t++) { let p = o[t]; if (m === 'sel') { const w = p * p + 2 * p * (1 - p) + .8 * (1 - p) ** 2; p = (p * p + p * (1 - p)) / w; } if (m === 'flow') p = .95 * p + .05 * .9; let c = 0; for (let i = 0; i < 2 * n; i++) c += Math.random() < p; o.push(c / (2 * n)); } return o; }); return runs; };
+  lab('evo', { h: 290, aria: 'Frequency of allele A in six populations over 60 generations', seg: ['Force', [['dr', 'Chance only'], ['sel', 'Selection against aa'], ['flow', 'Gene flow']], 'dr'], sl: { n: ['Population', 5, 500, 5, 20, v => String(v)] }, btn: ['Run again', () => { seed++; }],
+    draw(c, W, H, g, m) { const R = sim(g.n, m), { X, Y } = axes(c, W, H, { x: [0, G], y: [0, 1], xt: [0, 20, 40, 60], yt: [0, .5, 1], xl: 'generation', yl: 'frequency of allele A (p)' }); R.forEach((r, i) => curve(c, X, Y, t => r[Math.min(G, Math.floor(t))] + (r[Math.min(G, Math.floor(t) + 1)] - r[Math.min(G, Math.floor(t))]) * (t % 1), 0, G, COLS[L[i]], 2.4, 240)); },
+    read: (g, m) => { const e = sim(g.n, m).map(r => r[G]); return { 'Lost or fixed': `${e.filter(x => x === 0 || x === 1).length} of 6`, 'Range of p at the end': `${Math.min(...e).toFixed(2)} to ${Math.max(...e).toFixed(2)}` }; },
+    note: (g, m) => m === 'sel' ? 'aa individuals are 20% less likely to survive. In a big population p climbs steadily; in a tiny one, chance can still win.' : m === 'flow' ? 'Migrants from a population with p = 0.90 pull every line toward 0.90.' : g.n < 60 ? 'This is genetic drift. Nothing favours either allele, yet some populations lose one entirely.' : 'Bigger populations hold closer to 0.50. An endless one would never move: that is Hardy–Weinberg equilibrium.' });
+}
+
+/* ---------- Hardy-Weinberg (D1) ---------- */
+lab('hw', { h: 290, aria: 'Square showing genotype fractions', sl: { q: ['q (allele a)', 0, 1, .01, .2, v => v.toFixed(2)] },
+  draw(c, W, H, g) { const q = g.q, p = 1 - q, S = Math.min(W - 60, H - 50), x = (W - S) / 2, y = 34, R = (a, b, w, h, col, s) => { c.fillStyle = alpha(col, .55); c.fillRect(x + a * S, y + b * S, w * S, h * S); c.strokeStyle = COLS.ink; c.lineWidth = 1.5; c.strokeRect(x + a * S, y + b * S, w * S, h * S); if (w * S > 34 && h * S > 18) label(c, s, x + (a + w / 2) * S, y + (b + h / 2) * S, COLS.ink, 15, 'center'); }; R(0, 0, p, p, COLS.v, 'AA  p²'); R(p, 0, q, p, COLS.F, 'Aa  pq'); R(0, p, p, q, COLS.F, 'Aa  pq'); R(p, p, q, q, COLS.red, 'aa  q²'); if (p > .08) label(c, 'p', x + p * S / 2, y - 12, COLS.v, 15, 'center'); if (q > .08) label(c, 'q', x + (p + q / 2) * S, y - 12, COLS.red, 15, 'center'); if (p > .08) label(c, 'p', x - 14, y + p * S / 2, COLS.v, 15, 'center'); if (q > .08) label(c, 'q', x - 14, y + (p + q / 2) * S, COLS.red, 15, 'center'); },
+  read: g => { const q = g.q, p = 1 - q; return { 'AA (p²)': (p * p).toFixed(4), 'Aa (2pq)': (2 * p * q).toFixed(4), 'aa (q²)': (q * q).toFixed(4) }; },
+  note: g => g.q > 0 && g.q < .3 ? `When a is rare, almost all copies hide in carriers: about ${Math.round(2 * (1 - g.q) / g.q)} carriers for each aa individual.` : 'The largest possible share of heterozygotes is 0.50, when p = q = 0.50.' });
+
+/* ---------- predator and prey (D3) ---------- */
+{
+  const run = (h, rem) => { let x = 30, y = 8; const o = [], a = .6, b = .035 * h, c = .5, d = .012 * h, f = (x, y) => [a * x * (1 - x / 220) - b * x * y, d * x * y - c * y], dt = .05; for (let i = 0; i <= 1200; i++) { if (rem && i === 600) y = 0; o.push([x, y]); const [k1, l1] = f(x, y), [k2, l2] = f(x + dt / 2 * k1, y + dt / 2 * l1); x += dt * k2; y += dt * l2; } return o; };
+  lab('lv', { h: 270, aria: 'Graph of prey and predators over time', seg: ['Scenario', [['n', 'Both species'], ['r', 'Predators removed at 30']], 'n'], sl: { h: ['Hunting success', .6, 1.6, .1, 1, v => v.toFixed(1) + '×'] },
+    draw(c, W, H, g, m) { const o = run(g.h, m === 'r'), { X, Y } = axes(c, W, H, { x: [0, 60], y: [0, m === 'r' ? 235 : 130], xt: [0, 15, 30, 45, 60], xl: 'time', yl: 'number of individuals', l: 18 }), at = k => t => o[Math.min(1200, Math.round(t * 20))][k]; curve(c, X, Y, at(0), 0, 60, COLS.v, 3, 300); curve(c, X, Y, at(1), 0, 60, COLS.red, 3, 300); label(c, 'prey', W - 90, 10, COLS.v, 13, 'right'); label(c, 'predators', W - 12, 10, COLS.red, 13, 'right'); },
+    note: (g, m) => m === 'r' ? 'Without predators the prey rise to the limit set by food. In real life they often overshoot, strip the plants, and crash.' : 'Prey peak first, then predators. Better hunters leave fewer prey, so in the end there is food for fewer predators.' });
+}
+
+/* ---------- succession (D4) ---------- */
+{
+  const base = s => vb(420, 220, '<rect width="420" height="220" fill="color-mix(in srgb,var(--v) 10%,var(--bg))"/>' + s), rock = h => `<path d="M0 ${170 - h}Q110 ${158 - h} 210 ${172 - h}T420 ${166 - h}V220H0z" fill="${h ? 'var(--tan)' : 'none'}" opacity=".8"/><path d="M0 178Q110 166 210 180T420 174V220H0z" fill="var(--ink2)"/>`, gr = (n, y) => Array.from({ length: n }, (_, i) => { const x = 14 + i * 400 / n; return `<path d="M${x} ${y}l-4 -18M${x} ${y}l1 -22M${x} ${y}l6 -16" stroke="var(--ok)" stroke-width="2.4"/>`; }).join(''), sh = xs => xs.map(x => `<circle cx="${x}" cy="138" r="20" fill="var(--ok)" opacity=".85"/><circle cx="${x + 18}" cy="146" r="15" fill="var(--ok)" opacity=".7"/>`).join(''), asp = xs => xs.map(x => `<path d="M${x} 164V80" stroke="var(--panel)" stroke-width="8"/><path d="M${x} 164V80" stroke="var(--ink2)" stroke-width="8" stroke-dasharray="2 12"/><circle cx="${x}" cy="66" r="28" fill="var(--E)" opacity=".85"/>`).join(''), spr = (xs, h = 1) => xs.map(x => `<path d="M${x} 166V${166 - 20 * h}" stroke="var(--broth)" stroke-width="7"/><path d="M${x} ${166 - 140 * h}L${x + 27 * h} ${166 - 60 * h}H${x - 27 * h}zM${x} ${166 - 105 * h}L${x + 32 * h} ${166 - 16 * h}H${x - 32 * h}z" fill="var(--ok)" stroke="var(--ink)" stroke-width="1"/>`).join('');
+  stepper('succ', [['Bare rock', 'A glacier has melted back. No soil, so this is primary succession.', base(rock(0))], ['Pioneers', 'Lichens and mosses cling to rock. Their acids break it down, and when they die they add the first soil.', base(rock(0) + [30, 90, 150, 220, 290, 350].map((x, i) => `<ellipse cx="${x}" cy="${174 + (i % 2) * 3}" rx="22" ry="6" fill="var(--${i % 2 ? 'E' : 'ok'})"/>`).join(''))], ['Grasses and herbs', 'Thin soil holds water and roots. After a fire, secondary succession starts about here, because the soil is still there.', base(rock(6) + gr(22, 168))], ['Shrubs', 'Deeper soil. Birds arrive with more seeds.', base(rock(10) + gr(16, 166) + sh([50, 150, 250, 350]))], ['Aspen', 'Fast-growing trees that need full sun. Spruce seedlings start in their shade.', base(rock(14) + asp([50, 130, 215, 300, 375]) + spr([90, 175, 258, 338], .28))], ['Climax: spruce forest', 'Spruce overtops the aspen and shades out its seedlings. Stable until the next fire.', base(rock(18) + spr([40, 105, 172, 240, 308, 378]))]]);
+}
+
+/* ---------- four doors (D5) ---------- */
+lab('doors', { h: 170, aria: 'A population with arrivals and departures', sl: { b: ['Births', 0, 100, 5, 60, v => String(v)], i: ['Immigration', 0, 50, 5, 10, v => String(v)], d: ['Deaths', 0, 100, 5, 35, v => String(v)], e: ['Emigration', 0, 50, 5, 15, v => String(v)] },
+  draw(c, W, H, g) { const cx = W / 2, dn = g.b + g.i - g.d - g.e; c.fillStyle = alpha(COLS.v, .2); rrect(c, cx - 62, 40, 124, 90, 14); c.fill(); label(c, 'N = 250', cx, 74, COLS.ink, 16, 'center'); label(c, 'now ' + (250 + dn), cx, 100, dn < 0 ? COLS.red : COLS.ok, 14, 'center'); for (const [s, v, x0, x1, y, col] of [['births', g.b, 14, cx - 68, 60, COLS.ok], ['immigration', g.i, 14, cx - 68, 118, COLS.ok], ['deaths', g.d, cx + 68, W - 14, 60, COLS.red], ['emigration', g.e, cx + 68, W - 14, 118, COLS.red]]) { if (v) arrow(c, x0, y, x1, y, col, 2 + v / 14); label(c, s, (x0 + x1) / 2, y - 18, COLS.ink, 12, 'center'); } },
+  read: g => { const dn = g.b + g.i - g.d - g.e, s = v => (v < 0 ? '−' : '+') + Math.abs(v); return { 'ΔN': s(dn), 'gr over 2 years': s(dn / 2) + ' per year', cgr: s(+(dn / 250).toFixed(3)) }; }, note: g => g.i || g.e ? 'An open population: individuals move in and out.' : 'A closed population: only births and deaths count.' });
+
+/* ---------- growth curves (D6) ---------- */
+lab('grow', { h: 280, aria: 'Population size over time', seg: ['Growth', [['s', 'S-curve'], ['j', 'J-curve']], 's'], sl: { r: ['Biotic potential', .2, 1.2, .05, .6, v => v.toFixed(2)], k: ['Carrying capacity', 200, 1000, 50, 800, v => String(v)], t: ['Time', 0, 20, .5, 8, v => v.toFixed(1)] },
+  draw(c, W, H, g, m) { const N = t => m === 'j' ? 10 * Math.exp(g.r * t) : g.k / (1 + (g.k / 10 - 1) * Math.exp(-g.r * t)), { X, Y } = axes(c, W, H, { x: [0, 20], y: [0, 1100], xt: [0, 5, 10, 15, 20], yt: [0, 500, 1000], xl: 'time', yl: 'population size (N)' }); if (m === 's') { line(c, X(0), Y(g.k), X(20), Y(g.k), COLS.F, 2, [6, 5]); label(c, 'K', X(.6), Y(g.k) - 9, COLS.F, 14); } const end = m === 'j' ? Math.min(20, Math.log(110) / g.r) : 20; curve(c, X, Y, N, 0, end, COLS.ok, 3.4, 240); if (N(g.t) <= 1100) blob(c, X(g.t), Y(N(g.t)), 7, COLS.red); },
+  read: (g, m) => { const N = m === 'j' ? 10 * Math.exp(g.r * g.t) : g.k / (1 + (g.k / 10 - 1) * Math.exp(-g.r * g.t)); return { N: N > 1e6 ? 'over a million' : Math.round(N).toLocaleString('en-CA'), 'Growth now': N > 1e6 ? 'off the chart' : Math.round(m === 'j' ? g.r * N : g.r * N * (1 - N / g.k)).toLocaleString('en-CA') + ' per unit time' }; },
+  note: (g, m) => { if (m === 'j') return 'No limits, so growth keeps speeding up. It can\'t last.'; const f = 1 / (1 + (g.k / 10 - 1) * Math.exp(-g.r * g.t)); return f < .1 ? 'Lag phase: few individuals to reproduce.' : f < .4 ? 'Exponential phase.' : f < .6 ? 'Near half of K: this is the fastest growth.' : f < .95 ? 'Slowing: environmental resistance is rising.' : 'Stationary phase: births and deaths balance near K.'; } });
+lab('surv', { h: 250, aria: 'Survivorship curves', seg: ['Type', [['1', 'I: humans, bears'], ['2', 'II: many birds'], ['3', 'III: fish, dandelions']], '1'],
+  draw(c, W, H, g, m) { const L = v => Math.log10(v), { X, Y } = axes(c, W, H, { x: [0, 100], y: [0, 3], yt: [[0, 1], [1, 10], [2, 100], [3, 1000]], xl: '% of maximum life span', yl: 'survivors (log scale)' }), F = { 1: t => 3 - 3 * (t / 100) ** 7, 2: t => 3 - 3 * t / 100, 3: t => 3 - 2.35 * (1 - Math.exp(-t / 7)) - .65 * t / 100 }; for (const k of '123') curve(c, X, Y, F[k], 0, 100, k === m ? COLS.red : COLS.rule, k === m ? 4 : 2.5); },
+  note: (g, m) => ({ 1: 'Most live to old age: few offspring, lots of care. Closest to K-selected.', 2: 'The same chance of dying at any age.', 3: 'Most die very young: huge numbers of offspring, little care. Closest to r-selected.' })[m] });
+</script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const icon = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const TNAME = TOPICS;
+
+/* storage (optional) */
+const KEY = 'instantprep-' + GUIDE + '-v1';
+let S = { v: {}, qc: {}, test: null, tools: {} };
+try { const r = localStorage.getItem(KEY); if (r) S = Object.assign(S, JSON.parse(r)); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+function paint() {
+  for (const a of $$('.plan a[data-t]')) {
+    const t = a.dataset.t, d = $('.dot', a), sc = $('.sc', a);
+    const done = S.qc[t] || S.tools[t];
+    d.className = 'dot' + (done ? ' d' : S.v[t] ? ' v' : '') + (S.qc[t] && S.qc[t][0] === S.qc[t][1] ? ' p' : '');
+    if (sc) sc.textContent = S.qc[t] ? `${S.qc[t][0]}/${S.qc[t][1]}` : t === 'test' && S.test != null ? `${S.test}%` : '';
+  }
+  const tb = $('#testBest'); if (tb) tb.textContent = S.test != null ? `Best so far: ${S.test}%` : '';
+}
+
+/* notes get icons */
+$$('.trap>b:first-child').forEach(b => b.insertAdjacentHTML('afterbegin', icon('warn')));
+
+/* recall mode */
+const covers = $$('.cv'); let recall = false;
+function setRecall(on) {
+  recall = on; document.body.classList.toggle('recall', on);
+  $$('[data-recall]').forEach(b => b.setAttribute('aria-pressed', on));
+  covers.forEach(c => { c.classList.remove('shown'); if (on) { c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-label', 'Covered answer. Press to uncover.'); } else { c.removeAttribute('tabindex'); c.removeAttribute('role'); c.removeAttribute('aria-label'); } });
+}
+const uncover = c => { c.classList.add('shown'); c.removeAttribute('tabindex'); c.removeAttribute('role'); c.removeAttribute('aria-label'); };
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-recall]')) return setRecall(!recall);
+  if (recall) { const c = e.target.closest('.cv:not(.shown)'); if (c) { e.preventDefault(); uncover(c); } }
+});
+document.addEventListener('keydown', e => { if (!recall) return; const c = e.target.closest && e.target.closest('.cv:not(.shown)'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); uncover(c); } });
+
+/* drawer */
+const rail = $('#rail'), scrim = $('#scrim'), mb = $('#menuBtn');
+const drawer = on => { rail.classList.toggle('open', on); scrim.classList.toggle('on', on); mb.setAttribute('aria-expanded', on); };
+mb.addEventListener('click', () => drawer(!rail.classList.contains('open')));
+scrim.addEventListener('click', () => drawer(false));
+rail.addEventListener('click', e => { if (e.target.closest('a') && matchMedia('(max-width:900px)').matches) drawer(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && rail.classList.contains('open')) { drawer(false); mb.focus(); } });
+
+/* where am I */
+const secs = $$('[data-t]').filter(x => x.matches('section'));
+const io = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting) {
+    const t = e.target.dataset.t;
+    if (!S.v[t]) { S.v[t] = 1; save(); paint(); }
+    $$('.plan a').forEach(a => a.setAttribute('aria-current', a.dataset.t === t));
+  }
+}, { rootMargin: '-40% 0px -55% 0px' });
+secs.forEach(s => io.observe(s));
+
+/* worked examples, one step at a time */
+for (const w of $$('.work')) {
+  const steps = $$('ol li', w); let n = 0;
+  steps.forEach(li => li.hidden = true);
+  const sb = $('[data-step]', w), ab = $('[data-all]', w);
+  const show = k => { n = k; steps.forEach((li, i) => li.hidden = i >= n); w.classList.toggle('done', n >= steps.length); sb.textContent = n >= steps.length ? 'Hide steps' : n ? 'Next step' : 'Show first step'; ab.hidden = n >= steps.length; };
+  sb.addEventListener('click', () => { show(n >= steps.length ? 0 : n + 1); if (n) steps[n - 1].setAttribute('tabindex', '-1'), steps[n - 1].focus({ preventScroll: true }); });
+  ab.addEventListener('click', () => show(steps.length));
+  show(0);
+}
+
+/* search */
+const idx = [];
+let k = 0;
+for (const s of secs) {
+  const h = $('h2', s); if (!h) continue;
+  const tag = TOPICS[s.dataset.t] ? `Topic ${s.dataset.t}` : 'Study hall';
+  idx.push({ t: h.textContent, s: tag, id: s.id, b: s.textContent });
+  for (const el of $$('.bite, .work, .trap, .tip, .fix, tbody tr', s)) {
+    const title = $('b, h4, th', el); if (!title) continue;
+    if (!el.id) el.id = 'x' + (++k);
+    idx.push({ t: title.textContent.replace(/^Worked/, '').trim(), s: `${tag} · ${h.textContent}`, id: el.id, b: el.textContent });
+  }
+}
+const qi = $('#q'), res = $('#results');
+qi.addEventListener('input', () => {
+  const q = qi.value.trim().toLowerCase();
+  if (q.length < 2) { res.innerHTML = ''; return; }
+  const hits = idx.map(x => ({ x, s: x.t.toLowerCase().includes(q) ? 2 : x.b.toLowerCase().includes(q) ? 1 : 0 })).filter(o => o.s).sort((a, b) => b.s - a.s).slice(0, 8);
+  res.innerHTML = hits.length ? hits.map(({ x }) => `<li><a href="#${x.id}" data-j="${x.id}">${esc(x.t)}<small>${esc(x.s)}</small></a></li>`).join('') : `<li class="none">Nothing found for "${esc(qi.value.trim())}".</li>`;
+});
+res.addEventListener('click', e => { const a = e.target.closest('[data-j]'); if (!a) return; const t = document.getElementById(a.dataset.j); if (t) setTimeout(() => { t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); }, 350); });
+
+/* question rendering shared by quick checks and the test */
+const isNR = q => !Array.isArray(q[2]);
+function qHTML(q, i) {
+  if (isNR(q)) return `<div class="q" data-i="${i}"><p class="qq" id="qq${i}-${uid}">${esc(q[1])}</p><form class="nr" data-nr><label class="sr" for="nr${i}-${uid}">Your answer</label><input id="nr${i}-${uid}" inputmode="decimal" autocomplete="off" placeholder="e.g. 4.32 or 4.32e3"><span class="u">${esc(q[2].u)}</span><button class="btn sm" type="submit">Check</button></form></div>`;
+  return `<div class="q" data-i="${i}"><p class="qq" id="qq${i}-${uid}">${esc(q[1])}</p><div class="opts" role="group" aria-labelledby="qq${i}-${uid}">${shuffle([0, 1, 2, 3]).map((o, n) => `<button class="opt" type="button" data-o="${o}"><span class="k">${'ABCD'[n]}</span><span>${esc(q[2][o])}</span><span class="mk"></span></button>`).join('')}</div></div>`;
+}
+let uid = 0;
+const parseNum = s => { s = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/[×x*]10\^?/i, 'e').replace(/−/g, '-'); return s === '' ? NaN : Number(s); };
+/* significant digits the student typed: 13 -> 2, 0.0114 -> 3, 1.1e-2 -> 2 */
+const sigFigs = s => { const m = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/−/g, '-').split(/[eE]|[×x*]10/)[0].replace(/^[-+]/, ''); const d = m.replace('.', '').replace(/^0+/, ''); return m.includes('.') ? d.length : d.replace(/0+$/, '').length || 1; };
+/* "to the nearest tenth" and similar: how many decimal places the question asks for, or null */
+const places = q => { const m = /nearest (whole|tenth|hundredth|thousandth)/i.exec(q[1]); return m ? { whole: 0, tenth: 1, hundredth: 2, thousandth: 3 }[m[1].toLowerCase()] : null; };
+const roundTo = (x, d) => Math.round(x * 10 ** d + (x >= 0 ? 1e-9 : -1e-9)) / 10 ** d;
+const ansText = q => { const d = places(q); return (d == null ? fmt(q[2].n, 3) : roundTo(q[2].n, d).toFixed(d).replace('-', '−')) + (q[2].u ? ' ' + q[2].u : ''); };
+function grade(box, q, ans) {
+  let ok;
+  if (isNR(q)) {
+    const x = parseNum(ans), sf = sigFigs(ans), n = q[2].n, d = places(q);
+    ok = isFinite(x) && (d != null
+      ? Math.abs(roundTo(x, d) - roundTo(n, d)) < 10 ** -d / 2
+      : Math.abs(x - n) <= Math.max(Math.abs(n) * 0.01, 1e-9) || (sf >= 2 && Math.abs(Number(n.toPrecision(sf)) - x) <= Math.abs(x) * 1e-9));
+    const f = $('form', box); f.classList.add(ok ? 'ok' : 'no'); $$('input,button', f).forEach(el => el.disabled = true);
+    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : `Not quite. The answer is ${esc(ansText(q))}.`}</b> ${esc(q[3])}</p>`);
+  } else {
+    ok = ans === 0;
+    $$('.opt', box).forEach(b => { b.disabled = true; const o = +b.dataset.o; if (o === 0) { b.classList.add('ok'); $('.mk', b).innerHTML = icon('check'); } else if (o === ans) { b.classList.add('no'); $('.mk', b).innerHTML = icon('x'); } else b.classList.add('dim'); });
+    box.insertAdjacentHTML('beforeend', `<p class="why" role="status"><b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(q[3])}</p>`);
+  }
+  return ok;
+}
+function answerFrom(e, box) {
+  const b = e.target.closest('.opt'); if (b && !b.disabled) return +b.dataset.o;
+  return null;
+}
+
+/* quick checks */
+for (const host of $$('.qc')) {
+  const t = host.dataset.t, pool = Q.filter(q => q[0] === t);
+  const draw = () => {
+    uid++;
+    const mc = shuffle(pool.filter(q => !isNR(q))).slice(0, 3), nr = shuffle(pool.filter(isNR)).slice(0, 1);
+    const set = shuffle(mc.concat(nr)); let n = 0, right = 0;
+    host.innerHTML = `<div class="qbox"><div class="qhead"><h3>Quick check</h3><span>${set.length} questions from a pool of ${pool.length}</span></div>${set.map(qHTML).join('')}<div class="qfoot" aria-live="polite">Answer all ${set.length} to see your score.</div></div>`;
+    const done = () => {
+      if (++n < set.length) return;
+      const prev = S.qc[t]; if (!prev || right / set.length >= prev[0] / prev[1]) S.qc[t] = [right, set.length]; save(); paint();
+      $('.qfoot', host).innerHTML = `<span>You got ${right} of ${set.length}.</span><span>${right === set.length ? 'All right. On to the next topic.' : 'Reread the cards above with Recall mode on, then try a new set.'}</span><button class="btn sm" type="button" data-again>Try a new set</button>`;
+    };
+    host.onclick = e => {
+      if (e.target.closest('[data-again]')) { draw(); $('.opt, input', host).focus(); return; }
+      const o = answerFrom(e); if (o == null) return;
+      const box = e.target.closest('.q'); if (grade(box, set[+box.dataset.i], o)) right++; done();
+    };
+    host.onsubmit = e => { e.preventDefault(); const box = e.target.closest('.q'); const inp = $('input', box); if (inp.disabled || !inp.value.trim()) return; if (grade(box, set[+box.dataset.i], inp.value)) right++; done(); };
+  };
+  draw();
+}
+
+/* practice test */
+{
+  const setup = $('#testSetup'), run = $('#testRun'); let len = 20, T = null;
+  $('#bankn').textContent = Q.length;
+  setup.addEventListener('click', e => { const c = e.target.closest('[data-len]'); if (c) { len = +c.dataset.len; $$('[data-len]', setup).forEach(x => x.setAttribute('aria-pressed', x === c)); } });
+  const start = (list, full) => { T = { list, i: 0, ans: [], full }; run.hidden = false; show(); run.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  $('#testGo').addEventListener('click', () => {
+    const nr = shuffle(Q.filter(isNR)), mc = shuffle(Q.filter(q => !isNR(q)));
+    /* about 28% numerical response, but never fewer questions than chosen when a bank has few NR items */
+    const nNR = Math.min(nr.length, Math.round(len * 0.28)), list = nr.slice(0, nNR).concat(mc.slice(0, len - nNR));
+    start(shuffle(list), true);
+  });
+  function show() {
+    uid++;
+    const q = T.list[T.i];
+    run.innerHTML = `<div class="ebar"><span>Question ${T.i + 1} of ${T.list.length}</span><span>Topic ${q[0]} · ${TNAME[q[0]]}</span><span class="sp"></span><span>${isNR(q) ? 'Numerical response' : 'Multiple choice'}</span></div><div class="prog"><span style="width:${T.i / T.list.length * 100}%"></span></div>${qHTML(q, 0).replace('class="q"', 'class="q tq"')}<div class="qfoot" id="tnav"></div>`;
+    const f = $('.opt, input', run); if (f) f.focus({ preventScroll: true });
+  }
+  const after = ok => {
+    T.ans[T.i] = ok;
+    $('#tnav', run).innerHTML = `<button class="btn pri" type="button" data-next>${T.i === T.list.length - 1 ? 'See my results' : 'Next question'} ${icon('arrow')}</button>`;
+    $('[data-next]', run).focus({ preventScroll: true });
+  };
+  run.addEventListener('click', e => {
+    if (e.target.closest('[data-next]')) { if (++T.i < T.list.length) show(); else results(); return; }
+    if (e.target.closest('[data-retry]')) return start(shuffle(T.missed), false);
+    if (e.target.closest('[data-new]')) return $('#testGo').click();
+    const o = answerFrom(e); if (o == null || T.ans[T.i] != null) return;
+    T.pick = o; after(grade($('.q', run), T.list[T.i], o));
+  });
+  run.addEventListener('submit', e => { e.preventDefault(); const inp = $('input', run); if (inp.disabled || !inp.value.trim()) return; T.pick = inp.value; after(grade($('.q', run), T.list[T.i], inp.value)); });
+  function results() {
+    const n = T.list.length, r = T.ans.filter(Boolean).length, pct = Math.round(r / n * 100);
+    if (T.full) S.test = Math.max(S.test || 0, pct); S.tools.test = 1; save(); paint();
+    const by = {}; T.list.forEach((q, i) => { by[q[0]] = by[q[0]] || [0, 0]; by[q[0]][1]++; if (T.ans[i]) by[q[0]][0]++; });
+    const miss = T.list.filter((q, i) => !T.ans[i]); T.missed = miss;
+    run.innerHTML = `<div class="big">${r}<small> / ${n}</small></div><p style="font-weight:700;margin:10px 0 4px">${T.full ? '' : 'Retry of missed questions (doesn\'t change your best score). '}${pct}%. ${pct >= 80 ? 'Strong. Review any misses and you are ready.' : pct >= 60 ? 'Getting there. Revisit the weakest topic below, then retry your misses.' : 'Go back to the topics with the shortest bars, use Recall mode, then try again.'}</p>
+      <div class="bars">${Object.keys(by).sort().map(t => `<div><span>${t} · ${TNAME[t]}</span><span class="tr"><span style="width:${by[t][0] / by[t][1] * 100}%"></span></span><b>${by[t][0]}/${by[t][1]}</b></div>`).join('')}</div>
+      <div class="btns">${miss.length ? '<button class="btn pri" type="button" data-retry>Retry the ones I missed</button>' : ''}<button class="btn" type="button" data-new>New test</button></div>
+      ${miss.length ? `<h3 style="margin:22px 0 10px;font-size:19px">Review (${miss.length})</h3><ol class="miss">${miss.map(q => `<li><p class="mq">${esc(q[1])}</p><p class="rt">${icon('check')} ${isNR(q) ? esc(ansText(q)) : esc(q[2][0])}</p><p>${esc(q[3])}</p></li>`).join('')}</ol>` : ''}`;
+    run.scrollIntoView({ block: 'start' });
+  }
+}
+
+/* flashcards */
+{
+  const host = $('#fc'); let q = shuffle(FC), got = 0, flip = false;
+  function draw() {
+    if (!q.length) { S.tools.cards = 1; save(); paint(); host.innerHTML = `<div class="tip" style="max-width:760px"><b>Deck finished</b>Every card sorted into "Got it".<div class="btns" style="margin-top:10px"><button class="btn pri" type="button" data-re>Shuffle and go again</button></div></div>`; return; }
+    const c = q[0];
+    host.innerHTML = `<div class="card-wrap"><button class="card${flip ? ' flip' : ''}" type="button" aria-label="${flip ? 'Answer: ' + esc(c[1]) : 'Term: ' + esc(c[0]) + '. Press to flip.'}"><span class="face front"><span class="fg"><span>${esc(DECK)}</span><span>${q.length} left</span></span><strong>${esc(c[0])}</strong><span class="hint">Click or press Space to flip</span></span><span class="face back"><span class="fg"><span>${esc(c[0])}</span><span>${q.length} left</span></span><p>${esc(c[1])}</p></span></button></div>
+      <div class="fcbar"><button class="btn" type="button" data-ag>Again</button><button class="btn pri" type="button" data-got>Got it</button><span class="sp"></span><span class="note" style="margin:0">${got} got it · ${q.length} to go</span></div>`;
+  }
+  host.addEventListener('click', e => {
+    if (e.target.closest('[data-re]')) { q = shuffle(FC); got = 0; flip = false; draw(); return; }
+    if (e.target.closest('.card')) { flip = !flip; const c = $('.card', host); c.classList.toggle('flip', flip); c.setAttribute('aria-label', flip ? 'Answer: ' + q[0][1] : 'Term: ' + q[0][0] + '. Press to flip.'); return; }
+    if (e.target.closest('[data-got]')) { q.shift(); got++; flip = false; draw(); const c = $('.card', host); if (c) c.focus(); return; }
+    if (e.target.closest('[data-ag]')) { q.push(q.shift()); flip = false; draw(); $('.card', host).focus(); }
+  });
+  draw();
+}
+
+/* step sorter */
+if (typeof STEPS !== 'undefined' && document.getElementById('ord')) {
+  const host = $('#ord'); let order;
+  const fresh = () => { do order = shuffle(STEPS.map((_, i) => i)); while (order.every((v, i) => v === i)); draw(); };
+  const okAt = (i) => { const v = order[i]; if (v === i) return true; return SWAPS.some(([a, b]) => (i === a && v === b && order[b] === a) || (i === b && v === a && order[a] === b)); };
+  function draw(msg = '', marks = false) {
+    host.innerHTML = `<p class="msg" aria-live="polite">${msg}</p><ol class="olist">${order.map((v, i) => `<li class="orow${marks ? okAt(i) ? ' ok' : ' no' : ''}"><span class="pos">${i + 1}</span><span>${esc(STEPS[v])}</span><span class="mv"><button class="ib" type="button" data-up aria-label="Move earlier: ${esc(STEPS[v])}" ${i ? '' : 'disabled'}>${icon('up')}</button><button class="ib" type="button" data-dn aria-label="Move later: ${esc(STEPS[v])}" ${i < order.length - 1 ? '' : 'disabled'}>${icon('down')}</button></span></li>`).join('')}</ol>
+      <div class="btns"><button class="btn pri" type="button" data-chk>Check my order</button><button class="btn" type="button" data-sol>Show a correct order</button><button class="btn" type="button" data-new>Shuffle</button></div>`;
+  }
+  host.addEventListener('click', e => {
+    const row = e.target.closest('.orow'), i = row ? $$('.orow', host).indexOf(row) : -1;
+    if (e.target.closest('[data-up]') && i > 0) { [order[i - 1], order[i]] = [order[i], order[i - 1]]; draw(); $$('.orow', host)[i - 1].querySelector(i - 1 ? '[data-up]' : '[data-dn]').focus(); return; }
+    if (e.target.closest('[data-dn]') && i < order.length - 1) { [order[i + 1], order[i]] = [order[i], order[i + 1]]; draw(); $$('.orow', host)[i + 1].querySelector(i + 1 < order.length - 1 ? '[data-dn]' : '[data-up]').focus(); return; }
+    if (e.target.closest('[data-chk]')) { const n = order.filter((_, i) => okAt(i)).length; S.tools.order = 1; save(); paint(); draw(n === order.length ? 'That order works.' : `${n} of ${order.length} steps are in a working position. Red ones need to move.`, true); return; }
+    if (e.target.closest('[data-sol]')) { order = STEPS.map((_, i) => i); draw(typeof STEPS_NOTE !== 'undefined' ? STEPS_NOTE : 'One correct order.', true); return; }
+    if (e.target.closest('[data-new]')) fresh();
+  });
+  fresh();
+}
+
+window.IP = { $, $$, esc, icon, shuffle, save, paint, get S() { return S; } };
+paint();
+}
+
+</script>
+<script>
+{
+const { $, $$, esc, icon, shuffle, save, paint } = IP; const S = IP.S;
+
+/* ---------- sorting drill ---------- */
+{
+const box = $('#sortBox'), KEYS = Object.keys(SORT_NAMES);
+let deck, i, right;
+function start() { deck = shuffle(SORT); i = 0; right = 0; show(); }
+function show() {
+  if (i >= deck.length) {
+    S.tools.sort = 1; save(); paint();
+    box.innerHTML = `<div class="tip" style="max-width:760px"><b>${right} of ${deck.length} sorted correctly</b>${right === deck.length ? 'A clean sweep.' : 'Go round again and watch the ones that tripped you up.'}<div class="btns" style="margin-top:10px"><button class="btn pri" type="button" data-re>Shuffle and go again</button></div></div>`;
+    return;
+  }
+  box.innerHTML = `<p class="note" style="margin:0 2px 6px">Statement ${i + 1} of ${deck.length}</p><p class="qq">${esc(deck[i][0])}</p>
+    <div class="opts" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))">${KEYS.map((k, n) => `<button class="opt" type="button" data-k="${k}"><span class="k">${n + 1}</span><span>${SORT_NAMES[k]}</span><span class="mk"></span></button>`).join('')}</div><div class="so-out" aria-live="polite"></div>`;
+}
+box.addEventListener('click', e => {
+  if (e.target.closest('[data-re]')) { start(); $('.opt', box).focus(); return; }
+  if (e.target.closest('[data-more]')) { i++; show(); const f = $('.opt', box) || $('[data-re]', box); f && f.focus(); return; }
+  const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+  const [, ans, why] = deck[i], ok = b.dataset.k === ans; if (ok) right++;
+  $$('.opt', box).forEach(x => { x.disabled = true; if (x.dataset.k === ans) { x.classList.add('ok'); $('.mk', x).innerHTML = icon('check'); } else if (x === b) { x.classList.add('no'); $('.mk', x).innerHTML = icon('x'); } else x.classList.add('dim'); });
+  $('.so-out', box).innerHTML = `<p class="why"><b>${ok ? 'Correct.' : `It's "${SORT_NAMES[ans]}".`}</b> ${esc(why)}</p><div class="qfoot"><span>${right} of ${i + 1} right</span><button class="btn pri sm" type="button" data-more>${i + 1 < deck.length ? 'Next statement' : 'See your score'}</button></div>`;
+  $('[data-more]', box).focus({ preventScroll: true });
+});
+start();
+}
+
+/* ---------- problem gym: GYM = { key: [label, generator] }; a generator returns { q, n, u, why } or { q, opts: [correct, ...wrong], why } ---------- */
+{
+const box = $('#gymBox'); let kind = 'mix', cur, streak = 0, best = 0;
+box.innerHTML = `${segHTML('Problem type', [['mix', 'Mix'], ...Object.entries(GYM).map(([k, v]) => [k, v[0]])], 'mix')}<div class="gy-q" style="margin-top:14px"></div>`;
+const host = $('.gy-q', box);
+function next() {
+  const ks = Object.keys(GYM), k = kind === 'mix' ? ks[Math.floor(Math.random() * ks.length)] : kind;
+  cur = GYM[k][1]();
+  host.innerHTML = `<p class="qq">${esc(cur.q)}</p>` + (cur.opts
+    ? `<div class="opts">${shuffle(cur.opts.map((_, i) => i)).map((o, n) => `<button class="opt" type="button" data-o="${o}"><span class="k">${'ABCD'[n]}</span><span>${esc(cur.opts[o])}</span><span class="mk"></span></button>`).join('')}</div>`
+    : `<form class="nr"><label class="sr" for="gyIn">Your answer</label><input id="gyIn" inputmode="decimal" autocomplete="off" placeholder="e.g. 4.32 or 4.32e3"><span class="u">${esc(cur.u)}</span><button class="btn sm" type="submit">Check</button></form>`) + '<div class="gy-out" aria-live="polite"></div>';
+}
+function finish(ok) {
+  streak = ok ? streak + 1 : 0; best = Math.max(best, streak); S.tools.gym = 1; save(); paint();
+  $('.gy-out', host).innerHTML = `<p class="why"><b>${ok ? 'Correct.' : cur.opts ? 'Not quite.' : `Not quite. The answer is ${esc(fmt(cur.n) + (cur.u ? ' ' + cur.u : ''))}.`}</b> ${esc(cur.why)}</p><div class="qfoot"><span>Streak: ${streak} · best ${best}</span><button class="btn pri sm" type="button" data-more>Next problem</button></div>`;
+  $('[data-more]', host).focus({ preventScroll: true });
+}
+segOn($('.seg', box), k => { kind = k; next(); });
+host.addEventListener('click', e => {
+  if (e.target.closest('[data-more]')) { next(); const f = $('.opt, input', host); f && f.focus({ preventScroll: true }); return; }
+  const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+  $$('.opt', host).forEach(x => { x.disabled = true; if (x.dataset.o === '0') { x.classList.add('ok'); $('.mk', x).innerHTML = icon('check'); } else if (x === b) { x.classList.add('no'); $('.mk', x).innerHTML = icon('x'); } else x.classList.add('dim'); });
+  finish(b.dataset.o === '0');
+});
+host.addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target, inp = $('input', f); if (inp.disabled || !inp.value.trim()) return;
+  const x = Number(inp.value.replace(/[\s,]/g, '').replace(/[×x*]10\^?/i, 'e').replace(/−/g, '-'));
+  const ok = isFinite(x) && Math.abs(x - cur.n) <= Math.abs(cur.n) * 0.015;
+  f.classList.add(ok ? 'ok' : 'no'); $$('input,button', f).forEach(el => el.disabled = true); finish(ok);
+});
+next();
+}
+}
+</script>
+</body>
+</html>
