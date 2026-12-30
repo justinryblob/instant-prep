@@ -94,7 +94,9 @@ Free, interactive study guides for the Alberta curriculum. Studying made quick a
 
 Every guide is a single self-contained HTML file. The homepage loads its pictures, favicon and link-preview image from `assets/`. There is no build step and no server code.
 
-The quiz engine (the third `<script>` in each guide) is the same in every guide. If you fix something in it, make the same change in all of them.
+The first inline script on each page applies the saved theme before paint and adds the header toggle. Keep it in sync across pages so guides still work offline. The 404 page places the button directly on the page.
+
+The quiz engine (the fourth `<script>` in each guide) is the same in every guide. If you fix something in it, make the same change in all of them.
 
 ## Publishing on GitHub Pages
 
