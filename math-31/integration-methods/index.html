@@ -1270,20 +1270,22 @@ const fr = (n, d) => { const k = gcd(n, d) || 1, s = n * d < 0 ? '−' : ''; n =
 /* k·t with signs: term(3,'x') → 3x, term(−1,'x') → −x; tail(−2,'x') → " − 2x" */
 const term = (k, t = '') => k === 0 ? '0' : t && Math.abs(k) === 1 ? (k < 0 ? '−' : '') + t : neg(k) + t;
 const tail = (k, t = '') => k === 0 ? '' : ` ${k < 0 ? '−' : '+'} ${t && Math.abs(k) === 1 ? '' : Math.abs(k)}${t}`;
+/* the questions write exponents as <sup>: escape everything, then let just that tag back through */
+const rich = s => esc(s).replace(/&lt;(\/?sup)&gt;/g, '<$1>');
 function drill(make) {
   const sp = $('#spBox'); if (!sp) return;
   let cur, n = 0, right = 0, streak = 0, best = 0;
   const next = () => {
     let c; do c = pick(make)(); while (cur && c.q === cur.q); cur = c;
     const opts = new Set([c.a]); for (const w of shuffle(c.w)) if (opts.size < 4) opts.add(w);
-    sp.innerHTML = `<p class="qq" style="font-size:21px">${esc(c.q)}</p><div class="opts">${shuffle([...opts]).map((o, i) => `<button class="opt" type="button" data-k="${esc(o)}"><span class="k">${i + 1}</span><span class="m" style="white-space:normal">${esc(o)}</span><span class="mk"></span></button>`).join('')}</div><div class="sp-out"></div>`;
+    sp.innerHTML = `<p class="qq" style="font-size:21px">${rich(c.q)}</p><div class="opts">${shuffle([...opts]).map((o, i) => `<button class="opt" type="button" data-k="${esc(o)}"><span class="k">${i + 1}</span><span class="m" style="white-space:normal">${rich(o)}</span><span class="mk"></span></button>`).join('')}</div><div class="sp-out"></div>`;
   };
   sp.addEventListener('click', e => {
     if (e.target.closest('[data-more]')) { next(); $('.opt', sp).focus(); return; }
     const b = e.target.closest('.opt'); if (!b || b.disabled) return;
     const ok = b.dataset.k === cur.a; n++; if (ok) { right++; streak++; best = Math.max(best, streak); } else streak = 0;
     $$('.opt', sp).forEach(x => { x.disabled = true; if (x.dataset.k === cur.a) { x.classList.add('ok'); $('.mk', x).innerHTML = icon('check'); } else if (x === b) { x.classList.add('no'); $('.mk', x).innerHTML = icon('x'); } else x.classList.add('dim'); });
-    $('.sp-out', sp).innerHTML = `<p class="why" role="status"><b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(cur.why)}</p><div class="qfoot"><span>${right} of ${n} · streak ${streak} · best ${best}</span><button class="btn pri sm" type="button" data-more>Next</button></div>`;
+    $('.sp-out', sp).innerHTML = `<p class="why" role="status"><b>${ok ? 'Correct.' : 'Not quite.'}</b> ${rich(cur.why)}</p><div class="qfoot"><span>${right} of ${n} · streak ${streak} · best ${best}</span><button class="btn pri sm" type="button" data-more>Next</button></div>`;
     if (n >= 10) { S.tools.sprint = 1; save(); paint(); }
     $('[data-more]', sp).focus({ preventScroll: true });
   });
