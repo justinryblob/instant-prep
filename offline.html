@@ -1,0 +1,46 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8">
+<script>try{const t=localStorage.getItem('instant-prep:theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>You're offline · Instant Prep</title>
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<style>:root{color-scheme:light dark}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:light-dark(#f4b266,#201f1d);color:light-dark(#1d1712,#f2f1ee);font:18px/1.5 "Atkinson Hyperlegible Next",system-ui,sans-serif;padding:24px}
+main{width:min(100%,560px);text-align:center}
+h1{font:900 clamp(30px,6vw,52px)/1.05 "Bungee","Arial Black",Impact,sans-serif;margin:0 0 12px;text-wrap:balance}
+p{margin:0}
+.go{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
+.go a,.go button{font:inherit;font-weight:700;padding:12px 22px;border-radius:8px;border:1.5px solid light-dark(#1d1712,#000);text-decoration:none;cursor:pointer}
+.go button{background:light-dark(#b23a26,#c2452f);color:#fff;box-shadow:3px 3px 0 light-dark(#1d1712,#000)}
+.go a{background:light-dark(#fff,#2a2826);color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+section{margin-top:34px;text-align:left}
+h2{font-size:19px;margin:0 0 10px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li small{display:block;font-weight:400;font-size:14px}
+li a{display:block;padding:11px 14px;border-radius:8px;border:1.5px solid light-dark(#1d1712,#3a3835);background:light-dark(#fff,#2a2826);color:inherit;font-weight:700;font-size:16px;line-height:1.3;text-decoration:none}
+</style></head>
+<body><main><h1>No signal, no soup.</h1><p>You're offline, and this page isn't saved on this device yet.</p>
+<div class="go"><button type="button" id="again">Try again</button><a href="./">Go to the homepage</a></div>
+<section id="saved" hidden><h2>Guides saved on this device</h2><ul></ul></section></main>
+<script>
+document.getElementById('again').onclick = () => location.reload();
+addEventListener('online', () => location.reload());
+const course = p => p.replace('-', ' ').replace(/^ela/, 'ELA').replace(/^[a-z]/, x => x.toUpperCase()).replace(/\dc$/, x => x.toUpperCase()); // math-10c -> Math 10C
+// list what can be opened right now, by page title; titles come from the saved pages and are set as plain text
+(async () => {
+  const c = await caches.open('instant-prep-pages'), list = [];
+  for (const k of await c.keys()) {
+    const path = new URL(k.url).pathname;
+    if (k.url === document.baseURI || path.split('/').filter(Boolean).length < 2) continue;
+    const t = new DOMParser().parseFromString(await (await c.match(k)).text(), 'text/html').title.split(' · ')[0];
+    if (t) list.push([t, k.url, path.split('/').at(-3)]);
+  }
+  list.sort((a, b) => a[2].localeCompare(b[2]) || a[0].localeCompare(b[0]));
+  const ul = document.querySelector('#saved ul');
+  for (const [t, url, dir] of list) {
+    const a = document.createElement('a'), li = document.createElement('li'), sub = document.createElement('small');
+    a.href = url; a.textContent = t; sub.textContent = course(dir); a.append(sub); li.append(a); ul.append(li);
+  }
+  document.getElementById('saved').hidden = !list.length;
+})().catch(() => {});
+</script></body></html>

@@ -44,6 +44,8 @@
 <title>Thesis Builder · Essay Lab · Instant Prep</title>
 <meta name="description" content="Turn a &quot;To what extent&quot; prompt into a clear thesis you can defend, one step at a time. Free, no sign-up, built for Alberta Social Studies.">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Instant Prep">
 <meta property="og:title" content="Thesis Builder · Instant Prep Essay Lab">
@@ -650,5 +652,6 @@ S.step = Math.max(0, Math.min(S.step, reach()));
 draw(false);
 }
 </script>
+<script>/* offline copy, see sw.js */ if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('../../sw.js').catch(() => {}));</script>
 </body>
 </html>
