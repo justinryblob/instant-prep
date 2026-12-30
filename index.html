@@ -44,6 +44,8 @@
 <title>Instant Prep</title>
 <meta name="description" content="Free, interactive study guides built for the Alberta curriculum.">
 <link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Instant Prep">
 <meta property="og:title" content="Instant Prep: free study guides for the Alberta curriculum">
@@ -261,6 +263,17 @@ section{padding:clamp(52px,7vw,96px) 0}
 .facts h3{font-size:19px;font-weight:800;margin-bottom:6px}
 .facts p{margin:0;color:var(--ink2);font-size:16px}
 
+/* take it with you: install and offline */
+.away{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
+.away-box{background:var(--panel);border:1.5px solid var(--rule2);border-radius:12px;padding:0 24px}
+.away-row{padding:22px 0}
+.away-row+.away-row:not([hidden]){border-top:1px solid var(--rule)}
+.away-row h3{font-size:19px;font-weight:800;margin-bottom:6px}
+.away-row p{margin:0;color:var(--ink2);font-size:16px}
+.away-row .btn{margin-top:16px}
+.away-row .btn:disabled{opacity:.6;cursor:default}
+.away [hidden]{display:none}
+
 footer{background:var(--bg2);border-top:1px solid var(--rule);color:var(--ink2);padding:36px 0 44px;font-size:14.5px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:flex-start;justify-content:space-between}
 footer .brand span{color:var(--ink);font-size:18px}
@@ -272,7 +285,7 @@ footer p{margin:8px 0 0;max-width:62ch}
 }
 @media (max-width:960px){
   .hero .wrap{grid-template-columns:minmax(0,1fr) 260px}
-  .taste,.lab{grid-template-columns:minmax(0,1fr)}
+  .taste,.lab,.away{grid-template-columns:minmax(0,1fr)}
   .steps,.facts{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:640px){
@@ -314,7 +327,7 @@ footer p{margin:8px 0 0;max-width:62ch}
     <div class="find" role="search">
       <label class="sr" for="q">Search units</label>
       <svg class="i"><use href="#i-search"/></svg>
-      <input id="q" type="search" placeholder="Find a unit, e.g. magnetism" autocomplete="off" aria-controls="hits">
+      <input id="q" type="search" placeholder="Find a unit" autocomplete="off" aria-controls="hits">
       <ul class="hits" id="hits" aria-live="polite"></ul>
     </div>
   </div>
@@ -402,6 +415,27 @@ footer p{margin:8px 0 0;max-width:62ch}
       <li><b>Paragraph workout</b>Claim, evidence, explanation, link: practise each piece on its own.<small>Coming soon</small></li>
       <li><b>Model answers, taken apart</b>See why a strong response scores well, line by line.<small>Coming soon</small></li>
     </ul>
+  </div>
+</section>
+
+<section id="offline" class="alt-bg">
+  <div class="wrap away">
+    <div>
+      <h2 class="sec-h">Take it to go</h2>
+      <p class="sec-p">Put Instant Prep on your home screen and study on the bus, or anywhere the Wi-Fi doesn't reach.</p>
+    </div>
+    <div class="away-box">
+      <div class="away-row">
+        <h3>Install the app</h3>
+        <p id="appNote">Open your browser's menu and look for "Install" or "Add to Home Screen".</p>
+        <button class="btn" type="button" id="appBtn" hidden>Install Instant Prep</button>
+      </div>
+      <div class="away-row" id="saveRow" hidden>
+        <h3>Study offline</h3>
+        <p id="saveNote" role="status"></p>
+        <button class="btn out" type="button" id="saveBtn"></button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -513,6 +547,54 @@ hits.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) r
 document.addEventListener('click', e => { if (!e.target.closest('.find')) close(); });
 q.addEventListener('keydown', e => { if (e.key === 'Escape') { close(); q.blur(); } if (e.key === 'ArrowDown') { const a = $('a', hits); if (a) { e.preventDefault(); a.focus(); } } });
 
+/* ---------- take it with you: install, and save every guide for offline use ---------- */
+{
+  const btn = $('#appBtn'), note = $('#appNote');
+  const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const installed = () => { btn.hidden = true; note.textContent = 'Instant Prep is installed on this device.'; };
+  let ask = null;
+  if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) installed();
+  else if (ios) note.textContent = 'Tap Share, then "Add to Home Screen". The app keeps its own progress and saved guides, separate from your browser.';
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; btn.hidden = false; note.textContent = 'It opens in its own window, like any other app. No app store needed.'; });
+  addEventListener('appinstalled', installed);
+  btn.addEventListener('click', async () => {
+    if (!ask) return;
+    const e = ask; ask = null; btn.hidden = true; // the browser lets each offer be used once
+    e.prompt();
+    if ((await e.userChoice).outcome !== 'accepted') note.textContent = 'No problem. You can still install it from your browser\'s menu.';
+  });
+}
+if ('serviceWorker' in navigator && 'caches' in window) {
+  const btn = $('#saveBtn'), note = $('#saveNote');
+  const all = idx.filter(x => x.href).map(x => new URL(x.href, location.href).href);
+  const cache = () => caches.open('instant-prep-pages'); // the cache sw.js opens pages from
+  const count = async () => { const have = new Set((await (await cache()).keys()).map(r => r.url)); return all.filter(u => have.has(u)).length; };
+  const draw = async msg => {
+    const n = await count(), full = n === all.length;
+    note.textContent = msg || (full ? `All ${n} guides are saved on this device.` : `Each guide you open is saved on this device automatically. ${n} of ${all.length} saved so far.`);
+    btn.textContent = full ? 'Update saved guides' : `Save all ${all.length} guides (about 4 MB)`;
+    btn.disabled = false; $('#saveRow').hidden = false;
+  };
+  btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    const c = await cache(), todo = all.slice(); let done = 0, bad = 0;
+    navigator.storage?.persist?.().catch(() => {}); // ask the browser not to clear them when space runs low
+    note.textContent = `Saving ${all.length} guides. Keep this page open.`;
+    const work = async () => {
+      for (let u; (u = todo.shift());) {
+        try { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok || r.redirected) throw 0; await c.put(u, r); } catch { bad++; }
+        btn.textContent = `${++done} of ${all.length}`;
+      }
+    };
+    await Promise.all([work(), work(), work(), work()]);
+    const n = await count();
+    draw(bad ? (n === all.length ? `Couldn't update ${bad} of ${n} guides. The copies you already have still work.` : `Saved ${n} of ${all.length} guides. Check your connection and free space, then try again.`) : `Done. All ${all.length} guides now open without internet.`);
+  });
+  const redraw = () => { if (!btn.disabled) draw().catch(() => {}); };
+  redraw();
+  addEventListener('pageshow', e => { if (e.persisted) redraw(); }); // back from a guide that was just saved
+}
+
 /* ---------- 3-minute taste test ---------- */
 const T = [
  {s:'Social 20-1', ic:'globe', q:'In July 1914, what was the "blank cheque"?', o:["Germany's promise to back Austria-Hungary's response to Serbia","Britain's guarantee to protect Belgium","American loans to the Allies","The reparations bill sent to Germany"], w:'German backing made Austria-Hungary willing to risk war with Serbia, and so with Russia. Belgium\'s guarantee was Britain\'s; reparations came after the war.'},
@@ -553,5 +635,6 @@ card.addEventListener('click', e => {
 draw();
 }
 </script>
+<script>/* offline copy, see sw.js */ if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
 </html>

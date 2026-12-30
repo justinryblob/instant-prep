@@ -98,10 +98,33 @@ The first inline script on each page applies the saved theme before paint and ad
 
 The quiz engine (the fourth `<script>` in each guide) is the same in every guide. If you fix something in it, make the same change in all of them.
 
+## Installing and offline use
+
+The site is a progressive web app: students can install it, and saved guides open with no internet.
+
+| File | What it does |
+|---|---|
+| `manifest.webmanifest` | The app's name, colours and icons (`assets/icon-*.png`) |
+| `sw.js` | The service worker: saves pages and opens the saved copy when there is no internet |
+| `offline.html` | Shown offline when a page isn't saved; lists the guides that are |
+
+- Online, pages always come from the network first, so changes show up as before. There is no version number to bump.
+- A guide is saved when a student opens it. **Save all guides** on the homepage saves every ready unit in its list. Those copies refresh when the guide is opened online or the student presses **Update saved guides**.
+- A new guide needs the same lines as the others: the `manifest` and `apple-touch-icon` links in `<head>`, and the last `<script>`, which registers `sw.js`. Copying an existing guide brings them along.
+- **To turn it off, don't just delete `sw.js`**: devices that already have it could keep using it. Replace its contents with this, and leave the file there:
+
+  ```js
+  self.addEventListener('install', () => self.skipWaiting());
+  self.addEventListener('activate', e => e.waitUntil((async () => {
+    for (const k of await caches.keys()) if (k.startsWith('instant-prep-')) await caches.delete(k);
+    await self.registration.unregister();
+  })()));
+  ```
+
 ## Publishing on GitHub Pages
 
 1. Create a new **public** repository on GitHub (for example `instant-prep`).
-2. Choose **Add file → Upload files** and drag in the *contents* of this folder (`index.html`, `README.md`, `404.html`, `.nojekyll` and the `assets`, `physics-30`, `math-30-1`, `social-20-1` and `essay-lab` folders). Commit.
+2. Choose **Add file → Upload files** and drag in the *contents* of this folder (`index.html`, `README.md`, `404.html`, `offline.html`, `sw.js`, `manifest.webmanifest`, `.nojekyll` and the `assets`, `physics-30`, `math-30-1`, `social-20-1` and `essay-lab` folders). Commit.
 3. Go to **Settings → Pages**. Under *Build and deployment*, choose **Deploy from a branch**, pick `main` and `/ (root)`, then **Save**.
 4. After a minute or two the site will be live at `https://<your-username>.github.io/instant-prep/`.
 
