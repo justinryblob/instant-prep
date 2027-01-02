@@ -86,13 +86,22 @@ Free, interactive study guides for the Alberta curriculum. Studying made quick a
 | Social Studies 20-1 | Internationalism (Related Issue 3) | `social-20-1/internationalism/` |
 | Social Studies 20-1 | Canadian identity (Related Issue 4) | `social-20-1/canadian-identity/` |
 
+## Practice exams
+
+`practice-exam/?course=math-30-1` is a mixed exam for a whole course, and every course above has one. It is a single page: the questions are not copied into it. It reads the question bank (`const Q`) out of each unit guide when it opens, so fixing a question in a guide fixes it in the exam too.
+
+- To add a unit or a course, add it to `COURSES` at the top of the page's script. The folder names must match the guides.
+- Diploma courses are weighted by the ranges in Alberta's 2026–27 information bulletins, and a full exam has as many questions as the machine-scored part of the diploma. ELA 30-1 is the exception. Other courses count each unit equally.
+- The marking rules are copied from the guides' quiz engine. If you change one, change the other.
+- It works offline for any course whose guides are saved.
+
 ## Essay Lab
 
 | Tool | Path |
 |---|---|
 | Thesis builder | `essay-lab/thesis-builder/` |
 
-Every guide is a single self-contained HTML file. The homepage loads its pictures, favicon and link-preview image from `assets/`. There is no build step and no server code.
+Every guide is a single self-contained HTML file. The practice exam page is the one exception, because it loads the guides. The homepage loads its pictures, favicon and link-preview image from `assets/`. There is no build step and no server code.
 
 The first inline script on each page applies the saved theme before paint and adds the header toggle. Keep it in sync across pages so guides still work offline. The 404 page places the button directly on the page.
 

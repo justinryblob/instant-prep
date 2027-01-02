@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<script>
+// Keep standalone guides in sync and apply the saved theme before first paint.
+(() => {
+  const root = document.documentElement;
+  const key = 'instant-prep:theme';
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  function apply(value) {
+    if (value === 'light' || value === 'dark') root.dataset.theme = value;
+    else delete root.dataset.theme;
+  }
+  try { apply(localStorage.getItem(key)); } catch {}
+  document.addEventListener('DOMContentLoaded', () => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'theme-toggle';
+    const moon = 'M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z';
+    const sun = 'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5';
+    const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : system.matches;
+    function render() {
+      const dark = isDark();
+      button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+      button.setAttribute('aria-label', button.title);
+      button.innerHTML = '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + (dark ? sun : moon) + '"/></svg>';
+    }
+    button.addEventListener('click', () => {
+      apply(isDark() ? 'light' : 'dark');
+      try { localStorage.setItem(key, root.dataset.theme); } catch {}
+      render();
+    });
+    system.addEventListener('change', render);
+    window.addEventListener('storage', e => {
+      if (e.key === key || e.key === null) { apply(e.newValue); render(); }
+    });
+    render();
+    document.querySelector('.top > div').append(button);
+  });
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practice exams · Instant Prep</title>
+<meta name="description" content="Mixed practice exams for every Alberta course on Instant Prep, with questions from every unit and the topics to review first. Free, no sign-up.">
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Instant Prep">
+<meta property="og:title" content="Practice exams · Instant Prep">
+<meta property="og:description" content="Mixed practice exams for every Alberta course on Instant Prep, with questions from every unit and the topics to review first. Free, no sign-up.">
+<meta property="og:url" content="https://justinryblob.github.io/instant-prep/practice-exam/">
+<meta property="og:image" content="https://justinryblob.github.io/instant-prep/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..600&display=swap">
+<style>
+/* Cup & Ink, the same roles as the homepage. Quiet while the exam is on; red only for the main action and misses. */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#161514);
+  --bg2:light-dark(#f4f4f2,#201f1d);
+  --panel:light-dark(#ffffff,#2a2826);
+  --ink:light-dark(#1d1712,#f2f1ee);
+  --ink2:light-dark(#5f5b57,#a9a59f);
+  --rule:light-dark(#e4e2de,#3a3835);
+  --rule2:light-dark(#d3d0cb,#4a4743);
+  --edge:#8a8580;
+  --tan:#f4b266; --red:#de5246; --broth:#ce7249;
+  --action:light-dark(#b23a26,#c2452f);
+  --shadow:light-dark(#1d1712,#000000);
+  --ok:light-dark(#2f6b4a,#6fc293); --ok-bg:light-dark(#f1f7f2,#17291f);
+  --bad:light-dark(#b23a26,#f08a74); --bad-bg:light-dark(#fbf0ee,#2e1a17);
+  --loud:"Bungee","Arial Black",Impact,sans-serif;
+  --sans:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,"Segoe UI",Arial,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+.theme-toggle{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;padding:0;border:2px solid var(--rule);border-radius:10px;background:var(--bg2);color:inherit;cursor:pointer;margin-left:auto}
+.theme-toggle:hover{border-color:currentColor}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:86px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);overflow-x:clip}
+::selection{background:var(--tan);color:#1d1712}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--broth);outline-offset:2px}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1:focus,h2:focus{outline:none}
+p{margin:0}
+sub,sup{line-height:0}
+button,input{font:inherit;color:inherit}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:940px;margin:0 auto;padding:0 max(4vw,18px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--ink);color:var(--bg);padding:10px 14px}
+.skip:focus{top:12px}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:6px solid var(--red);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:62px;max-width:1200px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.brand img{width:40px;height:auto}
+.brand span{font:20px/1 var(--loud)}
+.crumb{font-size:15px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb a{display:inline-block;padding:10px 0}
+.crumb b{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 20px;border:1.5px solid var(--ink);border-radius:8px;background:var(--panel);font-weight:750;font-size:16px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--bg2)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.pri{background:var(--action);color:#fff;border-color:var(--shadow);box-shadow:3px 3px 0 var(--shadow);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+.btn.pri:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow)}
+.btn.pri:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+main{padding-block:clamp(26px,4vw,48px) clamp(48px,6vw,80px)}
+h1{font:clamp(28px,4.4vw,48px)/1.05 var(--loud)}
+.lede{margin-top:12px;font-size:clamp(17px,1.5vw,19px);max-width:62ch}
+.card{margin-top:24px;border:1.5px solid var(--rule2);border-radius:12px;background:var(--panel);padding:clamp(18px,2.6vw,30px)}
+h2{font-size:clamp(20px,2vw,24px);font-weight:800;line-height:1.25}
+.note{color:var(--ink2);font-size:15.5px}
+fieldset{margin:0 0 20px;padding:0;border:0}
+legend{padding:0;margin-bottom:10px;font-weight:750}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pick,.opt{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;min-height:52px;padding:12px 14px;border:1.5px solid var(--rule2);border-radius:10px;cursor:pointer;line-height:1.4}
+.pick:hover,label.opt:hover{border-color:var(--ink)}
+.pick input,.opt input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--action)}
+.pick:has(input:checked),label.opt:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--bg2)}
+.pick:has(input:focus-visible),.opt:has(input:focus-visible){outline:3px solid var(--broth);outline-offset:2px}
+.pick input:focus-visible,.opt input:focus-visible{outline:none}
+.pick b,.pick small{display:block}
+.pick small{color:var(--ink2);font-size:15px}
+.pick.one{max-width:460px}
+.mix{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.mix li{display:flex;justify-content:space-between;gap:14px;padding-bottom:8px;border-bottom:1px solid var(--rule);font-size:16px}
+.mix b{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+details{margin-top:18px;border:1.5px solid var(--rule2);border-radius:10px;padding:0 16px}
+summary{padding:12px 0;font-weight:750;cursor:pointer}
+details ul{margin:0 0 16px;padding-left:1.1em;display:grid;gap:8px;font-size:16px}
+.resume{border-color:var(--ink);background:var(--bg2)}
+.resume p{margin:6px 0 16px}
+/* the exam */
+.ebar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-weight:700}
+.ebar .clock{margin-left:auto;font-variant-numeric:tabular-nums}
+.clock.low{color:var(--bad)}
+.grid{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none}
+.grid button{position:relative;width:40px;height:40px;padding:0;border:1.5px solid var(--rule2);border-radius:8px;background:var(--panel);font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;cursor:pointer}
+.grid button:hover{border-color:var(--ink)}
+.grid .done{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.grid [aria-current]{outline:3px solid var(--broth);outline-offset:1px}
+.grid .flag::after{content:"";position:absolute;top:-4px;right:-4px;width:13px;height:13px;border-radius:50%;background:var(--tan);border:2px solid var(--bg)}
+.qq{font-size:clamp(18px,1.8vw,21px);font-weight:750;line-height:1.45;margin:8px 0 16px;overflow-wrap:anywhere;white-space:pre-line}
+.opts{display:grid;gap:10px}
+.opt{overflow-wrap:anywhere}
+.nr{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nr input{width:12em;max-width:100%;height:50px;padding:0 13px;border:1.5px solid var(--edge);border-radius:8px;background:var(--panel);font-size:18px;font-variant-numeric:tabular-nums}
+.nr span{font-weight:700}
+.nr+.note{margin-top:10px}
+.nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.nav .end{margin-left:auto}
+.btn[aria-pressed=true]{background:var(--tan);color:#1d1712}
+.ask{margin-top:18px;padding:16px;border-radius:10px;background:var(--bg2)}
+.ask p{margin-bottom:12px;font-weight:700}
+.warn{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--bg2);font-weight:700}
+/* results */
+.big{font:clamp(46px,7vw,76px)/1 var(--loud);font-variant-numeric:tabular-nums}
+.big small{font-size:.45em;color:var(--ink2)}
+.say{margin-top:12px;font-weight:700}
+.bars{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:14px}
+.bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 14px}
+.bars .tr{grid-column:1/-1;height:12px;border-radius:6px;background:var(--bg2);border:1px solid var(--rule);overflow:hidden}
+.bars .tr i{display:block;height:100%;background:var(--ok)}
+.bars .low .tr i{background:var(--bad)}
+.bars b{font-variant-numeric:tabular-nums}
+.todo{margin:12px 0 0;padding-left:1.3em;display:grid;gap:8px}
+.rev{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.rev li{padding:16px;border:1.5px solid var(--rule2);border-radius:10px;overflow-wrap:anywhere}
+.rev .tag{display:flex;gap:8px;align-items:center;font-weight:700;font-size:15px}
+.rev .tag.ok{color:var(--ok)}.rev .tag.no{color:var(--bad)}
+.rev .rq{margin:6px 0 10px;font-weight:750;white-space:pre-line}
+.rev .yo,.rev .rt{padding:8px 12px;border-radius:8px;margin-bottom:6px}
+.rev .yo{background:var(--bad-bg);border:1px solid var(--bad)}
+.rev .rt{background:var(--ok-bg);border:1px solid var(--ok)}
+.rev .from{margin-top:8px;font-size:15px;color:var(--ink2)}
+.list{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px}
+.list a{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:56px;padding:12px 16px;border:1.5px solid var(--rule2);border-radius:10px;background:var(--panel);font-weight:750;text-decoration:none}
+.list a:hover{border-color:var(--ink)}
+.list small{font-weight:400;color:var(--ink2)}
+@media (max-width:640px){
+  .brand span{display:none}
+  .picks{grid-template-columns:minmax(0,1fr)}
+  .nav .btn{flex:1 1 40%}
+  .nav .end{margin-left:0;flex-basis:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg hidden aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></symbol>
+</svg>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Instant Prep home"><img src="../assets/logo.webp" width="96" height="97" alt=""><span>Instant Prep</span></a>
+    <span class="crumb" id="crumb"><b>Practice exams</b></span>
+  </div>
+</header>
+<main id="main"><div class="wrap" id="app"><p>Loading…</p></div></main>
+<noscript><div class="wrap"><p>Practice exams need JavaScript turned on.</p></div></noscript>
+<script>
+{
+/* ---------- the courses ----------
+   Questions are not stored here. Each exam reads the question bank (const Q) straight out of the unit guides, so a fix
+   in a guide reaches the exam too. To add a unit or course, add a line here: [folder, name, weight].
+   weight: share of the exam. For diploma courses it is the middle of the range in Alberta's 2026-27 information bulletins;
+   elsewhere units count equally. full: questions in a full exam. min: minutes for a full exam. nr: share of numerical response. */
+const COURSES = {
+  'math-30-1': { n: 'Math 30-1', full: 32, min: 135, nr: .25, dip: 'The diploma has 32 machine-scored questions, the same as the full exam here, plus 3 written-response questions that this exam does not cover.', u: [['transformations', 'Transformations of functions', 18], ['unit-circle', 'Trigonometry: unit circle and graphs', 15], ['equations-identities', 'Trigonometry: equations and identities', 15], ['exponents-logarithms', 'Exponents and logarithms', 18], ['polynomial-radical-rational', 'Polynomial, radical and rational functions', 18], ['permutations-combinations', 'Permutations and combinations', 16]] },
+  'physics-30': { n: 'Physics 30', full: 50, min: 180, nr: .28, dip: 'The diploma has 50 machine-scored questions, the same as the full exam here.', u: [['momentum', 'Momentum and impulse', 15], ['electrostatics', 'Forces and fields: electrostatics', 15], ['magnetism', 'Forces and fields: magnetism', 15], ['electromagnetic-radiation', 'Electromagnetic radiation', 30], ['atomic-physics', 'Atomic physics', 25]] },
+  'chemistry-20': { n: 'Chemistry 20', full: 40, min: 80, nr: .28, u: [['chemical-bonding', 'Chemical bonding', 1], ['gases', 'Gases', 1], ['solutions-acids-bases', 'Solutions, acids and bases', 1], ['stoichiometry', 'Stoichiometry', 1]] },
+  'social-20-1': { n: 'Social 20-1', full: 40, min: 60, nr: 0, u: [['nation-and-identity', 'Should we embrace nationalism?', 1], ['national-interest', 'National interest and global conflict', 1], ['internationalism', 'Should internationalism be pursued?', 1], ['canadian-identity', 'National identity in Canada', 1]] },
+  'social-10-1': { n: 'Social 10-1', full: 40, min: 60, nr: 0, u: [['identity', 'Globalization and identity', 1], ['legacies', 'Legacies of historical globalization', 1], ['prosperity', 'Should globalization be pursued?', 1], ['citizenship', 'Citizenship in a globalizing world', 1]] },
+  'social-30-1': { n: 'Social 30-1', full: 60, min: 150, nr: 0, dip: 'Part B of the diploma has 60 machine-scored questions, the same as the full exam here. Part A, the writing, is not covered.', u: [['ideology-identity', 'Ideology and identity', 8], ['resistance-to-liberalism', 'Resistance to liberalism', 23], ['viability-of-liberalism', 'Is liberalism viable?', 23], ['citizenship-ideology', 'Citizenship and ideology', 8]] },
+  'ela-10-1': { n: 'ELA 10-1', full: 40, min: 60, nr: 0, u: [['reading-closely', 'Reading closely', 1], ['personal-response', 'Personal response to texts', 1], ['critical-analytical-response', 'Critical/analytical response', 1], ['visuals-and-poetry', 'Visuals and poetry', 1]] },
+  'ela-20-1': { n: 'ELA 20-1', full: 40, min: 60, nr: 0, u: [['literary-devices', 'Literary devices that matter', 1], ['personal-response', 'Personal response to texts', 1], ['critical-analytical-response', 'Critical/analytical response', 1], ['shakespeare-and-drama', 'Shakespeare and drama', 1]] },
+  'ela-30-1': { n: 'ELA 30-1', full: 40, min: 60, nr: 0, dip: 'This checks reading and writing skills in short questions. The real diploma is different: an essay paper, then 70 questions on longer readings.', u: [['personal-response', 'Personal response to texts', 1], ['critical-analytical-response', 'Critical/analytical response', 1], ['reading-comprehension', 'Reading comprehension', 1], ['timed-writing', 'Timed writing practice', 1]] },
+  'science-10': { n: 'Science 10', full: 40, min: 70, nr: .25, u: [['chemical-change', 'Energy and matter in chemical change', 1], ['energy-flow', 'Energy flow in technological systems', 1], ['cells-and-plants', 'Cycling of matter in living systems', 1], ['climate-and-biomes', 'Energy flow in global systems', 1]] },
+  'biology-20': { n: 'Biology 20', full: 40, min: 70, nr: .15, u: [['biosphere', 'Energy and matter in the biosphere', 1], ['ecosystems', 'Ecosystems and population change', 1], ['photosynthesis-respiration', 'Photosynthesis and cellular respiration', 1], ['human-systems', 'Human systems', 1]] },
+  'biology-30': { n: 'Biology 30', full: 60, min: 180, nr: .2, dip: 'The diploma has 60 machine-scored questions, the same as the full exam here.', u: [['nervous-endocrine', 'Nervous and endocrine systems', 22.5], ['reproduction-development', 'Reproduction and development', 20], ['genetics', 'Cell division, genetics and molecular biology', 40], ['populations', 'Population and community dynamics', 17.5]] },
+  'chemistry-30': { n: 'Chemistry 30', full: 60, min: 180, nr: .27, dip: 'The diploma has 60 machine-scored questions, the same as the full exam here.', u: [['thermochemistry', 'Thermochemical changes', 21], ['electrochemistry', 'Electrochemical changes', 30.5], ['organic-chemistry', 'Organic chemistry', 21], ['equilibrium-acids-bases', 'Equilibrium and acid-base systems', 30.5]] },
+  'physics-20': { n: 'Physics 20', full: 40, min: 90, nr: .28, u: [['kinematics', 'Kinematics', 1], ['dynamics', 'Dynamics', 1], ['circular-motion-work-energy', 'Circular motion, work and energy', 1], ['oscillations-waves', 'Oscillations and mechanical waves', 1]] },
+  'math-10c': { n: 'Math 10C', full: 42, min: 90, nr: .28, u: [['measurement', 'Measurement', 1], ['trigonometry', 'Right triangle trigonometry', 1], ['roots-powers', 'Factors, roots and powers', 1], ['polynomials', 'Polynomials and factoring', 1], ['relations-functions', 'Relations and functions', 1], ['linear-relations', 'Linear relations', 1], ['linear-systems', 'Systems of linear equations', 1]] },
+  'math-20-1': { n: 'Math 20-1', full: 42, min: 100, nr: .28, u: [['sequences-series', 'Sequences and series', 1], ['trigonometry', 'Trigonometry', 1], ['quadratics', 'Quadratic functions and equations', 1], ['radical-rational', 'Radical and rational expressions', 1], ['absolute-reciprocal', 'Absolute value and reciprocal functions', 1], ['systems-inequalities', 'Systems of equations and inequalities', 1]] },
+  'math-31': { n: 'Math 31', full: 40, min: 100, nr: .28, elect: true, u: [['limits', 'Precalculus and limits', 1], ['derivatives', 'Derivatives', 1], ['applications-derivatives', 'Applications of derivatives', 1], ['integrals', 'Integrals and area', 1], ['exponential-logarithmic', 'Exponential and logarithmic calculus (elective)', 1], ['volumes-revolution', 'Volumes of revolution (elective)', 1], ['integration-methods', 'Further methods of integration (elective)', 1]] }
+};
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const icon = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const clock = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s % 60).padStart(2, '0'); };
+const mins = m => m < 60 ? `${m} minutes` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`;
+const app = $('#app');
+
+/* ---------- marking: the same rules as the unit guides' quiz engine, keep them in step ---------- */
+const isNR = q => !Array.isArray(q[2]);
+function fmt(x, sig = 3) {
+  if (!isFinite(x)) return '—';
+  if (x === 0) return '0';
+  const a = Math.abs(x);
+  if (a >= 1e4 || a < 1e-2) {
+    let e = Math.floor(Math.log10(a)), m = (x / 10 ** e).toFixed(sig - 1);
+    if (Math.abs(m) >= 10) m = (x / 10 ** ++e).toFixed(sig - 1);
+    return `${m.replace('-', '−')} × 10${String(e).replace(/-/g, '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d])}`;
+  }
+  const d = Math.min(6, Math.max(0, sig - 1 - Math.floor(Math.log10(a))));
+  return Number(x.toPrecision(sig)).toLocaleString('en-CA', { minimumFractionDigits: d, maximumFractionDigits: d }).replace('-', '−');
+}
+const parseNum = s => { s = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/[×x*]10\^?/i, 'e').replace(/−/g, '-'); return s === '' ? NaN : Number(s); };
+const sigFigs = s => { const m = s.trim().replace(/\s/g, '').replace(/,/g, '').replace(/−/g, '-').split(/[eE]|[×x*]10/)[0].replace(/^[-+]/, ''); const d = m.replace('.', '').replace(/^0+/, ''); return m.includes('.') ? d.length : d.replace(/0+$/, '').length || 1; };
+const places = q => { const m = /nearest (whole|tenth|hundredth|thousandth)/i.exec(q[1]); return m ? { whole: 0, tenth: 1, hundredth: 2, thousandth: 3 }[m[1].toLowerCase()] : null; };
+const roundTo = (x, d) => Math.round(x * 10 ** d + (x >= 0 ? 1e-9 : -1e-9)) / 10 ** d;
+const ansText = q => { const d = places(q); if (d == null && Number.isInteger(q[2].n) && !q[2].u) return q[2].n.toLocaleString('en-CA').replace('-', '−'); // a count, not a measurement
+  return (d == null ? fmt(q[2].n, 3) : roundTo(q[2].n, d).toFixed(d).replace('-', '−')) + (q[2].u ? ' ' + q[2].u : ''); };
+const blank = a => a == null || a === '';
+function right(q, a) {
+  if (blank(a)) return false;
+  if (!isNR(q)) return a === 0;
+  const x = parseNum(a), sf = sigFigs(a), n = q[2].n, d = places(q);
+  return isFinite(x) && (d != null
+    ? Math.abs(roundTo(x, d) - roundTo(n, d)) < 10 ** -d / 2
+    : Math.abs(x - n) <= Math.max(Math.abs(n) * 0.01, 1e-9) || (sf >= 2 && Math.abs(Number(n.toPrecision(Math.min(sf, 100))) - x) <= Math.abs(x) * 1e-9));
+}
+/* the banks write exponents and bases as ^{…} and _{…} */
+const MARK = /([\^_])\{((?:[^{}]|_\{[^{}]*\})*)\}/;
+const T = s => { s = esc(s); while (MARK.test(s)) s = s.replace(MARK, (_, k, t) => k === '^' ? `<sup>${t}</sup>` : `<sub>${t}</sub>`); return s; };
+
+/* ---------- getting the questions out of the guides ---------- */
+const hash = s => { let h = 5381; for (const c of s) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
+async function page(url) {
+  const saved = async () => 'caches' in window ? (await caches.open('instant-prep-pages')).match(url) : undefined; // the cache sw.js uses
+  const stop = new AbortController(), t = setTimeout(() => stop.abort(), 8000);
+  try {
+    const r = await fetch(url, { signal: stop.signal }); if (!r.ok) throw Error(r.status);
+    const text = await r.clone().text();
+    if ('caches' in window && !r.redirected) caches.open('instant-prep-pages').then(c => c.put(url, r)).catch(() => {});
+    return text;
+  } catch (e) { const r = await saved().catch(() => null); if (r) return r.text(); throw e; } finally { clearTimeout(t); }
+}
+async function unit(course, [dir, name, w]) {
+  const url = new URL(`../${course}/${dir}/`, location.href).href, doc = new DOMParser().parseFromString(await page(url), 'text/html');
+  const data = [...doc.scripts].map(s => s.textContent).find(s => /^\s*const Q = \[/m.test(s));
+  const { Q, TOPICS } = new Function(data + '\nreturn { Q, TOPICS };')();
+  /* what the unit's own test tells students: constants to use, how to round */
+  const p = $('#test > p', doc), say = p ? p.textContent.split(/(?<=[.)])\s+(?=[A-Z])/).filter(s => /\d|\bround|digit|data sheet|formula|codon|abbreviation|include the sign/i.test(s) && !/bank of|teacher|does not cover|below/i.test(s)).map(s => s.replace(/^In this unit, /, '')) : [];
+  return { dir, name, w, url, TOPICS, say, sheet: !!doc.getElementById('sheet'), qs: Q.map(q => ({ id: dir + ':' + hash(q[1] + (isNR(q) ? q[2].n : q[2][0])), q, dir })) };
+}
+
+/* ---------- building an exam ---------- */
+/* split n questions over the units by weight, biggest remainders first */
+function share(units, n) {
+  const W = units.reduce((s, u) => s + u.w, 0), raw = units.map(u => n * u.w / W), out = raw.map(Math.floor);
+  const order = raw.map((x, i) => [x - out[i], Math.random(), i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]);
+  for (let k = 0, left = n - out.reduce((a, b) => a + b, 0); k < left; k++) out[order[k][2]]++;
+  return out;
+}
+/* take n questions, oldest-seen first, spread over the unit's topics */
+function draw(pool, n, seen, used) {
+  const age = new Map(seen.map((id, i) => [id, i + 1])), by = {};
+  for (const x of shuffle(pool)) (by[x.q[0]] ||= []).push(x);
+  for (const t in by) by[t].sort((a, b) => (age.get(a.id) || 0) - (age.get(b.id) || 0));
+  const out = [];
+  while (out.length < n) {
+    const open = shuffle(Object.keys(by).filter(t => by[t].length)); if (!open.length) break;
+    open.sort((a, b) => (used[a] || 0) - (used[b] || 0));
+    const t = open[0]; out.push(by[t].shift()); used[t] = (used[t] || 0) + 1;
+  }
+  return out;
+}
+function build(units, n, nr, seen) {
+  const out = [];
+  share(units, n).forEach((k, i) => {
+    const num = units[i].qs.filter(x => isNR(x.q)), mc = units[i].qs.filter(x => !isNR(x.q)), used = {};
+    const want = k * nr, a = draw(num, Math.floor(want) + (Math.random() < want % 1 ? 1 : 0), seen, used);
+    out.push(...a, ...draw(mc, k - a.length, seen, used));
+  });
+  return shuffle(out);
+}
+
+/* ---------- one course ---------- */
+async function start(key) {
+  const C = COURSES[key], KEY = `instantprep-exam-${key}-v1`;
+  document.title = `${C.n} practice exam · Instant Prep`;
+  $('#crumb').innerHTML = `<a href="./">Practice exams</a> › <b>${esc(C.n)}</b>`;
+  let S = { seen: [], past: [], cur: null, skip: [] };
+  try { const r = JSON.parse(localStorage.getItem(KEY)); if (r && Array.isArray(r.seen) && Array.isArray(r.past)) S = { ...S, ...r }; } catch {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+  app.innerHTML = `<h1>${esc(C.n)} practice exam</h1><p class="lede" role="status">Getting the questions from all ${C.u.length} units…</p>`;
+  let units;
+  try { units = await Promise.all(C.u.map(u => unit(key, u))); } catch (e) {
+    console.error(e);
+    app.innerHTML = `<h1>${esc(C.n)} practice exam</h1><p class="lede">The questions couldn't be loaded. Check your connection, then try again. To use this exam offline, open it once while online, or save every guide from the homepage.</p><div class="btns" style="margin-top:20px"><button class="btn pri" type="button">Try again</button><a class="btn" href="../#offline">Save guides for offline</a></div>`;
+    $('button', app).onclick = () => start(key); return;
+  }
+  const byId = new Map(units.flatMap(u => u.qs.map(x => [x.id, x]))), U = Object.fromEntries(units.map(u => [u.dir, u]));
+  const LEN = [['Quick', Math.round(C.full * .3)], ['Half', Math.round(C.full / 2)], ['Full', C.full]];
+  const time = n => Math.max(5, Math.round(C.min * n / C.full / 5) * 5);
+  let E = null, tick = null, active = 0;
+  /* an unfinished exam, as long as its questions still exist */
+  const valid = c => c && Array.isArray(c.qs) && c.qs.length && Array.isArray(c.ans) && Array.isArray(c.flag) && c.qs.every(([id, o]) => byId.has(id) && Array.isArray(o));
+  const item = i => byId.get(E.qs[i][0]);
+  const head = (el, sel = 'h1,h2') => { const h = $(sel, el); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } scrollTo({ top: 0 }); };
+  const values = () => {
+    /* a tip every unit gives is said once, at the top */
+    const all = [...new Set(units.flatMap(u => u.say))], same = all.filter(s => units.every(u => u.say.includes(s)));
+    const rows = same.map(s => `<li>${esc(s)}</li>`).concat(units.map(u => [u, u.say.filter(s => !same.includes(s)).join(' ')]).filter(([u, s]) => s || u.sheet).map(([u, s]) => `<li><b>${esc(u.name)}.</b> ${esc(s)} ${u.sheet ? `<a href="${u.url}#sheet" target="_blank" rel="noopener">Open its data sheet</a>` : ''}</li>`));
+    return rows.length ? `<details><summary>Values and formulas to use</summary><ul>${rows.join('')}</ul></details>` : '';
+  };
+
+  function setup(focus) {
+    clearInterval(tick); E = null;
+    const open = valid(S.cur) ? S.cur : null, best = S.past.reduce((m, p) => Math.max(m, p.pct), -1);
+    app.innerHTML = `<h1>${esc(C.n)} practice exam</h1>
+      <p class="lede">Questions from every unit, mixed together like a real final. You get your score and an explanation for each question at the end, plus the topics to review first.</p>
+      ${open ? `<section class="card resume"><h2>You have an exam in progress</h2><p>${open.ans.filter(a => !blank(a)).length} of ${open.qs.length} questions answered.</p><div class="btns"><button class="btn pri" type="button" data-resume>Keep going ${icon('arrow')}</button></div></section>` : ''}
+      <form class="card">
+        <fieldset><legend>How long?</legend><div class="picks">${LEN.map(([t, n], i) => `<label class="pick"><input type="radio" name="n" value="${n}"${i === 1 ? ' checked' : ''}><span><b>${t}</b><small>${n} questions, about ${mins(time(n))}</small></span></label>`).join('')}</div></fieldset>
+        ${C.elect ? `<fieldset><legend>Which electives is your class doing?</legend><div class="picks">${units.filter(u => /elective/.test(u.name)).map(u => `<label class="pick"><input type="checkbox" name="el" value="${u.dir}"${S.skip.includes(u.dir) ? '' : ' checked'}><span>${esc(u.name.replace(' (elective)', ''))}</span></label>`).join('')}</div></fieldset>` : ''}
+        <fieldset><legend class="sr">Timer</legend><label class="pick one"><input type="checkbox" name="timed"><span><b>Show a countdown</b><small>You can keep working after it runs out.</small></span></label></fieldset>
+        <div class="btns"><button class="btn${open ? '' : ' pri'}" type="submit">Start ${open ? 'a new exam' : 'the exam'} ${icon('arrow')}</button>${open ? '<span class="note">This replaces the one in progress.</span>' : ''}</div>
+        ${values()}
+      </form>
+      <section class="card"><h2>What's on it</h2>${C.dip ? `<p class="note" style="margin-top:8px">${esc(C.dip)} Units are weighted like the diploma.</p>` : '<p class="note" style="margin-top:8px">Each unit counts equally. Your teacher sets the real exam, so check which units it covers.</p>'}<ul class="mix" id="mix"></ul></section>
+      ${best >= 0 ? `<section class="card"><h2>Your past exams</h2><p class="note" style="margin-top:8px">Best score: ${best}%</p><ul class="mix">${S.past.slice(-5).reverse().map(p => `<li><span>${new Date(p.at).toLocaleDateString('en-CA', { month: 'long', day: 'numeric' })}, ${p.n} questions</span><b>${p.pct}%</b></li>`).join('')}</ul></section>` : ''}`;
+    const f = $('form', app), on = () => units.filter(u => !S.skip.includes(u.dir));
+    const mix = () => { const us = on(), W = us.reduce((s, u) => s + u.w, 0); $('#mix').innerHTML = us.map(u => `<li><a href="${u.url}">${esc(u.name)}</a><b>${Math.round(100 * u.w / W)}%</b></li>`).join(''); };
+    mix();
+    f.onchange = () => { if (C.elect) { S.skip = $$('[name=el]', f).filter(x => !x.checked).map(x => x.value); save(); mix(); } };
+    f.onsubmit = e => {
+      e.preventDefault(); const n = +f.elements.n.value;
+      begin(build(on(), n, C.nr, S.seen), f.elements.timed.checked ? time(n) * 60 : 0, true);
+    };
+    const r = $('[data-resume]', app); if (r) r.onclick = () => { E = S.cur; run(); };
+    if (focus) head(app);
+  }
+  function begin(list, limit, full) {
+    E = S.cur = { qs: list.map(x => [x.id, shuffle([0, 1, 2, 3])]), ans: list.map(() => null), flag: list.map(() => 0), i: 0, used: 0, limit, full };
+    save(); run();
+  }
+
+  function run() {
+    E.i = Math.min(Math.max(0, E.i | 0), E.qs.length - 1);
+    app.innerHTML = `<h1 class="sr">${esc(C.n)} practice exam</h1>
+      <div class="ebar"><span id="done"></span><span class="clock" id="clock"></span></div>
+      <p class="warn" id="up" role="status" hidden>Time's up. Hand it in now, or keep going and finish.</p>
+      <ol class="grid" aria-label="Questions">${E.qs.map((_, i) => `<li><button type="button" data-go="${i}">${i + 1}</button></li>`).join('')}</ol>
+      <section class="card" id="q"></section>${values()}`;
+    clearInterval(tick); active = Date.now();
+    tick = setInterval(() => {
+      const now = Date.now(); if (!document.hidden) E.used += Math.min(5, (now - active) / 1000); active = now; time2();
+      if (Math.round(now / 1000) % 10 === 0) save();
+    }, 1000);
+    time2(); ask(false); scrollTo({ top: 0 });
+  }
+  function time2() {
+    const c = $('#clock'); if (!c || !E.limit) return;
+    const left = E.limit - E.used; c.textContent = left > 0 ? `${clock(left)} left` : `${clock(-left)} over`;
+    c.classList.toggle('low', left < 300); if (left <= 0) $('#up').hidden = false;
+  }
+  function marks() {
+    const n = E.ans.filter(a => !blank(a)).length; $('#done').textContent = `${n} of ${E.qs.length} answered`;
+    $$('.grid button').forEach((b, i) => {
+      const d = !blank(E.ans[i]); b.className = (d ? 'done' : '') + (E.flag[i] ? ' flag' : '');
+      b.setAttribute('aria-label', `Question ${i + 1}${d ? ', answered' : ''}${E.flag[i] ? ', flagged' : ''}`);
+      if (i === E.i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    });
+  }
+  function ask(focus = true) {
+    const i = E.i, { q } = item(i), ord = E.qs[i][1], last = i === E.qs.length - 1, box = $('#q');
+    box.innerHTML = `<p class="note">Question ${i + 1} of ${E.qs.length} · ${isNR(q) ? 'Numerical response' : 'Multiple choice'}</p><h2 class="qq" id="qq">${T(q[1])}</h2>
+      ${isNR(q) ? `<div class="nr"><input id="num" aria-labelledby="qq" inputmode="text" autocomplete="off" value="${esc(E.ans[i] ?? '')}"><span>${T(q[2].u || '')}</span></div><p class="note">Type a number, such as 4.32. For powers of ten, type 4.32e3.</p>`
+      : `<div class="opts" role="radiogroup" aria-labelledby="qq">${ord.map(o => `<label class="opt"><input type="radio" name="a" value="${o}"${E.ans[i] === o ? ' checked' : ''}><span>${T(q[2][o])}</span></label>`).join('')}</div>`}
+      <div class="nav"><button class="btn" type="button" data-prev${i ? '' : ' disabled'}>Back</button><button class="btn" type="button" data-flag aria-pressed="${!!E.flag[i]}">Flag for later</button><button class="btn end${last ? ' pri' : ''}" type="button" data-next>${last ? 'Finish' : 'Next'} ${icon('arrow')}</button></div>
+      ${last ? '' : '<div class="btns" style="margin-top:14px"><button class="btn" type="button" data-hand>Finish early</button></div>'}<div id="sure"></div>`;
+    marks(); save();
+    if (focus) { const h = $('#qq'); h.tabIndex = -1; h.focus({ preventScroll: true }); if (box.getBoundingClientRect().top < 70) box.scrollIntoView({ block: 'start' }); }
+  }
+  function handIn() {
+    const miss = E.ans.filter(blank).length, fl = E.flag.filter(Boolean).length;
+    const w = [miss && `${miss} ${miss === 1 ? 'question is' : 'questions are'} blank`, fl && `${fl} ${fl === 1 ? 'is' : 'are'} flagged`].filter(Boolean).join(' and ');
+    $('#sure').innerHTML = `<div class="ask"><p>${w ? w + '. ' : ''}Hand in your exam?</p><div class="btns"><button class="btn pri" type="button" data-yes>Hand it in</button><button class="btn" type="button" data-no>Keep working</button></div></div>`;
+    $('[data-yes]').focus({ preventScroll: true }); $('#sure').scrollIntoView({ block: 'nearest' });
+  }
+
+  function results() {
+    clearInterval(tick);
+    const R = E.qs.map((_, i) => { const x = item(i); return { x, a: E.ans[i], ok: right(x.q, E.ans[i]) }; }), n = R.length, r = R.filter(x => x.ok).length, pct = Math.round(r / n * 100), ex = E;
+    const ids = R.map(x => x.x.id); S.seen = S.seen.filter(id => !ids.includes(id) && byId.has(id)).concat(ids);
+    if (ex.full) S.past = S.past.concat({ at: Date.now(), n, pct }).slice(-20);
+    S.cur = null; save(); E = null;
+    const miss = R.filter(x => !x.ok), un = units.map(u => { const m = R.filter(x => x.x.dir === u.dir); return { u, t: m.length, r: m.filter(x => x.ok).length }; }).filter(x => x.t);
+    /* topics to review: most questions missed first */
+    const tp = {}; for (const { x } of miss) { const k = x.dir + '|' + x.q[0]; tp[k] = (tp[k] || 0) + 1; }
+    const todo = Object.entries(tp).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, c]) => { const [d, t] = k.split('|'); return `<li><a href="${U[d].url}#${t.toLowerCase()}">${esc(U[d].TOPICS[t])}</a> <span class="note">${esc(U[d].name)}, ${c} missed</span></li>`; });
+    const row = ({ x, a, ok }) => { const u = U[x.dir], q = x.q; return `<li><p class="tag ${ok ? 'ok' : 'no'}">${icon(ok ? 'check' : 'x')} ${ok ? 'Correct' : blank(a) ? 'Left blank' : 'Not quite'}</p><p class="rq">${T(q[1])}</p>${ok || blank(a) ? '' : `<p class="yo"><b>You:</b> ${isNR(q) ? T(a + (q[2].u ? ' ' + q[2].u : '')) : T(q[2][a])}</p>`}<p class="rt"><b>Answer:</b> ${isNR(q) ? T(ansText(q)) : T(q[2][0])}</p><p>${T(q[3])}</p><p class="from">From <a href="${u.url}#${q[0].toLowerCase()}">${esc(u.TOPICS[q[0]])}</a> in ${esc(u.name)}</p></li>`; };
+    app.innerHTML = `<h1>${ex.full ? 'Your results' : 'Retry results'}</h1>
+      <section class="card"><p class="big">${r}<small> / ${n}</small></p><p class="say">${pct}%. ${pct >= 80 ? 'Strong across the course. Fix the misses below and you are in good shape.' : pct >= 60 ? 'A solid base. Start with the topics below.' : 'Now you know where to start. Work through the topics below, then try a quick exam.'}</p>
+      <p class="note" style="margin-top:6px">Time: ${clock(ex.used)}${ex.full ? '' : '. Retries don\'t count toward your best score.'}</p>
+      <div class="btns" style="margin-top:20px">${miss.length ? `<button class="btn pri" type="button" data-retry>Retry the ${miss.length} I missed</button>` : ''}<button class="btn" type="button" data-new>New exam</button></div></section>
+      <section class="card"><h2>By unit</h2><ul class="bars">${un.map(x => `<li class="${x.r / x.t < .6 ? 'low' : ''}"><a href="${x.u.url}">${esc(x.u.name)}</a><b>${x.r}/${x.t}</b><span class="tr"><i style="width:${x.r / x.t * 100}%"></i></span></li>`).join('')}</ul></section>
+      ${todo.length ? `<section class="card"><h2>Review these topics first</h2><ol class="todo">${todo.join('')}</ol></section>` : ''}
+      <section class="card"><h2>Every question</h2><fieldset style="margin:14px 0 0"><legend class="sr">Show</legend><div class="picks" style="grid-template-columns:repeat(2,minmax(0,1fr))"><label class="pick"><input type="radio" name="show" value="miss"${miss.length ? ' checked' : ' disabled'}><span>Missed (${miss.length})</span></label><label class="pick"><input type="radio" name="show" value="all"${miss.length ? '' : ' checked'}><span>All (${n})</span></label></div></fieldset><ol class="rev" id="rev"></ol></section>`;
+    const list = all => { $('#rev').innerHTML = (all ? R : miss).map(row).join(''); };
+    list(!miss.length);
+    $$('[name=show]').forEach(x => x.onchange = () => list(x.value === 'all'));
+    const rt = $('[data-retry]'); if (rt) rt.onclick = () => begin(shuffle(miss.map(x => x.x)), 0, false);
+    $('[data-new]').onclick = () => setup(true);
+    head(app);
+  }
+
+  app.onclick = e => {
+    if (!E) return; const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if ('go' in d) { E.i = +d.go; ask(); }
+    else if ('prev' in d) { E.i--; ask(); }
+    else if ('next' in d) { if (E.i < E.qs.length - 1) { E.i++; ask(); } else handIn(); }
+    else if ('hand' in d) handIn();
+    else if ('flag' in d) { E.flag[E.i] = E.flag[E.i] ? 0 : 1; b.setAttribute('aria-pressed', !!E.flag[E.i]); marks(); save(); }
+    else if ('yes' in d) results();
+    else if ('no' in d) { $('#sure').innerHTML = ''; $('#qq').focus({ preventScroll: true }); }
+  };
+  app.oninput = e => {
+    if (!E) return;
+    if (e.target.name === 'a') E.ans[E.i] = +e.target.value; else if (e.target.id === 'num') E.ans[E.i] = e.target.value.trim(); else return;
+    $('#sure').innerHTML = ''; marks(); save();
+  };
+  app.onkeydown = e => { if (E && e.key === 'Enter' && e.target.id === 'num') { e.preventDefault(); $('[data-next]').click(); } };
+  addEventListener('pagehide', () => { if (E) save(); });
+  setup();
+}
+
+const key = new URLSearchParams(location.search).get('course');
+if (Object.hasOwn(COURSES, key || '')) start(key);
+else {
+  const order = ['social-10-1', 'social-20-1', 'social-30-1', 'ela-10-1', 'ela-20-1', 'ela-30-1', 'science-10', 'biology-20', 'biology-30', 'chemistry-20', 'chemistry-30', 'physics-20', 'physics-30', 'math-10c', 'math-20-1', 'math-30-1', 'math-31'];
+  app.innerHTML = `<h1>Practice exams</h1><p class="lede">One exam for the whole course, with every unit mixed together. Pick your course.</p><ul class="list">${Object.keys(COURSES).sort((a, b) => order.indexOf(a) - order.indexOf(b)).map(k => `<li><a href="?course=${k}">${esc(COURSES[k].n)} ${icon('arrow')}</a></li>`).join('')}</ul>`;
+}
+}
+</script>
+<script>/* offline copy, see sw.js */ if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('../sw.js').catch(() => {}));</script>
+</body>
+</html>
