@@ -95,6 +95,25 @@ Free, interactive study guides for the Alberta curriculum. Studying made quick a
 - The marking rules are copied from the guides' quiz engine. If you change one, change the other.
 - It works offline for any course whose guides are saved.
 
+## Labs
+
+`labs/` lists eight simulated labs, and `labs/?lab=pendulum` opens one. They share one self-contained page, so the bench, notebook, graph and marking code exists once.
+
+| Course | Lab | `?lab=` |
+|---|---|---|
+| Chemistry 20 | Acid–base titration | `titration` |
+| Chemistry 20 | Molar volume of a gas | `molar-volume` |
+| Chemistry 30 | Hess's law in a coffee cup | `hess` |
+| Chemistry 30 | The blood-red equilibrium | `equilibrium` |
+| Physics 20 | Measure g with a pendulum | `pendulum` |
+| Physics 20 | Galileo's ramp | `ramp` |
+| Physics 30 | Young's double slit | `double-slit` |
+| Physics 30 | Millikan's oil drops | `millikan` |
+
+- To add a lab, add an entry to `LABS` in `labs/index.html` (the comment above it explains each field), an `i-<id>` icon in the same file, and a line to `LABS` in the homepage script.
+- Answers are marked against the student's own readings, not a fixed key. Each lab's calculation is in the shared calculations block, and its marking and worked solution both use it.
+- Readings are saved in the browser under `instant-prep:lab:<id>`. "Done" on the list means every calculation was answered correctly.
+
 ## Essay Lab
 
 | Tool | Path |

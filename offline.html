@@ -39,7 +39,7 @@ const course = p => p.replace('-', ' ').replace(/^ela/, 'ELA').replace(/^[a-z]/,
   const ul = document.querySelector('#saved ul');
   for (const [t, url, dir] of list) {
     const a = document.createElement('a'), li = document.createElement('li'), sub = document.createElement('small');
-    a.href = url; a.textContent = t; sub.textContent = path.endsWith('/practice-exam/') ? 'Every course' : course(dir); a.append(sub); li.append(a); ul.append(li);
+    a.href = url; a.textContent = t; sub.textContent = url.endsWith('/practice-exam/') ? 'Every course' : url.endsWith('/labs/') ? 'Chemistry and Physics' : course(dir); a.append(sub); li.append(a); ul.append(li);
   }
   document.getElementById('saved').hidden = !list.length;
 })().catch(() => {});

@@ -225,6 +225,15 @@ section{padding:clamp(52px,7vw,96px) 0}
 .later[open] summary::after{transform:rotate(225deg) translateY(-2px)}
 .later ul{margin:8px 0 0;padding-left:1.1em;display:grid;gap:4px}
 
+/* labs */
+.labs{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
+.labs .btn{margin-top:24px}
+.labs .units{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.labs .units a{height:100%}
+.labs .units small{display:block;font-weight:400;font-size:14.5px;color:var(--ink2)}
+.course .exam{margin-top:0}
+.course .units{margin-bottom:auto}
+
 /* how it works */
 .steps{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;counter-reset:s}
 .steps>li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:16px;align-content:start}
@@ -278,7 +287,7 @@ footer p{margin:8px 0 0;max-width:62ch}
 }
 @media (max-width:960px){
   .hero .wrap{grid-template-columns:minmax(0,1fr) 260px}
-  .taste,.lab,.away{grid-template-columns:minmax(0,1fr)}
+  .taste,.lab,.labs,.away{grid-template-columns:minmax(0,1fr)}
   .steps,.facts{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:640px){
@@ -291,6 +300,7 @@ footer p{margin:8px 0 0;max-width:62ch}
   .disc{width:132px}
   .tcard{padding:18px 16px 20px}
   .course{padding:18px}
+  .labs .units{grid-template-columns:minmax(0,1fr)}
   .stove{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -315,7 +325,7 @@ footer p{margin:8px 0 0;max-width:62ch}
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Instant Prep home"><img src="assets/logo.webp" width="96" height="97" alt=""><span>Instant Prep</span></a>
     <nav class="nav" aria-label="Main">
-      <a href="#menu">Subjects</a><a href="#how">How it works</a><a href="#essay">Essay Lab</a><a href="#about">About</a>
+      <a href="#menu">Subjects</a><a href="#labs">Labs</a><a href="#how">How it works</a><a href="#essay">Essay Lab</a><a href="#about">About</a>
     </nav>
     <div class="find" role="search">
       <label class="sr" for="q">Search units</label>
@@ -366,6 +376,17 @@ footer p{margin:8px 0 0;max-width:62ch}
     <p class="sec-p">Pick a subject, then your course. Units follow the Alberta programs of study, in the order your class teaches them.</p>
     <div class="tabs" role="tablist" aria-label="Subjects" id="tabs"></div>
     <div id="panel" role="tabpanel"></div>
+  </div>
+</section>
+
+<section id="labs">
+  <div class="wrap labs">
+    <div>
+      <h2 class="sec-h">Labs</h2>
+      <p class="sec-p">Run famous Physics and Chemistry experiments yourself. Work the equipment, record your own readings, graph them, and see how close you get to the real answer.</p>
+      <a class="btn" href="labs/">See all the labs <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <ul class="units" id="labList"></ul>
   </div>
 </section>
 
@@ -485,6 +506,13 @@ const M = [
   {n:'Math 31', t:'Calculus', u:[['Precalculus and limits','math-31/limits/'],['Derivatives','math-31/derivatives/'],['Applications of derivatives','math-31/applications-derivatives/'],['Integrals and area','math-31/integrals/'],['Exponential and logarithmic calculus (elective)','math-31/exponential-logarithmic/'],['Volumes of revolution (elective)','math-31/volumes-revolution/'],['Further methods of integration (elective)','math-31/integration-methods/']]}]}
 ];
 const ready = M.reduce((n, s) => n + s.c.reduce((m, c) => m + c.u.filter(Array.isArray).length, 0), 0);
+/* the labs, all on one page; the ids are in LABS in labs/index.html */
+const LABS = [
+  ['Chemistry 20', 'titration', 'Acid–base titration'], ['Chemistry 20', 'molar-volume', 'Molar volume of a gas'],
+  ['Chemistry 30', 'hess', "Hess's law in a coffee cup"], ['Chemistry 30', 'equilibrium', 'The blood-red equilibrium'],
+  ['Physics 20', 'pendulum', 'Measure g with a pendulum'], ['Physics 20', 'ramp', "Galileo's ramp"],
+  ['Physics 30', 'double-slit', "Young's double slit"], ['Physics 30', 'millikan', "Millikan's oil drops"]];
+$('#labList').innerHTML = LABS.map(l => `<li><a href="labs/?lab=${l[1]}"><span>${esc(l[2])}<small>${l[0]}</small></span>${icon('arrow')}</a></li>`).join('');
 /* the mixed exam for a course: its folder name is the exam's ?course= */
 const exam = c => 'practice-exam/?course=' + c.u.find(Array.isArray)[1].split('/')[0];
 let cur = 0;
@@ -495,7 +523,7 @@ function show(i, focus) {
   $$('.tab', tabs).forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
   if (focus) $$('.tab', tabs)[i].focus();
   panel.setAttribute('aria-labelledby', 'tab' + i);
-  panel.innerHTML = `<div class="courses">${M[i].c.map(c => { const r = c.u.filter(Array.isArray), p = c.u.filter(u => !Array.isArray(u)); const n = p.length, w = n === 1 ? 'unit' : 'units'; return `<article class="course${r.length ? ' has' : ''}"><header><h3>${esc(c.n)}</h3><span>${esc(c.t)}</span></header>${r.length ? `<ul class="units">${r.map(u => `<li><a href="${u[1]}">${esc(u[0])}${icon('arrow')}</a></li>`).join('')}</ul><a class="exam" href="${exam(c)}">Practice exam<small>Every unit, mixed</small>${icon('arrow')}</a>` : ''}${n ? `<details class="later"><summary>${r.length ? `${n} more ${w}` : `${n} ${w}`} coming soon</summary><ul>${p.map(u => `<li>${esc(u)}</li>`).join('')}</ul></details>` : ''}</article>`; }).join('')}</div>`;
+  panel.innerHTML = `<div class="courses">${M[i].c.map(c => { const r = c.u.filter(Array.isArray), p = c.u.filter(u => !Array.isArray(u)); const n = p.length, w = n === 1 ? 'unit' : 'units'; return `<article class="course${r.length ? ' has' : ''}"><header><h3>${esc(c.n)}</h3><span>${esc(c.t)}</span></header>${r.length ? `<ul class="units">${r.map(u => `<li><a href="${u[1]}">${esc(u[0])}${icon('arrow')}</a></li>`).join('')}</ul><a class="exam" href="${exam(c)}">Practice exam<small>Every unit, mixed</small>${icon('arrow')}</a>` : ''}${LABS.some(l => l[0] === c.n) ? `<a class="exam" href="labs/">Labs<small>${LABS.filter(l => l[0] === c.n).map(l => esc(l[2])).join(', ')}</small>${icon('arrow')}</a>` : ''}${n ? `<details class="later"><summary>${r.length ? `${n} more ${w}` : `${n} ${w}`} coming soon</summary><ul>${p.map(u => `<li>${esc(u)}</li>`).join('')}</ul></details>` : ''}</article>`; }).join('')}</div>`;
 }
 tabs.addEventListener('click', e => { const t = e.target.closest('.tab'); if (t) show($$('.tab', tabs).indexOf(t)); });
 tabs.addEventListener('keydown', e => {
@@ -513,6 +541,7 @@ subs.addEventListener('click', e => { const a = e.target.closest('a'); if (a) sh
 const idx = [];
 M.forEach((s, si) => s.c.forEach(c => c.u.forEach(u => idx.push({ t: Array.isArray(u) ? u[0] : u, sub: `${c.n} · ${Array.isArray(u) ? 'Ready' : 'Coming soon'}`, si, href: Array.isArray(u) ? u[1] : null }))));
 M.forEach((s, si) => s.c.forEach(c => { if (c.u.some(Array.isArray)) idx.push({ t: `${c.n} practice exam`, sub: 'Every unit, mixed', si, href: exam(c) }); }));
+LABS.forEach(l => idx.push({ t: l[2], sub: `${l[0]} lab`, si: M.findIndex(s => s.c.some(c => c.n === l[0])), href: 'labs/?lab=' + l[1] }));
 idx.push({ t: 'Thesis builder', sub: 'Essay Lab · Ready', si: 0, href: 'essay-lab/thesis-builder/' });
 const q = $('#q'), hits = $('#hits');
 const close = () => hits.classList.remove('on');
@@ -546,7 +575,7 @@ q.addEventListener('keydown', e => { if (e.key === 'Escape') { close(); q.blur()
 }
 if ('serviceWorker' in navigator && 'caches' in window) {
   const btn = $('#saveBtn'), note = $('#saveNote');
-  const all = [...new Set(idx.filter(x => x.href).map(x => new URL(x.href.split('?')[0], location.href).href))]; // all exams are one page
+  const all = [...new Set(idx.filter(x => x.href).map(x => new URL(x.href.split('?')[0], location.href).href))]; // all exams are one page, and so are all labs
   const cache = () => caches.open('instant-prep-pages'); // the cache sw.js opens pages from
   const count = async () => { const have = new Set((await (await cache()).keys()).map(r => r.url)); return all.filter(u => have.has(u)).length; };
   const draw = async msg => {
