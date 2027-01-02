@@ -160,18 +160,8 @@ section{padding:clamp(52px,7vw,96px) 0}
 .sec-h2{font-size:clamp(26px,2.6vw,32px);font-weight:800;line-height:1.15}
 .sec-p{color:var(--ink2);font-size:18px;max-width:60ch;margin:10px 0 0}
 .alt-bg{background:var(--bg2);border-block:1px solid var(--rule)}
-.row-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
 
 /* ready to eat */
-.ready{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:28px}
-.rcard{display:flex;flex-direction:column;gap:12px;padding:20px;background:var(--panel);border:1.5px solid var(--rule);border-radius:12px;text-decoration:none;transition:border-color .15s}
-.rcard:hover{border-color:var(--ink)}
-.rcard .rh{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.rcard .code{font:18px/1.1 var(--loud)}
-.rcard b{font-size:20px;line-height:1.25}
-.rcard span.sub{color:var(--ink2);font-size:15px}
-.rcard .go{margin-top:auto;display:flex;align-items:center;gap:8px;font-weight:750;font-size:15px;color:var(--red-ink)}
-.rcard .go svg{width:18px;height:18px}
 
 /* taste test */
 .taste{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,4vw,56px);align-items:start}
@@ -224,13 +214,16 @@ section{padding:clamp(52px,7vw,96px) 0}
 .units a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:10px 14px;border:1.5px solid var(--rule);border-radius:8px;background:var(--bg2);font-weight:750;font-size:16px;line-height:1.3;text-decoration:none}
 .units a:hover{border-color:var(--ink)}
 .units a svg{width:18px;height:18px;color:var(--red-ink)}
+.exam{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;margin-top:auto;padding:12px 14px;border:1.5px solid var(--ink);border-radius:8px;font-weight:750;font-size:16px;line-height:1.3;text-decoration:none}
+.exam:hover{background:var(--bg2)}
+.exam small{grid-row:2;font-weight:400;font-size:15px;color:var(--ink2)}
+.exam svg{grid-row:1/span 2;grid-column:2;width:18px;height:18px;color:var(--red-ink)}
 .later{border-top:1.5px dashed var(--rule2);padding-top:12px;color:var(--ink2);font-size:15px}
 .later summary{cursor:pointer;min-height:32px;display:flex;align-items:center;gap:6px;list-style:none;font-weight:650}
 .later summary::-webkit-details-marker{display:none}
 .later summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);margin-left:4px;transition:transform .15s}
 .later[open] summary::after{transform:rotate(225deg) translateY(-2px)}
 .later ul{margin:8px 0 0;padding-left:1.1em;display:grid;gap:4px}
-.menu-note{color:var(--ink2);font-size:15px;margin:20px 0 0;max-width:80ch}
 
 /* how it works */
 .steps{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;counter-reset:s}
@@ -345,26 +338,13 @@ footer p{margin:8px 0 0;max-width:62ch}
         <nav class="subs" id="subs" aria-labelledby="pick-l"></nav>
       </div>
       <div class="cta">
-        <a class="btn" href="#ready">Open a guide <svg class="i"><use href="#i-arrow"/></svg></a>
+        <a class="btn" href="#menu">Open a guide <svg class="i"><use href="#i-arrow"/></svg></a>
         <a class="link" href="#taste">Try a 3-minute taste test</a>
       </div>
     </div>
     <div class="art" aria-hidden="true"><div class="disc"><img src="assets/hero.webp" width="720" height="730" fetchpriority="high" alt=""></div></div>
   </div>
 </div>
-
-<section id="ready" class="alt-bg">
-  <div class="wrap">
-    <div class="row-h">
-      <div>
-        <h2 class="sec-h2">Ready to eat</h2>
-        <p class="sec-p">Guides you can open today. More are on the stove.</p>
-      </div>
-      <a class="link" href="#menu">See the full menu</a>
-    </div>
-    <div class="ready" id="readyList"></div>
-  </div>
-</section>
 
 <section id="taste">
   <div class="wrap taste">
@@ -386,7 +366,6 @@ footer p{margin:8px 0 0;max-width:62ch}
     <p class="sec-p">Pick a subject, then your course. Units follow the Alberta programs of study, in the order your class teaches them.</p>
     <div class="tabs" role="tablist" aria-label="Subjects" id="tabs"></div>
     <div id="panel" role="tabpanel"></div>
-    <p class="menu-note">This is a test version of the site. Ready units open the guides that exist today; units marked coming soon are on the list, not built yet.</p>
   </div>
 </section>
 
@@ -397,7 +376,7 @@ footer p{margin:8px 0 0;max-width:62ch}
     <ol class="steps">
       <li><h3>Peel back the lid</h3><p>Open your unit and see the whole thing on one map: every topic, in the order your course teaches it.</p></li>
       <li><h3>Learn it in bites</h3><p>Short sections with the key facts pulled out, plus the mix-ups tests love to use.</p><ul><li>Recall mode covers every answer</li><li>Uncover them one at a time</li></ul></li>
-      <li><h3>Test it until it sticks</h3><p>A quick check after each section, then a full mock exam that explains every miss.</p><ul><li>Flashcards and sorting drills</li><li>Progress saved in your browser</li></ul></li>
+      <li><h3>Test it until it sticks</h3><p>A quick check after each section, then a mock exam for the unit or the whole course that explains every miss.</p><ul><li>Flashcards and sorting drills</li><li>Progress saved in your browser</li></ul></li>
     </ol>
   </div>
 </section>
@@ -445,7 +424,7 @@ footer p{margin:8px 0 0;max-width:62ch}
     <div class="facts">
       <div><h3>No paywalls</h3><p>Every guide and every tool is free. No account, no sign-up, no trial that runs out.</p></div>
       <div><h3>Built for Alberta</h3><p>Courses and units follow the Alberta programs of study, from Social Studies to Physics.</p></div>
-      <div><h3>Checked, not guessed</h3><p>Guides are fact-checked against reliable sources, and any correction to class material is pointed out.</p></div>
+      <div><h3>Sources listed</h3><p>Guides are checked against public sources, listed at the bottom of each one. No teacher has reviewed them yet, so if something doesn't match your class, go with your teacher.</p></div>
     </div>
   </div>
 </section>
@@ -457,7 +436,6 @@ footer p{margin:8px 0 0;max-width:62ch}
       <a class="brand" href="#top"><img src="assets/logo.webp" width="96" height="97" alt=""><span>Instant Prep</span></a>
       <p>Studying made quick and easy. Not affiliated with or endorsed by Alberta Education. Guides support your learning; they don't replace your teacher or textbook.</p>
     </div>
-    <p>Design test version, December 2026.</p>
   </div>
 </footer>
 <script>
@@ -507,6 +485,8 @@ const M = [
   {n:'Math 31', t:'Calculus', u:[['Precalculus and limits','math-31/limits/'],['Derivatives','math-31/derivatives/'],['Applications of derivatives','math-31/applications-derivatives/'],['Integrals and area','math-31/integrals/'],['Exponential and logarithmic calculus (elective)','math-31/exponential-logarithmic/'],['Volumes of revolution (elective)','math-31/volumes-revolution/'],['Further methods of integration (elective)','math-31/integration-methods/']]}]}
 ];
 const ready = M.reduce((n, s) => n + s.c.reduce((m, c) => m + c.u.filter(Array.isArray).length, 0), 0);
+/* the mixed exam for a course: its folder name is the exam's ?course= */
+const exam = c => 'practice-exam/?course=' + c.u.find(Array.isArray)[1].split('/')[0];
 let cur = 0;
 const tabs = $('#tabs'), panel = $('#panel');
 tabs.innerHTML = M.map((s, i) => { const r = s.c.reduce((m, c) => m + c.u.filter(Array.isArray).length, 0); return `<button class="tab" role="tab" id="tab${i}" aria-controls="panel" aria-selected="${i === cur}" tabindex="${i === cur ? 0 : -1}">${icon(s.ic)}${esc(s.s)}${r ? ` <small>${r} ready</small>` : ''}</button>`; }).join('');
@@ -515,7 +495,7 @@ function show(i, focus) {
   $$('.tab', tabs).forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
   if (focus) $$('.tab', tabs)[i].focus();
   panel.setAttribute('aria-labelledby', 'tab' + i);
-  panel.innerHTML = `<div class="courses">${M[i].c.map(c => { const r = c.u.filter(Array.isArray), p = c.u.filter(u => !Array.isArray(u)); const n = p.length, w = n === 1 ? 'unit' : 'units'; return `<article class="course${r.length ? ' has' : ''}"><header><h3>${esc(c.n)}</h3><span>${esc(c.t)}</span></header>${r.length ? `<ul class="units">${r.map(u => `<li><a href="${u[1]}">${esc(u[0])}${icon('arrow')}</a></li>`).join('')}</ul>` : ''}${n ? `<details class="later"><summary>${r.length ? `${n} more ${w}` : `${n} ${w}`} coming soon</summary><ul>${p.map(u => `<li>${esc(u)}</li>`).join('')}</ul></details>` : ''}</article>`; }).join('')}</div>`;
+  panel.innerHTML = `<div class="courses">${M[i].c.map(c => { const r = c.u.filter(Array.isArray), p = c.u.filter(u => !Array.isArray(u)); const n = p.length, w = n === 1 ? 'unit' : 'units'; return `<article class="course${r.length ? ' has' : ''}"><header><h3>${esc(c.n)}</h3><span>${esc(c.t)}</span></header>${r.length ? `<ul class="units">${r.map(u => `<li><a href="${u[1]}">${esc(u[0])}${icon('arrow')}</a></li>`).join('')}</ul><a class="exam" href="${exam(c)}">Practice exam<small>Every unit, mixed</small>${icon('arrow')}</a>` : ''}${n ? `<details class="later"><summary>${r.length ? `${n} more ${w}` : `${n} ${w}`} coming soon</summary><ul>${p.map(u => `<li>${esc(u)}</li>`).join('')}</ul></details>` : ''}</article>`; }).join('')}</div>`;
 }
 tabs.addEventListener('click', e => { const t = e.target.closest('.tab'); if (t) show($$('.tab', tabs).indexOf(t)); });
 tabs.addEventListener('keydown', e => {
@@ -524,15 +504,15 @@ tabs.addEventListener('keydown', e => {
 });
 show(0);
 
-/* ---------- hero subject picker and the ready-to-eat row ---------- */
+/* ---------- hero subject picker ---------- */
 const subs = $('#subs');
 subs.innerHTML = M.map((s, i) => { const r = s.c.reduce((m, c) => m + c.u.filter(Array.isArray).length, 0); return `<a href="#menu" data-si="${i}">${icon(s.ic)}${esc(s.s)}${r ? ` <small>${r} ready</small>` : ''}</a>`; }).join('');
 subs.addEventListener('click', e => { const a = e.target.closest('a'); if (a) show(+a.dataset.si); });
-$('#readyList').innerHTML = M.flatMap(s => s.c.flatMap(c => c.u.filter(Array.isArray).map(u => `<a class="rcard" href="${u[1]}"><span class="rh"><span class="code">${esc(c.n)}</span><span class="chip ok">Ready</span></span><b>${esc(u[0])}</b><span class="sub">${esc(c.t)}</span><span class="go">Open the guide ${icon('arrow')}</span></a>`))).join('');
 
 /* ---------- search ---------- */
 const idx = [];
 M.forEach((s, si) => s.c.forEach(c => c.u.forEach(u => idx.push({ t: Array.isArray(u) ? u[0] : u, sub: `${c.n} · ${Array.isArray(u) ? 'Ready' : 'Coming soon'}`, si, href: Array.isArray(u) ? u[1] : null }))));
+M.forEach((s, si) => s.c.forEach(c => { if (c.u.some(Array.isArray)) idx.push({ t: `${c.n} practice exam`, sub: 'Every unit, mixed', si, href: exam(c) }); }));
 idx.push({ t: 'Thesis builder', sub: 'Essay Lab · Ready', si: 0, href: 'essay-lab/thesis-builder/' });
 const q = $('#q'), hits = $('#hits');
 const close = () => hits.classList.remove('on');
@@ -566,7 +546,7 @@ q.addEventListener('keydown', e => { if (e.key === 'Escape') { close(); q.blur()
 }
 if ('serviceWorker' in navigator && 'caches' in window) {
   const btn = $('#saveBtn'), note = $('#saveNote');
-  const all = idx.filter(x => x.href).map(x => new URL(x.href, location.href).href);
+  const all = [...new Set(idx.filter(x => x.href).map(x => new URL(x.href.split('?')[0], location.href).href))]; // all exams are one page
   const cache = () => caches.open('instant-prep-pages'); // the cache sw.js opens pages from
   const count = async () => { const have = new Set((await (await cache()).keys()).map(r => r.url)); return all.filter(u => have.has(u)).length; };
   const draw = async msg => {
