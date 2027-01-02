@@ -253,6 +253,7 @@ input[type=range]{width:100%;accent-color:var(--broth);height:28px;margin:0}
 .work .ans{display:none;background:var(--panel);border:2px solid var(--ok);border-radius:10px;padding:9px 12px;font-weight:750}
 .work.done .ans{display:block}
 .work .wb{display:flex;gap:8px;flex-wrap:wrap}
+#written h3{font-size:20px;margin:30px 0 6px}#written>p{color:var(--ink)}#written .work{max-width:820px;background:var(--panel)}
 
 /* recall */
 .recall .cv:not(.shown){color:transparent;background:var(--sheet);border-radius:6px;cursor:pointer;user-select:none;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -500,6 +501,7 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
     <li class="hall"><a href="#test" data-t="test"><span class="n">T</span><span>Practice test</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
     <li class="hall"><a href="#sprint" data-t="sprint"><span class="n">S</span><span>Log sprint</span><span class="st"><i class="dot"></i></span></a></li>
     <li class="hall"><a href="#match" data-t="match"><span class="n">G</span><span>Graph match</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#written" data-t="written"><span class="n">W</span><span>Written response</span><span class="st"><i class="dot"></i></span></a></li>
     <li class="hall"><a href="#cards" data-t="cards"><span class="n">F</span><span>Flashcards</span><span class="st"><i class="dot"></i></span></a></li>
     <li class="hall"><a href="#sheet" data-t="sheet"><span class="n">D</span><span>Formula sheet</span><span class="st"><i class="dot"></i></span></a></li>
   </ol>
@@ -559,6 +561,19 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
       </div>
       <div class="trap"><b>Watch out: a is not the y-intercept</b>In <span class="m">y = 3(2)<sup>x</sup> + 4</span> the y-intercept is 3 + 4 = 7, not 3. Put in <span class="m">x = 0</span> every time.</div>
       <div class="tip"><b>Two names, one graph</b><span class="m">(1/2)<sup>x</sup></span> and <span class="m">2<sup>−x</sup></span> are the same function. That is why a decay graph is a growth graph reflected in the y-axis.</div>
+      <h3>When the exponent has a number in front</h3>
+      <p>The full form is <span class="m">y = a · b<sup>k(x − c)</sup> + d</span>. The k stretches the graph horizontally by a factor of 1/|k|, and a negative k flips it in the y-axis. You can often hide k in the base: <span class="m">5<sup>2x</sup> = 25<sup>x</sup></span>.</p>
+      <div class="work">
+        <h4><span>Worked</span>The equation from a graph</h4>
+        <p class="prob">An exponential graph <span class="m">y = a · b<sup>x</sup> + d</span> has asymptote y = −5 and passes through (0, −3) and (2, 13). Find its equation.</p>
+        <ol>
+          <li>The asymptote gives d = −5.</li>
+          <li>At x = 0, b<sup>0</sup> = 1, so a − 5 = −3 and a = 2.</li>
+          <li>At x = 2: 2b² − 5 = 13, so b² = 9 and b = 3. The base can’t be negative.</li>
+        </ol>
+        <div class="ans">y = 2(3)<sup>x</sup> − 5</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
     </div>
     <div class="stick">
       <div class="demo"><h3>Exponential grapher</h3><div data-exp></div></div>
@@ -611,6 +626,18 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
         <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
       </div>
       <div class="trap"><b>Watch out: deal with the number in front first</b><span class="m">3 · 2<sup>x</sup></span> is not <span class="m">6<sup>x</sup></span>. The exponent belongs only to the 2, so divide by 3 before you match bases.</div>
+      <div class="work">
+        <h4><span>Worked</span>A quotient of powers</h4>
+        <p class="prob">Solve <span class="m">27<sup>x</sup> ÷ 9<sup>x − 2</sup> = 1/3</span>.</p>
+        <ol>
+          <li>Everything is a power of 3: 3<sup>3x</sup> ÷ 3<sup>2(x − 2)</sup> = 3<sup>−1</sup>.</li>
+          <li>Dividing subtracts the whole exponent: 3x − (2x − 4) = x + 4.</li>
+          <li>x + 4 = −1.</li>
+        </ol>
+        <div class="ans">x = −5</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="tip"><b>What if the bases never match?</b>For something like <span class="m">5<sup>x</sup> = 12</span> you have two choices: take logarithms (L6), or graph <span class="m">y = 5<sup>x</sup></span> and <span class="m">y = 12</span> and read the x-coordinate where they meet.</div>
     </div>
     <div class="stick">
       <div class="demo"><h3>Where the sides meet</h3><div data-meet></div></div>
@@ -650,6 +677,10 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
       <p>Trap the number between two powers of the base. Since <span class="m">3² = 9</span> and <span class="m">3³ = 27</span>, <span class="m">log<sub>3</sub> 20</span> is between 2 and 3. It is closer to 3, about 2.7.</p>
       <div class="trap"><b>Watch out: logs of zero and negatives</b><span class="m">log<sub>2</sub>(−4)</span> does not exist, because no power of 2 is negative. The <b>answer</b> to a log can be negative, though: <span class="m">log<sub>2</sub>(1/4) = −2</span>.</div>
       <div class="fix"><b>What about ln and e?</b>Your calculator has an LN key for base <span class="m">e</span>. Natural logarithms are beyond the scope of Math 30-1, so this guide leaves them out.</div>
+      <div class="bites">
+        <div class="bite"><b>What can the base be?</b><p class="cv">Positive and not 1. In log<sub>x</sub> 5, that means x &gt; 0 and x ≠ 1.</p></div>
+        <div class="bite"><b>Chain of a power and a log</b><p class="cv">5<sup>2 log<sub>5</sub> 3</sup> = 5<sup>log<sub>5</sub> 9</sup> = 9. Move the 2 inside first.</p></div>
+      </div>
     </div>
     <div class="stick">
       <div class="demo"><h3>Benchmark ruler</h3><div data-ruler></div></div>
@@ -697,6 +728,28 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
       </div>
       <div class="trap"><b>Watch out: there is no law for a sum inside</b><span class="m">log(x + 5)</span> does not split into <span class="m">log x + log 5</span>. That sum is <span class="m">log(5x)</span>. Also, <span class="m">log 12 ÷ log 3</span> is a change of base, not <span class="m">log(12 ÷ 3)</span>.</div>
       <div class="tip"><b>From the bulletin</b>Many students can use one law at a time but struggle to combine several into a single logarithm. Do the power law first, then work left to right.</div>
+      <div class="work">
+        <h4><span>Worked</span>Logs written with a letter</h4>
+        <p class="prob">If <span class="m">log<sub>2</sub> 5 = a</span>, write <span class="m">log<sub>2</sub>(40√5)</span> in terms of a.</p>
+        <ol>
+          <li>Break 40√5 into 2’s and 5’s: 2³ · 5 · 5<sup>1/2</sup>.</li>
+          <li>Product law: log<sub>2</sub> 2³ + log<sub>2</sub> 5 + log<sub>2</sub> 5<sup>1/2</sup>.</li>
+          <li>= 3 + a + a/2.</li>
+        </ol>
+        <div class="ans">3 + 3a/2</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Simplify, with restrictions</h4>
+        <p class="prob">Write <span class="m">log(x² − 9) − log(x + 3)</span> as a single logarithm in simplest form, and state the restriction.</p>
+        <ol>
+          <li>Every argument must be positive. x + 3 &gt; 0 gives x &gt; −3, and x² − 9 &gt; 0 then needs x &gt; 3.</li>
+          <li>Quotient law: log[(x² − 9)/(x + 3)].</li>
+          <li>Factor and cancel: (x − 3)(x + 3)/(x + 3) = x − 3.</li>
+        </ol>
+        <div class="ans">log(x − 3), where x &gt; 3</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
     </div>
     <div class="stick">
       <div class="demo"><h3>Adding lengths</h3><div data-laws></div></div>
@@ -742,6 +795,18 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
       </div>
       <div class="trap"><b>Watch out: there is no horizontal asymptote</b>The graph flattens out but never stops rising. <span class="m">log<sub>2</sub> x</span> passes 10 when x passes 1024, and it passes every other height too.</div>
       <div class="tip"><b>One shift can hide as a stretch</b><span class="m">log<sub>2</sub>(8x) = log<sub>2</sub> 8 + log<sub>2</sub> x = log<sub>2</sub> x + 3</span>. A horizontal stretch of a log graph looks exactly like a vertical shift.</div>
+      <div class="work">
+        <h4><span>Worked</span>The inverse of a shifted exponential</h4>
+        <p class="prob">Find the inverse of <span class="m">f(x) = 2<sup>x − 1</sup> + 3</span>, and its domain.</p>
+        <ol>
+          <li>Swap: x = 2<sup>y − 1</sup> + 3.</li>
+          <li>Get the power alone: x − 3 = 2<sup>y − 1</sup>.</li>
+          <li>Rewrite as a log: y − 1 = log<sub>2</sub>(x − 3).</li>
+        </ol>
+        <div class="ans">f<sup>−1</sup>(x) = log<sub>2</sub>(x − 3) + 1, for x &gt; 3</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="tip"><b>The swap is a good check</b>f has range y &gt; 3 and asymptote y = 3. Its inverse has domain x &gt; 3 and asymptote x = 3.</div>
     </div>
     <div class="stick">
       <div class="demo"><h3>Logarithm grapher</h3><div data-log></div></div>
@@ -803,6 +868,28 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
       </div>
       <div class="trap"><b>Watch out: negative does not mean extraneous</b>In <span class="m">log<sub>2</sub>(5 − x) = 3</span> the solution is x = −3, and it works, because the argument is 5 − (−3) = 8. Check the <b>argument</b>, not the sign of x.</div>
       <div class="tip"><b>From the bulletin</b>Solving logarithmic equations is named as something many students struggle with. Writing the restriction first makes the extraneous roots easy to spot.</div>
+      <div class="work">
+        <h4><span>Worked</span>A number in front, and x on both sides</h4>
+        <p class="prob">Solve <span class="m">3(2)<sup>x</sup> = 5<sup>x − 1</sup></span>, to the nearest hundredth.</p>
+        <ol>
+          <li>Log both sides. The 3 is multiplied, so it becomes its own log: log 3 + x log 2 = (x − 1) log 5.</li>
+          <li>Expand and collect x: log 3 + log 5 = x(log 5 − log 2).</li>
+          <li>x = (log 3 + log 5) ÷ (log 5 − log 2) = 2.9554…</li>
+        </ol>
+        <div class="ans">x ≈ 2.96</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>A log and a plain number</h4>
+        <p class="prob">Solve <span class="m">log<sub>2</sub>(x + 6) = 3 + log<sub>2</sub>(x − 1)</span>.</p>
+        <ol>
+          <li>Both arguments must be positive, so x &gt; 1.</li>
+          <li>Bring the logs together: log<sub>2</sub>(x + 6) − log<sub>2</sub>(x − 1) = 3.</li>
+          <li>(x + 6)/(x − 1) = 2³ = 8, so x + 6 = 8x − 8.</li>
+        </ol>
+        <div class="ans">x = 2, which is allowed</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
     </div>
     <div class="stick">
       <div class="demo"><h3>Extraneous root detector</h3><div data-extra></div></div>
@@ -861,6 +948,27 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
         <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
       </div>
       <div class="trap"><b>Watch out: subtract, don't divide</b>Magnitude 6 is not twice magnitude 3. The difference is 3, so it is 10³ = 1000 times as intense.</div>
+      <div class="work">
+        <h4><span>Worked</span>Finding the rate</h4>
+        <p class="prob">A town grows from 8000 to 9500 people in 6 years. What is its annual growth rate, to the nearest tenth of a percent?</p>
+        <ol>
+          <li>9500 = 8000 · b<sup>6</sup>, so b<sup>6</sup> = 1.1875.</li>
+          <li>Undo a power with a root: b = 1.1875<sup>1/6</sup> = 1.0290…</li>
+          <li>b is 1 plus the rate.</li>
+        </ol>
+        <div class="ans">About 2.9% a year</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Going up a log scale</h4>
+        <p class="prob">An earthquake is 50 times as intense as one of magnitude 4.2. What is its magnitude, to the nearest tenth?</p>
+        <ol>
+          <li>Multiplying the intensity by 50 adds log 50 to the magnitude.</li>
+          <li>4.2 + log 50 = 4.2 + 1.698… = 5.898…</li>
+        </ol>
+        <div class="ans">About 5.9</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
     </div>
     <div class="stick">
       <div class="demo"><h3>Growth and decay lab</h3><div data-grow></div></div>
@@ -876,7 +984,7 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
 
 <section class="tool" id="test" data-t="test">
   <h2>Practice test</h2>
-  <p>Questions are drawn at random from a bank of <span id="bankn">0</span>, all original, multiple choice and numerical response like the diploma's machine-scored part. The diploma also has written-response questions, which this test does not cover. For numerical response, round as the question says. Every answer is explained.</p>
+  <p>Questions are drawn at random from a bank of <span id="bankn">0</span>, all original, multiple choice and numerical response like the diploma's machine-scored part. The diploma also has written-response questions, which this test does not cover: practise those in <a href="#written">Written response</a>. For numerical response, round as the question says. Every answer is explained.</p>
   <div class="setup" id="testSetup">
     <span class="chipset" role="group" aria-label="Length"><button class="chip" type="button" data-len="10" aria-pressed="false">10 questions</button><button class="chip" type="button" data-len="20" aria-pressed="true">20 questions</button><button class="chip" type="button" data-len="40" aria-pressed="false">40 questions</button></span>
     <button class="btn pri" type="button" id="testGo">Start the test</button>
@@ -897,6 +1005,100 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
   <div class="cls" id="gmBox"></div>
 </section>
 
+<section class="tool" id="written" data-t="written">
+  <h2>Written response</h2>
+  <p>The diploma has three written-response questions, worth a quarter of the exam. Do each part on paper first and show every step, then open the solution and compare. Watch the command words: "determine algebraically" needs algebra, and "explain" needs a sentence.</p>
+  <h3>1. Medicine in the blood</h3>
+  <p>A patient is given 240 mg of a drug. After 5 h, 150 mg is left. The amount decays exponentially.</p>
+  <div class="work">
+    <h4>Part a</h4>
+    <p class="prob">Write a function for the amount A, in milligrams, after t hours.</p>
+    <ol>
+      <li>Each 5 h period multiplies the amount by 150/240 = 0.625.</li>
+      <li>Use y = a · b<sup>t/p</sup> with a = 240, b = 0.625 and p = 5.</li>
+    </ol>
+    <div class="ans">A(t) = 240(0.625)<sup>t/5</sup></div>
+    <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+  </div>
+  <div class="work">
+    <h4>Part b</h4>
+    <p class="prob">Determine the half-life, to the nearest tenth of an hour.</p>
+    <ol>
+      <li>Half of it is left: 0.5 = (0.625)<sup>t/5</sup>.</li>
+      <li>Log both sides: log 0.5 = (t/5) log 0.625.</li>
+      <li>t = 5 log 0.5 ÷ log 0.625 = 7.373…</li>
+    </ol>
+    <div class="ans">About 7.4 h</div>
+    <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+  </div>
+  <div class="work">
+    <h4>Part c</h4>
+    <p class="prob">The drug stops working below 30 mg. How long does one dose last, to the nearest tenth of an hour?</p>
+    <ol>
+      <li>30 = 240(0.625)<sup>t/5</sup>, so 0.125 = (0.625)<sup>t/5</sup>.</li>
+      <li>t = 5 log 0.125 ÷ log 0.625 = 22.12…</li>
+      <li>Check: 0.125 is three half-lives, and 3 × 7.37 ≈ 22.1.</li>
+    </ol>
+    <div class="ans">About 22.1 h</div>
+    <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+  </div>
+  <div class="work">
+    <h4>Part d</h4>
+    <p class="prob">State the range of the function in this situation, and explain what its asymptote means.</p>
+    <ol>
+      <li>The amount starts at 240 and only goes down.</li>
+      <li>The asymptote is A = 0. The model gets close to it but never reaches it.</li>
+    </ol>
+    <div class="ans">0 &lt; A ≤ 240. The model says a little of the drug is always left</div>
+    <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+  </div>
+  <h3>2. Everything about one logarithmic function</h3>
+  <p>Use <span class="m">f(x) = 2 log<sub>3</sub>(x + 3) − 4</span>.</p>
+  <div class="work">
+    <h4>Part a</h4>
+    <p class="prob">State the equation of the asymptote, the domain and the range.</p>
+    <ol>
+      <li>The argument is 0 at x = −3.</li>
+      <li>It must be positive, so x &gt; −3.</li>
+      <li>A log graph reaches every height.</li>
+    </ol>
+    <div class="ans">x = −3; domain x &gt; −3; range all real numbers</div>
+    <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+  </div>
+  <div class="work">
+    <h4>Part b</h4>
+    <p class="prob">Determine the intercepts algebraically.</p>
+    <ol>
+      <li>y-intercept: f(0) = 2 log<sub>3</sub> 3 − 4 = 2 − 4.</li>
+      <li>x-intercept: 2 log<sub>3</sub>(x + 3) = 4, so log<sub>3</sub>(x + 3) = 2 and x + 3 = 9.</li>
+    </ol>
+    <div class="ans">y-intercept −2, x-intercept 6</div>
+    <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+  </div>
+  <div class="work">
+    <h4>Part c</h4>
+    <p class="prob">Determine the inverse of f.</p>
+    <ol>
+      <li>Swap: x = 2 log<sub>3</sub>(y + 3) − 4.</li>
+      <li>Get the log alone: (x + 4)/2 = log<sub>3</sub>(y + 3).</li>
+      <li>Rewrite as a power: y + 3 = 3<sup>(x + 4)/2</sup>.</li>
+    </ol>
+    <div class="ans">f<sup>−1</sup>(x) = 3<sup>(x + 4)/2</sup> − 3</div>
+    <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+  </div>
+  <div class="work">
+    <h4>Part d</h4>
+    <p class="prob">Solve <span class="m">2 log<sub>3</sub>(x + 3) − 4 = 2 log<sub>3</sub>(x − 5)</span>.</p>
+    <ol>
+      <li>Restriction: x &gt; 5.</li>
+      <li>Divide by 2 and collect the logs: log<sub>3</sub>(x + 3) − log<sub>3</sub>(x − 5) = 2.</li>
+      <li>(x + 3)/(x − 5) = 9, so x + 3 = 9x − 45 and x = 6.</li>
+    </ol>
+    <div class="ans">x = 6, which is allowed</div>
+    <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+  </div>
+</section>
+
 <section class="tool" id="cards" data-t="cards">
   <h2>Flashcards</h2>
   <p>Say the answer before you flip. "Again" sends the card to the back of the pile; "Got it" removes it.</p>
@@ -915,7 +1117,7 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
     <div><span class="eq">M = log(I/I<sub>0</sub>)</span><small>Not on the sheet. Scale formulas are given in the question.</small></div>
   </div>
   <h3 style="margin:30px 0 8px;font-size:19px" id="sources">Sources</h3>
-  <p class="note" style="margin:0 0 8px">Built from the public outcomes, the diploma information bulletin and the published assessment standards. No teacher materials, textbooks or exam questions were used, and every question is original.</p>
+  <p class="note" style="margin:0 0 8px">Built from the public outcomes, the diploma information bulletin and the published assessment standards. No teacher materials or exam questions were used. A Pre-Calculus 12 textbook was used only to check which topics and question types to cover: none of its text, problems or figures are copied, and every question is original.</p>
   <ul class="refs">
     <li><a href="https://www.alberta.ca/system/files/ecc-math-30-1-info-bulletin.pdf">Alberta Education and Childcare: Mathematics 30–1 Information Bulletin 2026–2027</a> (formula sheet, commentary on students' strengths)</li>
     <li><a href="https://education.alberta.ca/media/563816/03-math30-1-standardexemp-2015-16_20150826.pdf">Alberta Education: Mathematics 30–1 Assessment Standards and Exemplars 2015–2016</a> (outcomes 7–10 and the limits on each; an older edition)</li>
@@ -946,6 +1148,10 @@ const Q = [
 ["L1","An exponential function y = a · b^{x} passes through (0, 5) and (2, 45). What is its equation?",["y = 5(3)^{x}","y = 5(9)^{x}","y = 3(5)^{x}","y = 5(20)^{x}"],"At x = 0, a = 5. Then 5b² = 45, so b² = 9 and b = 3."],
 ["L1","How many x-intercepts does y = 2^{x} + 3 have?",["None","One","Two","Infinitely many"],"The range is y > 3, so the graph never reaches y = 0."],
 ["L1","For y = 3(2)^{x − 1} − 4, find y when x = 2.5, to the nearest hundredth.",{n:4.4853,u:""},"3(2)^{1.5} − 4 = 3(2.8284…) − 4 ≈ 4.49."],
+["L1","An exponential graph has asymptote y = −5 and passes through (0, −3) and (2, 13). Which equation fits?",["y = 2(3)^{x} − 5","y = −3(2)^{x} − 5","y = 2(9)^{x} − 5","y = 3(2)^{x} − 5"],"d = −5, then a = 2 from (0, −3), and 2b² = 18 gives b = 3."],
+["L1","Which function has the same graph as y = 5^{2x}?",["y = 25^{x}","y = 10^{x}","y = 2(5)^{x}","y = 5^{x} + 2"],"5^{2x} = (5²)^{x} = 25^{x}."],
+["L1","y = a · b^{x} + 2 has y-intercept 6 and passes through (1, 14). What is b?",{n:3,u:""},"a + 2 = 6 gives a = 4. Then 4b + 2 = 14, so b = 3."],
+["L1","What is the range of y = −4(2)^{x} + 1 in interval notation?",["(−∞, 1)","(1, ∞)","(−∞, 1]","(−4, 1)"],"a is negative, so the graph stays below its asymptote y = 1 and never touches it."],
 
 /* L2 common base */
 ["L2","Solve 9^{x} = 27. Give your answer as a decimal.",{n:1.5,u:""},"3^{2x} = 3^{3}, so 2x = 3 and x = 1.5."],
@@ -960,6 +1166,9 @@ const Q = [
 ["L2","If b^{3/2} = 27 and b > 0, what is b?",{n:9,u:""},"Raise both sides to the power 2/3: b = 27^{2/3} = 3² = 9."],
 ["L2","How many solutions does 6^{2x − 1} = 36^{x} have?",["None","One: x = 0","One: x = 1","Infinitely many"],"6^{2x − 1} = 6^{2x} needs 2x − 1 = 2x, which is never true."],
 ["L2","Solve 5^{2x + 3} = 125^{x − 1}.",{n:6,u:""},"2x + 3 = 3(x − 1) = 3x − 3, so x = 6."],
+["L2","Solve 16^{x} ÷ 8^{x − 1} = 1/2.",{n:-4,u:""},"2^{4x − 3x + 3} = 2^{−1}, so x + 3 = −1."],
+["L2","Solve (√5)^{x} = 25^{x − 3}.",{n:4,u:""},"5^{x/2} = 5^{2x − 6}, so x/2 = 2x − 6 and x = 4."],
+["L2","Solve (4/9)^{x} = 27/8.",["x = −3/2","x = 3/2","x = −2/3","x = 2/3"],"(2/3)^{2x} = (2/3)^{−3}, because 27/8 is the reciprocal of (2/3)³. So 2x = −3."],
 
 /* L3 what a logarithm is */
 ["L3","What is the value of log_{2} 32?",["5","16","6","1/5"],"2^{5} = 32. Dividing 32 by 2 gives the 16 trap."],
@@ -977,6 +1186,9 @@ const Q = [
 ["L3","What is the value of log 0.001?",["−3","3","0.0001","1/3"],"With no base written, the base is 10, and 10^{−3} = 0.001."],
 ["L3","Which value is the greatest?",["log_{2} 30","log_{3} 30","log_{5} 100","log 900"],"Use benchmarks: log_{2} 30 is just under 5. log_{3} 30 is just over 3, and the other two are just under 3."],
 ["L3","If log_{3}(log_{2} x) = 1, what is x?",["8","9","6","3"],"Work from the outside: log_{2} x = 3¹ = 3, so x = 2³ = 8."],
+["L3","For which values of x is log_{x} 5 defined?",["x > 0 and x ≠ 1","x > 0","x > 1","x ≠ 0"],"x is the base here, and a base must be positive and not 1."],
+["L3","Find the exact value of log_{4}(1/32). Give your answer as a decimal.",{n:-2.5,u:""},"2^{2y} = 2^{−5}, so y = −5/2."],
+["L3","What is the value of 5^{2 log_{5} 3}?",{n:9,u:""},"2 log_{5} 3 = log_{5} 9, and 5 to that exponent is 9."],
 
 /* L4 laws */
 ["L4","What is the value of log_{6} 4 + log_{6} 9?",["2","36","log_{6} 13","6"],"log_{6}(4 × 9) = log_{6} 36 = 2. Adding logs multiplies the arguments."],
@@ -991,6 +1203,10 @@ const Q = [
 ["L4","Evaluate log_{2} 12 + log_{2} 6 − 2 log_{2} 3.",{n:3,u:""},"log_{2}(12 × 6 ÷ 9) = log_{2} 8 = 3."],
 ["L4","What is the value of log_{b} √(b³), where b > 0 and b ≠ 1?",["3/2","2/3","6","3b/2"],"√(b³) = b^{3/2}, and the log base b returns the exponent."],
 ["L4","For x > 0, log(1000x) is equal to…",["3 + log x","3 log x","1000 log x","log 3 + log x"],"log 1000 + log x = 3 + log x."],
+["L4","If log_{2} 7 = a, what is log_{2}(56√7)?",["3 + 3a/2","8 + 3a/2","3 + a²/2","3 + a/2"],"56√7 = 2³ · 7 · 7^{1/2}, so the log is 3 + a + a/2."],
+["L4","log(x² − 16) − log(x + 4) simplifies to log(x − 4). For which values of x is this true?",["x > 4","x > −4","x ≠ ±4","x < −4 or x > 4"],"Every argument in the original must be positive, and x + 4 > 0 rules out x < −4."],
+["L4","Evaluate 2 log_{6} 3 + log_{6} 4.",{n:2,u:""},"log_{6}(9 × 4) = log_{6} 36 = 2."],
+["L4","Which expression is equal to log_{9} 25?",["log_{3} 5","2 log_{3} 5","log_{3} 25","log_{3} 12.5"],"log 25 ÷ log 9 = 2 log 5 ÷ (2 log 3), and the 2’s cancel."],
 
 /* L5 log graphs */
 ["L5","What is the vertical asymptote of y = log_{2}(x − 3) + 1?",["x = 3","x = −3","x = 0","y = 1"],"The argument is zero at x = 3. The + 1 moves the graph up but not its vertical asymptote."],
@@ -1006,6 +1222,10 @@ const Q = [
 ["L5","Which statement about y = −log_{3} x is true?",["It decreases across its whole domain","Its horizontal asymptote is y = 0","Its domain is x < 0","Its range is y < 0"],"It is y = log_{3} x flipped in the x-axis. The domain is still x > 0 and the range is still all real numbers."],
 ["L5","A log graph has asymptote x = −2 and passes through (0, 3). Which equation fits?",["y = log_{2}(x + 2) + 2","y = log_{2}(x − 2) + 2","y = log_{2}(x + 2) + 3","y = log_{2}(x + 3) + 2"],"The asymptote needs x + 2. Then at x = 0, log_{2} 2 + 2 = 1 + 2 = 3."],
 ["L5","As x gets closer to 0 from the right, y = log_{4} x…",["decreases without bound","increases without bound","gets closer to 0","gets closer to 1"],"The y-axis is a vertical asymptote: log_{4}(1/4) = −1, log_{4}(1/64) = −3, and so on down."],
+["L5","What is the inverse of f(x) = log_{3}(x + 2) − 1?",["f^{−1}(x) = 3^{x + 1} − 2","f^{−1}(x) = 3^{x − 1} + 2","f^{−1}(x) = 3^{x + 1} + 2","f^{−1}(x) = 3^{x} − 1"],"Swap: x + 1 = log_{3}(y + 2), so y + 2 = 3^{x + 1}."],
+["L5","What is the domain of the inverse of f(x) = 2^{x − 1} + 3?",["x > 3","x > 1","x > −3","All real numbers"],"It is the range of f, and f stays above its asymptote y = 3."],
+["L5","What is the domain of y = log_{2}(6 − 2x)?",["x < 3","x > 3","x ≤ 3","x < 6"],"6 − 2x > 0 gives 2x < 6."],
+["L5","What is the x-intercept of y = −2 log_{3}(x + 1) + 4?",{n:8,u:""},"log_{3}(x + 1) = 2, so x + 1 = 9."],
 
 /* L6 solving */
 ["L6","Solve 5^{x} = 12, to the nearest hundredth.",{n:1.54396,u:""},"x = log 12 ÷ log 5 ≈ 1.54."],
@@ -1022,6 +1242,10 @@ const Q = [
 ["L6","Solve log x + log(x + 21) = 2.",{n:4,u:""},"x² + 21x − 100 = (x + 25)(x − 4) = 0. x must be positive, so x = 4."],
 ["L6","Solve log_{2}(5 − x) = 3.",["x = −3","x = 3","x = −1","No solution"],"5 − x = 8, so x = −3. The argument is 8, which is positive, so this negative solution is fine."],
 ["L6","Solve log_{7}(2x − 1) = log_{7}(x + 4).",["x = 5","x = 3","x = 1","No solution"],"Same base on both sides, so 2x − 1 = x + 4 and x = 5. Both arguments are 9."],
+["L6","Solve 4(3)^{x} = 7^{x}, to the nearest hundredth.",{n:1.636138,u:""},"log 4 + x log 3 = x log 7, so x = log 4 ÷ (log 7 − log 3) ≈ 1.64."],
+["L6","Solve log_{3}(x + 10) = 2 + log_{3}(x + 2).",["x = −1","x = 1","x = −2","No solution"],"(x + 10)/(x + 2) = 9 gives x = −1. The arguments are 9 and 1, both positive, so it is fine."],
+["L6","Solve 2 log(x − 3) = log 16.",["x = 7","x = 7 and x = −1","x = 11","x = −1"],"(x − 3)² = 16 gives 7 or −1, but x − 3 must be positive."],
+["L6","A student solves 5(2)^{x} = 30 by writing 10^{x} = 30. What should the first step have been?",["Divide both sides by 5","Take the log of the 30 only","Divide both sides by 2","Write 30 as a power of 10"],"The exponent belongs only to the 2. Dividing by 5 gives 2^{x} = 6."],
 
 /* L7 models */
 ["L7","A culture of 500 bacteria doubles every 3 h. How many are there after 10 h, to the nearest whole number?",{n:5039.684,u:""},"500(2)^{10/3} ≈ 5040."],
@@ -1036,7 +1260,12 @@ const Q = [
 ["L7","A solution has [H^{+}] = 2.5 × 10^{−4} mol/L. Using pH = −log[H^{+}], find its pH to the nearest tenth.",{n:3.60206,u:""},"−log(2.5 × 10^{−4}) ≈ 3.6."],
 ["L7","A truck worth $V loses 18% of its value every year. What is it worth after t years?",["V(0.82)^{t}","V(0.18)^{t}","V(1.18)^{t}","V − 0.18t"],"Losing 18% leaves 82%, so the value is multiplied by 0.82 each year."],
 ["L7","A population of 400 triples every 5 years. Which model fits, with t in years?",["y = 400(3)^{t/5}","y = 400(3)^{5t}","y = 400(5)^{t/3}","y = 3(400)^{t/5}"],"a = 400, b = 3 and p = 5. Check: at t = 5 the exponent is 1, giving 1200."],
-["L7","A sample decays from 120 g to 45 g in 10 years. What is its half-life, to the nearest tenth of a year?",{n:7.06695,u:"years"},"45 = 120(1/2)^{10/p}, so 10/p = log 0.375 ÷ log 0.5 ≈ 1.415 and p ≈ 7.1."]
+["L7","A sample decays from 120 g to 45 g in 10 years. What is its half-life, to the nearest tenth of a year?",{n:7.06695,u:"years"},"45 = 120(1/2)^{10/p}, so 10/p = log 0.375 ÷ log 0.5 ≈ 1.415 and p ≈ 7.1."],
+["L7","A machine makes a 65 dB sound. Using β = 10 log(I/I_{0}), how loud is a sound 40 times as intense, to the nearest tenth of a decibel?",{n:81.0206,u:"dB"},"Multiplying the intensity by 40 adds 10 log 40 ≈ 16.0 dB."],
+["L7","A population grows from 3000 to 4200 in 5 years. What is the annual growth rate, to the nearest tenth of a percent?",{n:6.961,u:"%"},"b^{5} = 1.4, so b = 1.4^{1/5} ≈ 1.070, which is 7.0% a year."],
+["L7","Solution A has pH 5.2. Solution B has 100 times the hydrogen ion concentration. What is the pH of solution B?",["3.2","7.2","105.2","2.6"],"pH = −log[H^{+}], so 100 times the concentration lowers the pH by log 100 = 2."],
+["L7","A culture grows from 50 to 400 cells in 12 h. What is its doubling time, in hours?",{n:4,u:"h"},"50 → 100 → 200 → 400 is three doublings, and 12 ÷ 3 = 4."],
+["L7","A machine loses 20% of its value each year. After how many years is it worth half as much, to the nearest tenth?",{n:3.10628,u:"years"},"0.8^{t} = 0.5, so t = log 0.5 ÷ log 0.8 ≈ 3.1."]
 ];
 
 const FC = [
@@ -1065,7 +1294,12 @@ const FC = [
 ["y = a · b^{t/p}","a start, b multiplier each period, p length of one period, t time."],
 ["Down 12% a year: b = ?","0.88"],
 ["$P at 6% a year, compounded monthly, t years","P(1.005)^{12t}"],
-["Magnitude 7 compared with magnitude 4","10³ = 1000 times as intense."]
+["Magnitude 7 compared with magnitude 4","10³ = 1000 times as intense."],
+["5^{2x} with a single x","25^{x}"],
+["Inverse of y = 2^{x − 1} + 3","y = log_{2}(x − 3) + 1"],
+["Restrictions when you combine logs","Every argument in the original must be positive."],
+["3(2)^{x} after taking logs","log 3 + x log 2"],
+["10 times the intensity adds…","1 to a magnitude, or 10 to a decibel level."]
 ];
 
 const GUIDE = "m30log", DECK = "Exponents and logarithms", TOPICS = {"L1": "Exponential graphs", "L2": "Common bases", "L3": "What a logarithm is", "L4": "The laws of logarithms", "L5": "Logarithmic graphs", "L6": "Solving with logarithms", "L7": "Growth, decay and log scales"};
@@ -1649,6 +1883,9 @@ paint();
 /* Study hall: log sprint and graph match */
 {
 const { $, $$, esc, icon, shuffle, save, paint } = IP; const S = IP.S;
+/* written response counts as done once every solution has been opened */
+const wrParts = $$('#written .work'), opened = new Set();
+$('#written').addEventListener('click', () => { wrParts.forEach(w => w.classList.contains('done') && opened.add(w)); if (opened.size === wrParts.length && !S.tools.written) { S.tools.written = 1; save(); paint(); } });
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const markOpts = (box, ans, b) => $$('.opt', box).forEach(x => { x.disabled = true; if (x.dataset.k === ans) { x.classList.add('ok'); $('.mk', x).innerHTML = icon('check'); } else if (x === b) { x.classList.add('no'); $('.mk', x).innerHTML = icon('x'); } else x.classList.add('dim'); });
 const optHTML = (opts) => `<div class="opts">${opts.map((o, i) => `<button class="opt" type="button" data-k="${esc(o)}"><span class="k">${i + 1}</span><span class="m">${esc(o)}</span><span class="mk"></span></button>`).join('')}</div>`;

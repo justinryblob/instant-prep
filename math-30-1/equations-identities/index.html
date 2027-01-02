@@ -253,6 +253,7 @@ input[type=range]{width:100%;accent-color:var(--broth);height:28px;margin:0}
 .work .ans{display:none;background:var(--panel);border:2px solid var(--ok);border-radius:10px;padding:9px 12px;font-weight:750}
 .work.done .ans{display:block}
 .work .wb{display:flex;gap:8px;flex-wrap:wrap}
+#written h3{font-size:20px;margin:30px 0 6px}#written>p{color:var(--ink)}#written .work{max-width:820px;background:var(--panel)}
 
 /* recall */
 .recall .cv:not(.shown){color:transparent;background:var(--sheet);border-radius:6px;cursor:pointer;user-select:none;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -512,6 +513,7 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
     <li class="hall"><a href="#test" data-t="test"><span class="n">T</span><span>Practice test</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
     <li class="hall"><a href="#solve" data-t="solve"><span class="n">S</span><span>Solve-it drill</span><span class="st"><i class="dot"></i></span></a></li>
     <li class="hall"><a href="#proofs" data-t="proofs"><span class="n">P</span><span>Proof builder</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#written" data-t="written"><span class="n">W</span><span>Written response</span><span class="st"><i class="dot"></i></span></a></li>
     <li class="hall"><a href="#cards" data-t="cards"><span class="n">F</span><span>Flashcards</span><span class="st"><i class="dot"></i></span></a></li>
     <li class="hall"><a href="#sheet" data-t="sheet"><span class="n">D</span><span>Formula sheet</span><span class="st"><i class="dot"></i></span></a></li>
   </ol>
@@ -575,6 +577,18 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
         <div class="bite"><b>No solution</b><p class="cv"><span class="m">sin x = 2</span> has none: sine and cosine never leave −1 to 1.</p></div>
         <div class="bite"><b>Reciprocals</b><p class="cv">Flip first: <span class="m">sec x = 2</span> means <span class="m">cos x = 1/2</span>.</p></div>
       </div>
+      <div class="work">
+        <h4><span>Worked</span>A reciprocal ratio and a negative domain</h4>
+        <p class="prob">Solve <span class="m">3 csc x + 6 = 0</span> for <span class="m">−π ≤ x ≤ π</span>.</p>
+        <ol>
+          <li>Isolate: csc x = −2. Flip: sin x = −1/2.</li>
+          <li>The reference angle is π/6, and sine is negative below the x-axis.</li>
+          <li>This domain goes half a turn each way, so reach the lower half by turning clockwise: −π/6 and −π + π/6.</li>
+        </ol>
+        <div class="ans">x = −5π/6, −π/6</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="tip"><b>Wrong domain, right angle?</b>If your answers are 7π/6 and 11π/6 but the domain is −π ≤ x ≤ π, subtract 2π from each. Coterminal angles solve the same equation.</div>
     </div>
     <div class="stick">
       <div class="demo"><h3>How it works</h3><p style="margin:0 4px 10px;font-size:15.5px">The solver at the top of the page graphs <span class="m">y = sin x</span> (or cos, or tan) and the line <span class="m">y = k</span>. Every crossing inside the shaded domain is a solution, and it lists them exactly.</p><p style="margin:0 4px"><a class="btn sm" href="#top">Go to the solver</a></p></div>
@@ -586,7 +600,7 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
 <!-- E2 -->
 <section class="topic" id="e2" data-t="E2">
   <div class="thead"><span class="n">E2</span><h2>Equations with multiple angles</h2><span class="meter" aria-label="Difficulty 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
-  <p class="out">Outcome T5: solve equations such as <span class="m">sin 2x = √3/2</span>, where the angle has been multiplied.</p>
+  <p class="out">Builds on outcome T5: solve equations such as <span class="m">sin 2x = √3/2</span>, where the angle has been multiplied. See the note at the end of this topic for how much the diploma expects.</p>
   <p class="intro">If the angle is <span class="m">2x</span>, the graph runs twice as fast, so there are twice as many solutions in the same domain. The trick is to solve for <span class="m">2x</span> over a stretched domain first.</p>
   <div class="cols">
     <div class="notes">
@@ -612,6 +626,7 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
         <div class="bite"><b>Counting check</b><p class="cv">For sin or cos, <span class="m">sin(bx) = k</span> with −1 &lt; k &lt; 1 usually has <span class="m">2b</span> solutions on one full turn of x.</p></div>
         <div class="bite"><b>Fractions of x</b><p class="cv">For <span class="m">cos(x/2)</span>, θ runs over only half a turn, so there may be fewer solutions.</p></div>
       </div>
+      <div class="tip"><b>How much of this is on the diploma?</b>Alberta’s published standards (2015–2016, the latest edition we could find) expect double angles to be solved with an identity, as in I4, and say other multiple angles are beyond the outcome. Learn this topic to understand graphs and periods, and because many classes teach it. If time is short, do E3, E4 and I4 first.</div>
     </div>
     <div class="stick">
       <div class="demo"><h3>Try it</h3><p style="margin:0 4px 10px;font-size:15.5px">In the solver at the top, set the angle to <span class="m">2x</span> or <span class="m">3x</span> and watch the number of crossings grow.</p><p style="margin:0 4px"><a class="btn sm" href="#top">Go to the solver</a></p></div>
@@ -654,6 +669,18 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
         <div class="bite"><b>Reject impossible factors</b><p class="cv">A factor like <span class="m">cos x = 3</span> has no solution. Write "no solution" for it and move on.</p></div>
         <div class="bite"><b>Won't factor?</b><p class="cv">Use the quadratic formula with <span class="m">u = sin x</span>, then check each value is between −1 and 1.</p></div>
       </div>
+      <div class="work">
+        <h4><span>Worked</span>When it won’t factor</h4>
+        <p class="prob">Solve <span class="m">sin²x − 3 sin x + 1 = 0</span> for <span class="m">0 ≤ x &lt; 2π</span>, to the nearest hundredth.</p>
+        <ol>
+          <li>Let u = sin x. Nothing factors u² − 3u + 1, so use the quadratic formula: u = (3 ± √5)/2.</li>
+          <li>u ≈ 2.618 is more than 1, so it is impossible. Keep sin x ≈ 0.38197.</li>
+          <li>Reference angle: sin⁻¹(0.38197) ≈ 0.3919. Sine is positive in quadrants I and II.</li>
+        </ol>
+        <div class="ans">x ≈ 0.39 and 2.75</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: square roots come in pairs</b><span class="m">4 cos²x = 3</span> gives <span class="m">cos x = ±√3/2</span>. With only the positive root you lose half of the four solutions.</div>
     </div>
     <div class="stick">
       <div class="demo"><h3>Factor and split</h3><div data-quad></div></div>
@@ -685,6 +712,28 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
       </tbody></table></div>
       <div class="trap"><b>Watch out: the period of the equation, not of sin x</b>For <span class="m">sin 2x = 1/2</span>, solve for 2x first: <span class="m">2x = π/6 + 2πn</span>, so <span class="m">x = π/12 + πn</span>. The added period is halved too.</div>
       <div class="tip"><b>Rounding</b>For numerical response, round only the final answer, to the place the question asks for, and include a leading 0 for values like 0.34.</div>
+      <div class="work">
+        <h4><span>Worked</span>A second-degree general solution</h4>
+        <p class="prob">Find the general solution of <span class="m">2 cos²x + cos x − 1 = 0</span>, in radians.</p>
+        <ol>
+          <li>Factor: (2 cos x − 1)(cos x + 1) = 0.</li>
+          <li>cos x = 1/2 gives π/3 and 5π/3 in the first turn. cos x = −1 gives π.</li>
+          <li>Add whole turns to each: + 2πn.</li>
+        </ol>
+        <div class="ans">x = π/3 + 2πn, x = π + 2πn, x = 5π/3 + 2πn, n ∈ I. These are evenly spaced, so x = π/3 + 2πn/3 says it all</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>From general to particular</h4>
+        <p class="prob">The general solution of an equation is <span class="m">x = π/3 + πn, n ∈ I</span>. List the solutions in <span class="m">−2π ≤ x &lt; π</span>.</p>
+        <ol>
+          <li>n = 0 gives π/3. n = 1 gives 4π/3, which is too big.</li>
+          <li>n = −1 gives −2π/3, and n = −2 gives −5π/3.</li>
+          <li>n = −3 gives −8π/3, which is below −2π.</li>
+        </ol>
+        <div class="ans">−5π/3, −2π/3, π/3</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
     </div>
     <div class="stick">
       <div class="demo"><h3>Try it</h3><p style="margin:0 4px 10px;font-size:15.5px">In the solver at the top, switch the domain to <b>all real numbers</b> to see the general solution written out, and how the graph keeps repeating.</p><p style="margin:0 4px"><a class="btn sm" href="#top">Go to the solver</a></p></div>
@@ -714,6 +763,29 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
         <tr><th scope="row">What it shows</th><td class="cv">That the identity <i>could</i> be true. One failure shows it is false</td><td class="cv">That the identity <i>is</i> true for every permissible value</td></tr>
       </tbody></table></div>
       <div class="trap"><b>From the bulletin: they are not the same</b>Alberta's diploma commentary notes that many students don't distinguish verifying an identity from proving it. A numerical check is never a proof.</div>
+      <div class="work">
+        <h4><span>Worked</span>Simplifying</h4>
+        <p class="prob">Simplify <span class="m">(sec x − cos x)/sin x</span> to a single ratio.</p>
+        <ol>
+          <li>sec x − cos x = 1/cos x − cos²x/cos x = (1 − cos²x)/cos x.</li>
+          <li>1 − cos²x = sin²x, so the expression is sin²x/(cos x sin x).</li>
+          <li>Cancel one sin x.</li>
+        </ol>
+        <div class="ans">sin x/cos x = tan x</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Every non-permissible value</h4>
+        <p class="prob">Find the non-permissible values of <span class="m">csc x/cot x</span>.</p>
+        <ol>
+          <li>csc x and cot x are both undefined where sin x = 0: at x = πn.</li>
+          <li>cot x is also on the bottom, so it can’t be 0. That happens where cos x = 0: at x = π/2 + πn.</li>
+          <li>Together that is every multiple of π/2.</li>
+        </ol>
+        <div class="ans">x ≠ πn/2, n ∈ I</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: two things can go wrong</b>A ratio on the bottom can be <b>undefined</b> or it can be <b>zero</b>. Check for both.</div>
     </div>
     <div class="stick">
       <div class="demo"><h3>Identity tester</h3><div data-ident></div></div>
@@ -762,6 +834,40 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
         <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
       </div>
       <div class="tip"><b>From the bulletin</b>Weaker solutions struggle most with identities involving conjugates and double angles. That's why the proof builder in the study hall includes both.</div>
+      <div class="work">
+        <h4><span>Worked</span>Multiplying by a conjugate</h4>
+        <p class="prob">Prove <span class="m">sin x/(1 + cos x) = (1 − cos x)/sin x</span>.</p>
+        <ol>
+          <li>The right side has 1 − cos x on top, so multiply the top and bottom of LS by 1 − cos x.</li>
+          <li>LS = sin x (1 − cos x)/(1 − cos²x).</li>
+          <li>= sin x (1 − cos x)/sin²x, by the Pythagorean identity.</li>
+          <li>= (1 − cos x)/sin x = RS.</li>
+        </ol>
+        <div class="ans">LS = RS (for sin x ≠ 0)</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>A double-angle proof</h4>
+        <p class="prob">Prove <span class="m">(1 − cos 2x)/sin 2x = tan x</span>.</p>
+        <ol>
+          <li>There is a 1 to get rid of, so choose cos 2x = 1 − 2 sin²x.</li>
+          <li>LS = (1 − 1 + 2 sin²x)/(2 sin x cos x) = 2 sin²x/(2 sin x cos x).</li>
+          <li>= sin x/cos x = tan x = RS.</li>
+        </ol>
+        <div class="ans">LS = RS (for sin 2x ≠ 0)</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>A difference of squares</h4>
+        <p class="prob">Prove <span class="m">sin⁴x − cos⁴x = 1 − 2 cos²x</span>.</p>
+        <ol>
+          <li>LS = (sin²x − cos²x)(sin²x + cos²x).</li>
+          <li>The second bracket is 1, which leaves sin²x − cos²x.</li>
+          <li>= (1 − cos²x) − cos²x = 1 − 2 cos²x = RS.</li>
+        </ol>
+        <div class="ans">LS = RS for all x</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
     </div>
     <div class="stick">
       <div class="demo"><h3>Practise it</h3><p style="margin:0 4px 10px;font-size:15.5px">The proof builder in the study hall walks you through eight proofs one step at a time. At each step you choose the move that keeps the proof valid.</p><p style="margin:0 4px"><a class="btn sm" href="#proofs">Open the proof builder</a></p></div>
@@ -814,6 +920,21 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
         <div class="ans">sin(A + B) = 63/65</div>
         <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
       </div>
+      <div class="work">
+        <h4><span>Worked</span>Another quadrant</h4>
+        <p class="prob"><span class="m">cos A = −3/5</span>, with A in quadrant II. Find the exact value of <span class="m">cos(A − π/3)</span>.</p>
+        <ol>
+          <li>Find the missing ratio: sin A = 4/5, positive in quadrant II.</li>
+          <li>cos(A − π/3) = cos A cos(π/3) + sin A sin(π/3).</li>
+          <li>= (−3/5)(1/2) + (4/5)(√3/2).</li>
+        </ol>
+        <div class="ans">(4√3 − 3)/10</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="bites">
+        <div class="bite"><b>Splitting twelfths</b><p class="cv">π/6 = 2π/12, π/4 = 3π/12, π/3 = 4π/12. So 7π/12 = π/3 + π/4, and π/12 = π/3 − π/4.</p></div>
+        <div class="bite"><b>Same as degrees</b><p class="cv">π/12 = 15°, 5π/12 = 75°, 7π/12 = 105°.</p></div>
+      </div>
     </div>
     <div class="stick">
       <div class="demo"><h3>Exact-value builder</h3><div data-sum></div></div>
@@ -861,6 +982,29 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
         <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
       </div>
       <div class="trap"><b>From the bulletin: identity substitutions</b>Alberta reports that many students have difficulty solving equations when an identity substitution is required. When you see <span class="m">2x</span> beside <span class="m">x</span>, the first move is almost always a double-angle substitution.</div>
+      <div class="work">
+        <h4><span>Worked</span>A Pythagorean substitution</h4>
+        <p class="prob">Solve <span class="m">2 sin²x + 5 cos x − 4 = 0</span> for <span class="m">0 ≤ x &lt; 2π</span>.</p>
+        <ol>
+          <li>Two different ratios, and one is squared. Change the squared one: sin²x = 1 − cos²x.</li>
+          <li>2 − 2 cos²x + 5 cos x − 4 = 0, so 2 cos²x − 5 cos x + 2 = 0.</li>
+          <li>(2 cos x − 1)(cos x − 2) = 0. cos x = 2 is impossible, so cos x = 1/2.</li>
+        </ol>
+        <div class="ans">x = π/3, 5π/3</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>A solution that isn’t allowed</h4>
+        <p class="prob">Solve <span class="m">tan x cos x = 1</span> for <span class="m">0 ≤ x &lt; 2π</span>.</p>
+        <ol>
+          <li>tan x cos x = sin x, so the equation becomes sin x = 1, and x = π/2.</li>
+          <li>But tan x is undefined at π/2, so the original equation does not exist there.</li>
+          <li>Reject it.</li>
+        </ol>
+        <div class="ans">No solution</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: check against the original</b>Simplifying can hide a restriction. Test each answer for non-permissible values in the equation you were <b>given</b>.</div>
     </div>
     <div class="stick">
       <div class="demo"><h3>sin 2x is not 2 sin x</h3><div data-double></div></div>
@@ -876,7 +1020,7 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
 
 <section class="tool" id="test" data-t="test">
   <h2>Practice test</h2>
-  <p>Questions are drawn at random from a bank of <span id="bankn">0</span>, all original, in the diploma's two formats: multiple choice and numerical response. For numerical response, round as the question says. Every answer is explained.</p>
+  <p>Questions are drawn at random from a bank of <span id="bankn">0</span>, all original, in the diploma's two formats: multiple choice and numerical response. The diploma also has written-response questions, which this test does not cover: practise those in <a href="#written">Written response</a>. For numerical response, round as the question says. Every answer is explained.</p>
   <div class="setup" id="testSetup">
     <span class="chipset" role="group" aria-label="Length"><button class="chip" type="button" data-len="10" aria-pressed="false">10 questions</button><button class="chip" type="button" data-len="20" aria-pressed="true">20 questions</button><button class="chip" type="button" data-len="40" aria-pressed="false">40 questions</button></span>
     <button class="btn pri" type="button" id="testGo">Start the test</button>
@@ -895,6 +1039,97 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
   <h2>Proof builder</h2>
   <p>Build each proof one line at a time. At every step, choose the move that keeps the proof valid. The wrong choices are real mistakes students make.</p>
   <div class="cls" id="pfBox"></div>
+</section>
+
+<section class="tool" id="written" data-t="written">
+  <h2>Written response</h2>
+  <p>The diploma has three written-response questions, worth a quarter of the exam. Do each part on paper first and show every step, then open the solution and compare. Watch the command words: "determine algebraically" needs algebra, and "explain" needs a sentence.</p>
+  <h3>1. One equation, start to finish</h3>
+  <p>Consider the equation <span class="m">sin 2x = √3 cos x</span>.</p>
+  <div class="work">
+    <h4>Part a</h4>
+    <p class="prob">Solve algebraically for <span class="m">0 ≤ x &lt; 2π</span>. Give exact values.</p>
+    <ol>
+      <li>Substitute the double angle: 2 sin x cos x = √3 cos x.</li>
+      <li>Bring everything to one side and factor: cos x (2 sin x − √3) = 0.</li>
+      <li>cos x = 0 gives π/2 and 3π/2. sin x = √3/2 gives π/3 and 2π/3.</li>
+    </ol>
+    <div class="ans">x = π/3, π/2, 2π/3, 3π/2</div>
+    <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+  </div>
+  <div class="work">
+    <h4>Part b</h4>
+    <p class="prob">A student divided both sides by cos x in the first step. Explain the effect on the solution.</p>
+    <ol>
+      <li>cos x can be 0, and dividing by 0 is not allowed.</li>
+      <li>It leaves 2 sin x = √3, which has only two solutions.</li>
+    </ol>
+    <div class="ans">The student loses π/2 and 3π/2, the solutions where cos x = 0</div>
+    <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+  </div>
+  <div class="work">
+    <h4>Part c</h4>
+    <p class="prob">State the general solution.</p>
+    <ol>
+      <li>cos x = 0 repeats every π.</li>
+      <li>π/3 and 2π/3 each repeat every 2π.</li>
+    </ol>
+    <div class="ans">x = π/2 + πn, x = π/3 + 2πn, x = 2π/3 + 2πn, n ∈ I</div>
+    <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+  </div>
+  <div class="work">
+    <h4>Part d</h4>
+    <p class="prob">Describe how to check your answer to part a graphically.</p>
+    <ol>
+      <li>In radian mode, graph y = sin 2x and y = √3 cos x.</li>
+      <li>Set the window to 0 ≤ x &lt; 2π, with y from about −2 to 2.</li>
+    </ol>
+    <div class="ans">The x-coordinates of the four intersection points should match the four solutions</div>
+    <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+  </div>
+  <h3>2. Verify, then prove</h3>
+  <p>Consider <span class="m">sin 2x/(1 − cos 2x) = cot x</span>.</p>
+  <div class="work">
+    <h4>Part a</h4>
+    <p class="prob">Verify the equation for <span class="m">x = π/6</span>.</p>
+    <ol>
+      <li>LS = sin(π/3) ÷ (1 − cos(π/3)) = (√3/2) ÷ (1/2) = √3.</li>
+      <li>RS = cot(π/6) = √3.</li>
+    </ol>
+    <div class="ans">LS = RS = √3, so it is true for x = π/6</div>
+    <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+  </div>
+  <div class="work">
+    <h4>Part b</h4>
+    <p class="prob">Explain why part a does not prove that the equation is an identity.</p>
+    <ol>
+      <li>It tests a single value of x.</li>
+      <li>An equation can be true for one value and false for others.</li>
+    </ol>
+    <div class="ans">A proof has to work for every permissible value of x, so it needs algebra</div>
+    <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+  </div>
+  <div class="work">
+    <h4>Part c</h4>
+    <p class="prob">Prove the identity algebraically.</p>
+    <ol>
+      <li>The 1 should cancel, so use cos 2x = 1 − 2 sin²x.</li>
+      <li>LS = 2 sin x cos x/(1 − 1 + 2 sin²x) = 2 sin x cos x/(2 sin²x).</li>
+      <li>= cos x/sin x = cot x = RS.</li>
+    </ol>
+    <div class="ans">LS = RS</div>
+    <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+  </div>
+  <div class="work">
+    <h4>Part d</h4>
+    <p class="prob">State the non-permissible values.</p>
+    <ol>
+      <li>LS: 1 − cos 2x ≠ 0, so cos 2x ≠ 1, which means 2x ≠ 2πn.</li>
+      <li>RS: cot x needs sin x ≠ 0, which gives the same values.</li>
+    </ol>
+    <div class="ans">x ≠ πn, n ∈ I</div>
+    <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+  </div>
 </section>
 
 <section class="tool" id="cards" data-t="cards">
@@ -918,7 +1153,7 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
     <div><span class="eq">tan 2A = 2 tan A/(1 − tan²A)</span><small>Double angle for tangent.</small></div>
   </div>
   <h3 style="margin:30px 0 8px;font-size:19px" id="sources">Sources</h3>
-  <p class="note" style="margin:0 0 8px">Built from the public program of studies and the diploma information bulletin. No teacher materials, textbooks or exam questions were used, and every question is original.</p>
+  <p class="note" style="margin:0 0 8px">Built from the public program of studies and the diploma information bulletin. No teacher materials or exam questions were used. A Pre-Calculus 12 textbook was used only to check which topics and question types to cover: none of its text, problems or figures are copied, and every question is original.</p>
   <ul class="refs">
     <li><a href="https://www.alberta.ca/system/files/ecc-math-30-1-info-bulletin.pdf">Alberta Education and Childcare: Mathematics 30–1 Information Bulletin 2026–2027</a> (blueprint, formula sheet, commentary on identities and equations)</li>
     <li><a href="https://curriculum.learnalberta.ca/">LearnAlberta: Mathematics 10–12 program of studies</a> (Mathematics 30-1 Trigonometry outcomes T5–T6)</li>
@@ -946,6 +1181,10 @@ const Q = [
 ["E1","Solve sec x = 2 for 0 ≤ x < 2π.",["π/3, 5π/3","π/6, 11π/6","2π/3, 4π/3","π/3, 2π/3"],"sec x = 2 means cos x = 1/2. Cosine is positive in quadrants I and IV."],
 ["E1","A student solves cos x = −0.3 on 0° ≤ x < 360° and writes only 107.5°. What did they miss?",["The quadrant III solution, about 252.5°","The quadrant I solution, about 72.5°","The quadrant IV solution, about 287.5°","Nothing: there is only one solution"],"Cosine is negative in quadrants II and III. The second solution is 360° − 107.5° ≈ 252.5°."],
 ["E1","Solve √3 tan x − 1 = 0 for 0 ≤ x < 2π.",["π/6, 7π/6","π/3, 4π/3","π/6, 5π/6","π/6, 11π/6"],"tan x = 1/√3 = √3/3, reference angle π/6, positive in quadrants I and III."],
+["E1","Solve √2 sin x + 1 = 0 for −π ≤ x ≤ π.",["−3π/4, −π/4","5π/4, 7π/4","−π/4, π/4","−3π/4, 3π/4"],"sin x = −√2/2. In this domain the angles below the x-axis are negative. 5π/4 and 7π/4 are outside it."],
+["E1","Solve cot x = 0.4 for 0° ≤ x < 360°. What is the larger solution, to the nearest tenth of a degree?",{n:248.1986,u:"°"},"tan x = 2.5, so the reference angle is about 68.2°. Tangent is positive in quadrants I and III: 180° + 68.2°."],
+["E1","Solve 5 cos x + 1 = 3 cos x for 0 ≤ x < 2π.",["2π/3, 4π/3","π/3, 5π/3","5π/6, 7π/6","2π/3 only"],"2 cos x = −1, so cos x = −1/2: reference angle π/3, in quadrants II and III."],
+["E1","How many solutions does csc x = 0.5 have for 0 ≤ x < 2π?",["None","One","Two","Four"],"sin x would have to be 2. Cosecant is never between −1 and 1."],
 
 /* E2 multiple angles */
 ["E2","Solve sin 2x = √3/2 for 0 ≤ x < 2π.",["π/6, π/3, 7π/6, 4π/3","π/6, π/3","π/3, 2π/3","π/6, π/3, 2π/3, 5π/6"],"Let θ = 2x on 0 ≤ θ < 4π: θ = π/3, 2π/3, 7π/3, 8π/3. Divide by 2."],
@@ -966,6 +1205,10 @@ const Q = [
 ["E3","Solve tan²x − 3 = 0 for 0 ≤ x < 2π.",["π/3, 2π/3, 4π/3, 5π/3","π/3, 4π/3","π/6, 5π/6, 7π/6, 11π/6","π/3, 5π/3"],"tan x = ±√3: reference angle π/3 in all four quadrants."],
 ["E3","Which factor gives no solutions? (sin x − 1)(2 sin x + 1)(sin x − 3) = 0",["sin x − 3 = 0","sin x − 1 = 0","2 sin x + 1 = 0","None of them"],"sin x = 3 is outside the range −1 ≤ sin x ≤ 1."],
 ["E3","Solve 2 sin²x = sin x for 0 ≤ x < 2π.",["0, π/6, 5π/6, π","0, π/6, 5π/6, 2π","0, π/2, π, 3π/2","π/6, 5π/6, 7π/6, 11π/6"],"2 sin²x − sin x = 0, so sin x(2 sin x − 1) = 0: sin x = 0 or 1/2."],
+["E3","Solve 4 cos²x − 3 = 0 for 0 ≤ x < 2π.",["π/6, 5π/6, 7π/6, 11π/6","π/6, 11π/6","π/3, 2π/3, 4π/3, 5π/3","π/6, 7π/6"],"cos x = ±√3/2, so there is a solution in every quadrant."],
+["E3","Solve sin²x − 3 sin x + 1 = 0 for 0 ≤ x < 2π. What is the smaller solution, to the nearest hundredth of a radian?",{n:0.391927,u:"rad"},"The quadratic formula gives sin x ≈ 0.382 or 2.618. Only 0.382 is possible."],
+["E3","Solve tan²x = tan x for 0° ≤ x < 360°.",["0°, 45°, 180°, 225°","45°, 225°","0°, 45°","45°, 135°, 225°, 315°"],"tan x (tan x − 1) = 0, so tan x = 0 or tan x = 1. Dividing by tan x would lose 0° and 180°."],
+["E3","Solve 3 cos²x − 7 cos x + 2 = 0 for 0° ≤ x < 360°. What is the smaller solution, to the nearest tenth of a degree?",{n:70.5288,u:"°"},"(3 cos x − 1)(cos x − 2) = 0. cos x = 2 is impossible, and cos x = 1/3 gives 70.5°."],
 
 /* E4 graphs and general solutions */
 ["E4","What is the general solution of tan x = 1?",["x = π/4 + πn, n ∈ I","x = π/4 + 2πn, n ∈ I","x = π/4 + πn/2, n ∈ I","x = π/4 and 5π/4 only"],"Tangent has period π, so the two solutions per turn are π apart."],
@@ -975,6 +1218,10 @@ const Q = [
 ["E4","The graph of y = 2 sin x − 1 is used to solve 2 sin x = 1. The solutions are…",["the x-intercepts of the graph","the y-intercept of the graph","the maximum points of the graph","the vertical asymptotes of the graph"],"Moving everything to one side makes the solutions the zeros of the new function."],
 ["E4","How many solutions does sin x = 0.4 have on −2π ≤ x ≤ 2π?",{n:4,u:""},"Two full turns of x, with two solutions per turn."],
 ["E4","Solve 2 cos x = 1 for −π ≤ x ≤ π.",["−π/3, π/3","π/3, 5π/3","π/3","−2π/3, 2π/3"],"cos x = 1/2. In this domain the angles are π/3 and its mirror −π/3."],
+["E4","What is the general solution of sin x = −1?",["x = 3π/2 + 2πn, n ∈ I","x = 3π/2 + πn, n ∈ I","x = π/2 + 2πn, n ∈ I","x = −1 + 2πn, n ∈ I"],"Sine reaches −1 once in each turn, at 3π/2."],
+["E4","What is the general solution of tan²x = 1?",["x = π/4 + πn/2, n ∈ I","x = π/4 + πn, n ∈ I","x = π/4 + 2πn, n ∈ I","x = πn/4, n ∈ I"],"tan x = ±1 at π/4, 3π/4, 5π/4 and 7π/4, which are π/2 apart."],
+["E4","An equation has the general solution x = 30° + 180°n, n ∈ I. How many solutions are in the domain −360° ≤ x ≤ 360°?",{n:4,u:""},"−330°, −150°, 30° and 210°."],
+["E4","What is the general solution of 2 cos x = √3, in degrees?",["x = 30° + 360°n and x = 330° + 360°n","x = 30° + 180°n","x = 30° + 360°n and x = 150° + 360°n","x = 60° + 360°n and x = 300° + 360°n"],"cos x = √3/2 in quadrants I and IV, and cosine repeats every 360°."],
 
 /* I1 basic identities */
 ["I1","Which is a Pythagorean identity?",["1 + tan²x = sec²x","1 + sin²x = cos²x","tan²x − 1 = sec²x","sin x + cos x = 1"],"Divide sin²x + cos²x = 1 by cos²x to get tan²x + 1 = sec²x."],
@@ -986,6 +1233,10 @@ const Q = [
 ["I1","A student substitutes x = π/6 into an equation, finds both sides equal 2, and concludes it is an identity. What is the problem?",["One value verifies but does not prove an identity","π/6 is not a permissible value for this equation","They should have tested it in degrees, not radians","Nothing: one matching value is enough for a proof"],"A numerical check shows the identity could hold. Only an algebraic proof shows it holds for all permissible x."],
 ["I1","Substituting x = π/3 gives 1 on the left side and 2 on the right side. What can you conclude?",["The equation is not an identity","The equation is an identity","π/3 is non-permissible","Nothing at all"],"One counterexample is enough to show an equation is not an identity."],
 ["I1","Which expression is equal to csc x?",["1/sin x","sin⁻¹x","1/cos x","cos x/sin x"],"Cosecant is the reciprocal of sine. sin⁻¹ is the inverse function."],
+["I1","Simplify (sec x − cos x)/sin x.",["tan x","cot x","sin x","sec x"],"sec x − cos x = sin²x/cos x. Dividing by sin x leaves sin x/cos x."],
+["I1","For 0 ≤ x < 2π, what are the non-permissible values of csc x/cot x?",["0, π/2, π and 3π/2","0 and π","π/2 and 3π/2","None"],"sin x = 0 makes both undefined, and cos x = 0 makes the bottom zero."],
+["I1","Simplify (csc²x − 1) tan x.",["cot x","tan x","1","csc x"],"csc²x − 1 = cot²x, and cot²x · tan x = cot x."],
+["I1","Simplify sin x sec x cot x.",["1","tan x","cos x","sin²x"],"sin x · (1/cos x) · (cos x/sin x) = 1."],
 
 /* I2 proving */
 ["I2","When proving an identity, which move is NOT allowed?",["Moving a term from one side to the other","Rewriting tan x as sin x/cos x","Finding a common denominator on one side","Factoring one side"],"Moving terms across the equals sign assumes the identity is already true. Work on each side separately."],
@@ -995,6 +1246,10 @@ const Q = [
 ["I2","Simplify (sin x + cos x)² − 1.",["2 sin x cos x","0","sin²x + cos²x","2"],"sin²x + 2 sin x cos x + cos²x − 1 = 2 sin x cos x, which equals sin 2x."],
 ["I2","Simplify cos x tan x + sin x.",["2 sin x","sin x + cos x","1","2 cos x"],"cos x tan x = sin x, so the sum is 2 sin x."],
 ["I2","Simplify (1 + cot²x) sin²x.",["1","csc²x","sin²x","cos²x"],"1 + cot²x = csc²x = 1/sin²x, and (1/sin²x) · sin²x = 1."],
+["I2","To prove sin x/(1 + cos x) = (1 − cos x)/sin x, what should you multiply the top and bottom of the left side by?",["1 − cos x","1 + cos x","cos x","sec x"],"The conjugate turns the bottom into 1 − cos²x = sin²x."],
+["I2","Which expression is equal to sin⁴x − cos⁴x?",["sin²x − cos²x","1","(sin x − cos x)⁴","sin²x + cos²x"],"It factors as (sin²x − cos²x)(sin²x + cos²x), and the second bracket is 1."],
+["I2","Simplify sin x/(1 + cos x) + (1 + cos x)/sin x.",["2 csc x","2 sec x","2 sin x","2"],"The top becomes sin²x + 1 + 2 cos x + cos²x = 2(1 + cos x), which cancels to leave 2/sin x."],
+["I2","Which form of cos 2x is best for proving (1 − cos 2x)/sin 2x = tan x?",["1 − 2 sin²x","2 cos²x − 1","cos²x − sin²x","sin 2x cot 2x"],"The 1 − 1 cancels and leaves a single term, 2 sin²x."],
 
 /* I3 sum and difference */
 ["I3","What is the exact value of cos 75°?",["(√6 − √2)/4","(√6 + √2)/4","(√2 − √6)/4","√3/2 + √2/2"],"cos(45° + 30°) = cos 45° cos 30° − sin 45° sin 30° = √6/4 − √2/4."],
@@ -1005,6 +1260,10 @@ const Q = [
 ["I3","Which is equal to cos(π/2 − x)?",["sin x","cos x","−sin x","−cos x"],"cos(π/2)cos x + sin(π/2)sin x = 0 + sin x."],
 ["I3","What is the exact value of tan 75°?",["2 + √3","2 − √3","√3 + 1","(√3 + 1)/2"],"tan(45° + 30°) = (1 + √3/3)/(1 − √3/3) = (3 + √3)/(3 − √3), which simplifies to 2 + √3."],
 ["I3","A student writes sin(x + π) = sin x + sin π. Which is correct?",["sin(x + π) = −sin x","sin(x + π) = sin x","sin(x + π) = sin x + 0","sin(x + π) = cos x"],"sin x cos π + cos x sin π = −sin x + 0. Sine does not distribute over a sum."],
+["I3","Which is equal to cos(π + x)?",["−cos x","cos x","sin x","−sin x"],"cos π cos x − sin π sin x = −cos x − 0."],
+["I3","If cos A = −3/5 and A is in quadrant II, what is cos(A − π/3)?",["(4√3 − 3)/10","(−4√3 − 3)/10","(4 − 3√3)/10","(4√3 + 3)/10"],"sin A = 4/5. Then (−3/5)(1/2) + (4/5)(√3/2)."],
+["I3","What is the exact value of sin(7π/12)?",["(√6 + √2)/4","(√6 − √2)/4","(√2 − √6)/4","(√3 + √2)/2"],"7π/12 = π/3 + π/4: (√3/2)(√2/2) + (1/2)(√2/2)."],
+["I3","What is the exact value of (tan 80° − tan 20°)/(1 + tan 80° tan 20°)?",["√3","√3/3","1","tan 100°"],"This is the tan(A − B) pattern, so it equals tan 60°."],
 
 /* I4 double angle */
 ["I4","Which is NOT a form of cos 2x?",["2 cos x","cos²x − sin²x","2cos²x − 1","1 − 2sin²x"],"cos 2x is never simply 2 cos x."],
@@ -1015,7 +1274,13 @@ const Q = [
 ["I4","To solve cos 2x + sin x = 0, which form of cos 2x is best?",["1 − 2sin²x","2cos²x − 1","cos²x − sin²x","2 sin x cos x"],"Choosing the form with only sine gives a quadratic in sin x: 1 − 2sin²x + sin x = 0."],
 ["I4","Simplify 2 sin x cos x / cos 2x.",["tan 2x","tan x","2 tan x","sin 2x"],"The numerator is sin 2x, and sin 2x/cos 2x = tan 2x."],
 ["I4","Simplify (sin 2x)/(1 + cos 2x).",["tan x","cot x","sin x","2 tan x"],"2 sin x cos x / (1 + 2cos²x − 1) = 2 sin x cos x/(2cos²x) = sin x/cos x."],
-["I4","Solve cos 2x + sin x = 0 for 0 ≤ x < 2π. How many solutions are there?",{n:3,u:""},"1 − 2sin²x + sin x = 0, so 2sin²x − sin x − 1 = 0 and (2 sin x + 1)(sin x − 1) = 0: π/2, 7π/6, 11π/6."]
+["I4","Solve cos 2x + sin x = 0 for 0 ≤ x < 2π. How many solutions are there?",{n:3,u:""},"1 − 2sin²x + sin x = 0, so 2sin²x − sin x − 1 = 0 and (2 sin x + 1)(sin x − 1) = 0: π/2, 7π/6, 11π/6."],
+["I4","Solve 2 sin²x + 5 cos x − 4 = 0 for 0 ≤ x < 2π.",["π/3, 5π/3","π/6, 11π/6","π/3, 2π/3","2π/3, 4π/3"],"Use sin²x = 1 − cos²x to get (2 cos x − 1)(cos x − 2) = 0. Only cos x = 1/2 is possible."],
+["I4","Solve tan x cos x = 1 for 0 ≤ x < 2π.",["No solution","π/2","0","π/4"],"It simplifies to sin x = 1, but tan(π/2) is undefined, so π/2 is not allowed."],
+["I4","What is the exact value of cos²15° − sin²15°?",["√3/2","1/2","1","√2/2"],"It is cos 2A with A = 15°, so cos 30°."],
+["I4","Solve 2 sin x cos x = 1 for 0° ≤ x < 180°.",{n:45,u:"°"},"sin 2x = 1, so 2x = 90° and x = 45°."],
+["I4","Which is equal to 4 sin 3x cos 3x?",["2 sin 6x","4 sin 6x","2 sin 3x","sin 12x"],"2 · (2 sin 3x cos 3x) = 2 sin 6x. The angle doubles and a 2 is left in front."],
+["I4","If sin θ = −2/3, what is cos 2θ, to the nearest hundredth?",{n:0.111111,u:""},"1 − 2(4/9) = 1/9 ≈ 0.11. The quadrant does not matter, because sin θ is squared."]
 ];
 
 const FC = [
@@ -1041,7 +1306,12 @@ const FC = [
 ["cos 75°","(√6 − √2)/4"],
 ["sin 75°","(√6 + √2)/4"],
 ["tan 15°","2 − √3"],
-["Equation with 2x and x together","Substitute a double-angle identity, then factor."]
+["Equation with 2x and x together","Substitute a double-angle identity, then factor."],
+["(something)² = k","Take both roots, positive and negative."],
+["Solving with sin² and cos together","Change the squared one with sin²x = 1 − cos²x (or the other way)."],
+["Conjugate of 1 + cos x","1 − cos x. Their product is sin²x."],
+["7π/12 as a sum","π/3 + π/4"],
+["After solving, check…","that no answer is a non-permissible value of the original equation."]
 ];
 
 const GUIDE = "m30t2", DECK = "Trig equations", TOPICS = {"E1": "First-degree equations", "E2": "Multiple angles", "E3": "Second-degree equations", "E4": "Graphs and general solutions", "I1": "The basic identities", "I2": "Proving identities", "I3": "Sum and difference", "I4": "Double angles"};
@@ -1568,6 +1838,9 @@ paint();
 /* Study hall: solve-it drill and proof builder */
 {
 const { $, $$, esc, icon, shuffle, save, paint } = IP; const S = IP.S;
+/* written response counts as done once every solution has been opened */
+const wrParts = $$('#written .work'), opened = new Set();
+$('#written').addEventListener('click', () => { wrParts.forEach(w => w.classList.contains('done') && opened.add(w)); if (opened.size === wrParts.length && !S.tools.written) { S.tools.written = 1; save(); paint(); } });
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const markOpts = (box, ans, b) => $$('.opt', box).forEach(x => { x.disabled = true; if (x.dataset.k === ans) { x.classList.add('ok'); $('.mk', x).innerHTML = icon('check'); } else if (x === b) { x.classList.add('no'); $('.mk', x).innerHTML = icon('x'); } else x.classList.add('dim'); });
 

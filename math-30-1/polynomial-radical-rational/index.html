@@ -253,6 +253,7 @@ input[type=range]{width:100%;accent-color:var(--broth);height:28px;margin:0}
 .work .ans{display:none;background:var(--panel);border:2px solid var(--ok);border-radius:10px;padding:9px 12px;font-weight:750}
 .work.done .ans{display:block}
 .work .wb{display:flex;gap:8px;flex-wrap:wrap}
+#written h3{font-size:20px;margin:30px 0 6px}#written>p{color:var(--ink)}#written .work{max-width:820px;background:var(--panel)}
 
 /* recall */
 .recall .cv:not(.shown){color:transparent;background:var(--sheet);border-radius:6px;cursor:pointer;user-select:none;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -501,6 +502,7 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
     <li class="hall"><a href="#test" data-t="test"><span class="n">T</span><span>Practice test</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
     <li class="hall"><a href="#sprint" data-t="sprint"><span class="n">S</span><span>Remainder sprint</span><span class="st"><i class="dot"></i></span></a></li>
     <li class="hall"><a href="#match" data-t="match"><span class="n">G</span><span>Graph match</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#written" data-t="written"><span class="n">W</span><span>Written response</span><span class="st"><i class="dot"></i></span></a></li>
     <li class="hall"><a href="#cards" data-t="cards"><span class="n">F</span><span>Flashcards</span><span class="st"><i class="dot"></i></span></a></li>
     <li class="hall"><a href="#sheet" data-t="sheet"><span class="n">D</span><span>Formula sheet</span><span class="st"><i class="dot"></i></span></a></li>
   </ol>
@@ -558,6 +560,30 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
         <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
       </div>
       <div class="trap"><b>Watch out: the opposite sign</b>The factor <span class="m">x − 3</span> goes with the zero <b>+3</b>. If you test <span class="m">P(−3)</span>, you are testing <span class="m">x + 3</span>.</div>
+      <h3>The division statement</h3>
+      <p>Any division can be written as <span class="m">P(x) = (x − a)Q(x) + R</span>: divisor times quotient, plus the remainder. Multiplying it back out is how you check your work.</p>
+      <div class="work">
+        <h4><span>Worked</span>Writing the statement</h4>
+        <p class="prob">Divide <span class="m">x³ + 2x² − 5x + 4</span> by <span class="m">x + 3</span> and write the division statement.</p>
+        <ol>
+          <li>Use −3 with 1, 2, −5, 4.</li>
+          <li>Bring down 1. Then 2 − 3 = −1, then −5 + 3 = −2, then 4 + 6 = 10.</li>
+          <li>Quotient x² − x − 2, remainder 10. Check: P(−3) = −27 + 18 + 15 + 4 = 10.</li>
+        </ol>
+        <div class="ans">x³ + 2x² − 5x + 4 = (x + 3)(x² − x − 2) + 10</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Two unknowns, two clues</h4>
+        <p class="prob"><span class="m">P(x) = x³ + ax² + bx − 6</span> has x − 1 as a factor, and leaves a remainder of −12 when divided by x + 2. Find a and b.</p>
+        <ol>
+          <li>Clue 1: P(1) = 0, so 1 + a + b − 6 = 0 and a + b = 5.</li>
+          <li>Clue 2: P(−2) = −12, so −8 + 4a − 2b − 6 = −12 and 2a − b = 1.</li>
+          <li>Add the two equations: 3a = 6.</li>
+        </ol>
+        <div class="ans">a = 2 and b = 3</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
     </div>
     <div class="stick">
       <div class="demo"><h3>Synthetic division</h3><div data-syn></div></div>
@@ -606,6 +632,18 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
       </div>
       <div class="trap"><b>Watch out: factor or solve?</b>"Factor" ends with brackets. "Solve" needs an equation, so set each factor equal to 0 and give the values of <span class="m">x</span>.</div>
       <div class="tip"><b>From the bulletin</b>Students generally do well finding factors and linking them to graphs. That makes these good marks to collect quickly and accurately.</div>
+      <div class="work">
+        <h4><span>Worked</span>The same zero more than once</h4>
+        <p class="prob">Factor <span class="m">x⁴ − x³ − 3x² + 5x − 2</span> completely.</p>
+        <ol>
+          <li>P(1) = 1 − 1 − 3 + 5 − 2 = 0. Divide by x − 1: x³ − 3x + 2. (Remember the 0 for x².)</li>
+          <li>Try 1 again: 1 − 3 + 2 = 0. Divide again: x² + x − 2.</li>
+          <li>Factor the quadratic: (x − 1)(x + 2).</li>
+        </ol>
+        <div class="ans">(x − 1)³(x + 2)</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: a zero can repeat</b>After you divide, test the same number again before you move on. Otherwise you can run out of numbers with a factor still missing.</div>
     </div>
     <div class="stick">
       <div class="demo"><h3>Zero hunter</h3><div data-hunt></div></div>
@@ -649,6 +687,30 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
         <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
       </div>
       <div class="tip"><b>Is it a polynomial?</b>Every exponent on <span class="m">x</span> must be a whole number. No <span class="m">√x</span>, no <span class="m">1/x</span>, no <span class="m">2<sup>x</sup></span>. Coefficients can be any real number, so <span class="m">√2 x³</span> is fine.</div>
+      <h3>Where is the graph above the axis?</h3>
+      <p>A polynomial can only change sign at an x-intercept, and only if the multiplicity there is odd. So one test value in each piece tells you the sign of the whole piece.</p>
+      <div class="work">
+        <h4><span>Worked</span>Intervals of sign</h4>
+        <p class="prob">Where is <span class="m">f(x) = (x + 3)(x − 1)(x − 4)</span> negative?</p>
+        <ol>
+          <li>The zeros −3, 1 and 4 cut the x-axis into four pieces.</li>
+          <li>Far right (x = 5): 8 × 4 × 1 is positive.</li>
+          <li>Every multiplicity is 1, so the sign flips at each zero: negative from 1 to 4, positive from −3 to 1, negative left of −3.</li>
+        </ol>
+        <div class="ans">x &lt; −3 or 1 &lt; x &lt; 4</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>A transformed cubic</h4>
+        <p class="prob">Describe the graph of <span class="m">y = −2(x − 1)³ + 5</span>.</p>
+        <ol>
+          <li>It is y = x³ stretched vertically by a factor of 2 and reflected in the x-axis.</li>
+          <li>Then it moves 1 right and 5 up, so the flat point at (0, 0) goes to (1, 5).</li>
+          <li>y-intercept: −2(−1)³ + 5 = 7.</li>
+        </ol>
+        <div class="ans">Quadrant II to IV, flat at (1, 5), y-intercept 7</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
     </div>
     <div class="stick">
       <div class="demo"><h3>End behaviour lab</h3><div data-end></div></div>
@@ -692,6 +754,17 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
         <div class="bite"><b>Do not forget a</b><p class="cv">The zeros alone do not fix the height. Use one more point to find a.</p></div>
       </div>
       <div class="trap"><b>Watch out: the domain of the story</b>The equation may have solutions that make no sense. A cut of 12 cm is impossible on a sheet 20 cm wide.</div>
+      <div class="work">
+        <h4><span>Worked</span>Finding dimensions</h4>
+        <p class="prob">A box is 4 cm longer than it is wide. Its height is 1 cm less than its width. Its volume is 180 cm³. Find its dimensions.</p>
+        <ol>
+          <li>Let the width be w: w(w + 4)(w − 1) = 180.</li>
+          <li>Expand and bring everything to one side: w³ + 3w² − 4w − 180 = 0.</li>
+          <li>w = 5 works: 125 + 75 − 20 − 180 = 0. Dividing leaves w² + 8w + 36, which has no real zeros.</li>
+        </ol>
+        <div class="ans">5 cm wide, 9 cm long and 4 cm high</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
     </div>
     <div class="stick">
       <div class="demo"><h3>Open box</h3><div data-box></div></div>
@@ -738,6 +811,20 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
         <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
       </div>
       <div class="trap"><b>Watch out: squaring can invent answers</b>Always check in the <b>original</b> equation. On a graph, the solutions are where the two sides meet, and an extraneous root is not there.</div>
+      <div class="work">
+        <h4><span>Worked</span>The equation from a graph</h4>
+        <p class="prob">A square root graph starts at (−1, 3), goes right and passes through (3, −1). Find its equation with b = 1.</p>
+        <ol>
+          <li>The start gives h = −1 and k = 3: y = a√(x + 1) + 3.</li>
+          <li>Put in the point: −1 = a√4 + 3, so 2a = −4.</li>
+        </ol>
+        <div class="ans">y = −2√(x + 1) + 3</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="bites">
+        <div class="bite"><b>Solving on a graph</b><p class="cv">Graph both sides and find where they meet, or move everything to one side and find the x-intercepts.</p></div>
+        <div class="bite"><b>Two looks, one graph</b><p class="cv">√(9x) = 3√x, so a horizontal stretch by 1/9 is also a vertical stretch by 3.</p></div>
+      </div>
     </div>
     <div class="stick">
       <div class="demo"><h3>Square root grapher</h3><div data-rad></div></div>
@@ -773,6 +860,17 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
         <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
       </div>
       <div class="trap"><b>Watch out: two different domains</b>For <span class="m">f(x) = x² − 9</span> the root exists <b>outside</b> the zeros: <span class="m">x ≤ −3</span> or <span class="m">x ≥ 3</span>. Look at where the graph of f is above the axis.</div>
+      <div class="work">
+        <h4><span>Worked</span>Range and invariant points</h4>
+        <p class="prob">For <span class="m">f(x) = −(x − 1)² + 9</span>, find the domain, range and invariant points of <span class="m">y = √f(x)</span>.</p>
+        <ol>
+          <li>f is 0 where (x − 1)² = 9: at x = −2 and x = 4. It is above the axis between them.</li>
+          <li>f runs from 0 up to 9 there, so the roots run from 0 up to 3.</li>
+          <li>Invariant points are where f is 0 or 1. f = 1 means (x − 1)² = 8, so x = 1 ± 2√2.</li>
+        </ol>
+        <div class="ans">Domain −2 ≤ x ≤ 4, range 0 ≤ y ≤ 3; invariant at (−2, 0), (4, 0) and (1 ± 2√2, 1)</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
     </div>
     <div class="stick">
       <div class="demo"><h3>Take the root of a graph</h3><div data-root></div></div>
@@ -792,9 +890,9 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
       <p>This one has a vertical asymptote <span class="m">x = h</span> and a horizontal asymptote <span class="m">y = k</span>.</p>
       <h3>Horizontal asymptotes in general</h3>
       <div class="tw"><table><thead><tr><th>Compare the degrees</th><th>Horizontal asymptote</th></tr></thead><tbody>
-        <tr><th scope="row">Bottom is bigger</th><td class="cv">y = 0</td></tr>
+        <tr><th scope="row">Bottom has the greater degree</th><td class="cv">y = 0</td></tr>
         <tr><th scope="row">Same degree</th><td class="cv">y = the ratio of the leading coefficients</td></tr>
-        <tr><th scope="row">Top is bigger</th><td class="cv">None</td></tr>
+        <tr><th scope="row">Top has the greater degree</th><td class="cv">None</td></tr>
       </tbody></table></div>
       <div class="bites">
         <div class="bite"><b>x-intercepts</b><p class="cv">Zeros of the top that are not also zeros of the bottom.</p></div>
@@ -812,6 +910,31 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
         <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
       </div>
       <div class="trap"><b>Watch out: a graph can cross its horizontal asymptote</b>The horizontal asymptote describes the far ends. In the middle the graph may cross it. It can never cross a vertical asymptote.</div>
+      <div class="work">
+        <h4><span>Worked</span>Sketching from the features</h4>
+        <p class="prob">Find what you need to sketch <span class="m">y = (2x − 6)/(x + 1)</span>.</p>
+        <ol>
+          <li>Vertical asymptote x = −1. Same degree on top and bottom, so the horizontal asymptote is y = 2/1 = 2.</li>
+          <li>x-intercept: 2x − 6 = 0, so x = 3. y-intercept: −6/1 = −6.</li>
+          <li>Near x = −1, test each side: at −0.9 the y-value is −78, and at −1.1 it is 82. So it falls on the right and rises on the left.</li>
+        </ol>
+        <div class="ans">Asymptotes x = −1 and y = 2, through (3, 0) and (0, −6), one branch on each side of x = −1</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <h3>Solving rational equations</h3>
+      <p>Multiply both sides by the denominators to clear them, solve what is left, then throw out any answer that makes a denominator 0. On a graph, the solutions are the x-intercepts after you move everything to one side.</p>
+      <div class="work">
+        <h4><span>Worked</span>With an extraneous root</h4>
+        <p class="prob">Solve <span class="m">x²/(x − 2) = (x + 2)/(x − 2)</span>.</p>
+        <ol>
+          <li>Restriction: x ≠ 2.</li>
+          <li>Multiply both sides by x − 2: x² = x + 2.</li>
+          <li>x² − x − 2 = 0, so (x − 2)(x + 1) = 0 and x = 2 or x = −1.</li>
+          <li>x = 2 is not allowed.</li>
+        </ol>
+        <div class="ans">x = −1</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
     </div>
     <div class="stick">
       <div class="demo"><h3>Asymptote grapher</h3><div data-asy></div></div>
@@ -858,6 +981,18 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
         <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
       </div>
       <div class="tip"><b>From the bulletin</b>Many students struggle with the domain and range of a rational function that has a point of discontinuity. Factor before you do anything else.</div>
+      <div class="work">
+        <h4><span>Worked</span>Building the equation</h4>
+        <p class="prob">A graph has a hole at (3, 2), a vertical asymptote x = 1 and a horizontal asymptote y = 1. Find an equation of the form <span class="m">y = (x + k)(x − 3)/((x − 1)(x − 3))</span>.</p>
+        <ol>
+          <li>The factor x − 3 on both top and bottom makes the hole. x − 1 on the bottom makes the asymptote.</li>
+          <li>Simplified: y = (x + k)/(x − 1). The hole is at height 2 when x = 3.</li>
+          <li>(3 + k)/2 = 2, so k = 1.</li>
+        </ol>
+        <div class="ans">y = (x + 1)(x − 3)/((x − 1)(x − 3))</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="trap"><b>Watch out: does it cancel completely?</b>In <span class="m">(x − 2)/(x − 2)²</span> one factor of x − 2 is left on the bottom. That is a vertical asymptote, not a hole.</div>
     </div>
     <div class="stick">
       <div class="demo"><h3>Hole or asymptote?</h3><div data-hole></div></div>
@@ -873,7 +1008,7 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
 
 <section class="tool" id="test" data-t="test">
   <h2>Practice test</h2>
-  <p>Questions are drawn at random from a bank of <span id="bankn">0</span>, all original, multiple choice and numerical response like the diploma's machine-scored part. The diploma also has written-response questions, which this test does not cover. For numerical response, round as the question says. Every answer is explained.</p>
+  <p>Questions are drawn at random from a bank of <span id="bankn">0</span>, all original, multiple choice and numerical response like the diploma's machine-scored part. The diploma also has written-response questions, which this test does not cover: practise those in <a href="#written">Written response</a>. For numerical response, round as the question says. Every answer is explained.</p>
   <div class="setup" id="testSetup">
     <span class="chipset" role="group" aria-label="Length"><button class="chip" type="button" data-len="10" aria-pressed="false">10 questions</button><button class="chip" type="button" data-len="20" aria-pressed="true">20 questions</button><button class="chip" type="button" data-len="40" aria-pressed="false">40 questions</button></span>
     <button class="btn pri" type="button" id="testGo">Start the test</button>
@@ -894,6 +1029,99 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
   <div class="cls" id="gmBox"></div>
 </section>
 
+<section class="tool" id="written" data-t="written">
+  <h2>Written response</h2>
+  <p>The diploma has three written-response questions, worth a quarter of the exam. Do each part on paper first and show every step, then open the solution and compare. Watch the command words: "determine algebraically" needs algebra, and "explain" needs a sentence.</p>
+  <h3>1. From equation to graph</h3>
+  <p>Use <span class="m">P(x) = 2x³ − 3x² − 11x + 6</span>.</p>
+  <div class="work">
+    <h4>Part a</h4>
+    <p class="prob">Show algebraically that <span class="m">x − 3</span> is a factor of P(x).</p>
+    <ol>
+      <li>By the factor theorem, x − 3 is a factor if P(3) = 0.</li>
+      <li>P(3) = 2(27) − 3(9) − 11(3) + 6 = 54 − 27 − 33 + 6 = 0.</li>
+    </ol>
+    <div class="ans">P(3) = 0, so x − 3 is a factor</div>
+    <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+  </div>
+  <div class="work">
+    <h4>Part b</h4>
+    <p class="prob">Factor P(x) completely.</p>
+    <ol>
+      <li>Use 3 with 2, −3, −11, 6: the quotient is 2x² + 3x − 2, remainder 0.</li>
+      <li>2x² + 3x − 2 = (2x − 1)(x + 2).</li>
+    </ol>
+    <div class="ans">P(x) = (x − 3)(2x − 1)(x + 2)</div>
+    <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+  </div>
+  <div class="work">
+    <h4>Part c</h4>
+    <p class="prob">State the intercepts and end behaviour of the graph.</p>
+    <ol>
+      <li>x-intercepts: set each factor to 0. All have multiplicity 1, so the graph crosses at each one.</li>
+      <li>y-intercept: the constant term.</li>
+      <li>Odd degree with a positive leading coefficient.</li>
+    </ol>
+    <div class="ans">x-intercepts −2, 1/2 and 3; y-intercept 6; from quadrant III to quadrant I</div>
+    <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+  </div>
+  <div class="work">
+    <h4>Part d</h4>
+    <p class="prob">Determine the values of x for which <span class="m">P(x) ≤ 0</span>.</p>
+    <ol>
+      <li>The graph starts below the axis on the far left and crosses at −2, 1/2 and 3.</li>
+      <li>So it is below for x &lt; −2, above from −2 to 1/2, below from 1/2 to 3, then above.</li>
+      <li>≤ includes the zeros.</li>
+    </ol>
+    <div class="ans">x ≤ −2 or 1/2 ≤ x ≤ 3</div>
+    <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+  </div>
+  <h3>2. A rational function with a hole</h3>
+  <p>Use <span class="m">f(x) = (2x² + 2x − 12)/(x² − 4)</span>.</p>
+  <div class="work">
+    <h4>Part a</h4>
+    <p class="prob">Determine the coordinates of the hole and the equations of the asymptotes.</p>
+    <ol>
+      <li>Factor: 2(x + 3)(x − 2)/((x − 2)(x + 2)).</li>
+      <li>x − 2 cancels, leaving y = 2(x + 3)/(x + 2). At x = 2 that is 10/4 = 2.5.</li>
+      <li>x + 2 does not cancel. Same degree, so use the ratio 2/1.</li>
+    </ol>
+    <div class="ans">Hole (2, 2.5); asymptotes x = −2 and y = 2</div>
+    <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+  </div>
+  <div class="work">
+    <h4>Part b</h4>
+    <p class="prob">State the domain and range.</p>
+    <ol>
+      <li>Domain: leave out both zeros of the original bottom.</li>
+      <li>2(x + 3)/(x + 2) = 2/(x + 2) + 2, which never equals 2.</li>
+      <li>It takes every other height exactly once, so the hole removes 2.5.</li>
+    </ol>
+    <div class="ans">x ≠ ±2; y ≠ 2, y ≠ 2.5</div>
+    <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+  </div>
+  <div class="work">
+    <h4>Part c</h4>
+    <p class="prob">Solve <span class="m">f(x) = 4</span> algebraically.</p>
+    <ol>
+      <li>Restriction: x ≠ ±2. Use the simplified form: 2/(x + 2) + 2 = 4.</li>
+      <li>2/(x + 2) = 2, so x + 2 = 1.</li>
+    </ol>
+    <div class="ans">x = −1</div>
+    <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+  </div>
+  <div class="work">
+    <h4>Part d</h4>
+    <p class="prob">A student solves <span class="m">f(x) = 2.5</span> and gets x = 2. Explain why this is not a solution.</p>
+    <ol>
+      <li>2/(x + 2) = 0.5 does give x = 2.</li>
+      <li>But x = 2 makes the original denominator 0. It is the hole.</li>
+    </ol>
+    <div class="ans">f(2) is undefined, so the equation has no solution</div>
+    <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+  </div>
+</section>
+
 <section class="tool" id="cards" data-t="cards">
   <h2>Flashcards</h2>
   <p>Say the answer before you flip. "Again" sends the card to the back of the pile; "Got it" removes it.</p>
@@ -910,7 +1138,7 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
     <div><span class="eq">P(a) = 0 ⇔ x − a is a factor</span><small>Not on the sheet. The factor theorem.</small></div>
   </div>
   <h3 style="margin:30px 0 8px;font-size:19px" id="sources">Sources</h3>
-  <p class="note" style="margin:0 0 8px">Built from the public outcomes, the diploma information bulletin and the published assessment standards. No teacher materials, textbooks or exam questions were used, and every question is original.</p>
+  <p class="note" style="margin:0 0 8px">Built from the public outcomes, the diploma information bulletin and the published assessment standards. No teacher materials or exam questions were used. A Pre-Calculus 12 textbook was used only to check which topics and question types to cover: none of its text, problems or figures are copied, and every question is original.</p>
   <ul class="refs">
     <li><a href="https://www.alberta.ca/system/files/ecc-math-30-1-info-bulletin.pdf">Alberta Education and Childcare: Mathematics 30–1 Information Bulletin 2026–2027</a> (formula sheet, commentary on students' strengths)</li>
     <li><a href="https://education.alberta.ca/media/563816/03-math30-1-standardexemp-2015-16_20150826.pdf">Alberta Education: Mathematics 30–1 Assessment Standards and Exemplars 2015–2016</a> (outcomes 11–14 and the limits on each; an older edition)</li>
@@ -940,6 +1168,8 @@ const Q = [
 ["P1","If P(x) = (x − 4)Q(x) + 9, what is P(4)?",{n:9,u:""},"At x = 4 the first part is 0, so only the remainder is left."],
 ["P1","x + 2 is a factor of x³ + x² + kx − 12. What is k?",{n:-8,u:""},"P(−2) = −8 + 4 − 2k − 12 = 0, so k = −8."],
 ["P1","Which list contains every possible integer zero of x³ + 2x² − 5x − 6?",["±1, ±2, ±3, ±6","1, 2, 3, 6","±2, ±5, ±6","±1, ±2, ±5"],"An integer zero must divide the constant term, −6."],
+["P1","Which is the division statement for x³ − 4x + 1 divided by x − 2?",["x³ − 4x + 1 = (x − 2)(x² + 2x) + 1","x³ − 4x + 1 = (x − 2)(x² − 2x) + 1","x³ − 4x + 1 = (x − 2)(x² + 2x + 1)","x³ − 4x + 1 = (x + 2)(x² + 2x) − 1"],"Use 2 with 1, 0, −4, 1: the quotient is 1, 2, 0 and the remainder is 1."],
+["P1","x − 1 and x + 2 are both factors of x³ + ax² + bx + 8. What is a?",{n:-3,u:""},"P(1) = 0 gives a + b = −9, and P(−2) = 0 gives b = 2a. So 3a = −9."],
 
 /* P2 factoring */
 ["P2","What is the complete factored form of x³ − 4x² + x + 6?",["(x + 1)(x − 2)(x − 3)","(x − 1)(x + 2)(x − 3)","(x − 1)(x − 2)(x + 3)","(x + 1)(x + 2)(x + 3)"],"P(−1) = 0, and the quotient x² − 5x + 6 is (x − 2)(x − 3)."],
@@ -952,6 +1182,9 @@ const Q = [
 ["P2","What is the largest root of x³ − 2x² − 11x + 12 = 0?",{n:4,u:""},"(x − 1)(x − 4)(x + 3) = 0, so the roots are 1, 4 and −3."],
 ["P2","How many real zeros does y = x³ + 8 have?",["One","Two","Three","None"],"x³ + 8 = (x + 2)(x² − 2x + 4), and the quadratic has no real zeros."],
 ["P2","What is the complete factored form of x^{4} − x³ − 6x²?",["x²(x − 3)(x + 2)","x²(x + 3)(x − 2)","x(x − 3)(x + 2)","x²(x − 6)(x + 1)"],"Take out x², then factor x² − x − 6."],
+["P2","What is the complete factored form of 4x³ + 8x² − x − 2?",["(x + 2)(2x − 1)(2x + 1)","(x + 2)(2x − 1)²","(x − 2)(2x − 1)(2x + 1)","(x + 2)(4x² + 1)"],"Group: 4x²(x + 2) − (x + 2) = (x + 2)(4x² − 1)."],
+["P2","Which is the complete factored form of x⁴ − 16, with real coefficients?",["(x − 2)(x + 2)(x² + 4)","(x − 2)²(x + 2)²","(x² − 4)(x² + 4)","(x − 4)(x + 4)(x² + 1)"],"x² − 4 still factors. x² + 4 does not, because it is never 0."],
+["P2","What is the multiplicity of the zero x = 1 of P(x) = x⁴ − x³ − 3x² + 5x − 2?",{n:3,u:""},"P(x) = (x − 1)³(x + 2). Keep testing 1 after each division."],
 
 /* P3 graphs */
 ["P3","The graph of y = −2x³ + 5x − 1 goes from…",["quadrant II to quadrant IV","quadrant III to quadrant I","quadrant II to quadrant I","quadrant III to quadrant IV"],"Odd degree with a negative leading coefficient: up on the left, down on the right."],
@@ -966,18 +1199,23 @@ const Q = [
 ["P3","A graph touches the x-axis at −1, crosses it at 4, and goes from quadrant III to I. Which equation fits?",["y = (x + 1)²(x − 4)","y = −(x + 1)²(x − 4)","y = (x + 1)(x − 4)²","y = (x − 1)²(x + 4)"],"Touching means the factor x + 1 is squared. The ends need a positive leading coefficient."],
 ["P3","What is the degree of y = −x²(x − 3)(x + 5)²?",{n:5,u:""},"Add the multiplicities: 2 + 1 + 2 = 5."],
 ["P3","Which feature does every polynomial function of degree 4 have?",["An absolute maximum or an absolute minimum","At least one x-intercept","Exactly four x-intercepts","A range of all real numbers"],"Both ends go the same way, so there is a highest or a lowest point. It may miss the x-axis completely."],
+["P3","For which values of x is y = (x + 2)²(x − 3) positive?",["x > 3","x > −2","−2 < x < 3","x < −2 or x > 3"],"(x + 2)² is never negative, so the sign depends only on x − 3."],
+["P3","For which values of x is −(x + 4)(x − 1) ≥ 0?",["−4 ≤ x ≤ 1","x ≤ −4 or x ≥ 1","−1 ≤ x ≤ 4","All real numbers"],"The graph is a parabola opening down with zeros −4 and 1, so it is above the axis between them."],
+["P3","(1, 1) is on y = x³. Which point must be on y = 2(x + 3)³ − 1?",["(−2, 1)","(4, 1)","(−2, 3)","(−2, −1)"],"x: 1 − 3 = −2. y: 1 × 2 − 1 = 1."],
 
 /* P4 equations and models */
 ["P4","The graph of y = a(x + 2)(x − 1)(x − 3) has y-intercept 12. What is a?",{n:2,u:""},"At x = 0: a(2)(−1)(−3) = 6a = 12."],
 ["P4","A cubic touches the x-axis at −1, crosses at 2 and passes through (1, −8). What is its leading coefficient?",{n:2,u:""},"y = a(x + 1)²(x − 2), and at x = 1 this is −4a = −8."],
 ["P4","Squares of side x are cut from the corners of a 30 cm by 20 cm sheet to fold an open box. What is its volume?",["x(30 − 2x)(20 − 2x)","x(30 − x)(20 − x)","(30 − 2x)(20 − 2x)","2x(30 − x)(20 − x)"],"Each side loses a square at both ends, and the height is x."],
 ["P4","Squares of side x are cut from a 30 cm by 20 cm sheet to fold an open box. What is the domain of the volume function?",["0 < x < 10","0 < x < 15","0 < x < 20","x > 0"],"20 − 2x must be positive, so x < 10."],
-["P4","An open box is made by cutting 4 cm squares from the corners of a 30 cm by 20 cm sheet. What is its volume, in cubic centimetres?",{n:1056,u:"cm³"},"4 × 22 × 12 = 1056."],
+["P4","An open box is made by cutting 4 cm squares from the corners of a 30 cm by 20 cm sheet. What is its volume, to the nearest whole cubic centimetre?",{n:1056,u:"cm³"},"4 × 22 × 12 = 1056."],
 ["P4","Three consecutive whole numbers have a product of 210. What is the largest of them?",{n:7,u:""},"x(x + 1)(x + 2) = 210 has one real solution, x = 5. The numbers are 5, 6 and 7."],
 ["P4","For V(x) = x(30 − 2x)(20 − 2x) with 0 < x < 10, which x gives the greatest volume, to the nearest tenth?",{n:3.9237,u:""},"Graph V and find the maximum point: x ≈ 3.92."],
 ["P4","A cubic crosses the x-axis at −2, touches it at 3 and has y-intercept −36. What is its equation?",["y = −2(x + 2)(x − 3)²","y = 2(x + 2)(x − 3)²","y = −2(x − 2)(x + 3)²","y = −3(x + 2)²(x − 3)"],"At x = 0: a(2)(9) = 18a = −36, so a = −2."],
 ["P4","A box has volume x³ + 5x² − 2x − 24 and height x − 2. What is the area of its base?",["x² + 7x + 12","x² + 3x + 12","x² + 7x − 12","x² − 7x + 12"],"Divide by x − 2: the coefficients are 1, 7, 12 with remainder 0."],
 ["P4","x = 3 is a root of P(x) = 0. Which statement must be true?",["(3, 0) is on the graph and x − 3 is a factor","(0, 3) is on the graph and x − 3 is a factor","(3, 0) is on the graph and x + 3 is a factor","(0, 3) is on the graph and P(0) = 3"],"Root, zero, x-intercept and factor are four names for the same fact."],
+["P4","A box is twice as long as it is wide and 3 cm taller than it is wide. Its volume is 108 cm³. What is its width, in centimetres?",{n:3,u:"cm"},"2w²(w + 3) = 108 has one real solution, w = 3."],
+["P4","The graph of a degree 4 polynomial touches the x-axis at −2 and at 1, and has y-intercept 12. What is its leading coefficient?",{n:3,u:""},"y = a(x + 2)²(x − 1)². At x = 0 this is 4a = 12."],
 
 /* P5 radical */
 ["P5","What is the domain of y = √(x − 5) + 2?",["x ≥ 5","x ≥ −5","x > 5","x ≥ 2"],"x − 5 must be 0 or more. x = 5 is allowed."],
@@ -991,6 +1229,10 @@ const Q = [
 ["P5","What is the y-intercept of y = 2√(x + 9) − 1?",{n:5,u:""},"2√9 − 1 = 5."],
 ["P5","Which equation has no real solution?",["√x + 5 = 2","√x − 5 = 2","√(x + 5) = 2","√(x − 5) = 2"],"√x would have to be −3, and a square root is never negative."],
 ["P5","A radical graph starts at (0, 0) and goes left and down. Which equation fits?",["y = −√(−x)","y = √(−x)","y = −√x","y = √x"],"Left needs −x under the root. Down needs a minus in front."],
+["P5","A square root graph starts at (4, 1), goes left and passes through (0, 5). Which equation fits?",["y = 2√(−(x − 4)) + 1","y = 2√(x − 4) + 1","y = 4√(−(x − 4)) + 1","y = 2√(−(x + 4)) + 1"],"Left needs a negative b. At x = 0: a√4 + 1 = 5, so a = 2."],
+["P5","Which is the same graph as y = √(9x)?",["y = 3√x","y = 9√x","y = √x + 3","y = ⅓√x"],"√(9x) = √9 · √x = 3√x."],
+["P5","Solve √(3x + 4) = x.",{n:4,u:""},"x² − 3x − 4 = 0 gives 4 or −1. A root is never negative, so −1 is extraneous."],
+["P5","How many solutions does 2√(x − 1) = x − 1 have?",{n:2,u:""},"Squaring gives 4(x − 1) = (x − 1)², so x = 1 or x = 5. Both check."],
 
 /* P6 root of f */
 ["P6","Where are the invariant points when y = f(x) becomes y = √f(x)?",["Where f(x) = 0 or f(x) = 1","Where f(x) = 0 only","Where x = 0 or x = 1","Where f(x) = 1 only"],"0 and 1 are the only numbers equal to their own square roots."],
@@ -1003,6 +1245,10 @@ const Q = [
 ["P6","The range of f is −5 ≤ y ≤ 36. What is the greatest value of y = √f(x)?",{n:6,u:""},"√36 = 6. The negative heights simply disappear."],
 ["P6","If f(x) = −x² − 1, what does the graph of y = √f(x) look like?",["There is no graph in the real numbers","It is the parabola reflected in the x-axis","It is a single point at the origin","It is the top half of a circle"],"f is negative everywhere, so its square root never exists."],
 ["P6","If f(x) = 2x − 8, what is the domain of y = √f(x)?",["x ≥ 4","x ≥ 8","x ≥ −4","x ≤ 4"],"2x − 8 ≥ 0 gives x ≥ 4."],
+["P6","For f(x) = 2x + 5, which points are invariant when y = f(x) becomes y = √f(x)?",["(−2.5, 0) and (−2, 1)","(0, 5) and (−2.5, 0)","(−2.5, 0) only","(0, 1) and (−2, 0)"],"Solve 2x + 5 = 0 and 2x + 5 = 1."],
+["P6","If f(x) = −(x − 1)² + 9, what is the domain of y = √f(x)?",["−2 ≤ x ≤ 4","x ≤ −2 or x ≥ 4","0 ≤ x ≤ 3","x ≥ 1"],"f is 0 at −2 and 4, and above the axis between them."],
+["P6","If f(x) = x² − 6x + 25, what is the smallest value of y = √f(x)?",{n:4,u:""},"f(x) = (x − 3)² + 16, so its smallest value is 16, and √16 = 4."],
+["P6","The range of f is −4 ≤ y ≤ 0.25. What is the range of y = √f(x), if f is continuous?",["0 ≤ y ≤ 0.5","0 ≤ y ≤ 0.25","−2 ≤ y ≤ 0.5","0 ≤ y ≤ 0.125"],"Negative heights disappear, and √0.25 = 0.5, which is greater than 0.25."],
 
 /* P7 asymptotes */
 ["P7","What are the asymptotes of y = 3/(x − 4) + 2?",["x = 4 and y = 2","x = −4 and y = 2","x = 4 and y = 3","x = 2 and y = 4"],"h = 4 gives the vertical one and k = 2 gives the horizontal one."],
@@ -1016,6 +1262,10 @@ const Q = [
 ["P7","How many vertical asymptotes does y = x/(x² + 4) have?",["None","One","Two","Four"],"x² + 4 is never 0 for real x."],
 ["P7","What is the larger solution of 6/(x − 1) = x?",{n:3,u:""},"x² − x − 6 = 0 gives x = 3 or x = −2. Neither makes the bottom 0."],
 ["P7","What is the x-intercept of y = 4/(x + 2) − 1?",{n:2,u:""},"4/(x + 2) = 1, so x + 2 = 4."],
+["P7","As x gets closer to 3 from the right, y = −2/(x − 3)…",["decreases without bound","increases without bound","gets closer to 0","gets closer to −2"],"Just right of 3 the bottom is a tiny positive number, so −2 divided by it is a huge negative number."],
+["P7","Solve x²/(x − 3) = (2x + 3)/(x − 3).",["x = −1","x = 3","x = −1 and x = 3","No solution"],"x² − 2x − 3 = 0 gives 3 or −1, but 3 makes the denominators 0."],
+["P7","It costs $600 to set up a press and $12 to print each shirt, so the average cost is C(n) = (600 + 12n)/n. What is its horizontal asymptote, and what does it mean?",["C = 12: for large orders the cost gets close to $12 each","C = 600: the setup cost never goes away","C = 0: large orders are almost free","C = 612: the cost of the first shirt"],"Same degree on top and bottom, so the ratio is 12/1. The setup cost is shared by more and more shirts."],
+["P7","The average cost of a shirt is C(n) = (600 + 12n)/n dollars. How many shirts bring the average down to $15?",{n:200,u:""},"600 + 12n = 15n, so 3n = 600."],
 
 /* P8 holes */
 ["P8","What are the coordinates of the hole in the graph of y = (x² − x − 6)/(x − 3)?",["(3, 5)","(3, 0)","(−2, 0)","(−3, −1)"],"Cancel x − 3 to get y = x + 2. At x = 3 that is 5."],
@@ -1027,7 +1277,10 @@ const Q = [
 ["P8","What is the y-coordinate of the hole in the graph of y = (x² − 9)/(x² + x − 12), to the nearest hundredth?",{n:0.857142857,u:""},"Cancel x − 3 to get (x + 3)/(x + 4). At x = 3 that is 6/7."],
 ["P8","What are the x-intercepts of y = (x² − 3x)/(x² − 9)?",["0 only","0 and 3","3 only","−3 and 3"],"The top is x(x − 3), but x − 3 cancels, so x = 3 is a hole."],
 ["P8","What is the domain of y = (x − 2)/((x − 2)(x + 1))?",["x ≠ 2 and x ≠ −1","x ≠ −1","x ≠ 2","x ≠ −2 and x ≠ 1"],"Use the original bottom. A hole is missing from the domain too."],
-["P8","What is the range of y = (x − 2)/((x − 2)(x + 1))?",["y ≠ 0 and y ≠ 1/3","y ≠ 0","y ≠ 1/3","y ≠ 0 and y ≠ 2"],"y = 1/(x + 1) is never 0, and the hole at x = 2 removes the height 1/3."]
+["P8","What is the range of y = (x − 2)/((x − 2)(x + 1))?",["y ≠ 0 and y ≠ 1/3","y ≠ 0","y ≠ 1/3","y ≠ 0 and y ≠ 2"],"y = 1/(x + 1) is never 0, and the hole at x = 2 removes the height 1/3."],
+["P8","What does the graph of y = (x − 2)/(x − 2)² have at x = 2?",["A vertical asymptote","A hole","An x-intercept","A horizontal asymptote"],"One factor cancels but one is left on the bottom: y = 1/(x − 2)."],
+["P8","y = (x + k)(x − 4)/((x − 2)(x − 4)) has a hole at (4, 5). What is k?",{n:6,u:""},"Simplified, y = (x + k)/(x − 2). At x = 4: (4 + k)/2 = 5."],
+["P8","What is the domain of y = (x² − x − 6)/(x − 3) in interval notation?",["(−∞, 3) ∪ (3, ∞)","(−∞, ∞)","(−∞, 5) ∪ (5, ∞)","(3, ∞)"],"The bottom is 0 at x = 3. It cancels to y = x + 2, but 3 is still left out."]
 ];
 
 const FC = [
@@ -1052,7 +1305,12 @@ const FC = [
 ["Horizontal asymptote, equal degrees","The ratio of the leading coefficients."],
 ["Vertical asymptote or hole?","If the factor cancels from the bottom, a hole. If not, an asymptote."],
 ["y-coordinate of a hole","Put its x into the simplified function."],
-["Extraneous root of a radical equation","One that appears when you square but fails in the original."]
+["Extraneous root of a radical equation","One that appears when you square but fails in the original."],
+["Division statement","P(x) = (x − a)Q(x) + R"],
+["A polynomial changes sign only at…","zeros with odd multiplicity."],
+["Domain of y = √f(x)","Where f(x) ≥ 0."],
+["Solving a rational equation","Clear the denominators, solve, then reject values that make a denominator 0."],
+["(x − 2)/(x − 2)² at x = 2","A vertical asymptote: the factor does not cancel completely."]
 ];
 
 const GUIDE = "m30pr", DECK = "Polynomial, radical, rational", TOPICS = {"P1": "Remainders", "P2": "Factoring", "P3": "Polynomial graphs", "P4": "Equations and models", "P5": "Radical functions", "P6": "Square roots of functions", "P7": "Asymptotes", "P8": "Holes"};
@@ -1521,6 +1779,9 @@ paint();
 /* Study hall: sprint and drill */
 {
 const { $, $$, esc, icon, shuffle, save, paint } = IP; const S = IP.S;
+/* written response counts as done once every solution has been opened */
+const wrParts = $$('#written .work'), opened = new Set();
+$('#written').addEventListener('click', () => { wrParts.forEach(w => w.classList.contains('done') && opened.add(w)); if (opened.size === wrParts.length && !S.tools.written) { S.tools.written = 1; save(); paint(); } });
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const markOpts = (box, ans, b) => $$('.opt', box).forEach(x => { x.disabled = true; if (x.dataset.k === ans) { x.classList.add('ok'); $('.mk', x).innerHTML = icon('check'); } else if (x === b) { x.classList.add('no'); $('.mk', x).innerHTML = icon('x'); } else x.classList.add('dim'); });
 const optHTML = (opts) => `<div class="opts">${opts.map((o, i) => `<button class="opt" type="button" data-k="${esc(o)}"><span class="k">${i + 1}</span><span class="m">${esc(o)}</span><span class="mk"></span></button>`).join('')}</div>`;
