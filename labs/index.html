@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<script>
+// Keep standalone guides in sync and apply the saved theme before first paint.
+(() => {
+  const root = document.documentElement;
+  const key = 'instant-prep:theme';
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  function apply(value) {
+    if (value === 'light' || value === 'dark') root.dataset.theme = value;
+    else delete root.dataset.theme;
+  }
+  try { apply(localStorage.getItem(key)); } catch {}
+  document.addEventListener('DOMContentLoaded', () => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'theme-toggle';
+    const moon = 'M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z';
+    const sun = 'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5';
+    const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : system.matches;
+    function render() {
+      const dark = isDark();
+      button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+      button.setAttribute('aria-label', button.title);
+      button.innerHTML = '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + (dark ? sun : moon) + '"/></svg>';
+    }
+    button.addEventListener('click', () => {
+      apply(isDark() ? 'light' : 'dark');
+      try { localStorage.setItem(key, root.dataset.theme); } catch {}
+      render();
+    });
+    system.addEventListener('change', render);
+    window.addEventListener('storage', e => {
+      if (e.key === key || e.key === null) { apply(e.newValue); render(); }
+    });
+    render();
+    document.querySelector('.top > div').append(button);
+  });
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Labs · Instant Prep</title>
+<meta name="description" content="Eight famous Physics and Chemistry labs you can run in your browser: take the readings, graph the data and work out the answer. Built for Alberta Chemistry 20 and 30 and Physics 20 and 30.">
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Instant Prep">
+<meta property="og:title" content="Labs · Instant Prep">
+<meta property="og:description" content="Run a titration, measure g, find the charge on an electron. Eight famous Physics and Chemistry labs in your browser.">
+<meta property="og:url" content="https://justinryblob.github.io/instant-prep/labs/">
+<meta property="og:image" content="https://justinryblob.github.io/instant-prep/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..600&display=swap">
+<style>
+/* Cup & Ink, the same roles as the homepage. One page holds the list of labs and every lab (?lab=pendulum),
+   so the shared bench, notebook, graph and marking code exists once. */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#161514);
+  --bg2:light-dark(#f4f4f2,#201f1d);
+  --panel:light-dark(#ffffff,#2a2826);
+  --ink:light-dark(#1d1712,#f2f1ee);
+  --ink2:light-dark(#5f5b57,#a9a59f);
+  --rule:light-dark(#e4e2de,#3a3835);
+  --rule2:light-dark(#d3d0cb,#4a4743);
+  --edge:#8a8580;
+  --tan:#f4b266; --red:#de5246; --broth:#ce7249;
+  --action:light-dark(#b23a26,#c2452f);
+  --red-ink:light-dark(#b23a26,#f08a74);
+  --shadow:light-dark(#1d1712,#000000);
+  --ok:light-dark(#2f6b4a,#6fc293); --ok-bg:light-dark(#f1f7f2,#17291f); --ok-tint:light-dark(#e3efe6,#17291f);
+  --bad:light-dark(#b23a26,#f08a74); --bad-bg:light-dark(#fbf0ee,#2e1a17);
+  --gold-tint:light-dark(#fce7c8,#3a2c17); --gold-ink:light-dark(#7a4a10,#f4b266);
+  --water:light-dark(#cfe3ee,#2b4654);
+  --loud:"Bungee","Arial Black",Impact,sans-serif;
+  --sans:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,"Segoe UI",Arial,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+.theme-toggle{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;padding:0;border:2px solid var(--rule);border-radius:10px;background:var(--bg2);color:inherit;cursor:pointer;margin-left:auto}
+.theme-toggle:hover{border-color:currentColor}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:86px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);overflow-x:clip}
+::selection{background:var(--tan);color:#1d1712}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--broth);outline-offset:2px}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0}
+sub,sup{line-height:0}
+button,input,select{font:inherit;color:inherit}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,18px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--ink);color:var(--bg);padding:10px 14px}
+.skip:focus{top:12px}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:6px solid var(--red);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.brand img{width:40px;height:auto}
+.brand span{font:20px/1 var(--loud)}
+.crumb{font-size:15px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb a{display:inline-block;padding:10px 0}
+.crumb b{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:9px 16px;border:1.5px solid var(--ink);border-radius:8px;background:var(--panel);font-weight:750;font-size:16px;line-height:1.25;text-decoration:none;cursor:pointer;touch-action:manipulation}
+.btn:hover:not(:disabled){background:var(--bg2)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.pri{background:var(--action);color:#fff;border-color:var(--shadow);box-shadow:3px 3px 0 var(--shadow);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+.btn.pri:hover:not(:disabled){background:var(--action);transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow)}
+.btn.pri:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.btn.hold{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.txt{min-height:44px;padding:8px 4px;border:0;background:none;font-weight:700;font-size:15.5px;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.btns{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
+
+.intro{padding-block:clamp(28px,4vw,48px) clamp(18px,2.4vw,28px)}
+.intro h1{font:clamp(28px,4.4vw,50px)/1.05 var(--loud);max-width:22ch}
+.intro .lede{margin-top:12px;font-size:clamp(17px,1.5vw,19px);max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{display:inline-flex;align-items:center;padding:4px 10px;border-radius:6px;font-weight:750;font-size:14px;line-height:1.3;background:var(--bg2);color:var(--ink2)}
+.chip.ok{background:var(--ok-tint);color:var(--ok)}
+
+/* the list */
+.group{padding-block:clamp(20px,3vw,34px)}
+.group h2{font:24px/1.1 var(--loud);margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cards a{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 18px;align-content:start;height:100%;padding:20px 22px;border:1.5px solid var(--rule2);border-radius:12px;background:var(--panel);text-decoration:none}
+.cards a:hover{border-color:var(--ink)}
+.cards a>svg{grid-row:1/span 3;width:64px;height:64px;padding:10px;border-radius:10px;background:var(--gold-tint);color:var(--gold-ink);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cards b{font-size:19.5px;line-height:1.25}
+.cards span{color:var(--ink2);font-size:16px;line-height:1.45}
+.cards small{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:14.5px;color:var(--ink2)}
+
+/* one lab */
+.part{padding-block:clamp(26px,3.6vw,46px);border-top:1px solid var(--rule)}
+.part.tint{background:var(--bg2)}
+.part>.wrap>h2{font-size:clamp(23px,2.4vw,30px);font-weight:800;line-height:1.15}
+.say{margin-top:6px;color:var(--ink2);max-width:66ch}
+.ready{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin-top:16px}
+.ready p+p{margin-top:12px}
+.ready h3,.nb h3,.side h3{font-size:17.5px;font-weight:800;margin-bottom:6px}
+.eqn{margin:14px 0!important;padding:13px 16px;border-radius:10px;background:var(--gold-tint);font-size:clamp(17px,1.7vw,20px);font-weight:700;overflow-wrap:anywhere}
+.ready dl{margin:0;display:grid;gap:10px}
+.ready dt{font-weight:750}
+.ready dd{margin:0;color:var(--ink2);font-size:16px}
+.safe{margin-top:18px;padding-top:14px;border-top:1px solid var(--rule);font-size:16px}
+
+.bench{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,2.4vw,32px);align-items:start;margin-top:18px}
+.rig{border:1.5px solid var(--rule2);border-radius:12px;background:var(--panel);overflow:hidden}
+.rig canvas,.plot canvas{display:block;width:100%;touch-action:pan-y}
+.pad{display:grid;gap:14px;padding:16px;border-top:1.5px solid var(--rule)}
+.row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end}
+.sl{flex:1 1 190px;display:block}
+.sl span{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15.5px}
+.sl output{white-space:nowrap;font-variant-numeric:tabular-nums}
+.sl input{display:block;width:100%;height:32px;margin:0;accent-color:var(--action)}
+.fld{display:block;font-weight:700;font-size:15.5px}
+.fld input,.fld select{display:block;height:46px;margin-top:4px;padding:0 12px;border:1.5px solid var(--edge);border-radius:8px;background:var(--panel);font-weight:500;font-size:17px}
+.fld input{width:118px}
+.fld select{max-width:100%}
+.seg{border:0;margin:0;padding:0}
+.seg legend{padding:0;margin-bottom:4px;font-weight:700;font-size:15.5px}
+.seg div{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:1.5px solid var(--rule2);border-radius:8px;font-weight:700;font-size:15.5px;line-height:1.25;cursor:pointer}
+.seg label:hover{border-color:var(--ink)}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg label:has(:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg label:has(:focus-visible){outline:3px solid var(--broth);outline-offset:2px}
+.seg label:has(:disabled){opacity:.45}
+.say2{min-height:1.5em;font-size:16px}
+.say2.bad{color:var(--bad);font-weight:700}
+.say2.ok{color:var(--ok);font-weight:700}
+.side ol{margin:0;padding-left:1.35em;display:grid;gap:9px}
+.side li::marker{font-weight:800}
+.tip{margin-top:16px;padding:12px 14px;border-radius:10px;background:var(--gold-tint);font-size:16px}
+
+.nb{margin-top:24px}
+.nbh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px}
+.tw{position:relative;overflow-x:auto;border:1.5px solid var(--rule2);border-radius:10px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--rule);white-space:nowrap}
+th{font-size:14.5px;line-height:1.25;color:var(--ink2);font-weight:700;vertical-align:bottom;white-space:normal}
+tr:last-child td{border-bottom:0}
+td.x{width:1%;padding:2px 6px}
+.del{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:8px;background:none;color:var(--ink2);cursor:pointer}
+.del:hover{background:var(--bg2);color:var(--ink)}
+.empty{padding:18px 16px;color:var(--ink2)}
+
+.work{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,2.6vw,36px);align-items:start;margin-top:18px}
+.work.solo{grid-template-columns:minmax(0,760px)}
+.plot{border:1.5px solid var(--rule2);border-radius:12px;background:var(--panel);overflow:hidden}
+.plot .pad{border-top:0;border-bottom:1.5px solid var(--rule)}
+.fit{padding:10px 16px 14px;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.qs{display:grid;gap:22px}
+.qs form p.q{font-weight:700;line-height:1.4}
+.ansr{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:8px}
+.ansr input{width:150px;height:46px;padding:0 12px;border:1.5px solid var(--edge);border-radius:8px;background:var(--panel);font-size:17px}
+.ansr input.ok{border:2px solid var(--ok);background:var(--ok-bg)}
+.ansr input.no{border:2px solid var(--bad);background:var(--bad-bg)}
+.fb{margin-top:8px;font-size:16px}
+.fb.ok{color:var(--ok);font-weight:700}
+.fb.no{color:var(--bad)}
+.how{margin-top:8px;padding:12px 14px;border-radius:10px;background:var(--bg2);font-size:16px;overflow-wrap:anywhere}
+.tint .how{background:var(--panel)}
+.wait{margin-top:16px;padding:16px 18px;border:1.5px dashed var(--edge);border-radius:10px;max-width:760px}
+.verdict{padding:16px 18px;border-radius:12px;border:1.5px solid var(--ok);background:var(--ok-bg)}
+.verdict>b{display:block;font-size:18.5px;margin-bottom:4px}
+
+.mcs{display:grid;gap:30px;margin-top:20px;max-width:760px}
+.mc .q{font-weight:750;font-size:18px;line-height:1.4;margin-bottom:10px}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) 22px;gap:12px;align-items:center;width:100%;min-height:50px;padding:10px 14px;border:1.5px solid var(--rule2);border-radius:10px;background:var(--panel);text-align:left;font-size:16.5px;line-height:1.4;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt.ok{border:2px solid var(--ok);background:var(--ok-bg);font-weight:700}
+.opt.no{border:2px solid var(--bad);background:var(--bad-bg)}
+.opt.ok svg{color:var(--ok)}.opt.no svg{color:var(--bad)}
+.why{margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--bg2);font-size:16px}
+
+.end{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
+.end.one{grid-template-columns:minmax(0,760px)}
+.end h2{font-size:21px;font-weight:800;margin-bottom:8px}
+.end ol,.end ul{margin:10px 0 0;padding-left:1.3em;display:grid;gap:7px}
+footer{border-top:1px solid var(--rule);color:var(--ink2);padding:28px 0 40px;font-size:14.5px}
+footer p{max-width:80ch}
+footer p+p{margin-top:8px}
+
+@media (max-width:900px){
+  .bench,.work,.ready,.end{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:700px){
+  body{font-size:16.5px}
+  .brand span{display:none}
+  .cards{grid-template-columns:minmax(0,1fr)}
+  .cards a{grid-template-columns:52px minmax(0,1fr);gap:4px 14px;padding:16px}
+  .cards a>svg{width:52px;height:52px;padding:8px}
+  th,td{padding:8px 9px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-titration" viewBox="0 0 24 24"><path d="M10 2v8.5M14 2v8.5M10 10.5h4M12 10.5V13M8.5 10.5h7M10 5h2M10 7.5h2M10.5 15h3M10.5 15v1.5L7.5 22h9l-3-5.5V15"/></symbol>
+  <symbol id="i-molar-volume" viewBox="0 0 24 24"><path d="M9 18V5a3 3 0 0 1 6 0v13M9 10h6M4 13v8h16v-8M4 15.5h5M15 15.5h5M12 14v.1M11 17v.1M13 18.5v.1"/></symbol>
+  <symbol id="i-hess" viewBox="0 0 24 24"><path d="M5 9l1.5 12h9L17 9M3.5 9h15M11 9V3.5a1.5 1.5 0 0 1 3 0V16M6 13h5M20.5 4c-1.2 1.4 1.2 2.1 0 3.5"/></symbol>
+  <symbol id="i-equilibrium" viewBox="0 0 24 24"><path d="M5 3v14a2.5 2.5 0 0 0 5 0V3M14 3v14a2.5 2.5 0 0 0 5 0V3M4 3h7M13 3h7M5 11h5M14 7h5M14 10h5M14 13h5M14 16h5"/></symbol>
+  <symbol id="i-pendulum" viewBox="0 0 24 24"><path d="M5 3h14M12 3 6.5 16M12 3v3.5M12 3l5.5 13" /><circle cx="5.7" cy="18" r="2.4"/><path d="M9.5 20.5c1.6.5 3.4.5 5 0"/></symbol>
+  <symbol id="i-ramp" viewBox="0 0 24 24"><path d="M3 8v12h19ZM3 8"/><circle cx="8.2" cy="7.6" r="2.6"/><path d="M14 9.5l3.5 2.3M17.5 11.8l-.3-2.2M17.5 11.8l-2.2.1"/></symbol>
+  <symbol id="i-double-slit" viewBox="0 0 24 24"><path d="M2 12h5M9 3v6M9 11v2M9 15v6M11.5 10c2-2.5 5-4 8-4.5M11.5 14c2 2.5 5 4 8 4.5M11.5 10c2 2.5 5 4 8 4.5M11.5 14c2-2.5 5-4 8-4.5M21.5 3v18"/></symbol>
+  <symbol id="i-millikan" viewBox="0 0 24 24"><path d="M3 5h18M3 19h18M6 2.5h3M7.5 1v3M6 21.8h3"/><circle cx="12" cy="12" r="2.6"/><path d="M12 9.4V6.8M12 14.6v2.6M10.9 7.8 12 6.7l1.1 1.1M10.9 16.2l1.1 1.1 1.1-1.1"/></symbol>
+</svg>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Instant Prep home"><img src="../assets/logo.webp" width="96" height="97" alt=""><span>Instant Prep</span></a>
+    <span class="crumb" id="crumb"><b>Labs</b></span>
+  </div>
+</header>
+<main id="main"><noscript><p class="wrap intro">The labs need JavaScript turned on.</p></noscript></main>
+<footer><div class="wrap" id="foot"></div></footer>
+<script>
+{
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const icon = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)];
+const gauss = s => s * Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), round = (x, d) => +x.toFixed(d), sum = a => a.reduce((p, x) => p + x, 0);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const minus = s => String(s).replace(/-/g, '−');
+const fx = (x, d = 2) => minus(x.toFixed(d));
+// n significant digits, in scientific notation when very small or large
+const sig = (x, n = 3) => { const e = Math.floor(Math.log10(Math.abs(x))); if (e < -3 || e > 5) { const [m, p] = x.toExponential(n - 1).split('e'); return `${minus(m)} × 10<sup>${minus(+p)}</sup>`; } return minus(x.toFixed(Math.max(0, n - 1 - e))); };
+const num = s => { const t = String(s).replace(/[−–]/g, '-').replace(/\s|,(?=\d{3})/g, '').replace(/[×x*]10\^?/i, 'e'); return /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t) ? +t : NaN; };
+const slider = (id, label, a, b, step, v) => `<label class="sl"><span>${label}<output id="${id}-o"></output></span><input type="range" id="${id}" min="${a}" max="${b}" step="${step}" value="${v}"></label>`;
+const seg = (name, label, opts, v) => `<fieldset class="seg"><legend>${label}</legend><div>${opts.map(([k, t]) => `<label><input type="radio" name="${name}" value="${k}"${k === String(v) ? ' checked' : ''}>${t}</label>`).join('')}</div></fieldset>`;
+const field = (id, label, extra = '') => `<label class="fld">${label}<input id="${id}" inputmode="decimal" autocomplete="off" ${extra}></label>`;
+const button = (id, t, c = '') => `<button type="button" class="btn ${c}" id="${id}">${t}</button>`;
+// wires a slider to its number and returns a getter
+const bind = (root, id, show, cb) => { const el = $('#' + id, root), o = $(`#${id}-o`, root), up = () => { o.textContent = show(+el.value); el.setAttribute('aria-valuetext', o.textContent); }; el.addEventListener('input', () => { up(); cb && cb(); }); up(); const g = () => +el.value; g.set = v => { el.value = v; up(); }; g.el = el; return g; };
+
+/* ---------- drawing ---------- */
+const C = {}, NAMES = ['bg', 'bg2', 'panel', 'ink', 'ink2', 'rule', 'rule2', 'action', 'ok', 'bad', 'water', 'gold-ink', 'gold-tint', 'tan', 'broth', 'edge'];
+const redraws = new Set();
+function readColours() { const p = document.createElement('i'); document.body.append(p); for (const k of NAMES) { p.style.color = `var(--${k})`; C[k] = getComputedStyle(p).color; } p.remove(); redraws.forEach(f => f()); }
+new MutationObserver(readColours).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readColours);
+document.fonts?.ready.then(() => redraws.forEach(f => f()));
+function surface(cv, height, draw) {
+  const c = cv.getContext('2d'); let w = 0, h = height;
+  const paint = () => { if (!w) return; const d = Math.min(3, devicePixelRatio || 1); if (cv.width !== Math.round(w * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); } c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, w, h); c.lineCap = c.lineJoin = 'round'; draw(c, w, h); };
+  cv.style.height = h + 'px';
+  new ResizeObserver(() => { const n = cv.clientWidth; if (n !== w) { w = n; paint(); } }).observe(cv);
+  redraws.add(paint); return paint;
+}
+// steady animation: step(dt) returns false to stop
+function ticker(step) { let on = false, last = 0; const f = t => { if (!on) return; const dt = Math.min(0.1, (t - last) / 1000); last = t; if (step(dt) === false) { on = false; return; } requestAnimationFrame(f); }; return { go() { if (!on) { on = true; last = performance.now(); requestAnimationFrame(f); } }, stop() { on = false; }, get on() { return on; } }; }
+const text = (c, s, x, y, o = {}) => { c.font = `${o.w || 700} ${o.s || 14}px "Atkinson Hyperlegible Next",system-ui,sans-serif`; c.textAlign = o.a || 'left'; c.textBaseline = o.b || 'alphabetic'; c.fillStyle = o.c || C.ink; c.fillText(s, x, y); };
+const line = (c, pts, col, w = 2, dash) => { c.save(); c.strokeStyle = col; c.lineWidth = w; if (dash) c.setLineDash(dash); c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.stroke(); c.restore(); };
+const box = (c, x, y, w, h, r, fill, stroke, lw = 2) => { c.beginPath(); c.roundRect(x, y, w, h, r); if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw; c.stroke(); } };
+const disc = (c, x, y, r, fill, stroke, lw = 2) => { c.beginPath(); c.arc(x, y, r, 0, 7); if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw; c.stroke(); } };
+// close-up of a 0.1 mL scale whose numbers grow downwards, with the liquid below the reading (burettes and gas tubes)
+function zoomScale(c, x, y, w, h, value, liquid) {
+  const k = h / 2.2, Y = v => y + h / 2 + (v - value) * k, top = value - 1.1;
+  c.save(); box(c, x, y, w, h, 10, C.panel); c.clip();
+  const l = x + 14, r = x + w - 14; c.fillStyle = C.bg2; c.fillRect(l, y, r - l, h);
+  // the curved surface: its lowest point is the reading
+  c.fillStyle = liquid; c.beginPath(); c.moveTo(l, Y(value) - 9); c.quadraticCurveTo((l + r) / 2, Y(value) + 9, r, Y(value) - 9); c.lineTo(r, y + h); c.lineTo(l, y + h); c.fill();
+  c.strokeStyle = C.ink; c.lineWidth = 2; c.beginPath(); c.moveTo(l, Y(value) - 9); c.quadraticCurveTo((l + r) / 2, Y(value) + 9, r, Y(value) - 9); c.stroke();
+  for (let i = Math.ceil(top * 10); i <= (value + 1.1) * 10; i++) { if (i < 0) continue; const big = i % 10 === 0, mid = i % 5 === 0, yy = Y(i / 10); line(c, [[l, yy], [l + (big ? 46 : mid ? 34 : 22), yy]], C.ink, big ? 2.2 : 1.3); if (big) text(c, String(i / 10), l + 52, yy, { b: 'middle', s: 19, w: 800 }); }
+  line(c, [[l, y], [l, y + h]], C.ink, 2); line(c, [[r, y], [r, y + h]], C.ink, 2); c.restore();
+  box(c, x, y, w, h, 10, null, C.edge, 2);
+}
+function niceStep(r) { const p = 10 ** Math.floor(Math.log10(r / 5)), m = r / 5 / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; }
+function graph(c, x, y, w, h, xr, yr, xl, yl) {
+  const X = v => x + (v - xr[0]) / (xr[1] - xr[0]) * w, Y = v => y + h - (v - yr[0]) / (yr[1] - yr[0]) * h, lab = (v, s) => minus(+v.toFixed(Math.max(0, -Math.floor(Math.log10(s) + 1e-9))));
+  const sx = niceStep((xr[1] - xr[0]) * (w < 300 ? 1.4 : 1)), sy = niceStep(yr[1] - yr[0]);
+  for (let v = Math.ceil(xr[0] / sx) * sx; v <= xr[1] + 1e-9; v += sx) { line(c, [[X(v), y], [X(v), y + h]], C.rule, 1); text(c, lab(v, sx), X(v), y + h + 18, { a: 'center', s: 13, w: 500, c: C.ink2 }); }
+  for (let v = Math.ceil(yr[0] / sy) * sy; v <= yr[1] + 1e-9; v += sy) { line(c, [[x, Y(v)], [x + w, Y(v)]], C.rule, 1); text(c, lab(v, sy), x - 8, Y(v), { a: 'right', b: 'middle', s: 13, w: 500, c: C.ink2 }); }
+  line(c, [[x, y], [x, y + h], [x + w, y + h]], C.ink, 2); text(c, yl, x - 34, y - 12, { s: 14 }); text(c, xl, x + w, y + h + 38, { a: 'right', s: 14 });
+  return [X, Y];
+}
+const fitLine = p => { const n = p.length, mx = sum(p.map(a => a[0])) / n, my = sum(p.map(a => a[1])) / n, m = sum(p.map(a => (a[0] - mx) * (a[1] - my))) / sum(p.map(a => (a[0] - mx) ** 2)); return [m, my - m * mx]; };
+
+/* ---------- saved work: one entry per lab, in this browser only ---------- */
+const keyOf = id => 'instant-prep:lab:' + id;
+const load = id => { try { return JSON.parse(localStorage.getItem(keyOf(id))); } catch { return null; } };
+
+/* ---------- the list ---------- */
+function list() {
+  const courses = [...new Set(LABS.map(l => l.c))];
+  const state = l => { const s = load(l.id); return !s ? '' : s.done ? '<span class="chip ok">Done</span>' : s.rows.length ? `<span class="chip">${s.rows.length} ${s.rows.length === 1 ? 'reading' : 'readings'} so far</span>` : ''; };
+  $('#main').innerHTML = `<div class="wrap intro"><h1>Labs</h1><p class="lede">Eight famous experiments, run start to finish. You work the equipment, take the readings, and use your own data to get the answer. The readings wobble a little, just like real ones.</p></div>
+  <div class="wrap">${courses.map(k => `<section class="group"><h2>${k}</h2><div class="cards">${LABS.filter(l => l.c === k).map(l => `<a href="?lab=${l.id}"><svg aria-hidden="true"><use href="#i-${l.id}"/></svg><b>${l.n}</b><span>${l.card}</span><small><span>About ${l.min} minutes</span>${state(l)}</small></a>`).join('')}</div></section>`).join('')}</div>`;
+  $('#foot').innerHTML = `<p><b>Instant Prep</b> · Labs. These are simulations. They help you learn the method and the analysis, but they don't replace lab time at school. Not affiliated with or endorsed by Alberta Education.</p><p>Your readings are saved only in this browser.</p>`;
+}
+
+/* ---------- one lab ---------- */
+function open(L) {
+  document.title = `${L.n} · Labs · Instant Prep`;
+  $('#crumb').innerHTML = `<a href="./">Labs</a> › <b>${L.n}</b>`;
+  const fresh = () => ({ v: L.setup(), rows: [], ans: {}, chk: {}, miss: {}, done: false });
+  let S = load(L.id); if (!S || !S.v || !Array.isArray(S.rows)) S = fresh();
+  const save = () => { try { localStorage.setItem(keyOf(L.id), JSON.stringify(S)); } catch {} };
+  const next = LABS[(LABS.indexOf(L) + 1) % LABS.length];
+  $('#main').innerHTML = `<div class="wrap intro"><div class="meta"><span class="chip">${L.c}</span><span class="chip">About ${L.min} minutes</span></div><h1>${L.n}</h1><p class="lede">${L.ask}</p></div>
+  <section class="part"><div class="wrap"><h2>1. Get ready</h2><div class="ready"><div>${L.idea}</div><div><h3>Variables</h3><dl>${L.vars.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><p class="safe"><b>In a real lab:</b> ${L.safe}</p></div></div></div></section>
+  <section class="part tint"><div class="wrap"><h2>2. Run it</h2><div class="bench"><div class="rig" id="rig"></div><div class="side"><h3>Procedure</h3><ol>${L.steps.map(s => `<li>${s}</li>`).join('')}</ol>${L.tip ? `<p class="tip">${L.tip}</p>` : ''}</div></div>
+    <div class="nb"><div class="nbh"><h3>Your data</h3><div class="btns"><button type="button" class="txt" id="copy">Copy table</button><button type="button" class="txt" id="reset">${L.again || 'Start over'}</button></div></div><div id="table"></div><p class="sr" role="status" id="said"></p></div></div></section>
+  <section class="part"><div class="wrap"><h2>3. Work it out</h2><p class="say">${L.workSay}</p><div id="work"></div></div></section>
+  <section class="part tint"><div class="wrap"><h2>4. Explain it</h2><div class="mcs" id="mcs"></div></div></section>
+  <section class="part"><div class="wrap"><div class="end${L.home ? '' : ' one'}">${L.home ? `<div><h2>Try it at home</h2>${L.home}</div>` : ''}<div><h2>Keep going</h2><ul><li>Study the idea: <a href="../${L.guide[1]}">${L.guide[0]}</a></li><li>Next lab: <a href="?lab=${next.id}">${next.n}</a> (${next.c})</li><li><a href="./">All labs</a></li></ul></div></div></div></section>`;
+  $('#foot').innerHTML = `<p><b>About this simulation.</b> ${L.model}</p><p><b>Sources.</b> ${[L.c.startsWith('Chem') ? ['Alberta Education: Chemistry 20–30 Program of Studies', 'https://education.alberta.ca/media/159730/chem2030_07.pdf'] : ['Alberta Education: Physics 20–30 Program of Studies', 'https://education.alberta.ca/media/159713/phy2030_07.pdf'], ...L.src].map(s => `<a href="${s[1]}">${s[0]}</a>`).join(' · ')}</p><p>Your readings are saved only in this browser. Not affiliated with or endorsed by Alberta Education. If your teacher's method is different, use theirs.</p>`;
+
+  /* notebook */
+  const table = () => {
+    $('#table').innerHTML = S.rows.length ? `<div class="tw" tabindex="0" role="region" aria-label="Your data"><table><thead><tr><th>Trial</th>${L.cols.map(c => `<th>${c[0]}</th>`).join('')}<th><span class="sr">Delete</span></th></tr></thead><tbody>${S.rows.map((r, i) => `<tr><td>${i + 1}</td>${L.cols.map(c => `<td>${c[1](r, i)}</td>`).join('')}<td class="x"><button type="button" class="del" data-i="${i}" aria-label="Delete trial ${i + 1}">${icon('x')}</button></td></tr>`).join('')}</tbody></table></div>` : `<div class="tw"><p class="empty">Nothing yet. Each reading you record lands here.</p></div>`;
+    $('#copy').hidden = !S.rows.length;
+  };
+  const changed = () => { S.chk = {}; S.miss = {}; S.done = false; save(); table(); work(); rig.rows?.(S.rows); };
+  $('#table').addEventListener('click', e => { const b = e.target.closest('.del'); if (!b) return; const i = +b.dataset.i; S.rows.splice(i, 1); changed(); $('#said').textContent = `Trial ${i + 1} deleted.`; ($$('.del')[Math.min(i, S.rows.length - 1)] || $('#reset')).focus(); });
+  $('#copy').addEventListener('click', async e => {
+    const t = $$('#table tr').map(r => $$('th,td:not(.x)', r).slice(0, L.cols.length + 1).map(x => x.textContent.replace(/−/g, '-')).join('\t')).join('\n');
+    try { await navigator.clipboard.writeText(t); e.target.textContent = 'Copied. Paste it into a spreadsheet'; } catch { e.target.textContent = "Couldn't copy here"; }
+    setTimeout(() => { e.target.textContent = 'Copy table'; }, 2500);
+  });
+  let sure = 0;
+  $('#reset').addEventListener('click', e => {
+    if (S.rows.length && Date.now() - sure > 4000) { sure = Date.now(); e.target.textContent = 'This clears your data. Press again to confirm'; setTimeout(() => { e.target.textContent = L.again || 'Start over'; }, 4000); return; }
+    try { localStorage.removeItem(keyOf(L.id)); } catch {} location.reload();
+  });
+
+  /* analysis: graph, then questions marked against this student's own data */
+  let view = 0, plotPaint = null;
+  function work() {
+    const el = $('#work'), why = L.need(S.rows); if (plotPaint) { redraws.delete(plotPaint); plotPaint = null; }
+    if (why) { el.innerHTML = `<p class="wait">${why}</p>`; return; }
+    el.innerHTML = `<div class="work${L.plot || L.custom ? '' : ' solo'}">${L.plot ? `<div class="plot"><div class="pad">${seg('view', 'What to graph', L.plot.map((p, i) => [String(i), p.n]), view)}</div><canvas role="img" aria-label="Graph of your data"></canvas><p class="fit" id="fit"></p></div>` : L.custom ? '<div class="plot" id="custom"></div>' : ''}<div class="qs">${L.asks.map((a, i) => `<form data-i="${i}" novalidate><p class="q" id="q${i}">${a.q(S.rows)}</p><div class="ansr"><input inputmode="text" autocomplete="off" aria-labelledby="q${i}" value="${String(S.ans[i] ?? '').replace(/"/g, '')}"><span>${a.u}</span><button class="btn">Check</button></div><div class="out" role="status"></div></form>`).join('')}<div id="verdict"></div></div></div>`;
+    if (L.plot) {
+      const cv = $('canvas', el), draw = (c, w, h) => {
+        const p = L.plot[view], pts = S.rows.filter(L.use || (() => true)).map(r => [p.x(r), p.y(r)]), mx = Math.max(...pts.map(a => a[0])) * 1.12, my = Math.max(...pts.map(a => a[1])) * 1.15, [X, Y] = graph(c, 58, 40, w - 82, h - 92, [0, mx], [0, my], p.xl, p.yl), [m, b] = fitLine(pts);
+        if (p.line) line(c, [[X(0), Y(b)], [X(mx), Y(m * mx + b)]].map(([x, y]) => [x, y]), C.broth, 2.5); pts.forEach(a => disc(c, X(a[0]), Y(a[1]), 5.5, C.ink, C.panel, 1.5));
+        $('#fit').innerHTML = p.line ? `Best-fit line: slope = ${sig(m, 4)} ${p.su}` : 'The points make a curve, so one slope can\'t describe them. Try the other graph.';
+      };
+      plotPaint = surface(cv, 340, draw);
+      $('.seg', el).addEventListener('change', e => { view = +e.target.value; plotPaint(); });
+    }
+    if (L.custom) plotPaint = L.custom($('#custom'), S);
+    L.asks.forEach((_, i) => { if (S.chk[i]) mark(i); }); verdict();
+  }
+  function right(i) { const a = L.asks[i], v = a.v(S.rows, S.v), x = num(S.ans[i]); return Math.abs(x - v) <= (a.abs ?? Math.abs(v) * (a.tol || 0.02)) + 1e-12; }
+  function mark(i) {
+    const f = $(`#work form[data-i="${i}"]`), a = L.asks[i], inp = $('input', f), out = $('.out', f), x = num(S.ans[i]), ok = right(i), v = a.v(S.rows, S.v);
+    inp.className = ok ? 'ok' : 'no';
+    if (ok) { out.innerHTML = `<p class="fb ok">Correct for your data.</p><p class="how">${a.work(S.rows, S.v)}</p>`; return; }
+    const near = Math.abs(-x - v) <= Math.abs(v) * (a.tol || 0.02), dec = Math.log10(Math.abs(x / v)), ten = Math.abs(dec) > 0.5 && Math.abs(dec - Math.round(dec)) < 0.01;
+    out.innerHTML = `<p class="fb no">${isNaN(x) ? 'Type a number, such as 0.125 or 1.25e-3.' : near ? 'The size is right. Check the sign.' : ten ? 'The digits are right, but it\'s off by a power of ten. Check your units.' : 'Not yet. ' + a.hint}</p>${(S.miss[i] || 0) >= 2 ? '<button type="button" class="txt" data-show>Show the working</button>' : ''}`;
+  }
+  function verdict() {
+    const all = L.asks.every((_, i) => S.chk[i] && right(i)); if (all && !S.done) { S.done = true; save(); }
+    $('#verdict').innerHTML = all ? `<div class="verdict"><b>${L.verdictT || 'How close did you get?'}</b><p>${L.verdict(S.rows, S.v)}</p></div>` : '';
+  }
+  $('#work').addEventListener('submit', e => { e.preventDefault(); const i = +e.target.dataset.i; if (i !== i) return; S.ans[i] = $('input', e.target).value.trim(); S.chk[i] = true; if (!right(i) && !isNaN(num(S.ans[i]))) S.miss[i] = (S.miss[i] || 0) + 1; save(); mark(i); verdict(); });
+  $('#work').addEventListener('click', e => { if (!e.target.closest('[data-show]')) return; const f = e.target.closest('form'); $('.out', f).innerHTML = `<p class="how">${L.asks[+f.dataset.i].work(S.rows, S.v)}</p><p class="fb">Now enter that answer to carry on.</p>`; });
+
+  /* explain it */
+  $('#mcs').innerHTML = L.mcs.map((m, i) => `<div class="mc" role="group" aria-labelledby="m${i}"><p class="q" id="m${i}">${m[0]}</p><div class="opts">${shuffle([0, 1, 2, 3]).map(o => `<button type="button" class="opt" data-m="${i}" data-o="${o}"><span>${m[1][o]}</span><span class="mk"></span></button>`).join('')}</div><div role="status"></div></div>`).join('');
+  $('#mcs').addEventListener('click', e => { const b = e.target.closest('.opt'); if (!b || b.disabled) return; const g = b.closest('.mc'), ok = b.dataset.o === '0'; $$('.opt', g).forEach(x => { x.disabled = true; if (x.dataset.o === '0') { x.classList.add('ok'); $('.mk', x).innerHTML = icon('check'); } else if (x === b) { x.classList.add('no'); $('.mk', x).innerHTML = icon('x'); } }); $('[role=status]', g).innerHTML = `<p class="why"><b>${ok ? 'Correct.' : 'Not quite.'}</b> ${L.mcs[+b.dataset.m][2]}</p>`; });
+
+  /* the bench */
+  const el = $('#rig');
+  const api = {
+    v: S.v, rows: () => S.rows, save,
+    add(r) { S.rows.push(r); changed(); $('#said').textContent = `Trial ${S.rows.length} recorded.`; },
+    say(t, k = '') { const s = $('.say2', el); s.className = 'say2 ' + k; s.innerHTML = t; }
+  };
+  const rig = L.rig(el, api) || {};
+  table(); work(); save();
+}
+/* ---------- calculations the chemistry and physics labs share with their marking ---------- */
+const err = (x, y) => (Math.abs((x - y) / y) * 100).toFixed(1) + '%';
+// titration: the largest set of trials within 0.20 mL of each other, leaving out any that overshot
+const agree = rows => { const a = rows.filter(r => !r.over).sort((p, q) => (p.b - p.a) - (q.b - q.a)); let best = []; a.forEach((r, i) => { const g = a.slice(i).filter(x => (x.b - x.a) - (r.b - r.a) <= 0.2001); if (g.length > best.length) best = g; }); return best; };
+const mean = rows => { const g = agree(rows); return sum(g.map(r => r.b - r.a)) / g.length; };
+// molar volume: vapour pressure of water in kPa, and the change from room conditions to SATP
+const VP = { 20: 2.34, 21: 2.49, 22: 2.64, 23: 2.81, 24: 2.98 };
+const satp = v => (v.p - VP[v.t]) * 298.15 / ((v.t + 273.15) * 100), mv = (r, v) => r.V * satp(v) / 1000 / (r.m / 24.31);
+// Hess: first lid-on trial of a solid, its heat in kJ, its molar enthalpy, and the combined answer
+const hs = (rows, s) => rows.find(r => r.s === s && r.lid), hq = r => 100 * 4.19 * (r.b - r.a) / 1000, hm = r => -hq(r) / (r.m / (r.s === 'Mg' ? 24.31 : 40.31)), hf = r => hm(hs(r, 'Mg')) - hm(hs(r, 'MgO')) - 285.8;
+// equilibrium: each test, and Kc from a notebook row (values in 10^-3 mol/L)
+const EQ = {
+  ctl: { n: 'Control', saw: 'orange-red', why: 'This is the colour to compare everything with.' },
+  fe: { n: 'More Fe³⁺', saw: 'darker', why: 'Extra Fe³⁺ pushes the system right and makes more red FeSCN²⁺.' },
+  scn: { n: 'More SCN⁻', saw: 'darker', why: 'Extra SCN⁻ pushes the system right. Since adding either one works, both must have been left over.' },
+  naoh: { n: 'Add NaOH', saw: 'lighter', why: 'Fe³⁺ is trapped in a rusty solid, so the system shifts left to replace it.' },
+  hot: { n: 'Hot bath', saw: 'lighter', why: 'The forward reaction is exothermic, so added heat pushes the system left.' },
+  cold: { n: 'Ice bath', saw: 'darker', why: 'Removing heat pulls the exothermic reaction to the right.' },
+  water: { n: 'Add water', saw: 'lighter', why: 'Water spreads the ions out, and the system also shifts left, toward the side with more particles.' }
+};
+const eq = (rows, k) => rows.find(r => r.k === k), kc = r => r.x * 1e-3 / ((r.f - r.x) * (r.s - r.x) * 1e-6);
+const kw = r => `[Fe³⁺] = ${r.f.toFixed(2)} − ${r.x.toFixed(3)} = ${(r.f - r.x).toFixed(3)} and [SCN⁻] = ${r.s.toFixed(3)} − ${r.x.toFixed(3)} = ${(r.s - r.x).toFixed(3)}, all × 10⁻³ mol/L. K<sub>c</sub> = ${r.x.toFixed(3)} × 10⁻³ ÷ (${(r.f - r.x).toFixed(3)} × 10⁻³ × ${(r.s - r.x).toFixed(3)} × 10⁻³) = <b>${sig(kc(r))}</b>.`;
+// graph labs: slope of the best-fit line through the trials that count
+const slope = (rows, x, y) => fitLine(rows.map(r => [x(r), y(r)]))[0];
+const distinct = (rows, f) => new Set(rows.map(f)).size;
+const gp = rows => slope(rows.filter(r => r.a <= 15), r => r.l, r => (r.t / r.n) ** 2);
+const rs = rows => slope(rows, r => r.t ** 2, r => r.d);
+// double slit: wavelength in nm from one trial, and from the slope of gap (mm) against l/d (thousands)
+const yw = r => r.x * r.d / (r.n * r.L) * 1000, ys = rows => slope(rows, r => r.L / r.d, r => r.x / r.n) * 1000;
+const mq = r => r.m * 9.81 * 0.005 / r.V * 1e4; // oil drop: charge in 10^-19 C from mass in 10^-15 kg and voltage
+/* ---------- the labs ----------
+   id, n: title, c: course, min: minutes, card: one line for the list, ask: the question
+   idea, vars, safe, steps, tip: what to read before and during. setup(): this student's hidden values, kept with their data
+   rig(el, api): the equipment. cols: notebook columns. need(rows): what is still missing before the analysis, or ''
+   plot or custom: the graph. asks: questions marked against the student's own rows. mcs: the first option is the right one */
+const SAY = '<p class="say2" role="status"></p>', G = 9.81;
+
+const LABS = [
+{
+  id: 'titration', n: 'Acid–base titration', c: 'Chemistry 20', min: 12, guide: ['Titration, in Stoichiometry', 'chemistry-20/stoichiometry/#q8'],
+  card: 'Add base drop by drop until the flask turns pink, and find out how strong the acid is.',
+  ask: 'The label fell off a bottle of hydrochloric acid. What is its concentration?',
+  idea: `<p>Titration measures an unknown by reacting it with something you do know. You add sodium hydroxide of known concentration until it has used up all the acid. At that point, the moles of each are equal.</p><p class="eqn">HCl(aq) + NaOH(aq) → NaCl(aq) + H₂O(l)</p><p>You can't see the acid run out, so phenolphthalein shows you. It is colourless in acid and pink in base. The first faint pink that stays is the <b>endpoint</b>.</p>`,
+  vars: [['You change', 'The volume of NaOH added'], ['You measure', 'The burette readings at the start and the endpoint'], ['Keep the same', 'The acid sample (10.00 mL), the indicator and the NaOH solution']],
+  safe: 'wear goggles. Both solutions irritate skin and eyes, so rinse spills with lots of water and tell your teacher.',
+  steps: ['Press <b>Set up a trial</b>. It fills the burette and puts 10.00 mL of the acid, some water and the indicator in the flask.', 'Read the burette from the close-up. Read the <b>bottom</b> of the curve, to two decimals.', 'Hold <b>Open the tap</b>. Pink swirls appear and fade. When they fade slowly, switch to single drops.', 'Stop at the first faint pink that stays. Read the burette again and record.', 'Repeat until <b>three trials agree within 0.20 mL</b>.'],
+  tip: 'Make the first trial a fast, rough one. Then you know when to slow down in the next ones.', again: 'New bottle of acid',
+  setup: () => ({ ca: round(rnd(0.085, 0.16), 3), cb: round(rnd(0.095, 0.115), 4) }),
+  cols: [['Start (mL)', r => fx(r.a)], ['End (mL)', r => fx(r.b)], ['NaOH used (mL)', r => fx(r.b - r.a)], ['Flask', r => r.over ? 'deep pink (too far)' : 'faint pink']],
+  need(rows) { const g = agree(rows); return g.length >= 3 ? '' : `You need three trials that agree within 0.20 mL. ${g.length > 1 ? 'You have two so far.' : 'Trials that went too far don\'t count.'}`; },
+  workSay: 'Use only the trials that agree. The NaOH concentration is on the burette label in the picture.',
+  rig(el, api) {
+    const v = api.v; let r0 = 0, add = 0, on = false, swirl = 0, hold = false, va = 10, drop = 0;
+    el.innerHTML = `<canvas role="img" aria-label="A burette of sodium hydroxide above a flask, with a close-up of the burette scale"></canvas><div class="pad"><div class="btns">${button('set', 'Set up a trial', 'pri')}${button('tap', 'Open the tap (hold)', 'hold')}${button('one', 'Add one drop')}</div><div class="row">${field('ra', 'Start reading (mL)')}${field('rb', 'End reading (mL)')}${button('rec', 'Record trial')}</div>${SAY}<button type="button" class="txt" id="tell" style="justify-self:start">Can't read the scale? Show the reading</button></div>`;
+    const now = () => r0 + add, left = () => va * v.ca / v.cb - add; // mL of NaOH still needed
+    const paint = surface($('canvas', el), 400, (c, w, h) => {
+      const x = Math.min(w * 0.3, 190), bt = 18, bh = 190, zx = Math.max(x + 74, w * 0.5), zw = Math.min(190, w - zx - 14), pink = a => `rgba(226,48,140,${a})`;
+      line(c, [[x - 52, 12], [x - 52, h - 22]], C.ink2, 5); line(c, [[x - 76, h - 20], [x + 66, h - 20]], C.ink2, 7); line(c, [[x - 52, 76], [x - 9, 76]], C.ink2, 5);
+      c.fillStyle = C.panel; c.fillRect(x - 9, bt, 18, bh); const lv = bt + 8 + clamp(now(), 0, 50) / 50 * (bh - 16); c.fillStyle = C.water; c.fillRect(x - 9, lv, 18, bt + bh - lv); c.fillRect(x - 2, bt + bh, 4, 26);
+      for (let i = 0; i <= 50; i += 2) line(c, [[x - 9, bt + 8 + i / 50 * (bh - 16)], [x - (i % 10 ? 4 : 0), bt + 8 + i / 50 * (bh - 16)]], C.ink, 1);
+      line(c, [[x - 9, bt], [x - 9, bt + bh], [x - 2, bt + bh + 4], [x - 2, bt + bh + 28]], C.ink, 2); line(c, [[x + 9, bt], [x + 9, bt + bh], [x + 2, bt + bh + 4], [x + 2, bt + bh + 28]], C.ink, 2); line(c, hold ? [[x + 12, bt + bh + 4], [x + 12, bt + bh + 20]] : [[x + 4, bt + bh + 12], [x + 20, bt + bh + 12]], C.action, 5);
+      const fy = h - 24, ft = fy - 108, over = -left(), shade = on && over > 0 ? clamp(0.13 + 0.7 * (1 - Math.exp(-over / 0.4)), 0, 0.85) : 0;
+      const flask = () => { c.beginPath(); c.moveTo(x - 11, ft); c.lineTo(x - 11, ft + 30); c.lineTo(x - 48, fy - 8); c.quadraticCurveTo(x - 50, fy, x - 40, fy); c.lineTo(x + 40, fy); c.quadraticCurveTo(x + 50, fy, x + 48, fy - 8); c.lineTo(x + 11, ft + 30); c.lineTo(x + 11, ft); };
+      if (on) { c.save(); flask(); c.clip(); const ly = fy - 42 - add * 0.4; c.fillStyle = C.water; c.globalAlpha = 0.55; c.fillRect(x - 60, ly, 120, 90); c.globalAlpha = 1; if (shade) { c.fillStyle = pink(shade); c.fillRect(x - 60, ly, 120, 90); } if (swirl > 0.02 && !shade) { const g = c.createRadialGradient(x, ly + 12, 2, x, ly + 14, 30); g.addColorStop(0, pink(0.75 * swirl)); g.addColorStop(1, pink(0)); c.fillStyle = g; c.fillRect(x - 60, ly, 120, 60); } line(c, [[x - 60, ly], [x + 60, ly]], C.ink2, 1.5); c.restore(); }
+      flask(); c.strokeStyle = C.ink; c.lineWidth = 2.2; c.stroke();
+      if (hold && now() < 50) line(c, [[x, bt + bh + 30], [x, fy - 44]], C.ink2, 2.5); if (drop > 0) disc(c, x, bt + bh + 32 + (1 - drop) * 76, 3.5, C.water, C.ink2, 1.2);
+      text(c, 'NaOH(aq)', zx, 26, { s: 15 }); text(c, v.cb.toFixed(4) + ' mol/L', zx, 46, { s: 16, w: 800 });
+      if (on) { zoomScale(c, zx, 66, zw, 190, now(), C.water); text(c, 'Burette close-up (mL)', zx, 276, { s: 13.5, w: 600, c: C.ink2 }); text(c, 'The flask is', zx, 322, { s: 14, w: 600, c: C.ink2 }); text(c, over <= 0 ? 'colourless' : over < 0.25 ? 'faint pink' : 'deep pink', zx, 344, { s: 18, w: 800 }); }
+      else text(c, 'Set up a trial to begin', zx, 90, { s: 14, w: 600, c: C.ink2 });
+    });
+    const pour = q => { const room = 50 - now(); q = Math.min(q, room); if (q <= 0) { api.say('The burette is empty. Set up a new trial.', 'bad'); hold = false; return; } add += q; swirl = 1; };
+    const t = ticker(dt => { if (hold) pour(dt * 1.5); const near = clamp(left() / 8, 0, 1); if (!hold) swirl *= Math.exp(-dt * (0.7 + 5 * near)); drop = Math.max(0, drop - dt * 4); paint(); return hold || swirl > 0.02 || drop > 0; });
+    const go = d => { if (d && !on) return; hold = d; if (d) { api.say(''); t.go(); } };
+    const ctl = () => { $('#tap', el).disabled = $('#one', el).disabled = $('#rec', el).disabled = $('#tell', el).disabled = !on; };
+    const tap = $('#tap', el); tap.addEventListener('pointerdown', e => { if (e.button) return; tap.setPointerCapture(e.pointerId); go(true); }); ['pointerup', 'pointercancel', 'lostpointercapture', 'blur'].forEach(k => tap.addEventListener(k, () => go(false)));
+    tap.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) go(true); } }); tap.addEventListener('keyup', () => go(false)); tap.addEventListener('contextmenu', e => e.preventDefault());
+    $('#one', el).addEventListener('click', () => { api.say(''); drop = 1; pour(0.05); t.go(); });
+    $('#set', el).addEventListener('click', () => { r0 = Math.round(rnd(0.2, 4) * 20) / 20; add = 0; swirl = 0; va = 10 + gauss(0.012); on = true; $('#ra', el).value = $('#rb', el).value = ''; ctl(); api.say('Ready. Read the burette first.'); paint(); });
+    $('#tell', el).addEventListener('click', () => api.say(`The burette reads ${fx(now())} mL.`));
+    $('#rec', el).addEventListener('click', () => {
+      const a = num($('#ra', el).value), b = num($('#rb', el).value), over = -left();
+      if (isNaN(a) || isNaN(b)) return api.say('Type both readings first.', 'bad');
+      if (over <= 0) return api.say('The flask is still colourless, so there is acid left. Keep adding NaOH.', 'bad');
+      if (Math.abs(a - r0) > 0.045) return api.say(`Check your start reading. It was between ${Math.floor(r0 * 10) / 10} and ${round(Math.floor(r0 * 10) / 10 + 0.1, 1)} mL.`, 'bad');
+      if (Math.abs(b - now()) > 0.045) return api.say('Check your end reading. Numbers grow downwards, and each small line is 0.1 mL.', 'bad');
+      on = false; ctl(); paint(); api.add({ a, b, over: over > 0.25 }); api.say(over > 0.25 ? 'Recorded, but it went past the endpoint. It won\'t count as an agreeing trial.' : 'Recorded. Set up the next trial.', over > 0.25 ? '' : 'ok');
+    });
+    ctl();
+  },
+  asks: [
+    { q: () => 'What is the average volume of NaOH, using only the trials that agree?', u: 'mL', abs: 0.06, v: r => mean(r), hint: 'Leave out any rough trial, then add the rest and divide by how many there are.', work: r => `Agreeing volumes: ${agree(r).map(x => fx(x.b - x.a)).join(', ')} mL. Average = <b>${fx(mean(r))} mL</b>.` },
+    { q: () => 'How many moles of NaOH is that?', u: 'mol', v: (r, v) => mean(r) / 1000 * v.cb, hint: 'Use n = CV, with the volume in litres.', work: (r, v) => `n = CV = ${v.cb.toFixed(4)} mol/L × ${(mean(r) / 1000).toFixed(5)} L = <b>${sig(mean(r) / 1000 * v.cb, 4)} mol</b>.` },
+    { q: () => 'What is the concentration of the hydrochloric acid?', u: 'mol/L', v: (r, v) => mean(r) * v.cb / 10, hint: 'The mole ratio is 1:1, and the acid sample was 10.00 mL.', work: (r, v) => `The ratio is 1:1, so there were ${sig(mean(r) / 1000 * v.cb, 4)} mol of HCl. C = n ÷ V = ${sig(mean(r) / 1000 * v.cb, 4)} ÷ 0.01000 L = <b>${sig(mean(r) * v.cb / 10)} mol/L</b>.` }],
+  verdict: (r, v) => { const x = mean(r) * v.cb / 10; return `The missing label said <b>${v.ca.toFixed(3)} mol/L</b>. You measured ${x.toFixed(3)} mol/L, a percent error of ${err(x, v.ca)}.`; },
+  mcs: [
+    ['You add 5 mL of extra distilled water to the flask before titrating. What happens to your answer?', ['Nothing, because the moles of acid stay the same', 'It comes out too low, because the acid is diluted', 'It comes out too high, because the volume is larger', 'Nothing, because water neutralizes the extra base'], 'You measured 10.00 mL of acid before adding water. Water spreads those moles out, but it doesn\'t change how many there are.'],
+    ['You go past the endpoint and use that volume anyway. Your acid concentration will be…', ['too high, because it looks like more base was needed', 'too low, because there was extra base in the flask', 'correct, because the indicator had already changed', 'too low, because the acid ran out too early'], 'Extra NaOH counts as if it had reacted with acid, so you calculate more moles of acid than there really were.'],
+    ['Why rinse the burette with NaOH solution instead of only with water?', ['Leftover water would dilute the NaOH', 'Leftover water would react with the NaOH', 'NaOH makes the burette scale easier to read', 'NaOH removes the indicator from the glass'], 'A wet burette makes the NaOH weaker than its label says. You would then use more of it and calculate too much acid.']],
+  home: '<p>Red cabbage juice works as an indicator, and your kitchen has an acid and a base.</p><ol><li>Soak chopped red cabbage in hot water for 10 minutes and keep the purple water.</li><li>Stir ¼ teaspoon of baking soda into half a cup of water and add cabbage water until it looks blue.</li><li>Add white vinegar with a dropper, counting drops, until it turns purple. Swirl each time.</li><li>Use twice as much baking soda. Do you need about twice the drops?</li></ol>',
+  model: 'Volumes and concentrations are exact apart from a small random pipetting error. The pink is drawn to get stronger over about half a millilitre of extra NaOH so that you can see the difference. One drop is 0.05 mL.',
+  src: [['RSC Education: Titrating sodium hydroxide with hydrochloric acid', 'https://edu.rsc.org/resources/titrating-sodium-hydroxide-with-hydrochloric-acid/697.article']]
+},
+{
+  id: 'molar-volume', n: 'Molar volume of a gas', c: 'Chemistry 20', min: 10, guide: ['Combining volumes and molar volume, in Gases', 'chemistry-20/gases/#g6'],
+  card: 'Trap the hydrogen from a strip of magnesium and find the space one mole of gas takes up.',
+  ask: 'How much space does one mole of hydrogen gas take up at 25 °C and 100 kPa?',
+  idea: `<p>Magnesium reacts with acid and gives off hydrogen. Every mole of magnesium makes one mole of gas, so weighing the metal tells you the moles of hydrogen.</p><p class="eqn">Mg(s) + 2 HCl(aq) → MgCl₂(aq) + H₂(g)</p><p>The gas collects in an upside-down tube full of water. Two things need care. The gas also holds some water vapour, so you subtract that pressure. And the water has to be <b>level inside and outside</b> the tube, or the gas isn't at room pressure.</p>`,
+  vars: [['You change', 'The length of magnesium ribbon'], ['You measure', 'The mass of the ribbon and the volume of gas'], ['Keep the same', 'The acid, the room temperature and the room pressure']],
+  safe: 'wear goggles and keep flames away. Hydrogen burns, and the acid irritates skin.',
+  steps: ['Choose a length of ribbon. The balance shows its mass.', 'Press <b>Start the reaction</b> and wait for the bubbles to stop.', 'Raise or lower the tube until the water is at the same height inside and out.', 'Read the gas volume from the close-up, at the bottom of the curve. Record it.', 'Do at least <b>two trials</b> with different lengths.'],
+  tip: 'Alberta is high up, so room pressure is usually well below 101.325 kPa. That\'s normal.', again: 'New lab day',
+  setup: () => { const t = pick([20, 21, 22, 23, 24]); return { t, p: round(rnd(90.5, 94.5), 1) }; },
+  cols: [['Mass of Mg (g)', r => r.m.toFixed(4)], ['Gas volume (mL)', r => fx(r.V, 1)]],
+  need: r => r.length >= 2 ? '' : 'Record at least two trials first.',
+  workSay: 'Work through trial 1. The room readings are in the picture. Molar mass of Mg: 24.31 g/mol.',
+  rig(el, api) {
+    const v = api.v, pw = VP[v.t], K = v.t + 273.15; let st = 0, prog = 0, n = 0, m = 0, V = 0, seed = 0;
+    el.innerHTML = `<canvas role="img" aria-label="An upside-down gas tube standing in a tank of water, with a close-up of its scale"></canvas><div class="pad"><div class="row">${slider('len', 'Ribbon length', 2, 4.2, 0.1, 3)}${slider('ht', 'Tube height above water', 5, 50, 0.5, 48)}</div><div class="btns">${button('go', 'Start the reaction', 'pri')}</div><div class="row">${field('vol', 'Gas volume (mL)')}${button('rec', 'Record trial')}</div>${SAY}<button type="button" class="txt" id="tell" style="justify-self:start">Can't read the scale? Show the reading</button></div>`;
+    const weigh = () => { m = round(len() * 0.0094 + gauss(0.00012), 4); };
+    const H = bind(el, 'ht', x => x.toFixed(1) + ' cm', () => { calc(); paint(); }), len = bind(el, 'len', x => x.toFixed(1) + ' cm', () => { st = 0; prog = 0; V = 0; weigh(); ctl(); paint(); });
+    // the tube is 1 cm tall per mL, so the water inside stands (H − V) cm above the tank
+    function calc() { V = prog * n * 8.314 * K / (v.p - pw) * 1000; for (let i = 0; i < 12; i++) V = prog * n * 8.314 * K / (v.p - pw - 0.0981 * (H() - V)) * 1000; }
+    const ctl = () => { $('#go', el).disabled = st !== 0; $('#rec', el).disabled = $('#tell', el).disabled = st !== 2; };
+    const paint = surface($('canvas', el), 430, (c, w, h) => {
+      const k = 3.3, x = Math.min(w * 0.27, 170), wl = 196, zx = Math.max(x + 76, w * 0.5), zw = Math.min(190, w - zx - 14), top = wl - H() * k, bot = top + 54 * k, tw = 15;
+      box(c, x - 64, wl - 26, 128, 232, 8, C.panel); c.fillStyle = C.water; c.fillRect(x - 62, wl, 124, 204);
+      c.fillStyle = C.water; c.beginPath(); c.roundRect(x - tw, top, tw * 2, bot - top, [14, 14, 0, 0]); c.fill();
+      c.fillStyle = C.panel; c.beginPath(); c.roundRect(x - tw, top, tw * 2, Math.max(0, V * k), [14, 14, 0, 0]); c.fill();
+      if (V > 0) line(c, [[x - tw, top + V * k], [x + tw, top + V * k]], C.ink2, 2);
+      for (let i = 5; i <= 50; i += 5) line(c, [[x - tw, top + i * k], [x - tw + (i % 10 ? 7 : 12), top + i * k]], C.ink, 1.3);
+      c.strokeStyle = C.ink; c.lineWidth = 2.2; c.beginPath(); c.moveTo(x - tw, bot); c.lineTo(x - tw, top + 14); c.quadraticCurveTo(x - tw, top, x, top); c.quadraticCurveTo(x + tw, top, x + tw, top + 14); c.lineTo(x + tw, bot); c.stroke();
+      if (prog < 1) line(c, [[x - 6, bot - 8 - (1 - prog) * 12], [x + 5, bot - 6]], C.edge, 5);
+      if (st === 1) for (let i = 0; i < 14; i++) { const q = (seed * (0.6 + i % 5 * 0.12) + i * 0.137) % 1; disc(c, x + Math.sin(i * 2.4 + q * 6) * 9, bot - 14 - q * Math.max(8, bot - 20 - top - V * k), 2.4, C.panel, C.ink2, 1); }
+      line(c, [[x - 64, wl], [x + 64, wl]], C.ink2, 1.5); box(c, x - 64, wl - 26, 128, 232, 8, null, C.ink, 2.2);
+      text(c, `Room: ${v.t} °C, ${v.p.toFixed(1)} kPa`, zx, 26, { s: 13.5 }); text(c, `Water vapour: ${pw.toFixed(2)} kPa`, zx, 47, { s: 13.5 }); text(c, `Mg: ${m.toFixed(4)} g`, zx, 72, { s: 17, w: 800 });
+      if (st) { zoomScale(c, zx, 92, zw, 190, V, C.water); text(c, 'Tube close-up (mL)', zx, 302, { s: 13.5, w: 600, c: C.ink2 }); const d = H() - V; text(c, 'Water inside is', zx, 342, { s: 14, w: 600, c: C.ink2 }); text(c, Math.abs(d) <= 0.5 ? 'level' : Math.abs(d).toFixed(1) + (d > 0 ? ' cm higher' : ' cm lower'), zx, 364, { s: 18, w: 800, c: Math.abs(d) <= 0.5 ? C.ok : C.ink }); }
+    });
+    const t = ticker(dt => { seed += dt * 0.6; prog = Math.min(1, prog + dt * (0.05 + 0.35 * (1 - prog))); calc(); if (prog >= 1) { st = 2; ctl(); api.say('The magnesium is gone. Now level the water.'); } paint(); return st === 1; });
+    $('#go', el).addEventListener('click', () => { n = m / 24.31 * rnd(0.985, 1.003); prog = 0; st = 1; ctl(); api.say('Bubbling…'); t.go(); });
+    $('#tell', el).addEventListener('click', () => api.say(`The tube reads ${fx(V, 1)} mL.`));
+    $('#rec', el).addEventListener('click', () => {
+      const a = num($('#vol', el).value); if (isNaN(a)) return api.say('Type the volume first.', 'bad');
+      if (Math.abs(H() - V) > 0.5) return api.say(`Level the water first. ${H() > V ? 'Push the tube down.' : 'Lift the tube up.'}`, 'bad');
+      if (Math.abs(a - V) > 0.11) return api.say('Check your reading. Numbers grow downwards, and each small line is 0.1 mL.', 'bad');
+      api.add({ m, V: a }); st = 0; prog = 0; V = 0; $('#vol', el).value = ''; weigh(); H.set(48); ctl(); paint(); api.say('Recorded. Pick another length for the next trial.', 'ok');
+    });
+    weigh(); ctl();
+  },
+  asks: [
+    { q: r => `Trial 1 used ${r[0].m.toFixed(4)} g of magnesium. How many moles of hydrogen did it make?`, u: 'mol', v: r => r[0].m / 24.31, hint: 'Divide the mass by the molar mass of Mg, 24.31 g/mol. The ratio of Mg to H₂ is 1:1.', work: r => `n = m ÷ M = ${r[0].m.toFixed(4)} ÷ 24.31 = <b>${sig(r[0].m / 24.31)} mol</b> of Mg, and the same of H₂.` },
+    { q: () => 'What was the pressure of the hydrogen alone?', u: 'kPa', abs: 0.15, v: (r, v) => v.p - VP[v.t], hint: 'Room pressure = hydrogen + water vapour.', work: (r, v) => `${v.p.toFixed(1)} − ${VP[v.t].toFixed(2)} = <b>${fx(v.p - VP[v.t], 1)} kPa</b>.` },
+    { q: () => 'What volume would the trial 1 hydrogen take up at SATP (25 °C and 100 kPa)?', u: 'mL', v: (r, v) => r[0].V * satp(v), hint: 'Use the combined gas law, with temperatures in kelvin.', work: (r, v) => `V₂ = P₁V₁T₂ ÷ (T₁P₂) = ${fx(v.p - VP[v.t], 1)} × ${fx(r[0].V, 1)} × 298.15 ÷ (${(v.t + 273.15).toFixed(2)} × 100) = <b>${sig(r[0].V * satp(v))} mL</b>.` },
+    { q: () => 'So what is the molar volume of hydrogen at SATP?', u: 'L/mol', v: (r, v) => mv(r[0], v), hint: 'Divide the SATP volume, in litres, by the moles.', work: (r, v) => `${sig(r[0].V * satp(v) / 1000)} L ÷ ${sig(r[0].m / 24.31)} mol = <b>${sig(mv(r[0], v))} L/mol</b>.` }],
+  verdict: (r, v) => `The accepted value is <b>24.8 L/mol</b>. Trial 1 gave ${mv(r[0], v).toFixed(1)} L/mol, a percent error of ${err(mv(r[0], v), 24.8)}. All your trials: ${r.map(x => mv(x, v).toFixed(1)).join(', ')} L/mol. Different amounts of magnesium still give about the same molar volume.`,
+  mcs: [
+    ['You forget to subtract the water vapour pressure. Your molar volume will be…', ['too large, because the pressure you used is too high', 'too small, because the pressure you used is too low', 'correct, because vapour takes up no space at all', 'too small, because some hydrogen dissolves in water'], 'A higher P₁ in the combined gas law gives a larger SATP volume for the same moles.'],
+    ['The magnesium has a layer of oxide on it that you didn\'t sand off. The molar volume comes out…', ['too small, because less hydrogen forms than you expect', 'too large, because the oxide also makes hydrogen gas', 'too large, because the ribbon weighs less than it should', 'correct, because oxide and metal react in the same way'], 'Oxide adds mass but makes no hydrogen. You divide a smaller volume by too many moles.'],
+    ['Why must the water be level inside and outside the tube?', ['So the gas inside is at the same pressure as the room', 'So that no more hydrogen can dissolve in the water', 'So the gas inside has the same temperature as the room', 'So the water vapour inside the tube can escape from it'], 'If the water inside stands higher, the gas pressure is lower than the room\'s. Level water means the two pressures match.']],
+  model: 'The gas follows the ideal gas law, and the balance, the ribbon and the reaction have small random errors. The tube is drawn 1 cm tall for each millilitre. Water vapour pressures are standard table values.',
+  src: [['LibreTexts: Experimental determination of the gas constant', 'https://chem.libretexts.org/Ancillary_Materials/Laboratory_Experiments/Wet_Lab_Experiments/General_Chemistry_Labs/Online_Chemistry_Lab_Manual/Chem_10_Experiments/10%3A_Experimental_Determination_of_the_Gas_Constant_(Experiment)']]
+},
+{
+  id: 'hess', n: "Hess's law in a coffee cup", c: 'Chemistry 30', min: 12, guide: ["Hess's law, in Thermochemical changes", 'chemistry-30/thermochemistry/#a4'],
+  card: 'Find the energy of burning magnesium without setting anything on fire.',
+  ask: 'How much energy is released when magnesium burns? It\'s too hot and bright to measure in a cup, so you\'ll get there another way.',
+  idea: `<p>Hess's law says the enthalpy change depends only on where you start and finish, not on the route. So you can run two gentle reactions in acid, add one known value, and combine them.</p><p class="eqn">① Mg + 2 HCl → MgCl₂ + H₂<br>② MgO + 2 HCl → MgCl₂ + H₂O<br>③ H₂ + ½ O₂ → H₂O(l)  ΔH = −285.8 kJ</p><p>Your target is <b>Mg + ½ O₂ → MgO</b>. The cup traps the heat, and the water's temperature rise tells you how much there was: <b>Q = mcΔt</b>.</p>`,
+  vars: [['You change', 'The solid you add, and its mass'], ['You measure', 'The starting and highest temperature'], ['Keep the same', '100.0 mL of 1.00 mol/L HCl, the cup and the lid']],
+  safe: 'wear goggles. Magnesium in acid gives off hydrogen, so keep flames away and work where there\'s good airflow. Don\'t look at burning magnesium.',
+  steps: ['Pick a solid and a mass. Keep the lid on.', 'Press <b>Pour fresh acid</b> and wait for the starting temperature.', 'Press <b>Drop it in</b>. The graph climbs, levels off, then slowly cools.', 'Press <b>Record the peak</b> once it stops rising.', 'Do at least one trial with <b>Mg</b> and one with <b>MgO</b>.'],
+  tip: 'Want to see why lids matter? Run one extra trial without it.',
+  setup: () => ({ t: round(rnd(19.5, 22.5), 1) }),
+  cols: [['Solid', r => r.s], ['Mass (g)', r => r.m.toFixed(2)], ['Start (°C)', r => fx(r.a, 1)], ['Peak (°C)', r => fx(r.b, 1)], ['Δt (°C)', r => fx(r.b - r.a, 1)], ['Lid', r => r.lid ? 'on' : 'off']],
+  need: r => !hs(r, 'Mg') ? 'Record a trial with Mg and the lid on.' : !hs(r, 'MgO') ? 'Now record a trial with MgO and the lid on.' : '',
+  workSay: 'Treat the acid as 100.0 g of water, with c = 4.19 J/(g·°C). The questions use your first lid-on trial of each solid.',
+  rig(el, api) {
+    let st = 0, s = 'Mg', lid = true, T = 0, T0 = 0, time = 0, top = 0, pts = [], left = 0, kind = 'Mg';
+    el.innerHTML = `<canvas role="img" aria-label="A foam cup calorimeter beside a graph of temperature against time"></canvas><div class="pad"><div class="row">${seg('sol', 'Solid', [['Mg', 'Mg ribbon'], ['MgO', 'MgO powder']], 'Mg')}${seg('lid', 'Lid', [['1', 'On'], ['0', 'Off']], '1')}</div><div class="row">${slider('ms', 'Mass', 0.3, 1.2, 0.05, 0.5)}</div><div class="btns">${button('pour', 'Pour fresh acid', 'pri')}${button('drop', 'Drop it in')}${button('rec', 'Record the peak')}</div>${SAY}</div>`;
+    const ms = bind(el, 'ms', x => x.toFixed(2) + ' g');
+    const ctl = () => { $('#pour', el).disabled = st === 2; $('#drop', el).disabled = st !== 1; $('#rec', el).disabled = st !== 2; $$('.seg input,#ms', el).forEach(x => { x.disabled = st === 2; }); };
+    const paint = surface($('canvas', el), 330, (c, w, h) => {
+      const x = Math.min(74, w * 0.2), cy = 128, ch = 150; line(c, [[x + 14, 30], [x + 14, cy + 96]], C.edge, 5); line(c, [[x + 14, cy + 60], [x + 14, cy + 96]], C.action, 5);
+      c.beginPath(); c.moveTo(x - 50, cy); c.lineTo(x - 38, cy + ch); c.lineTo(x + 38, cy + ch); c.lineTo(x + 50, cy); c.closePath(); c.fillStyle = C.panel; c.fill();
+      if (st) { c.save(); c.clip(); c.globalAlpha = 0.85; c.fillStyle = C.water; c.fillRect(x - 60, cy + 42, 120, 140); c.globalAlpha = 1; if (st === 2 && left > 0.05) { for (let i = 0; i < 12; i++) { const q = (time * 0.05 * (1 + i % 3 * 0.3) + i * 0.17) % 1; if (kind === 'Mg') disc(c, x + Math.sin(i * 1.9) * 28, cy + ch - 8 - q * 92, 2.6, C.panel, C.ink2, 1); else disc(c, x + Math.sin(i * 1.9 + q * 3) * 28, cy + 50 + q * 80, 1.8, C.ink2); } } line(c, [[x - 60, cy + 42], [x + 60, cy + 42]], C.ink2, 1.5); line(c, [[x + 14, cy], [x + 14, cy + 96]], C.action, 5); c.restore(); }
+      c.beginPath(); c.moveTo(x - 50, cy); c.lineTo(x - 38, cy + ch); c.lineTo(x + 38, cy + ch); c.lineTo(x + 50, cy); c.strokeStyle = C.ink; c.lineWidth = 2.4; c.stroke(); if (lid) box(c, x - 56, cy - 9, 112, 10, 4, C['gold-tint'], C.ink, 2);
+      box(c, x - 46, 14, 92, 34, 8, C.ink); text(c, st ? T.toFixed(1) + ' °C' : '-- °C', x, 37, { a: 'center', s: 18, w: 800, c: C.bg });
+      const gx = x + 104, t0 = Math.floor(api.v.t - 2), [X, Y] = graph(c, gx, 40, w - gx - 18, h - 92, [0, 240], [t0, t0 + Math.max(15, Math.ceil((top - t0) * 1.2))], 'Time (s)', 'Temp. (°C)'); if (pts.length > 1) line(c, pts.map(p => [X(p[0]), Y(p[1])]), C.action, 3);
+    });
+    const read = () => { T = round(Tt + gauss(0.03), 1); }; let Tt = 0, q = 0, acc = 0;
+    const t = ticker(dt => { dt *= 9; time += dt; const k = kind === 'Mg' ? 0.06 : 0.045, r = left * (1 - Math.exp(-k * dt)); left -= r; Tt += r * q - (Tt - api.v.t) * (lid ? 0.0004 : 0.0022) * dt; acc += dt; if (acc > 3) { acc = 0; read(); top = Math.max(top, T); pts.push([time, T]); } paint(); if (time >= 240) return false; });
+    $('#pour', el).addEventListener('click', () => { t.stop(); T0 = Tt = round(api.v.t + gauss(0.15), 1); T = top = T0; pts = [[0, T0]]; time = 0; st = 1; ctl(); paint(); api.say(`The acid is steady at ${T0.toFixed(1)} °C.`); });
+    $('#drop', el).addEventListener('click', () => { kind = s; const mol = ms() / (s === 'Mg' ? 24.31 : 40.31); q = mol * (s === 'Mg' ? 466.9 : 151.1) * 1000 / (100 * 4.19 + 9); left = 1; acc = 0; st = 2; ctl(); api.say('Reacting…'); t.go(); });
+    $('#rec', el).addEventListener('click', () => { if (left > 0.03) return api.say('It\'s still climbing. Wait until the line stops rising.', 'bad'); t.stop(); st = 0; api.add({ s: kind, m: ms(), a: T0, b: top, lid }); ctl(); api.say(`Recorded a peak of ${top.toFixed(1)} °C.`, 'ok'); });
+    el.addEventListener('change', e => { if (e.target.name === 'sol') { s = e.target.value; ms.set(s === 'Mg' ? 0.5 : 1); } if (e.target.name === 'lid') { lid = e.target.value === '1'; paint(); } }); ctl();
+  },
+  asks: [
+    { q: r => `Your Mg trial warmed the acid by ${fx(hs(r, 'Mg').b - hs(r, 'Mg').a, 1)} °C. How much heat was that?`, u: 'kJ', v: r => hq(hs(r, 'Mg')), hint: 'Use Q = mcΔt with m = 100.0 g, then change joules to kilojoules.', work: r => { const x = hs(r, 'Mg'); return `Q = 100.0 × 4.19 × ${fx(x.b - x.a, 1)} = ${sig(hq(x) * 1000)} J = <b>${sig(hq(x))} kJ</b>.`; } },
+    { q: () => 'What is ΔH for reaction ①, for each mole of Mg?', u: 'kJ/mol', v: r => hm(hs(r, 'Mg')), hint: 'Divide the heat by the moles of Mg (24.31 g/mol). The water warmed up, so decide on the sign.', work: r => { const x = hs(r, 'Mg'); return `n = ${x.m.toFixed(2)} ÷ 24.31 = ${sig(x.m / 24.31)} mol. ΔH = −${sig(hq(x))} ÷ ${sig(x.m / 24.31)} = <b>${fx(hm(x), 0)} kJ/mol</b>. It's negative because the reaction gave heat to the water.`; } },
+    { q: r => `Your MgO trial (${hs(r, 'MgO').m.toFixed(2)} g) warmed the acid by ${fx(hs(r, 'MgO').b - hs(r, 'MgO').a, 1)} °C. What is ΔH for reaction ②, for each mole of MgO?`, u: 'kJ/mol', v: r => hm(hs(r, 'MgO')), tol: 0.025, hint: 'Same two steps, with M = 40.31 g/mol for MgO.', work: r => { const x = hs(r, 'MgO'); return `Q = 100.0 × 4.19 × ${fx(x.b - x.a, 1)} = ${sig(hq(x))} kJ. n = ${x.m.toFixed(2)} ÷ 40.31 = ${sig(x.m / 40.31)} mol. ΔH = <b>${fx(hm(x), 0)} kJ/mol</b>.`; } },
+    { q: () => 'Combine ①, ② and ③. What is ΔH for Mg + ½ O₂ → MgO?', u: 'kJ/mol', v: r => hf(r), tol: 0.01, hint: 'MgO is a product in the target, so reaction ② has to be flipped. Keep ① and ③ as they are.', work: r => `Keep ①, flip ②, keep ③. HCl, MgCl₂, H₂ and H₂O all cancel. ΔH = (${fx(hm(hs(r, 'Mg')), 0)}) − (${fx(hm(hs(r, 'MgO')), 0)}) + (−285.8) = <b>${fx(hf(r), 0)} kJ/mol</b>.` }],
+  verdict: r => `The accepted value is <b>−601.6 kJ/mol</b>. You got ${fx(hf(r), 0)} kJ/mol, a percent error of ${err(hf(r), -601.6)}, and you never lit a match.`,
+  mcs: [
+    ['Some heat escapes from the cup while the magnesium reacts. Your ΔH for reaction ① comes out…', ['not negative enough, because the water warms up less', 'too negative, because the lost heat is counted twice', 'unchanged, because heat loss doesn\'t affect enthalpy', 'positive, because the surroundings have gained heat'], 'The peak is lower than it should be, so Q is too small. The reaction looks less exothermic than it really is.'],
+    ['Why is the equation for reaction ② reversed in the last step?', ['MgO has to end up on the product side', 'MgO releases less energy than Mg does', 'The reaction only happens in reverse', 'Its enthalpy change has to be negative'], 'The target makes MgO. Flipping ② puts MgO on the right and changes the sign of its ΔH.'],
+    ['You double the mass of magnesium, with plenty of acid. What happens to the calculated ΔH in kJ/mol?', ['It stays about the same, since the moles double too', 'It doubles, because twice as much heat is released', 'It halves, because the heat is shared by more moles', 'It doubles, because the temperature rise doubles'], 'Twice the magnesium gives twice the heat and twice the moles. Dividing one by the other cancels the change.']],
+  model: 'Heat is set from standard enthalpies of formation: −466.9 kJ/mol for reaction ① and −151.1 kJ/mol for reaction ②. The cup absorbs a little heat and leaks a little, so expect answers a few percent low. Time runs about nine times faster than real life.',
+  src: [['Northern Arizona University: Calorimetry, enthalpy of formation of magnesium oxide', 'https://jan.ucc.nau.edu/~jkn/chm152L/expB/expB.html'], ['Alberta Education: Chemistry Data Booklet, French edition', 'https://www.alberta.ca/system/files/edc-chimie30-databooklet-french.pdf']]
+},
+{
+  id: 'equilibrium', n: 'The blood-red equilibrium', c: 'Chemistry 30', min: 10, guide: ["Le Châtelier's principle, in Equilibrium and acid-base systems", 'chemistry-30/equilibrium-acids-bases/#d3'],
+  card: 'Push a colour-changing equilibrium around, predict each shift, then measure K<sub>c</sub>.',
+  ask: 'When you disturb a system at equilibrium, which way does it shift, and does K<sub>c</sub> change?',
+  idea: `<p>Iron(III) ions and thiocyanate ions are pale. Together they make a deep red ion, but never completely. Some of each is always left over.</p><p class="eqn">Fe³⁺(aq) + SCN⁻(aq) ⇌ FeSCN²⁺(aq)<br>pale yellow + colourless ⇌ blood red</p><p>So the colour tells you where the equilibrium sits. <b>Darker</b> means more product, <b>lighter</b> means less. The forward reaction is exothermic. A colorimeter turns the colour into a concentration.</p>`,
+  vars: [['You change', 'One thing per tube: a concentration, the temperature or the volume'], ['You measure', 'The colour, and [FeSCN²⁺] with the colorimeter'], ['Keep the same', 'The starting mixture, so you can compare every tube with the control']],
+  safe: 'wear goggles and gloves. Iron(III) nitrate stains, and never mix thiocyanate with strong acid. Use a warm water bath, not a flame.',
+  steps: ['Each test starts from the same mixture: 1.00 × 10⁻³ mol/L of each ion. Measure the <b>control</b> first.', 'Choose a change, then <b>predict</b> what the colour will do.', 'Press <b>Run the test</b> and compare the tube with the control.', 'Run at least the control, <b>more Fe³⁺</b> and the <b>hot bath</b>. Try them all if you can.'],
+  setup: () => ({ k: round(rnd(175, 205), 0) }),
+  cols: [['Test', r => EQ[r.k].n], ['You predicted', r => r.p || '–'], ['You saw', r => r.saw], ['[Fe³⁺] start (10⁻³ mol/L)', r => r.f.toFixed(2)], ['[SCN⁻] start (10⁻³ mol/L)', r => r.s.toFixed(3)], ['[FeSCN²⁺] at equilibrium (10⁻³ mol/L)', r => r.x.toFixed(3)]],
+  need: r => { const m = [['ctl', 'the control'], ['fe', 'more Fe³⁺'], ['hot', 'the hot bath']].filter(x => !eq(r, x[0])).map(x => x[1]); return m.length ? `Still to test: ${m.join(', ')}.` : ''; },
+  workSay: 'The table gives concentrations in units of 10⁻³ mol/L. An ICE table with your colorimeter reading gives everything you need for K<sub>c</sub>.',
+  rig(el, api) {
+    let k = 'ctl', p = '', x0 = 0, x1 = 0, f = 1, done = null;
+    const solve = k => { const K = api.v.k * (k === 'hot' ? 0.45 : k === 'cold' ? 1.6 : 1); let V = 10, F = 1e-5, S = 1e-5; if (k === 'fe') { V = 10.25; F += 5e-5; } if (k === 'scn') { V = 10.25; S += 5e-5; } if (k === 'water') V = 20; if (k === 'naoh') { V = 10.5; } F = F / V * 1000; S = S / V * 1000; if (k === 'naoh') return [F, S, 0]; const b = F + S + 1 / K; return [F, S, (b - Math.sqrt(b * b - 4 * F * S)) / 2]; };
+    const base = solve('ctl')[2];
+    el.innerHTML = `<canvas role="img" aria-label="Two test tubes side by side: the control and the tube being tested"></canvas><div class="pad">${seg('tst', 'Change', Object.entries(EQ).map(([a, b]) => [a, b.n]), 'ctl')}<div id="pre">${seg('prd', 'Your prediction', [['darker', 'Darker'], ['lighter', 'Lighter'], ['same', 'No change']], '')}</div><div class="btns">${button('run', 'Run the test', 'pri')}</div>${SAY}</div>`;
+    const paint = surface($('canvas', el), 300, (c, w, h) => {
+      const tube = (x, conc, vol, label, kind) => {
+        const top = 34, bot = h - 46, tw = 27, ly = bot - Math.min(190, 82 * vol), red = 1 - Math.exp(-conc / 1.7e-4), a = 0.5 + 0.46 * red;
+        if (kind === 'hot' || kind === 'cold') { box(c, x - 58, 96, 116, h - 124, 8, kind === 'hot' ? 'rgba(222,82,70,.16)' : 'rgba(80,150,200,.25)', C.ink2, 2); text(c, kind === 'hot' ? '60 °C' : '5 °C', x + 54, 88, { a: 'right', s: 14 }); }
+        const sh = () => { c.beginPath(); c.moveTo(x - tw, top); c.lineTo(x - tw, bot - tw); c.arc(x, bot - tw, tw, Math.PI, 0, true); c.lineTo(x + tw, top); };
+        c.save(); sh(); c.closePath(); c.fillStyle = C.panel; c.fill(); c.clip(); c.fillStyle = '#fff'; c.fillRect(x - tw, ly, tw * 2, 300); c.fillStyle = `rgba(${Math.round(236 - 90 * red)},${Math.round(150 - 142 * red)},${Math.round(40 - 32 * red)},${a})`; c.fillRect(x - tw, ly, tw * 2, 300);
+        if (kind === 'naoh') { c.fillStyle = '#9a5a24'; c.fillRect(x - tw, bot - 26 * f, tw * 2, 30); for (let i = 0; i < 12; i++) disc(c, x - 25 + i * 4.6, bot - 26 * f - (i * 7 % 5), 4, '#9a5a24'); } line(c, [[x - tw, ly], [x + tw, ly]], C.ink2, 1.5); c.restore(); sh(); c.strokeStyle = C.ink; c.lineWidth = 2.4; c.stroke(); text(c, label, x, h - 16, { a: 'center', s: 15 });
+      };
+      const a = w * 0.3, b = w * 0.7; tube(a, base, 1, 'Control', ''); const on = done || ''; tube(b, x0 + (x1 - x0) * f, on === 'water' ? 1 + f : 1, on && on !== 'ctl' ? EQ[on].n : 'Test tube', on);
+    });
+    x0 = x1 = base;
+    const t = ticker(dt => { f = Math.min(1, f + dt / 1.4); paint(); if (f >= 1) { finish(); return false; } });
+    const ctl = () => { $('#pre', el).hidden = k === 'ctl'; $('#run', el).textContent = k === 'ctl' ? 'Measure the control' : 'Run the test'; };
+    function finish() {
+      const [F, S] = solve(done), saw = EQ[done].saw, i = api.rows().findIndex(r => r.k === done); if (i >= 0) api.rows().splice(i, 1); $('#run', el).disabled = false;
+      api.add({ k: done, p: done === 'ctl' ? '' : p, saw, f: round(F * 1e3, 2), s: round(S * 1e3, 3), x: round(x1 * (1 + gauss(0.006)) * 1e3, 3) });
+      api.say((done === 'ctl' ? '' : p === saw ? '<b>Good prediction.</b> ' : `<b>It went ${saw}.</b> `) + EQ[done].why, done === 'ctl' || p !== saw ? '' : 'ok');
+    }
+    $('#run', el).addEventListener('click', () => { if (k !== 'ctl' && !p) return api.say('Predict first. Will it get darker, lighter or stay the same?', 'bad'); done = k; x0 = base; x1 = solve(k)[2]; f = 0; $('#run', el).disabled = true; api.say('Watch the tube…'); t.go(); });
+    el.addEventListener('change', e => { if (e.target.name === 'tst') { k = e.target.value; p = ''; $$('[name=prd]', el).forEach(x => { x.checked = false; }); if (!t.on) { done = null; x0 = x1 = base; f = 1; api.say(''); paint(); } ctl(); } if (e.target.name === 'prd') p = e.target.value; }); ctl();
+  },
+  asks: [
+    { q: r => `Control tube: both ions start at 1.00 × 10⁻³ mol/L, and [FeSCN²⁺] is ${eq(r, 'ctl').x.toFixed(3)} × 10⁻³ mol/L at equilibrium. What is K<sub>c</sub>?`, u: '', tol: 0.03, v: r => kc(eq(r, 'ctl')), hint: 'Each ion drops by the amount of FeSCN²⁺ formed. K<sub>c</sub> = [FeSCN²⁺] ÷ ([Fe³⁺][SCN⁻]), using equilibrium values.', work: r => kw(eq(r, 'ctl')) },
+    { q: r => `More Fe³⁺: starts at ${eq(r, 'fe').f.toFixed(2)} and ${eq(r, 'fe').s.toFixed(3)} (× 10⁻³ mol/L), and reaches ${eq(r, 'fe').x.toFixed(3)} × 10⁻³ mol/L of FeSCN²⁺. What is K<sub>c</sub> now?`, u: '', tol: 0.03, v: r => kc(eq(r, 'fe')), hint: 'Use this tube\'s own starting values. Subtract the FeSCN²⁺ from each.', work: r => kw(eq(r, 'fe')) },
+    { q: r => `Hot bath: starts at 1.00 × 10⁻³ mol/L each, and reaches ${eq(r, 'hot').x.toFixed(3)} × 10⁻³ mol/L of FeSCN²⁺. What is K<sub>c</sub> at 60 °C?`, u: '', tol: 0.03, v: r => kc(eq(r, 'hot')), hint: 'Same steps as the control, with the new reading.', work: r => kw(eq(r, 'hot')) }],
+  verdictT: 'What your numbers say',
+  verdict: r => `Adding iron made the tube much darker, but K<sub>c</sub> hardly moved: ${sig(kc(eq(r, 'ctl')))} against ${sig(kc(eq(r, 'fe')))}. Heating cut it to ${sig(kc(eq(r, 'hot')))}. <b>Only temperature changes K<sub>c</sub>.</b> Small differences come from the colorimeter.`,
+  mcs: [
+    ['Adding NaOH makes the red fade and a rusty solid appear. Why does the red fade?', ['OH⁻ removes Fe³⁺, so the system shifts left', 'OH⁻ removes SCN⁻, so the system shifts left', 'NaOH cools the tube, so the system shifts left', 'NaOH bleaches the red ion without any shift'], 'Fe³⁺ and OH⁻ form solid Fe(OH)₃. With less Fe³⁺ around, FeSCN²⁺ breaks apart to replace some of it.'],
+    ['Heating makes the tube lighter. What does that show about the forward reaction?', ['It is exothermic, so heat acts like a product', 'It is endothermic, so heat acts like a reactant', 'It is slower when hot, so less red ion is made', 'It is complete when hot, so no colour is left'], 'Adding heat pushes an exothermic equilibrium back toward the reactants, which are pale here.'],
+    ['You add more Fe³⁺ at a constant temperature. Compared with before, which value is lower at the new equilibrium?', ['[SCN⁻]', '[Fe³⁺]', '[FeSCN²⁺]', 'K<sub>c</sub>'], 'The shift right uses up some SCN⁻. Only part of the added Fe³⁺ reacts, so [Fe³⁺] still ends up higher than before.']],
+  model: 'Each tube is solved from the equilibrium law with a K<sub>c</sub> between 175 and 205. Published values vary with the acid and salts in the mixture. The change with temperature is the right direction but made larger so that you can see it, and the colorimeter has a small random error.',
+  src: [['NSTA: Equilibrium constant and temperature', 'https://static.nsta.org/extras/adi-chem/Lab30StudentHandout-EquilibriumConstantAndTemperature.pdf'], ['Moorpark College: Equilibrium constant for the formation of FeSCN²⁺', 'https://www.moorparkcollege.edu/sites/moorparkcollege/files/media/pdf_document/2020/chem_1b_expt7.pdf']]
+},
+{
+  id: 'pendulum', n: 'Measure g with a pendulum', c: 'Physics 20', min: 12, guide: ['Pendulums, in Oscillations and mechanical waves', 'physics-20/oscillations-waves/#d3'],
+  card: 'A weight, a string and a stopwatch are enough to measure the pull of Earth\'s gravity.',
+  ask: 'How strong is gravity where you are? You\'ll find out with a weight on a string.',
+  idea: `<p>A small swing takes the same time whether the weight is heavy or light. Only the length of the string and the strength of gravity matter.</p><p class="eqn">T = 2π√(l ÷ g)  so  T² = (4π² ÷ g) × l</p><p>Graph T² against length and you get a straight line. Its slope hides g. Galileo was studying pendulums by 1602, and Christiaan Huygens built the first pendulum clock in 1656. In 1672 a pendulum clock taken to South America ran slow, which showed that gravity isn't the same everywhere.</p>`,
+  vars: [['You change', 'The length of the string'], ['You measure', 'The time for several full swings'], ['Keep the same', 'The mass, and a small starting angle (15° or less)']],
+  safe: 'clamp the stand to the table, tie the knot well and keep faces out of the way of the swing.',
+  steps: ['Set a length and a small angle, then press <b>Let go</b>.', 'Press <b>Start timing</b> as the weight reaches one end. Count each time it comes <b>back to that end</b>.', 'Press <b>Stop timing</b> after 10 full swings. Check the number of swings, then record.', 'Repeat for at least <b>five different lengths</b>, spread from short to long.'],
+  tip: 'Your reaction time is part of the experiment. Timing 10 swings spreads that error over all 10.',
+  setup: () => ({}),
+  cols: [['Length (m)', r => r.l.toFixed(2)], ['Mass (g)', r => r.m], ['Angle', r => r.a + '°'], ['Swings', r => r.n], ['Time (s)', r => r.t.toFixed(2)], ['Period T (s)', r => (r.t / r.n).toFixed(3)], ['T² (s²)', r => ((r.t / r.n) ** 2).toFixed(3)]],
+  use: r => r.a <= 15, need: rows => { const n = distinct(rows.filter(r => r.a <= 15), r => r.l); return n >= 5 ? '' : `You need five different lengths with an angle of 15° or less. You have ${n}.`; },
+  workSay: 'Try both graphs. One of them gives a straight line, and that\'s the one with a useful slope.',
+  plot: [{ n: 'T against l', x: r => r.l, y: r => r.t / r.n, xl: 'Length (m)', yl: 'T (s)' }, { n: 'T² against l', x: r => r.l, y: r => (r.t / r.n) ** 2, xl: 'Length (m)', yl: 'T² (s²)', line: true, su: 's²/m' }],
+  rig(el, api) {
+    let ph = 0, run = false, t0 = 0, el0 = 0, timing = false;
+    el.innerHTML = `<canvas role="img" aria-label="A pendulum swinging from a stand, with a stopwatch"></canvas><div class="pad"><div class="row">${slider('pl', 'Length', 0.2, 1.5, 0.05, 1)}${slider('pa', 'Starting angle', 5, 45, 5, 10)}</div>${seg('pm', 'Mass', [['50', '50 g'], ['100', '100 g'], ['200', '200 g']], '100')}<div class="btns">${button('let', 'Let go', 'pri')}${button('sw', 'Start timing')}${button('auto', 'Time 10 swings for me')}</div><div class="row">${field('ns', 'Full swings counted', 'value="10"')}${button('rec', 'Record trial')}</div>${SAY}</div>`;
+    const reset = () => { run = false; timing = false; ph = 0; el0 = 0; t.stop(); $('#let', el).textContent = 'Let go'; $('#sw', el).textContent = 'Start timing'; ctl(); paint(); };
+    const l = bind(el, 'pl', x => x.toFixed(2) + ' m', () => reset()), a = bind(el, 'pa', x => x + '°', () => reset()), m = () => +$('[name=pm]:checked', el).value;
+    const T = () => { const q = a() * Math.PI / 180; return 2 * Math.PI * Math.sqrt(l() / G) * (1 + q * q / 16 + 11 * q ** 4 / 3072); };
+    const ctl = () => { $('#sw', el).disabled = $('#auto', el).disabled = !run; $('#rec', el).disabled = timing || !el0; $('#auto', el).disabled = !run || timing; };
+    const paint = surface($('canvas', el), 360, (c, w, h) => {
+      const x = w / 2, y = 30, k = 188, q = a() * Math.PI / 180 * Math.cos(ph * 2 * Math.PI), L = l() * k, px = x + L * Math.sin(q), py = y + L * Math.cos(q), r = { 50: 9, 100: 12, 200: 15 }[m()];
+      line(c, [[x - 70, y], [x + 70, y]], C.ink, 7); line(c, [[x, y], [x, y + L + 18]], C.rule2, 1.5, [5, 6]); line(c, [[x, y], [px, py]], C.ink2, 2); disc(c, px, py, r, C.broth, C.ink, 2); disc(c, x, y, 4, C.ink);
+      const s = timing ? (performance.now() - t0) / 1000 : el0; box(c, 14, h - 62, 112, 46, 10, C.ink); text(c, s.toFixed(2) + ' s', 70, h - 32, { a: 'center', s: 21, w: 800, c: C.bg });
+    });
+    const t = ticker(dt => { ph += dt / T(); paint(); return run; });
+    $('#let', el).addEventListener('click', () => { if (run) return reset(); reset(); run = true; $('#let', el).textContent = 'Stop the swing'; ctl(); api.say(a() > 15 ? 'That\'s a wide swing. The formula only works for small angles, so this trial won\'t go on your graph.' : ''); t.go(); });
+    $('#sw', el).addEventListener('click', () => { if (!timing) { t0 = performance.now(); timing = true; $('#sw', el).textContent = 'Stop timing'; api.say('Timing. Count the full swings.'); } else { el0 = (performance.now() - t0) / 1000; timing = false; $('#sw', el).textContent = 'Time again'; api.say(''); } ctl(); paint(); });
+    $('#auto', el).addEventListener('click', () => { el0 = 10 * T() + gauss(0.12); $('#ns', el).value = 10; ctl(); paint(); api.say('Timed 10 swings, with a typical human reaction error.'); });
+    $('#rec', el).addEventListener('click', () => { const n = num($('#ns', el).value); if (!(n >= 1 && n <= 60 && Number.isInteger(n))) return api.say('Type a whole number of swings.', 'bad'); if (Math.abs(el0 / n / T() - 1) > Math.max(0.1, 0.4 / (n * T()))) return api.say('That time doesn\'t fit that many full swings. One full swing is there <b>and</b> back.', 'bad'); api.add({ l: l(), m: m(), a: a(), n, t: round(el0, 2) }); el0 = 0; ctl(); paint(); api.say(n < 5 ? 'Recorded. Timing more swings would shrink your error.' : 'Recorded. Change the length for the next trial.', 'ok'); });
+    el.addEventListener('change', e => { if (e.target.name === 'pm') reset(); }); ctl();
+  },
+  asks: [
+    { q: () => 'What is the slope of your straight-line graph?', u: 's²/m', tol: 0.015, v: r => gp(r), hint: 'Graph T² against l. The slope is written under the graph.', work: r => `The best-fit line of T² against l has a slope of <b>${sig(gp(r), 4)} s²/m</b>.` },
+    { q: () => 'Use the slope to find g.', u: 'm/s²', tol: 0.015, v: r => 4 * Math.PI ** 2 / gp(r), hint: 'slope = 4π² ÷ g, so g = 4π² ÷ slope.', work: r => `g = 4π² ÷ ${sig(gp(r), 4)} = 39.48 ÷ ${sig(gp(r), 4)} = <b>${sig(4 * Math.PI ** 2 / gp(r))} m/s²</b>.` }],
+  verdict: r => { const g = 4 * Math.PI ** 2 / gp(r); return `The accepted value is <b>9.81 m/s²</b>. You got ${g.toFixed(2)} m/s², a percent error of ${err(g, 9.81)}.`; },
+  mcs: [
+    ['You replace the 100 g mass with a 200 g mass. What happens to the period?', ['It stays the same', 'It doubles', 'It is cut in half', 'It grows by √2'], 'Twice the mass means twice the pull, but also twice as much mass to move. The two cancel, so mass isn\'t in the formula.'],
+    ['How long must the string be to double the period?', ['4 times as long', 'Twice as long', '√2 times as long', '8 times as long'], 'T depends on √l. To make √l twice as big, l has to be four times as big.'],
+    ['You measure the string only to the top of the weight instead of to its centre, for every trial. What happens to the T² graph?', ['The line shifts, but its slope stays the same', 'The slope gets steeper, but it still hits zero', 'The points stop making a straight line at all', 'The slope gets flatter, and the line hits zero'], 'Every length is short by the same amount, so the whole line slides sideways. That\'s one reason to use a slope instead of a single trial.']],
+  home: '<p>You need string, something small and heavy such as a few washers, tape and a phone stopwatch.</p><ol><li>Hang the weight from a door frame. Measure from the pivot to the <b>middle</b> of the weight.</li><li>Pull it back a little and let go. Time 10 full swings.</li><li>Calculate g = 4π²l ÷ T². A string about 1 m long should give a period close to 2 s.</li></ol>',
+  model: 'The swing includes the small increase in period at wide angles and ignores air resistance. Your own button presses set the timing error. "Time 10 swings for me" adds a random error of about 0.1 s.',
+  src: [['Wikipedia: Pendulum', 'https://en.wikipedia.org/wiki/Pendulum']]
+},
+{
+  id: 'ramp', n: "Galileo's ramp", c: 'Physics 20', min: 8, guide: ['Uniformly accelerated motion, in Kinematics', 'physics-20/kinematics/#a3'],
+  card: 'Slow down falling so you can time it, and find the pattern Galileo found.',
+  ask: 'How does the distance a ball rolls depend on the time it has been rolling?',
+  idea: `<p>Falling is too fast to time by eye. Galileo's trick was to let a ball roll down a gentle slope, which stretches the motion out. He timed it by letting water run into a cup and weighing the water. You get a better clock.</p><p class="eqn">From rest:  d = ½at²</p><p>If the acceleration is constant, distance should grow with the <b>square</b> of the time. Twice the time means four times the distance.</p>`,
+  vars: [['You change', 'How far down the ramp the timing gate sits'], ['You measure', 'The time to reach the gate'], ['Keep the same', 'The slope, the ball and the starting point (at rest)']],
+  safe: 'put a soft stop at the bottom so the ball doesn\'t roll away underfoot.',
+  steps: ['Choose a slope. Keep it for the whole experiment.', 'Put the gate at a distance and press <b>Release the ball</b>.', 'The time is recorded when the ball passes the gate.', 'Repeat for at least <b>five different distances</b>, from short to long.'],
+  tip: 'Try 0.50 m and then 2.00 m. That\'s four times the distance. What happens to the time?',
+  setup: () => ({}),
+  cols: [['Slope', r => r.q + '°'], ['Distance d (m)', r => r.d.toFixed(2)], ['Time t (s)', r => r.t.toFixed(3)], ['t² (s²)', r => (r.t ** 2).toFixed(3)]],
+  need: r => { const n = distinct(r, x => x.d); return n >= 5 ? '' : `You need five different distances. You have ${n}.`; },
+  workSay: 'Find the graph that gives a straight line, then use its slope.',
+  plot: [{ n: 'd against t', x: r => r.t, y: r => r.d, xl: 'Time (s)', yl: 'd (m)' }, { n: 'd against t²', x: r => r.t ** 2, y: r => r.d, xl: 't² (s²)', yl: 'd (m)', line: true, su: 'm/s²' }],
+  rig(el, api) {
+    let tm = 0, target = 0, going = false;
+    el.innerHTML = `<canvas role="img" aria-label="A ball on a sloped track with a timing gate"></canvas><div class="pad">${seg('sq', 'Slope', [2, 3, 4, 5].map(x => [String(x), x + '°']), '3')}<div class="row">${slider('gd', 'Distance to the gate', 0.2, 2, 0.1, 0.5)}</div><div class="btns">${button('rel', 'Release the ball', 'pri')}</div>${SAY}</div>`;
+    const d = bind(el, 'gd', x => x.toFixed(2) + ' m', () => { if (!going) { tm = 0; target = 0; } paint(); }), q = () => +$('[name=sq]:checked', el).value, acc = () => 5 / 7 * G * Math.sin(q() * Math.PI / 180);
+    const paint = surface($('canvas', el), 270, (c, w, h) => {
+      const x0 = 34, x1 = w - 30, tilt = q() * Math.PI / 180 * 2.2, len = (x1 - x0) / Math.cos(tilt), k = (len - 30) / 2.05, y0 = h - 96 - Math.sin(tilt) * len, P = (s, up = 0) => [x0 + 14 + (s * k) * Math.cos(tilt) + up * Math.sin(tilt), y0 + (14 + s * k) * Math.sin(tilt) - up * Math.cos(tilt)];
+      c.beginPath(); c.moveTo(...P(-0.05)); c.lineTo(...P(2.05)); c.lineTo(P(2.05)[0], h - 50); c.lineTo(P(-0.05)[0], h - 50); c.closePath(); c.fillStyle = C['gold-tint']; c.fill(); line(c, [P(-0.05), P(2.05)], C.ink, 4); line(c, [[10, h - 48], [w - 10, h - 48]], C.ink2, 2);
+      for (let i = 0; i <= 20; i++) { const s = i / 10; line(c, [P(s, -3), P(s, i % 5 ? -9 : -16)], C.ink, i % 5 ? 1.2 : 2); if (i % 5 === 0) { const [a, b] = P(s, -32); text(c, s.toFixed(1), a, b + 5, { a: 'center', s: 14 }); } }
+      const s = Math.min(2.03, 0.5 * acc() * tm * tm), [bx, by] = P(s, 12), spin = s * k / 11; line(c, [P(d() + 11 / k, 2), P(d() + 11 / k, 46)], C.action, 4); disc(c, ...P(d() + 11 / k, 46), 5, C.action);
+      disc(c, bx, by, 11, C.broth, C.ink, 2); line(c, [[bx - Math.cos(spin) * 8, by - Math.sin(spin) * 8], [bx + Math.cos(spin) * 8, by + Math.sin(spin) * 8]], C.ink, 2);
+      box(c, w - 126, 14, 112, 44, 10, C.ink); text(c, (target ? Math.min(tm, target) : 0).toFixed(3) + ' s', w - 70, 43, { a: 'center', s: 20, w: 800, c: C.bg }); text(c, 'slope drawn steeper than it is', 14, h - 18, { s: 13, w: 500, c: C.ink2 });
+    });
+    const t = ticker(dt => { tm += dt; if (going && tm >= target) { going = false; api.add({ q: q(), d: d(), t: round(target, 3) }); $('#rel', el).disabled = d.el.disabled = false; lock(); api.say(`${d().toFixed(2)} m in ${target.toFixed(3)} s. Recorded.`, 'ok'); } paint(); return 0.5 * acc() * tm * tm < 2.03; });
+    const lock = () => { const r = api.rows(); $$('[name=sq]', el).forEach(x => { x.disabled = r.length > 0 || going; if (r.length) x.checked = +x.value === r[0].q; }); };
+    $('#rel', el).addEventListener('click', () => { t.stop(); tm = 0; target = Math.sqrt(2 * d() / acc()) + gauss(0.012); going = true; $('#rel', el).disabled = d.el.disabled = true; lock(); api.say(''); t.go(); });
+    el.addEventListener('change', e => { if (e.target.name === 'sq') { tm = 0; target = 0; paint(); } }); lock();
+    return { rows: lock };
+  },
+  asks: [
+    { q: () => 'What is the slope of your straight-line graph?', u: 'm/s²', v: r => rs(r), hint: 'Graph d against t². The slope is written under the graph.', work: r => `The best-fit line of d against t² has a slope of <b>${sig(rs(r), 4)} m/s²</b>.` },
+    { q: () => 'What was the ball\'s acceleration?', u: 'm/s²', v: r => 2 * rs(r), hint: 'd = ½at², so the slope is ½a.', work: r => `slope = ½a, so a = 2 × ${sig(rs(r), 4)} = <b>${sig(2 * rs(r))} m/s²</b>.` },
+    { q: r => `If a box <b>slid</b> down the same ${r[0].q}° slope with no friction, what would its acceleration be?`, u: 'm/s²', v: r => G * Math.sin(r[0].q * Math.PI / 180), hint: 'Use a = g sin θ with your calculator in degrees.', work: r => `a = 9.81 × sin ${r[0].q}° = <b>${sig(G * Math.sin(r[0].q * Math.PI / 180))} m/s²</b>.` }],
+  verdictT: 'The ball is slower than the box',
+  verdict: r => { const g = G * Math.sin(r[0].q * Math.PI / 180), a = 2 * rs(r); return `Your ball managed ${(a / g * 100).toFixed(0)}% of the sliding acceleration. Theory says <b>71%</b> (5/7) for a solid ball, because some of the energy goes into making it spin. That gives ${sig(g * 5 / 7)} m/s², so your percent error is ${err(a, g * 5 / 7)}.`; },
+  mcs: [
+    ['A ball rolls 0.30 m in the first second. How far has it rolled in total after 3 s?', ['2.70 m', '0.90 m', '1.80 m', '0.60 m'], 'Distance goes with t². Three times the time gives 3² = 9 times the distance, and 9 × 0.30 m = 2.70 m.'],
+    ['You give the ball a small push instead of letting it go from rest. What happens to your data?', ['The times come out too short for each distance', 'The times come out too long for each distance', 'The acceleration becomes larger on the whole ramp', 'Nothing changes, because the slope is the same'], 'The ball starts with some speed, so it reaches each gate sooner. The acceleration stays the same, but d = ½at² no longer fits.'],
+    ['Why did Galileo use a ramp instead of dropping the ball?', ['The motion is slower, so it could be timed', 'A dropped ball doesn\'t speed up evenly', 'A ramp removes all friction from the ball', 'Gravity doesn\'t act on a ball on a ramp'], 'A ramp uses only part of gravity\'s pull. The same pattern shows up slowly enough for a water clock.']],
+  home: '<p>You need a marble, a grooved track such as a ruler with a channel or two metre sticks taped side by side, and a phone that films.</p><ol><li>Prop up one end by 2 or 3 cm for every metre of track.</li><li>Mark 10 cm, 40 cm and 90 cm from the start.</li><li>Film the marble rolling from rest and read the times from the video.</li><li>If Galileo was right, those times are in the ratio 1 : 2 : 3.</li></ol>',
+  model: 'The ball is solid and rolls without slipping, so a = (5/7)g sin θ. Real grooves and rolling friction make it a little slower. The gate has a random error of about 0.01 s.',
+  src: [['PBS NOVA: Galileo\'s inclined plane', 'https://www.pbs.org/wgbh/nova/galileo/expe_inpl_2.html']]
+},
+{
+  id: 'double-slit', n: "Young's double slit", c: 'Physics 30', min: 10, guide: ['Diffraction and interference, in Electromagnetic radiation', 'physics-30/electromagnetic-radiation/#l5'],
+  card: 'Measure something 100 times thinner than a hair, with a ruler and a laser.',
+  ask: 'What is the wavelength of this laser? You only need two slits, a screen and a ruler.',
+  idea: `<p>Light from two narrow slits overlaps on a screen. Where the waves arrive in step you get a bright band, and where they arrive out of step they cancel. Particles alone wouldn't do that, which is why Thomas Young's experiments in the early 1800s were such strong evidence that light is a wave.</p><p class="eqn">λ = xd ÷ (nl)</p><p><b>x</b> is the distance across <b>n</b> gaps between bright bands, <b>d</b> is the distance between the slits, and <b>l</b> is the distance to the screen.</p>`,
+  vars: [['You change', 'The distance to the screen, and the slit spacing'], ['You measure', 'The distance across several bright bands'], ['Keep the same', 'The laser']],
+  safe: 'never look into a laser or point it at anyone, and watch for shiny surfaces that could reflect it.',
+  steps: ['Choose the slits and the distance to the screen.', 'Put one marker on the <b>centre</b> of a bright band and the other on a bright band far away. Drag them or use the sliders.', 'Count the <b>gaps</b> between the markers, not the bands. Type it in and record.', 'Do at least <b>four trials</b>, changing the slits or the distance each time.'],
+  tip: 'Measure across as many gaps as you can. A ruler error of half a millimetre matters much less over 20 mm than over 2 mm.', again: 'New laser',
+  setup: () => ({ w: pick([405, 450, 488, 520, 532, 635, 650]) }),
+  cols: [['l (m)', r => r.L.toFixed(2)], ['d (mm)', r => r.d.toFixed(2)], ['x (mm)', r => r.x.toFixed(1)], ['Gaps n', r => r.n], ['One gap, x ÷ n (mm)', r => (r.x / r.n).toFixed(2)]],
+  need: r => { const n = distinct(r, x => x.L / x.d); return n >= 4 ? '' : `You need four trials with different set-ups. You have ${n}.`; },
+  workSay: 'Work out the wavelength from one trial, then from all of them together using the slope.',
+  plot: [{ n: 'Gap against l', x: r => r.L, y: r => r.x / r.n, xl: 'Distance l (m)', yl: 'Gap (mm)' }, { n: 'Gap against l ÷ d', x: r => r.L / r.d, y: r => r.x / r.n, xl: 'l ÷ d (thousands)', yl: 'Gap (mm)', line: true, su: 'mm per thousand' }],
+  rig(el, api) {
+    const nm = api.v.w, col = nm < 430 ? [140, 60, 255] : nm < 470 ? [50, 90, 255] : nm < 500 ? [0, 190, 255] : nm < 560 ? [40, 240, 70] : [255, 45, 35]; let A = -6, B = 6;
+    el.innerHTML = `<canvas role="img" aria-label="Interference bands on a screen above a millimetre ruler, with two markers"></canvas><div class="pad"><div class="row">${seg('sd', 'Slit spacing d', [['0.1', '0.10 mm'], ['0.2', '0.20 mm'], ['0.25', '0.25 mm'], ['0.5', '0.50 mm']], '0.25')}${slider('sl', 'Distance to screen l', 1, 3, 0.1, 2)}</div><div class="row">${slider('ma', 'Left marker', -30, 30, 0.1, -6)}${slider('mb', 'Right marker', -30, 30, 0.1, 6)}</div><div class="row">${field('ng', 'Gaps between markers')}${button('rec', 'Record trial', 'pri')}</div>${SAY}</div>`;
+    const mm = x => fx(x, 1) + ' mm', L = bind(el, 'sl', x => x.toFixed(2) + ' m', () => paint()), a = bind(el, 'ma', mm, () => paint()), b = bind(el, 'mb', mm, () => paint()), d = () => +$('[name=sd]:checked', el).value, gap = () => nm * 1e-6 * L() * 1000 / d();
+    const cv = $('canvas', el), X = (x, w) => w / 2 + x * (w - 28) / 62;
+    const paint = surface(cv, 290, (c, w, h) => {
+      const y = 92, H = 92, sl = 0.04, k = (w - 28) / 62; c.save(); box(c, 10, y, w - 20, H, 6, '#0d0c0c'); c.clip();
+      for (let i = 0; i < w; i++) { const x = (i + 0.5 - w / 2) / k, be = Math.PI * sl * x / (nm * 1e-6 * L() * 1000), s = Math.abs(be) < 1e-6 ? 1 : Math.sin(be) / be, I = (Math.cos(Math.PI * x / gap()) ** 2 * s * s) ** 0.7; c.fillStyle = `rgba(${col},${I})`; c.fillRect(i, y, 1.1, H); } c.restore();
+      const sx = 26, ex = w - 30, scr = sx + 60 + (L() - 1) / 2 * (ex - sx - 60); box(c, sx - 16, 34, 24, 16, 3, C.ink); line(c, [[sx + 8, 42], [sx + 34, 42]], `rgb(${col})`, 3); line(c, [[sx + 34, 24], [sx + 34, 38]], C.ink, 3); line(c, [[sx + 34, 41], [sx + 34, 43]], C.ink, 3); line(c, [[sx + 34, 46], [sx + 34, 60]], C.ink, 3); c.fillStyle = `rgba(${col},.25)`; c.beginPath(); c.moveTo(sx + 35, 40); c.lineTo(scr, 24); c.lineTo(scr, 60); c.lineTo(sx + 35, 44); c.fill(); line(c, [[scr, 18], [scr, 66]], C.ink, 4); text(c, 'laser', sx - 16, 22, { s: 13, w: 600, c: C.ink2 }); text(c, 'The screen, seen straight on:', 12, 84, { s: 13.5, w: 600, c: C.ink2 });
+      const ry = y + H + 8; box(c, 10, ry, w - 20, 44, 4, C['gold-tint'], C['gold-ink'], 1.5); for (let i = -30; i <= 30; i++) { const big = i % 10 === 0; line(c, [[X(i, w), ry], [X(i, w), ry + (big ? 17 : i % 5 === 0 ? 12 : 7)]], C.ink, big ? 1.8 : 1); if (big) text(c, minus(i), X(i, w), ry + 34, { a: 'center', s: 14 }); }
+      [[a(), 'L'], [b(), 'R']].forEach(([v, n]) => { const x = X(v, w); line(c, [[x, y - 2], [x, ry + 46]], C.tan, 2.5); box(c, x - 13, ry + 46, 26, 24, 6, C.ink); text(c, n, x, ry + 63, { a: 'center', s: 14, c: C.bg }); });
+      text(c, `x = ${Math.abs(b() - a()).toFixed(1)} mm`, w / 2, h - 8, { a: 'center', s: 16, w: 800 });
+    });
+    let grab = null; const at = e => { const r = cv.getBoundingClientRect(); return clamp(((e.clientX - r.left) - r.width / 2) * 62 / (r.width - 28), -30, 30); };
+    cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); if (e.clientY - r.top < 88) return; const x = at(e); grab = Math.abs(x - a()) < Math.abs(x - b()) ? a : b; cv.setPointerCapture(e.pointerId); grab.set(x); paint(); });
+    cv.addEventListener('pointermove', e => { if (grab) { grab.set(at(e)); paint(); } }); ['pointerup', 'pointercancel'].forEach(k => cv.addEventListener(k, () => { grab = null; }));
+    el.addEventListener('change', e => { if (e.target.name === 'sd') paint(); });
+    $('#rec', el).addEventListener('click', () => {
+      const n = num($('#ng', el).value), x = Math.abs(b() - a()), k = x / gap(), off = v => Math.abs(v / gap() - Math.round(v / gap())) * gap();
+      if (!(n >= 1 && Number.isInteger(n))) return api.say('Count the gaps between the markers and type a whole number.', 'bad');
+      if (x < 2 || off(a()) > Math.max(0.35, gap() * 0.12) || off(b()) > Math.max(0.35, gap() * 0.12)) return api.say('Put both markers on the centres of bright bands.', 'bad');
+      if (Math.round(k) !== n) return api.say(Math.round(k) === n - 1 ? 'That looks like the number of bands. Count the gaps between them, which is one fewer.' : 'Count the gaps again. Each gap runs from one bright centre to the next.', 'bad');
+      api.add({ L: L(), d: d(), x: round(x, 1), n }); $('#ng', el).value = ''; api.say('Recorded. Change the slits or the distance for the next trial.', 'ok');
+    });
+  },
+  asks: [
+    { q: r => `Use trial 1: x = ${r[0].x.toFixed(1)} mm across ${r[0].n} ${r[0].n === 1 ? 'gap' : 'gaps'}, d = ${r[0].d.toFixed(2)} mm and l = ${r[0].L.toFixed(2)} m. What is the wavelength?`, u: 'nm', v: r => yw(r[0]), hint: 'λ = xd ÷ (nl). Change everything to metres first. 1 nm = 10⁻⁹ m.', work: r => `λ = (${r[0].x.toFixed(1)} × 10⁻³ × ${r[0].d.toFixed(2)} × 10⁻³) ÷ (${r[0].n} × ${r[0].L.toFixed(2)}) = ${(yw(r[0]) / 100).toFixed(2)} × 10⁻⁷ m = <b>${yw(r[0]).toFixed(0)} nm</b>.` },
+    { q: () => 'Now use the straight-line graph. Its slope is the wavelength in thousandths of a millimetre. What is it in nanometres?', u: 'nm', tol: 0.012, v: r => ys(r), hint: 'A thousandth of a millimetre is 1000 nm, so multiply the slope by 1000.', work: r => `slope = ${sig(ys(r) / 1000, 4)} × 10⁻³ mm = <b>${ys(r).toFixed(0)} nm</b>.` }],
+  verdict: (r, v) => `This laser is <b>${v.w} nm</b>, which looks ${v.w < 430 ? 'violet' : v.w < 500 ? 'blue' : v.w < 560 ? 'green' : 'red'}. Your graph gave ${ys(r).toFixed(0)} nm, a percent error of ${err(ys(r), v.w)}. The slope uses every trial, so it's usually the better answer.`,
+  mcs: [
+    ['You swap a green laser for a red one and change nothing else. The bright bands…', ['spread farther apart', 'move closer together', 'stay the same distance apart', 'disappear from the screen'], 'Red has a longer wavelength. Since x = nλl ÷ d, a longer wavelength gives wider gaps.'],
+    ['You count 6 bright bands and use n = 6 for the distance from the first to the last. Your wavelength is…', ['too small, because there are really only 5 gaps', 'too large, because there are really only 5 gaps', 'correct, because each band counts as one gap', 'too small, because there are really 7 gaps'], 'Six bands have five gaps between them. Dividing by 6 instead of 5 makes λ too small.'],
+    ['At a dark band, what are the waves from the two slits doing?', ['Arriving half a wavelength out of step', 'Arriving one whole wavelength out of step', 'Being blocked by the space between the slits', 'Arriving in step, but with less energy'], 'A path difference of half a wavelength puts a crest on a trough, so the waves cancel.']],
+  model: 'The bands follow the two-slit formula, dimmed toward the edges because each slit is 0.04 mm wide. The picture can\'t show the exact laser colour. The measuring error is yours: it comes from where you place the markers.',
+  src: [['APS News: Thomas Young and the nature of light', 'https://aps.org/publications/apsnews/200805/physicshistory.cfm']]
+},
+{
+  id: 'millikan', n: "Millikan's oil drops", c: 'Physics 30', min: 12, guide: ['Millikan, in Electrostatics', 'physics-30/electrostatics/#e7'],
+  card: 'Float charged oil drops on an electric field and find the charge of one electron.',
+  ask: 'Does electric charge come in lumps? If it does, how big is the smallest one?',
+  idea: `<p>Spray tiny oil drops between two metal plates and some pick up extra electrons. Turn up the voltage until a drop hangs still. Now the electric force up equals gravity down.</p><p class="eqn">qE = mg  and  E = V ÷ d,  so  q = mgd ÷ V</p><p>One drop tells you only its own charge. The secret is in <b>many</b> drops. Robert Millikan published his improved result in 1913: 1.592 × 10⁻¹⁹ C, less than 1% from today's value. His student Harvey Fletcher found that oil works better than water, which dries up too fast.</p>`,
+  vars: [['You change', 'The voltage, and which drop you study'], ['You measure', 'The voltage that holds each drop still'], ['Keep the same', 'The gap between the plates (5.00 mm)']],
+  safe: 'the plates use high voltage, so leave the wiring to the apparatus and your teacher.',
+  steps: ['Press <b>New drop</b>. The microscope measures its mass from how fast it falls.', 'Raise the voltage until the drop stops drifting. Use the small buttons for the last few volts.', 'Record it. Then zap the same drop with <b>X-rays</b> to change its charge, or get a new one.', 'Collect at least <b>six</b> balanced readings.'],
+  tip: 'Too few volts and the drop sinks. Too many and it climbs. Aim for a drift under 0.002 mm/s.', again: 'Fresh oil',
+  setup: () => ({ n: shuffle([2, 3, 4, 5]) }),
+  cols: [['Mass (10⁻¹⁵ kg)', r => r.m.toFixed(2)], ['Voltage (V)', r => r.V], ['Charge q (10⁻¹⁹ C)', (r, i) => i ? mq(r).toFixed(2) : 'your turn']],
+  need: r => r.length >= 6 ? '' : `Record six balanced drops first. You have ${r.length}.`,
+  workSay: 'Slide the step size until every drop sits on a line. If charge comes in lumps, one step size fits them all.',
+  rig(el, api) {
+    let m = 0, n = 0, y = 0.5, on = false, used = false, wob = 0;
+    el.innerHTML = `<canvas role="img" aria-label="An oil drop between two charged plates"></canvas><div class="pad"><div class="btns">${button('nw', 'New drop', 'pri')}${button('xr', 'Zap with X-rays')}</div><div class="row">${slider('vt', 'Voltage', 0, 1000, 1, 0)}</div><div class="btns">${[-10, -1, 1, 10].map(x => `<button type="button" class="btn" data-dv="${x}">${x > 0 ? '+' : '−'}${Math.abs(x)} V</button>`).join('')}</div><div class="btns">${button('rec', 'Record this drop')}${button('mid', 'Move the view to the drop')}</div>${SAY}</div>`;
+    const V = bind(el, 'vt', x => x + ' V', () => { used = false; }), vb = () => m * 1e-15 * G * 0.005 / (n * 1.602e-19), drift = () => 0.1 * (1 - V() / vb());
+    const ctl = () => { ['xr', 'rec', 'mid'].forEach(k => { $('#' + k, el).disabled = !on; }); };
+    const paint = surface($('canvas', el), 320, (c, w, h) => {
+      const t = 52, b = h - 52, x = w * (w < 420 ? 0.27 : 0.4), s = V() / 1000; c.fillStyle = C.bg2; c.fillRect(24, t, w - 48, b - t);
+      for (let i = 0; i < 7; i++) { const X = 50 + i * (w - 100) / 6; if (s > 0.02) { line(c, [[X, t + 14], [X, b - 14]], C.rule2, 1 + s * 2.5); line(c, [[X - 5, b - 22], [X, b - 14], [X + 5, b - 22]], C.rule2, 1 + s * 2.5); } text(c, '+', X, t - 16, { a: 'center', s: 17 }); text(c, '−', X, b + 27, { a: 'center', s: 17 }); }
+      box(c, 20, t - 9, w - 40, 9, 3, C.ink); box(c, 20, b, w - 40, 9, 3, C.ink);
+      if (!on) { text(c, 'Press New drop to begin', w / 2, h / 2, { a: 'center', s: 16, c: C.ink2 }); return; }
+      const py = t + 16 + y * (b - t - 32) + Math.sin(wob * 7) * 0.5, px = x + Math.sin(wob * 4.3) * 0.8, f = V() / vb(), ar = (dx, L, col) => { if (Math.abs(L) < 4) return; line(c, [[px + dx, py], [px + dx, py + L]], col, 3); line(c, [[px + dx - 5, py + L - Math.sign(L) * 7], [px + dx, py + L], [px + dx + 5, py + L - Math.sign(L) * 7]], col, 3); };
+      ar(-17, 38, C.ink2); ar(17, -38 * Math.min(1.7, f), C.action); text(c, 'mg', px - 27, py + 30, { a: 'right', s: 14, c: C.ink2 }); if (f > 0.15) text(c, 'qE', px + 27, py - 18, { s: 14, c: C.action }); disc(c, px, py, 8, C.tan, C.ink, 2);
+      const v = drift(), R = w - Math.min(196, 160 + Math.max(0, w - 400)); box(c, R - 10, t + 8, w - 24 - R + 2, 106, 8, C.panel); text(c, `m = ${m.toFixed(2)} × 10⁻¹⁵ kg`, R, t + 30, { s: 15 }); text(c, 'drift', R, t + 62, { s: 14, w: 600, c: C.ink2 }); text(c, `${Math.abs(v).toFixed(3)} mm/s`, R, t + 84, { s: 19, w: 800 }); text(c, Math.abs(v) < 0.002 ? 'held still' : v > 0 ? 'sinking' : 'climbing', R, t + 106, { s: 15, c: Math.abs(v) < 0.002 ? C.ok : C.ink });
+    });
+    const t = ticker(dt => { wob += dt; y = clamp(y + drift() * dt * 2.2, 0, 1); paint(); return on; });
+    const fits = k => { const x = m * 1e-15 * G * 0.005 / (k * 1.602e-19); return x > 90 && x < 980; };
+    $('#nw', el).addEventListener('click', () => { const r = api.rows().length; n = r < 4 ? api.v.n[r] : 1 + Math.floor(Math.random() * 6); m = round(n * 1.602e-19 * rnd(250, 620) / (G * 0.005) * 1e15, 2); y = 0.3; on = true; used = false; V.set(0); ctl(); api.say('It\'s falling. Raise the voltage.'); t.go(); });
+    $('#xr', el).addEventListener('click', () => { const o = [1, 2, 3, 4, 5, 6].filter(k => k !== n && fits(k)), w = api.v.n[api.rows().length]; n = w && o.includes(w) ? w : pick(o); y = 0.5; used = false; api.say('Same drop, new charge. Find the new voltage.'); });
+    $('#mid', el).addEventListener('click', () => { y = 0.5; });
+    $$('[data-dv]', el).forEach(b => b.addEventListener('click', () => { V.set(clamp(V() + +b.dataset.dv, 0, 1000)); used = false; }));
+    $('#rec', el).addEventListener('click', () => { if (used) return api.say('You already recorded this one. Zap it or get a new drop.', 'bad'); if (Math.abs(drift()) >= 0.002) return api.say(`It's still ${drift() > 0 ? 'sinking. Add' : 'climbing. Lower the'} ${drift() > 0 ? 'a few volts' : 'voltage a little'}.`, 'bad'); used = true; api.add({ m, V: V() }); api.say('Recorded. Zap it with X-rays or get a new drop.', 'ok'); }); ctl();
+  },
+  custom(el, S) {
+    el.innerHTML = `<canvas role="img" aria-label="Your drops placed by charge, with evenly spaced lines"></canvas><div class="pad" style="border-top:1.5px solid var(--rule);border-bottom:0">${slider('st', 'Step size', 1, 4, 0.01, S.st || 3)}<p class="fit" id="stf" style="padding:0" role="status"></p></div>`;
+    const s = bind(el, 'st', x => x.toFixed(2) + ' × 10⁻¹⁹ C', () => { S.st = s(); paint(); }), qs = S.rows.map(mq);
+    const paint = surface($('canvas', el), 300, (c, w, h) => {
+      const top = Math.max(10, Math.ceil(Math.max(...qs) + 1)), [X, Y] = graph(c, 58, 40, w - 78, h - 92, [0, qs.length + 1], [0, top], 'Trial', 'Charge (10⁻¹⁹ C)');
+      for (let k = 1; k * s() <= top; k++) line(c, [[X(0), Y(k * s())], [X(qs.length + 1), Y(k * s())]], C.broth, 2); qs.forEach((q, i) => disc(c, X(i + 1), Y(q), 6, C.ink, C.panel, 1.5));
+      const miss = sum(qs.map(q => Math.abs(q / s() - Math.max(1, Math.round(q / s()))))) / qs.length; $('#stf', el).textContent = miss < 0.06 ? 'Every drop lands on a line.' : `On average, drops miss a line by ${Math.round(miss * 100)}% of a step.`;
+    }); return paint;
+  },
+  asks: [
+    { q: r => `Trial 1: a ${r[0].m.toFixed(2)} × 10⁻¹⁵ kg drop hung still at ${r[0].V} V, with plates 5.00 mm apart. What was its charge?`, u: '× 10⁻¹⁹ C', v: r => mq(r[0]), hint: 'q = mgd ÷ V, with d = 0.00500 m. Then write it as a number times 10⁻¹⁹.', work: r => `q = (${r[0].m.toFixed(2)} × 10⁻¹⁵ × 9.81 × 0.00500) ÷ ${r[0].V} = <b>${mq(r[0]).toFixed(2)} × 10⁻¹⁹ C</b>.` },
+    { q: () => 'What is the largest step size that puts every drop on a line?', u: '× 10⁻¹⁹ C', tol: 0.025, v: () => 1.602, hint: 'Slide slowly between 1 and 3, and stop when every dot sits on a line.', work: r => `A step of about <b>1.60 × 10⁻¹⁹ C</b> fits them all. That's the charge of one electron.` },
+    { q: () => 'How many extra electrons were on the trial 1 drop?', u: 'electrons', abs: 0.01, v: r => Math.round(mq(r[0]) / 1.602), hint: 'Divide its charge by the step size. It should be very close to a whole number.', work: r => `${mq(r[0]).toFixed(2)} ÷ 1.60 = ${(mq(r[0]) / 1.602).toFixed(2)}, so <b>${Math.round(mq(r[0]) / 1.602)}</b>.` }],
+  verdict: r => { const ns = r.map(x => Math.round(mq(x) / 1.602)), e = sum(r.map(mq)) / sum(ns); return `Your drops carried ${ns.join(', ')} extra electrons. Together they give e = <b>${e.toFixed(3)} × 10⁻¹⁹ C</b>, ${err(e, 1.602)} from the accepted 1.602 × 10⁻¹⁹ C. No drop ever had half an electron.`; },
+  mcs: [
+    ['A drop hangs still at 400 V. X-rays knock off some electrons, and it starts to sink. What should you do?', ['Raise the voltage, since the charge is smaller', 'Lower the voltage, since the charge is smaller', 'Raise the voltage, since the mass is larger', 'Keep 400 V, since gravity hasn\'t changed'], 'Less charge means less electric force at the same voltage. A stronger field makes up for it.'],
+    ['A step of 0.80 × 10⁻¹⁹ C also puts every drop on a line. Why isn\'t that the electron\'s charge?', ['Every drop would then have an even number of steps', 'The electron\'s charge has to be larger than a proton\'s', 'The drops were too heavy to carry a charge that small', 'Half steps are only possible when a drop is moving'], 'Half of a step that works always works too. If 0.80 were the real unit, some drops should show odd multiples of it, and none do. That\'s why you want the largest step that fits.'],
+    ['The top plate is positive and holds the drop up. What charge does the drop have?', ['Negative, because it is pulled toward the positive plate', 'Positive, because it is pushed away from the negative plate', 'Negative, because it is pulled toward the negative plate', 'Neutral, because the two forces on the drop are balanced'], 'The electric force points up, toward the positive plate. Opposite charges attract, so the drop is negative. It has extra electrons.']],
+  model: 'The drop\'s mass is given to you. Millikan worked it out from falling speed and the thickness of air, and a slightly wrong value for air is probably why his answer was a little low. The buoyant force of air is ignored.',
+  src: [['APS News: Robert Millikan reports his oil drop results', 'https://www.aps.org/apsnews/2006/08/robert-millikan-oil-drop-results']]
+}
+];
+const LAB = LABS.find(l => l.id === new URLSearchParams(location.search).get('lab'));
+readColours();
+if (LAB) open(LAB); else list();
+}
+</script>
+<script>/* offline copy, see sw.js */ if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('../sw.js').catch(() => {}));</script>
+</body>
+</html>
