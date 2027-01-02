@@ -563,6 +563,19 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
         <div class="ans">88.9 kPa</div>
         <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
       </div>
+      <h3>Converting any pressure unit</h3>
+      <p>Multiply by a fraction that equals 1, with the unit you <b>want</b> on top and the unit you <b>have</b> on the bottom. The old unit cancels.</p>
+      <div class="work">
+        <h4><span>Worked</span>From atmospheres to mmHg</h4>
+        <p class="prob">A tire gauge reads 2.20 atm. What is that in mmHg?</p>
+        <ol>
+          <li>1 atm is the same as 760 mmHg, so the fraction is 760 mmHg / 1 atm.</li>
+          <li>2.20 atm × 760 mmHg / 1 atm = 1672 mmHg.</li>
+          <li>The unit atm cancels and leaves mmHg. Round to three digits.</li>
+        </ol>
+        <div class="ans">1.67 × 10³ mmHg</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
       <div class="trap"><b>Watch out: never put Celsius into a gas law</b>20 °C is <b>not</b> twice as hot as 10 °C. In kelvin that is 293 K and 283 K, a rise of only 3.5%.</div>
     </div>
     <div class="stick">
@@ -590,7 +603,7 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
         <div class="bite"><b>How to test data</b><p class="cv">Multiply <span class="eq">P</span> × <span class="eq">V</span> for each pair. If Boyle's law holds, the product is <b>constant</b>.</p></div>
       </div>
       <div class="work">
-        <h4><span>Worked</span>Scuba tank air</h4>
+        <h4><span>Worked</span>A balloon underwater</h4>
         <p class="prob">A 2.50 L balloon at 101 kPa is taken underwater, where the pressure is 303 kPa. The temperature stays the same. What is its new volume?</p>
         <ol>
           <li>Temperature is constant, so use <span class="eq">P₁V₁ = P₂V₂</span>.</li>
@@ -600,6 +613,18 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
         <div class="ans">0.833 L</div>
         <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
       </div>
+      <div class="work">
+        <h4><span>Worked</span>Is it Boyle's law?</h4>
+        <p class="prob">A sealed syringe gives these readings at constant temperature: 20.0 mL at 101 kPa, 16.0 mL at 126 kPa and 10.0 mL at 202 kPa. Do they fit Boyle's law?</p>
+        <ol>
+          <li>Multiply P × V for each: 2020, 2016 and 2020 kPa·mL.</li>
+          <li>The products agree within about 0.2%, which is well within reading error.</li>
+          <li>A constant product means that P and V are inversely proportional.</li>
+        </ol>
+        <div class="ans">Yes: P × V is constant</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="tip"><b>Turn the curve into a line</b>A curve is hard to judge by eye. Graph P against 1/V instead. If Boyle's law holds, the points make a straight line through the origin.</div>
       <div class="tip"><b>Any units, as long as they match</b>Boyle's law works in kPa, atm or mmHg. Just use the same one on both sides.</div>
       <div class="trap"><b>Watch out: check the direction first</b>Pressure went up, so the volume must go <b>down</b>. If your answer went up, you flipped the fraction.</div>
     </div>
@@ -636,6 +661,17 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
           <li><span class="eq">V₂</span> = 2.52 L. Colder, so smaller.</li>
         </ol>
         <div class="ans">2.52 L</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Finding a temperature</h4>
+        <p class="prob">A gas fills 1.50 L at 18.0 °C. To what Celsius temperature must it be heated to fill 1.80 L at the same pressure?</p>
+        <ol>
+          <li>T₁ = 18.0 + 273.15 = 291.15 K.</li>
+          <li>T₂ = V₂T₁/V₁ = (1.80)(291.15) ÷ 1.50 = 349.4 K.</li>
+          <li>The question asks for Celsius, so change back: 349.4 − 273.15 = 76.2 °C.</li>
+        </ol>
+        <div class="ans">76.2 °C</div>
         <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
       </div>
       <div class="trap"><b>Watch out: doubling the Celsius temperature does not double the volume</b>Going from 20 °C to 40 °C is 293 K to 313 K. The volume grows by only about 7%.</div>
@@ -695,6 +731,18 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
         <div class="ans">712 kPa</div>
         <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
       </div>
+      <div class="work">
+        <h4><span>Worked</span>Finding absolute zero from a pressure gauge</h4>
+        <p class="prob">A rigid sphere of gas reads 100.0 kPa at 0 °C and 136.6 kPa at 100 °C. At what temperature would the pressure reach zero?</p>
+        <ol>
+          <li>The pressure rises 36.6 kPa over 100 °C, which is 0.366 kPa for each degree.</li>
+          <li>Going down from 0 °C, the pressure must lose all 100.0 kPa.</li>
+          <li>100.0 ÷ 0.366 = 273 degrees below 0 °C.</li>
+          <li>A real gas would turn to liquid first. This is the line extended past the data.</li>
+        </ol>
+        <div class="ans">About −273 °C, absolute zero</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
       <div class="trap"><b>Watch out: zero degrees Celsius is not zero</b>Putting 0 °C on the bottom of the fraction would divide by zero. It is 273.15 K.</div>
     </div>
     <div class="stick">
@@ -742,6 +790,18 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
         <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
       </div>
       <div class="trap"><b>Watch out: this only works for gases</b>A liquid or solid in the equation does not follow the volume ratio. And 22.4 and 24.8 apply <b>only</b> at STP and SATP. Anything else needs <span class="eq">PV = nRT</span>.</div>
+      <div class="work">
+        <h4><span>Worked</span>When one gas runs out</h4>
+        <p class="prob">10.0 L of N₂(g) is mixed with 24.0 L of H₂(g) at the same temperature and pressure: N₂(g) + 3 H₂(g) → 2 NH₃(g). What volume of ammonia can form, and what is left over?</p>
+        <ol>
+          <li>10.0 L of N₂ would need 3 × 10.0 = 30.0 L of H₂. There is only 24.0 L, so H₂ runs out first.</li>
+          <li>NH₃ formed: 24.0 × 2 ÷ 3 = 16.0 L.</li>
+          <li>N₂ used: 24.0 ÷ 3 = 8.0 L, so 10.0 − 8.0 = 2.0 L is left.</li>
+        </ol>
+        <div class="ans">16.0 L of NH₃, with 2.0 L of N₂ left over</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="tip"><b>How volumes proved that molecules split</b>1 L of hydrogen and 1 L of chlorine make 2 L of hydrogen chloride. Equal volumes hold equal numbers of molecules, so each H₂ and each Cl₂ must supply atoms to <b>two</b> HCl molecules. That only works if both elements are diatomic.</div>
       <div class="tip"><b>Volumes do not have to add up</b>2 L of hydrogen and 1 L of oxygen make 2 L of water vapour, not 3 L. Molecules and volume are not conserved. Atoms and mass are.</div>
     </div>
     <div class="stick">
@@ -791,6 +851,33 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
         <div class="ans">44.6 g/mol</div>
         <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
       </div>
+      <div class="work">
+        <h4><span>Worked</span>Fix the units first</h4>
+        <p class="prob">In a lab, 0.214 g of gas from a lighter fills 90.5 mL at 752 mmHg and 21.0 °C. What is its molar mass?</p>
+        <ol>
+          <li>P = 752 × 101.325 ÷ 760 = 100.3 kPa.</li>
+          <li>V = 90.5 mL = 0.0905 L, and T = 294.15 K.</li>
+          <li>n = PV/(RT) = (100.26)(0.0905) ÷ [(8.314)(294.15)] = 0.003710 mol.</li>
+          <li>M = 0.214 ÷ 0.003710 = 57.7 g/mol. Butane, C₄H₁₀, is 58.14 g/mol, so this is a close match.</li>
+        </ol>
+        <div class="ans">57.7 g/mol</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <h3>Density from the same equation</h3>
+      <p>Put n = m/M into PV = nRT and solve for mass over volume:</p>
+      <span class="eqb">density = m/V = PM/(RT)</span>
+      <div class="work">
+        <h4><span>Worked</span>Why carbon dioxide sinks</h4>
+        <p class="prob">What is the density of CO₂ (44.01 g/mol) at 100 kPa and 25.0 °C?</p>
+        <ol>
+          <li>T = 298.15 K.</li>
+          <li>Density = PM/(RT) = (100)(44.01) ÷ [(8.314)(298.15)].</li>
+          <li>= 1.78 g/L. Air under the same conditions is about 1.17 g/L, so CO₂ sinks.</li>
+        </ol>
+        <div class="ans">1.78 g/L</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="tip"><b>Where 8.314 comes from</b>One mole at STP fills 22.414 L. Put that into R = PV/(nT): (101.325)(22.414) ÷ [(1)(273.15)] = 8.314. In other units, R has a different value.</div>
       <div class="tip"><b>Which law do I use?</b>One set of conditions, or the question mentions moles, grams or molar mass: <span class="eq">PV = nRT</span>. Two sets of conditions for the same sample: the combined law.</div>
       <div class="trap"><b>Watch out: watch the units</b>With <span class="eq">R</span> = 8.314, volume must be in <b>litres</b> and pressure in <b>kilopascals</b>. Convert mL, atm and mmHg before you start.</div>
     </div>
@@ -835,6 +922,7 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
         <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
       </div>
       <div class="trap"><b>Watch out: "ideal" does not mean "noble"</b>Any gas can act nearly ideally if it is hot and spread out. Any gas stops acting ideally if it is cold and crowded.</div>
+      <div class="tip"><b>Pressure and attractions</b>A particle about to hit the wall is pulled back slightly by its neighbours. It hits more softly, so the real pressure is a little lower than the ideal value.</div>
       <div class="tip"><b>How big is the error?</b>At SATP the ideal gas law is usually within about 1% for common gases. That is why we can use it so freely.</div>
     </div>
     <div class="stick">
@@ -896,8 +984,9 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
     <div><span class="eq">SATP: 25 °C and 100 kPa</span><small>Molar volume 24.8 L/mol.</small></div>
     <div><span class="eq">1 atm = 101.325 kPa = 760 mmHg</span><small>Three ways to write the same pressure.</small></div>
     <div><span class="eq">n = m/M</span><small>Amount from mass and molar mass.</small></div>
+    <div><span class="eq">density = PM/(RT)</span><small>In g/L, with kPa, g/mol and K. Rearranged from PV = nRT.</small></div>
   </div>
-  <h3 style="margin:26px 0 8px;font-size:19px">Notes on this first version</h3>
+  <h3 style="margin:26px 0 8px;font-size:19px">Notes</h3>
   <ul class="refs">
     <li>This guide uses STP as 0 °C and 101.325 kPa, the value used in Alberta high school chemistry. IUPAC has used 100 kPa for STP since 1982, so other sources may give 22.7 L/mol.</li>
     <li>Some classes use 273 instead of 273.15. The answers here accept either.</li>
@@ -907,6 +996,7 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
   <h3 style="margin:26px 0 8px;font-size:19px">Sources</h3>
   <ul class="refs">
     <li><a href="https://education.alberta.ca/media/159730/chem2030_07.pdf">Alberta Education: Chemistry 20–30 Program of Studies</a> (Unit B outcomes)</li>
+    <li>Coverage and topic order were checked against <i>Nelson Chemistry Alberta 20–30</i> (Jenkins et al., 2007). Nothing is copied from it: the explanations, examples, questions and drawings here are original.</li>
     <li>Van der Waals constants and gas properties: standard published reference values, rounded</li>
   </ul>
 </section>
@@ -993,7 +1083,23 @@ const Q = [
 ["G8", "Which assumption about ideal gases is false for real gases?", ["The particles have no volume and no attractions", "The particles move in random directions", "The particles collide with the container walls", "The particles move faster when they are heated"], "Real particles take up space and attract each other."],
 ["G8", "Why can a real gas be turned into a liquid?", ["Its particles attract each other when slow and close", "Its particles grow larger when the gas is cooled", "Its particles stop colliding with the container walls", "Its particles have no attraction for each other at all"], "An ideal gas would never condense."],
 ["G8", "At very high pressure, a real gas takes up more space than the ideal gas law predicts. The reason is that…", ["the particles themselves take up space", "the particles lose all their kinetic energy", "the particles attract each other more", "the particles break apart into atoms"], "At extreme crowding the particles' own volume can no longer be ignored."],
-["G8", "When attractions between particles matter, the measured pressure is slightly lower than predicted because the particles…", ["are pulled back and hit the walls less strongly", "have less mass than the model assumes", "move faster than the model assumes", "take up more space than predicted"], "A particle about to hit the wall is tugged back by its neighbours."]
+["G8", "When attractions between particles matter, the measured pressure is slightly lower than predicted because the particles…", ["are pulled back and hit the walls less strongly", "have less mass than the model assumes", "move faster than the model assumes", "take up more space than predicted"], "A particle about to hit the wall is tugged back by its neighbours."],
+["G1", "Two identical rigid tanks at the same temperature hold 1 mol of helium and 1 mol of argon. How do the pressures compare?", ["They are equal", "Argon's is higher, because its atoms are heavier", "Helium's is higher, because its atoms are faster", "They cannot be compared without the masses"], "Pressure depends on amount, volume and temperature, not on which gas it is. Lighter atoms hit faster but push less each time."],
+["G2", "Which pressure is the highest?", ["1.50 atm", "101.325 kPa", "900 mmHg", "120 kPa"], "1.50 atm is 152 kPa. 900 mmHg is 120 kPa."],
+["G2", "Convert 1.80 atm to mmHg.", {"n": 1368, "u": "mmHg"}, "1.80 × 760 = 1368 mmHg, or 1.37 × 10³ to three digits."],
+["G3", "Which graph is a straight line for a gas that obeys Boyle's law?", ["Pressure against 1/volume", "Pressure against volume", "Volume against pressure", "P × V against 1/volume, rising steeply"], "P = constant × (1/V), so P against 1/V is a straight line through the origin. P against V is a curve."],
+["G3", "Three readings at one temperature give P × V = 1510, 1508 and 1511 kPa·L. What does this suggest?", ["The gas follows Boyle's law within reading error", "Gas was leaking out during the experiment", "Pressure and volume are directly proportional", "The temperature was rising at each step"], "A constant product is the test for an inverse proportion."],
+["G4", "A gas fills 3.20 L at 25.0 °C. At what Celsius temperature does it fill 2.80 L at the same pressure?", {"n": -12.2688, "u": "°C"}, "T₂ = (2.80)(298.15) ÷ 3.20 = 260.88 K, which is −12.3 °C."],
+["G4", "Two different gases are cooled at constant pressure. Both graphs of volume against temperature point to −273 °C because…", ["that is where particle motion would reach its minimum", "both gases turn to liquid at that temperature", "both gases have the same molar mass", "that is the freezing point of every gas"], "The straight lines are extended past the real data to absolute zero. Real gases condense before then."],
+["G5", "A rigid container of gas reads 90.0 kPa at 0 °C. What is the pressure at 91.05 °C?", {"n": 120, "u": "kPa"}, "P₂ = (90.0)(364.20) ÷ 273.15 = 120 kPa. The kelvin temperature rose by one third, so the pressure did too."],
+["G5", "A bubble of 1.50 mL leaves a diver at 250 kPa and 8.0 °C. What is its volume at the surface, at 100 kPa and 20.0 °C?", {"n": 3.91, "u": "mL"}, "V₂ = (250)(1.50)(293.15) ÷ [(281.15)(100)] = 3.91 mL."],
+["G6", "1 L of hydrogen and 1 L of chlorine make 2 L of hydrogen chloride. What does this show about the two elements?", ["Their molecules each contain at least two atoms", "Their molecules are single atoms", "Their atoms are destroyed in the reaction", "Their molecules have the same mass"], "Each H₂ and each Cl₂ must split to supply two HCl molecules."],
+["G6", "2 H₂(g) + O₂(g) → 2 H₂O(g). 6.0 L of H₂ is mixed with 5.0 L of O₂ at the same conditions. What volume of O₂ is left over?", {"n": 2.0, "u": "L"}, "6.0 L of H₂ uses 6.0 ÷ 2 = 3.0 L of O₂. 5.0 − 3.0 = 2.0 L is left."],
+["G7", "A student uses V = 250 mL directly in PV = nRT with R = 8.314 L·kPa/(mol·K). The calculated amount will be…", ["1000 times too large", "1000 times too small", "correct, since volume units cancel", "250 times too large"], "250 should be 0.250 L. The value used is 1000 times too big, and n is proportional to V."],
+["G7", "Under the same conditions, which gas has the greatest density?", ["SO₂ (64.07 g/mol)", "CO₂ (44.01 g/mol)", "O₂ (32.00 g/mol)", "CH₄ (16.05 g/mol)"], "Density = PM/(RT), so at the same P and T it is proportional to molar mass."],
+["G7", "What is the density of propane (44.11 g/mol) at 95.0 kPa and 20.0 °C, in g/L?", {"n": 1.7194, "u": "g/L"}, "PM/(RT) = (95.0)(44.11) ÷ [(8.314)(293.15)] = 1.72 g/L."],
+["G7", "A 0.325 g sample of gas fills 250 mL at 745 mmHg and 23.0 °C. What is its molar mass?", {"n": 32.226, "u": "g/mol"}, "P = 99.33 kPa and V = 0.250 L. n = PV/(RT) = 0.01009 mol. M = 0.325 ÷ 0.01009 = 32.2 g/mol, close to O₂."],
+["G8", "Which pair of conditions makes carbon dioxide least like an ideal gas?", ["−50 °C and 600 kPa", "200 °C and 600 kPa", "−50 °C and 10 kPa", "200 °C and 10 kPa"], "Cold and crowded: slow particles, close together, feel their attractions the most."]
 ];
 
 const FC = [
@@ -1021,7 +1127,12 @@ const FC = [
 ["Combined law or ideal gas law?", "Two sets of conditions: combined. One set, or moles involved: ideal."],
 ["Ideal gas", "An imaginary gas whose particles have no volume and no attractions."],
 ["When real gases act ideally", "High temperature and low pressure."],
-["Why real gases deviate", "Their particles take up space and attract each other."]
+["Why real gases deviate", "Their particles take up space and attract each other."],
+["Which graph makes Boyle's law a straight line?", "P against 1/V. It passes through the origin."],
+["Density of a gas from PV = nRT?", "Density = PM/(RT), in g/L with R = 8.314 L·kPa/(mol·K)."],
+["How do you find the molar mass of an unknown gas?", "Find n from PV/(RT), then divide the mass by n."],
+["At the same T and P, what makes one gas denser than another?", "A greater molar mass."],
+["How do you convert pressure units?", "Multiply by a fraction equal to 1, with the unit you want on top."]
 ];
 
 const SORT_NAMES = {"b": "Boyle's law", "c": "Charles's law", "k": "Combined gas law", "i": "Ideal gas law"};
@@ -1086,6 +1197,11 @@ const GYM = {
     if (k === 2) { const p = between(0.4, 6); return { q: `Convert ${s3(p)} atm to kilopascals.`, n: p * 101.325, u: 'kPa', why: `${s3(p)} × 101.325 = ${fmt(p * 101.325)} kPa.` }; }
     if (k === 3) { const p = Math.round(between(500, 900)); return { q: `Convert ${p} mmHg to kilopascals.`, n: p * 101.325 / 760, u: 'kPa', why: `${p} × 101.325 ÷ 760 = ${fmt(p * 101.325 / 760)} kPa.` }; }
     const p = between(60, 300); return { q: `Convert ${s3(p)} kPa to atmospheres.`, n: p / 101.325, u: 'atm', why: `${s3(p)} ÷ 101.325 = ${fmt(p / 101.325)} atm.` };
+  }],
+  dens: ['Density & molar mass', () => {
+    const [f, M] = pick(GAS), P = between(88, 250), t = Math.round(between(10, 80)), T = t + KEL;
+    if (Math.random() < 0.5) return { q: `What is the density of ${f} (${M.toFixed(2)} g/mol) at ${s3(P)} kPa and ${t} °C?`, n: P * M / (R * T), u: 'g/L', why: `Density = PM/(RT) = (${s3(P)})(${M.toFixed(2)}) ÷ [(8.314)(${T.toFixed(2)})] = ${fmt(P * M / (R * T))} g/L.` };
+    const V = between(0.2, 3), m = Number((P * V / (R * T) * M).toPrecision(3)), n = P * V / (R * T); return { q: `${s3(m)} g of an unknown gas fills ${s3(V)} L at ${s3(P)} kPa and ${t} °C. What is its molar mass?`, n: m / n, u: 'g/mol', why: `n = PV/(RT) = ${fmt(n, 4)} mol. M = m/n = ${s3(m)} ÷ ${fmt(n, 4)} = ${fmt(m / n)} g/mol.` };
   }]
 };
 
