@@ -215,12 +215,13 @@ details ul{margin:0 0 16px;padding-left:1.1em;display:grid;gap:8px;font-size:16p
 /* ---------- the courses ----------
    Questions are not stored here. Each exam reads the question bank (const Q) straight out of the unit guides, so a fix
    in a guide reaches the exam too. To add a unit or course, add a line here: [folder, name, weight].
+   An optional fourth item lists topics to leave out, for topics in a guide that go beyond the program of studies.
    weight: share of the exam. For diploma courses it is the middle of the range in Alberta's 2026-27 information bulletins;
    elsewhere units count equally. full: questions in a full exam. min: minutes for a full exam. nr: share of numerical response. */
 const COURSES = {
   'math-30-1': { n: 'Math 30-1', full: 32, min: 135, nr: .25, dip: 'The diploma has 32 machine-scored questions, the same as the full exam here, plus 3 written-response questions that this exam does not cover.', u: [['transformations', 'Transformations of functions', 18], ['unit-circle', 'Trigonometry: unit circle and graphs', 15], ['equations-identities', 'Trigonometry: equations and identities', 15], ['exponents-logarithms', 'Exponents and logarithms', 18], ['polynomial-radical-rational', 'Polynomial, radical and rational functions', 18], ['permutations-combinations', 'Permutations and combinations', 16]] },
   'physics-30': { n: 'Physics 30', full: 50, min: 180, nr: .28, dip: 'The diploma has 50 machine-scored questions, the same as the full exam here.', u: [['momentum', 'Momentum and impulse', 15], ['electrostatics', 'Forces and fields: electrostatics', 15], ['magnetism', 'Forces and fields: magnetism', 15], ['electromagnetic-radiation', 'Electromagnetic radiation', 30], ['atomic-physics', 'Atomic physics', 25]] },
-  'chemistry-20': { n: 'Chemistry 20', full: 40, min: 80, nr: .28, u: [['chemical-bonding', 'Chemical bonding', 1], ['gases', 'Gases', 1], ['solutions-acids-bases', 'Solutions, acids and bases', 1], ['stoichiometry', 'Stoichiometry', 1]] },
+  'chemistry-20': { n: 'Chemistry 20', full: 40, min: 80, nr: .28, u: [['chemical-bonding', 'Chemical bonding', 1, ['B8']], ['gases', 'Gases', 1], ['solutions-acids-bases', 'Solutions, acids and bases', 1], ['stoichiometry', 'Stoichiometry', 1]] },
   'social-20-1': { n: 'Social 20-1', full: 40, min: 60, nr: 0, u: [['nation-and-identity', 'Should we embrace nationalism?', 1], ['national-interest', 'National interest and global conflict', 1], ['internationalism', 'Should internationalism be pursued?', 1], ['canadian-identity', 'National identity in Canada', 1]] },
   'social-10-1': { n: 'Social 10-1', full: 40, min: 60, nr: 0, u: [['identity', 'Globalization and identity', 1], ['legacies', 'Legacies of historical globalization', 1], ['prosperity', 'Should globalization be pursued?', 1], ['citizenship', 'Citizenship in a globalizing world', 1]] },
   'social-30-1': { n: 'Social 30-1', full: 60, min: 150, nr: 0, dip: 'Part B of the diploma has 60 machine-scored questions, the same as the full exam here. Part A, the writing, is not covered.', u: [['ideology-identity', 'Ideology and identity', 8], ['resistance-to-liberalism', 'Resistance to liberalism', 23], ['viability-of-liberalism', 'Is liberalism viable?', 23], ['citizenship-ideology', 'Citizenship and ideology', 8]] },
@@ -290,13 +291,13 @@ async function page(url) {
     return text;
   } catch (e) { const r = await saved().catch(() => null); if (r) return r.text(); throw e; } finally { clearTimeout(t); }
 }
-async function unit(course, [dir, name, w]) {
+async function unit(course, [dir, name, w, skip = []]) {
   const url = new URL(`../${course}/${dir}/`, location.href).href, doc = new DOMParser().parseFromString(await page(url), 'text/html');
   const data = [...doc.scripts].map(s => s.textContent).find(s => /^\s*const Q = \[/m.test(s));
   const { Q, TOPICS } = new Function(data + '\nreturn { Q, TOPICS };')();
   /* what the unit's own test tells students: constants to use, how to round */
   const p = $('#test > p', doc), say = p ? p.textContent.split(/(?<=[.)])\s+(?=[A-Z])/).filter(s => /\d|\bround|digit|data sheet|formula|codon|abbreviation|include the sign/i.test(s) && !/bank of|teacher|does not cover|below/i.test(s)).map(s => s.replace(/^In this unit, /, '')) : [];
-  return { dir, name, w, url, TOPICS, say, sheet: !!doc.getElementById('sheet'), qs: Q.map(q => ({ id: dir + ':' + hash(q[1] + (isNR(q) ? q[2].n : q[2][0])), q, dir })) };
+  return { dir, name, w, url, TOPICS, say, sheet: !!doc.getElementById('sheet'), qs: Q.filter(q => !skip.includes(q[0])).map(q => ({ id: dir + ':' + hash(q[1] + (isNR(q) ? q[2].n : q[2][0])), q, dir })) };
 }
 
 /* ---------- building an exam ---------- */

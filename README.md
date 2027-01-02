@@ -90,7 +90,7 @@ Free, interactive study guides for the Alberta curriculum. Studying made quick a
 
 `practice-exam/?course=math-30-1` is a mixed exam for a whole course, and every course above has one. It is a single page: the questions are not copied into it. It reads the question bank (`const Q`) out of each unit guide when it opens, so fixing a question in a guide fixes it in the exam too.
 
-- To add a unit or a course, add it to `COURSES` at the top of the page's script. The folder names must match the guides.
+- To add a unit or a course, add it to `COURSES` at the top of the page's script. The folder names must match the guides. To keep a beyond-the-curriculum topic out of the exam, list it as the unit's fourth item, as Chemical bonding does with `B8`.
 - Diploma courses are weighted by the ranges in Alberta's 2026–27 information bulletins, and a full exam has as many questions as the machine-scored part of the diploma. ELA 30-1 is the exception. Other courses count each unit equally.
 - The marking rules are copied from the guides' quiz engine. If you change one, change the other.
 - It works offline for any course whose guides are saved.
