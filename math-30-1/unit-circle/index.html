@@ -253,6 +253,7 @@ input[type=range]{width:100%;accent-color:var(--broth);height:28px;margin:0}
 .work .ans{display:none;background:var(--panel);border:2px solid var(--ok);border-radius:10px;padding:9px 12px;font-weight:750}
 .work.done .ans{display:block}
 .work .wb{display:flex;gap:8px;flex-wrap:wrap}
+#written h3{font-size:20px;margin:30px 0 6px}#written>p{color:var(--ink)}#written .work{max-width:820px;background:var(--panel)}
 
 /* recall */
 .recall .cv:not(.shown){color:transparent;background:var(--sheet);border-radius:6px;cursor:pointer;user-select:none;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -491,6 +492,7 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
     <li class="hall"><a href="#test" data-t="test"><span class="n">T</span><span>Practice test</span><span class="st"><span class="sc"></span><i class="dot"></i></span></a></li>
     <li class="hall"><a href="#sprint" data-t="sprint"><span class="n">S</span><span>Exact-value sprint</span><span class="st"><i class="dot"></i></span></a></li>
     <li class="hall"><a href="#match" data-t="match"><span class="n">G</span><span>Graph match</span><span class="st"><i class="dot"></i></span></a></li>
+    <li class="hall"><a href="#written" data-t="written"><span class="n">W</span><span>Written response</span><span class="st"><i class="dot"></i></span></a></li>
     <li class="hall"><a href="#cards" data-t="cards"><span class="n">F</span><span>Flashcards</span><span class="st"><i class="dot"></i></span></a></li>
     <li class="hall"><a href="#sheet" data-t="sheet"><span class="n">D</span><span>Formula sheet</span><span class="st"><i class="dot"></i></span></a></li>
   </ol>
@@ -553,6 +555,21 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
         <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
       </div>
       <div class="trap"><b>Watch out: radian mode</b>Check your calculator's mode before every trig question. Most wrong answers in a radian question come from a calculator left in degree mode, or the other way around.</div>
+      <div class="work">
+        <h4><span>Worked</span>Coterminal angles in a domain</h4>
+        <p class="prob">Find every angle coterminal with <span class="m">11π/6</span> in the domain <span class="m">−4π ≤ θ &lt; 2π</span>.</p>
+        <ol>
+          <li>One full turn is 2π = 12π/6, so keep subtracting 12π/6.</li>
+          <li>11π/6 − 12π/6 = −π/6. Then −π/6 − 12π/6 = −13π/6.</li>
+          <li>The next one is −25π/6. That is below −4π = −24π/6, so stop.</li>
+        </ol>
+        <div class="ans">−13π/6, −π/6 and 11π/6</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="bites">
+        <div class="bite"><b>Exact or approximate?</b><p class="cv">5π/6 is exact. 2.62 is approximate. “Exact value” means keep π and the roots.</p></div>
+        <div class="bite"><b>Check the domain</b><p class="cv">The domain may be negative or more than one turn. Read it before you list angles.</p></div>
+      </div>
     </div>
     <div class="stick">
       <div class="demo"><h3>Angle explorer</h3><div data-angle></div></div>
@@ -597,6 +614,19 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
         <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
       </div>
       <div class="trap"><b>Watch out: degrees in a = rθ</b>Putting 150 into <span class="m">a = rθ</span> gives an arc of 1800 m for that sprinkler. If an answer is enormous, you almost certainly used degrees.</div>
+      <h3>Turning speed</h3>
+      <p>A turning speed is an angle per unit of time. Change revolutions to radians (each one is 2π), and then <span class="m">a = rθ</span> gives the distance travelled by a point on the rim.</p>
+      <div class="work">
+        <h4><span>Worked</span>A bike wheel</h4>
+        <p class="prob">A wheel of radius 0.34 m turns at 150 revolutions per minute. Find its turning speed in radians per second, and the speed of the bike in km/h to the nearest tenth.</p>
+        <ol>
+          <li>150 × 2π = 300π radians each minute. Divide by 60: 5π radians each second.</li>
+          <li>Distance in one second: a = rθ = 0.34 × 5π = 5.3407… m.</li>
+          <li>Metres per second to km/h: multiply by 3.6.</li>
+        </ol>
+        <div class="ans">5π rad/s (about 15.7), and about 19.2 km/h</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
     </div>
     <div class="stick">
       <div class="demo"><h3>Arc-length lab</h3><div data-arc></div></div>
@@ -648,6 +678,25 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
         <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
       </div>
       <div class="tip"><b>Good news from the bulletin</b>Alberta reports that students do well finding an angle when given one coordinate of a point on the unit circle. Make sure you can do it in both directions, in degrees and in radians.</div>
+      <h3>Quarter turns and half turns</h3>
+      <p>If <span class="m">P(θ) = (a, b)</span>, you can find other points without knowing θ. A quarter turn swaps the coordinates and changes one sign. A half turn changes both signs.</p>
+      <div class="tw"><table><thead><tr><th>Point</th><th>Coordinates</th></tr></thead><tbody>
+        <tr><th>P(θ + π/2)</th><td><span class="m">(−b, a)</span></td></tr>
+        <tr><th>P(θ + π)</th><td><span class="m">(−a, −b)</span></td></tr>
+        <tr><th>P(θ − π/2)</th><td><span class="m">(b, −a)</span></td></tr>
+        <tr><th>P(−θ)</th><td><span class="m">(a, −b)</span></td></tr>
+      </tbody></table></div>
+      <div class="work">
+        <h4><span>Worked</span>Moving around the circle</h4>
+        <p class="prob"><span class="m">P(θ) = (−5/13, 12/13)</span>. Find <span class="m">P(θ + π)</span> and <span class="m">P(θ + π/2)</span>.</p>
+        <ol>
+          <li>P(θ) is in quadrant II. Half a turn lands in quadrant IV: change both signs.</li>
+          <li>A quarter turn from quadrant II lands in quadrant III, where both coordinates are negative.</li>
+          <li>Swap and change the sign of the new x: (−12/13, −5/13).</li>
+        </ol>
+        <div class="ans">(5/13, −12/13) and (−12/13, −5/13)</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
     </div>
     <div class="stick">
       <div class="demo"><h3>How it works</h3><p style="margin:0 4px 10px;font-size:15.5px">The model at the top of the page is a full unit circle. Drag the point, or snap to the special angles, and watch <span class="m">cos θ</span> and <span class="m">sin θ</span> change sign as you cross each axis.</p><p style="margin:0 4px"><a class="btn sm" href="#top">Go to the unit circle</a></p></div>
@@ -696,6 +745,28 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
       <div class="bites">
         <div class="bite"><b>Undefined values</b><p class="cv">A ratio is undefined when its denominator is 0: tan and sec at 90° and 270°, csc and cot at 0° and 180°.</p></div>
       </div>
+      <div class="work">
+        <h4><span>Worked</span>Exact values in an expression</h4>
+        <p class="prob">Find the exact value of <span class="m">sec²(π/6) + tan(3π/4)</span>.</p>
+        <ol>
+          <li>cos(π/6) = √3/2, so sec(π/6) = 2/√3 and its square is 4/3.</li>
+          <li>3π/4 is in quadrant II with reference angle π/4, so its tangent is −1.</li>
+          <li>4/3 − 1.</li>
+        </ol>
+        <div class="ans">1/3</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>A reciprocal ratio with a negative domain</h4>
+        <p class="prob">Solve <span class="m">csc θ = −1.6</span> for <span class="m">−180° ≤ θ ≤ 180°</span>, to the nearest tenth of a degree.</p>
+        <ol>
+          <li>Flip it: sin θ = 1/(−1.6) = −0.625.</li>
+          <li>Reference angle: sin⁻¹(0.625) ≈ 38.7°.</li>
+          <li>Sine is negative below the x-axis. In this domain, get there by turning clockwise: −38.7° (quadrant IV) and −180° + 38.7° (quadrant III).</li>
+        </ol>
+        <div class="ans">θ ≈ −141.3° and −38.7°</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
     </div>
     <div class="stick">
       <div class="demo"><h3>Terminal-arm lab</h3><div data-arm></div></div>
@@ -738,6 +809,21 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
         <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
       </div>
       <div class="tip"><b>From the bulletin</b>Students generally do well relating the parameters of a sinusoidal equation to its graph. That's why the harder questions combine them, for example finding the equation from two points.</div>
+      <div class="work">
+        <h4><span>Worked</span>The equation from a graph</h4>
+        <p class="prob">A sinusoidal graph crosses its midline going up at <span class="m">x = π/6</span>. Its next maximum is at <span class="m">(5π/12, 7)</span>, and its minimum value is −1. Write a sine equation.</p>
+        <ol>
+          <li>d = (7 + (−1)) ÷ 2 = 3 and a = (7 − (−1)) ÷ 2 = 4.</li>
+          <li>Midline to the next maximum is a <b>quarter</b> of a period: 5π/12 − 2π/12 = π/4. So the period is π and b = 2π/π = 2.</li>
+          <li>Sine starts at the midline going up, so c = π/6.</li>
+        </ol>
+        <div class="ans">y = 4 sin[2(x − π/6)] + 3, or as a cosine, y = 4 cos[2(x − 5π/12)] + 3</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="bites">
+        <div class="bite"><b>Pieces of a period</b><p class="cv">Max to max: whole. Max to min: half. Max to midline: quarter.</p></div>
+        <div class="bite"><b>Does it reach the x-axis?</b><p class="cv">Only if 0 is in the range. <span class="m">y = 2 sin x + 5</span> has no x-intercepts.</p></div>
+      </div>
     </div>
     <div class="stick">
       <div class="demo"><h3>Graph transformer</h3><div data-trans></div></div>
@@ -784,6 +870,28 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
         <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
       </div>
       <div class="fix"><b>Many correct answers</b>Because the graphs repeat, the same curve has many equations: a different phase shift (add a full period), or sine instead of cosine. On a multiple-choice question, check each option instead of looking for your exact equation.</div>
+      <div class="work">
+        <h4><span>Worked</span>How long above a height?</h4>
+        <p class="prob">For the Ferris wheel <span class="m">h(t) = −20 cos(πt/60) + 22</span>, how long is a rider above 32 m in each turn?</p>
+        <ol>
+          <li>Find when the height is exactly 32: −20 cos(πt/60) = 10, so cos(πt/60) = −1/2.</li>
+          <li>πt/60 = 2π/3 or 4π/3, so t = 40 or t = 80.</li>
+          <li>The top is at t = 60, between those times, so the rider is above 32 m from 40 s to 80 s.</li>
+        </ol>
+        <div class="ans">40 seconds</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
+      <div class="work">
+        <h4><span>Worked</span>Hours of daylight</h4>
+        <p class="prob">A town’s longest day, day 172, has 17.0 h of daylight. Its shortest has 7.4 h. Write a cosine model for the year, and estimate the daylight on day 80.</p>
+        <ol>
+          <li>d = (17.0 + 7.4) ÷ 2 = 12.2 and a = (17.0 − 7.4) ÷ 2 = 4.8.</li>
+          <li>The period is 365 days, so b = 2π/365. The maximum is at day 172, so c = 172.</li>
+          <li>D(80) = 4.8 cos[2π/365 × (80 − 172)] + 12.2 ≈ 12.1. Use radian mode.</li>
+        </ol>
+        <div class="ans">D(n) = 4.8 cos[2π/365 (n − 172)] + 12.2; about 12.1 h on day 80</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
     </div>
     <div class="stick">
       <div class="demo"><h3>Ferris wheel</h3><div data-ferris></div></div>
@@ -812,6 +920,17 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
         <div class="bite"><b>Signs</b><p class="cv">Positive in quadrants I and III, where the arm slopes up, matching the T in CAST.</p></div>
       </div>
       <div class="trap"><b>Watch out: no amplitude</b>An exam distractor will quote an "amplitude" for a tangent graph. Tangent has none, because its range has no maximum or minimum.</div>
+      <div class="work">
+        <h4><span>Worked</span>A sweeping light</h4>
+        <p class="prob">A light 8 m from a long straight wall turns through θ from the line that meets the wall at a right angle. The spot on the wall is <span class="m">d = 8 tan θ</span> metres along. Find d at 50°, and explain what happens as θ gets close to 90°.</p>
+        <ol>
+          <li>8 tan 50° ≈ 9.53 (degree mode).</li>
+          <li>As θ gets close to 90°, tan θ grows without limit, so the spot races away along the wall.</li>
+          <li>At 90° the beam is parallel to the wall and never meets it. That is the vertical asymptote.</li>
+        </ol>
+        <div class="ans">About 9.5 m; d increases without bound, and is undefined at 90°</div>
+        <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+      </div>
     </div>
     <div class="stick">
       <div class="demo"><h3>Tangent is a slope</h3><div data-tan></div></div>
@@ -827,7 +946,7 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
 
 <section class="tool" id="test" data-t="test">
   <h2>Practice test</h2>
-  <p>Questions are drawn at random from a bank of <span id="bankn">0</span>, all original, in the diploma's two formats: multiple choice and numerical response. For numerical response, round as the question says. Every answer is explained.</p>
+  <p>Questions are drawn at random from a bank of <span id="bankn">0</span>, all original, in the diploma's two formats: multiple choice and numerical response. The diploma also has written-response questions, which this test does not cover: practise those in <a href="#written">Written response</a>. For numerical response, round as the question says. Every answer is explained.</p>
   <div class="setup" id="testSetup">
     <span class="chipset" role="group" aria-label="Length"><button class="chip" type="button" data-len="10" aria-pressed="false">10 questions</button><button class="chip" type="button" data-len="20" aria-pressed="true">20 questions</button><button class="chip" type="button" data-len="40" aria-pressed="false">40 questions</button></span>
     <button class="btn pri" type="button" id="testGo">Start the test</button>
@@ -848,6 +967,78 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
   <div class="cls" id="gmBox"></div>
 </section>
 
+<section class="tool" id="written" data-t="written">
+  <h2>Written response</h2>
+  <p>The diploma has three written-response questions, worth a quarter of the exam. Do each part on paper first and show every step, then open the solution and compare. Watch the command words: "determine algebraically" needs algebra, and "explain" needs a sentence.</p>
+  <h3>1. The depth at a dock</h3>
+  <p>At one dock the water is deepest at 03:00, when it is 11.2 m. It is next at its shallowest at 09:00, when it is 2.4 m. The depth is sinusoidal.</p>
+  <div class="work">
+    <h4>Part a</h4>
+    <p class="prob">Write the depth D, in metres, as a cosine function of t, the hours after midnight.</p>
+    <ol>
+      <li>d = (11.2 + 2.4) ÷ 2 = 6.8 and a = (11.2 − 2.4) ÷ 2 = 4.4.</li>
+      <li>Maximum to minimum is half a period: 6 h. The period is 12 h, so b = 2π/12 = π/6.</li>
+      <li>The maximum is at t = 3, so c = 3.</li>
+    </ol>
+    <div class="ans">D(t) = 4.4 cos[π/6 (t − 3)] + 6.8</div>
+    <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+  </div>
+  <div class="work">
+    <h4>Part b</h4>
+    <p class="prob">A boat needs at least 9.0 m of water. Between midnight and noon, when can it use the dock?</p>
+    <ol>
+      <li>Set the depth to 9.0: 4.4 cos[π/6 (t − 3)] = 2.2, so the cosine is 1/2.</li>
+      <li>π/6 (t − 3) = ±π/3, so t − 3 = ±2.</li>
+      <li>The water is deepest between those times.</li>
+    </ol>
+    <div class="ans">From 01:00 to 05:00, which is 4 hours</div>
+    <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+  </div>
+  <div class="work">
+    <h4>Part c</h4>
+    <p class="prob">Write a sine function for the same depth, and explain how you chose c.</p>
+    <ol>
+      <li>Sine starts at the midline going up, a quarter of a period before the maximum.</li>
+      <li>A quarter of 12 h is 3 h, and 3 − 3 = 0, so no phase shift is needed.</li>
+    </ol>
+    <div class="ans">D(t) = 4.4 sin(πt/6) + 6.8</div>
+    <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+  </div>
+  <h3>2. One point on a terminal arm</h3>
+  <p>The point (−8, −15) is on the terminal arm of θ, an angle in standard position.</p>
+  <div class="work">
+    <h4>Part a</h4>
+    <p class="prob">Determine the exact values of all six trigonometric ratios.</p>
+    <ol>
+      <li>r = √(64 + 225) = √289 = 17.</li>
+      <li>sin θ = −15/17, cos θ = −8/17, tan θ = 15/8.</li>
+      <li>Flip each one for the reciprocals.</li>
+    </ol>
+    <div class="ans">csc θ = −17/15, sec θ = −17/8, cot θ = 8/15, with the three above</div>
+    <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+  </div>
+  <div class="work">
+    <h4>Part b</h4>
+    <p class="prob">Determine the smallest positive value of θ to the nearest tenth of a degree, and write an expression for every angle coterminal with it.</p>
+    <ol>
+      <li>Reference angle: tan⁻¹(15/8) ≈ 61.9°.</li>
+      <li>Both coordinates are negative, so the arm is in quadrant III: 180° + 61.9°.</li>
+    </ol>
+    <div class="ans">θ ≈ 241.9°, and 241.9° + 360°n, n ∈ I</div>
+    <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+  </div>
+  <div class="work">
+    <h4>Part c</h4>
+    <p class="prob">The arm meets the unit circle at P(θ). State the coordinates of P(θ) and P(θ + π), and explain the relationship.</p>
+    <ol>
+      <li>P(θ) = (cos θ, sin θ) = (−8/17, −15/17).</li>
+      <li>Adding π is half a turn, to the opposite end of a diameter.</li>
+    </ol>
+    <div class="ans">P(θ + π) = (8/17, 15/17): both coordinates change sign</div>
+    <div class="wb"><button class="btn sm" type="button" data-step>Show next step</button><button class="btn sm" type="button" data-all>Show all</button></div>
+  </div>
+</section>
+
 <section class="tool" id="cards" data-t="cards">
   <h2>Flashcards</h2>
   <p>Say the answer before you flip. "Again" sends the card to the back of the pile; "Got it" removes it.</p>
@@ -856,17 +1047,17 @@ footer{background:var(--bg2);color:var(--ink2);border-top:1px solid var(--rule)}
 
 <section class="tool" id="sheet" data-t="sheet">
   <h2>Your formula sheet, decoded</h2>
-  <p>The Mathematics 30-1 formula sheet gives the general sinusoidal forms and the trig identities (part 2 uses those). It does not give arc length, the conversions or the special values: those you need to know.</p>
+  <p>The Mathematics 30-1 formula sheet gives the general sinusoidal forms and the trig identities (part 2 uses those). It does give arc length, as θ = a/r. It does not give the degree and radian conversions or the special values: those you need to know.</p>
   <div class="sheet">
     <div><span class="eq">y = a sin[b(x − c)] + d</span><small>On the sheet. |a| amplitude, period 2π/|b|, c phase shift, d midline.</small></div>
     <div><span class="eq">y = a cos[b(x − c)] + d</span><small>On the sheet. Same parameters; cosine starts at a maximum.</small></div>
-    <div><span class="eq">a = rθ</span><small>Not on the sheet. θ in radians.</small></div>
+    <div><span class="eq">θ = a/r</span><small>Arc length. Rearranged: a = rθ, with θ in radians.</small></div>
     <div><span class="eq">π rad = 180°</span><small>Not on the sheet. The conversion behind every radian question.</small></div>
     <div><span class="eq">x² + y² = 1</span><small>Not on the sheet. The unit circle; P(θ) = (cos θ, sin θ).</small></div>
     <div><span class="eq">csc θ = 1/sin θ</span><small>On the sheet, with sec θ = 1/cos θ and cot θ = 1/tan θ.</small></div>
   </div>
   <h3 style="margin:30px 0 8px;font-size:19px" id="sources">Sources</h3>
-  <p class="note" style="margin:0 0 8px">Built from the public program of studies and the diploma information bulletin. No teacher materials, textbooks or exam questions were used, and every question is original.</p>
+  <p class="note" style="margin:0 0 8px">Built from the public program of studies and the diploma information bulletin. No teacher materials or exam questions were used. A Pre-Calculus 12 textbook was used only to check which topics and question types to cover: none of its text, problems or figures are copied, and every question is original.</p>
   <ul class="refs">
     <li><a href="https://www.alberta.ca/system/files/ecc-math-30-1-info-bulletin.pdf">Alberta Education and Childcare: Mathematics 30–1 Information Bulletin 2026–2027</a> (blueprint, formula sheet, commentary on students' strengths)</li>
     <li><a href="https://curriculum.learnalberta.ca/">LearnAlberta: Mathematics 10–12 program of studies</a> (Mathematics 30-1 Trigonometry outcomes T1–T6)</li>
@@ -895,16 +1086,23 @@ const Q = [
 ["U1","An angle of 3 radians in standard position has its terminal arm in which quadrant?",["Quadrant II","Quadrant I","Quadrant III","Quadrant IV"],"3 rad ≈ 171.9°, between 90° and 180°. Also: π/2 ≈ 1.57 < 3 < π ≈ 3.14."],
 ["U1","Which statement about one radian is true?",["It is the central angle whose arc length equals the radius","It equals exactly 60°, one sixth of a full turn","It is 1/360 of a full turn, the same as a degree","It equals π degrees, a little more than 3°"],"One radian cuts off an arc as long as the radius, about 57.3°."],
 ["U1","An angle of −3π/2 in standard position has the same terminal arm as…",["π/2","3π/2","−π/2","π"],"−3π/2 + 2π = π/2: a clockwise three-quarter turn ends pointing straight up."],
+["U1","How many angles in the domain −720° ≤ θ ≤ 720° are coterminal with 60°?",{n:4,u:""},"−660°, −300°, 60° and 420°."],
+["U1","What is 72° in radians?",["2π/5","5π/2","π/5","4π/5"],"72 × π/180 = 2π/5."],
+["U1","In which quadrant is the terminal arm of −7π/6?",["Quadrant II","Quadrant I","Quadrant III","Quadrant IV"],"−7π/6 + 2π = 5π/6, which is between π/2 and π."],
+["U1","What is the reference angle of 3.5 radians, to the nearest hundredth of a radian?",{n:0.358407,u:"rad"},"3.5 is a little more than π, so it is in quadrant III: 3.5 − π ≈ 0.36."],
 
 /* U2 arc length */
 ["U2","A circle has radius 8.0 cm. Find the arc length cut off by a central angle of 2.4 radians, in centimetres.",{n:19.2,u:"cm"},"a = rθ = 8.0 × 2.4 = 19.2 cm."],
 ["U2","A sprinkler reaches 12 m and turns through 150°. Find the arc length at the edge of the spray, to the nearest tenth of a metre.",{n:31.416,u:"m"},"150° = 5π/6, so a = 12 × 5π/6 = 10π ≈ 31.4 m."],
 ["U2","An arc of 15 cm lies on a circle of radius 6 cm. What is the central angle?",["2.5 radians","90°","0.4 radians","2.5°"],"θ = a/r = 15/6 = 2.5, and the answer comes out in radians."],
 ["U2","A bike wheel of radius 0.35 m turns exactly 4 times. How far does the bike travel, to the nearest hundredth of a metre?",{n:8.796,u:"m"},"Four turns is 8π rad, so a = 0.35 × 8π ≈ 8.80 m."],
-["U2","The tip of a 9.0 cm minute hand moves for 20 minutes. How far does it travel, to the nearest tenth of a centimetre?",{n:18.85,u:"cm"},"20 minutes is a third of a turn, 2π/3 rad. a = 9.0 × 2π/3 = 6π ≈ 18.8 cm."],
+["U2","The tip of a 9.0 cm minute hand moves for 20 minutes. How far does it travel, to the nearest tenth of a centimetre?",{n:18.8496,u:"cm"},"20 minutes is a third of a turn, 2π/3 rad. a = 9.0 × 2π/3 = 6π ≈ 18.8 cm."],
 ["U2","A student finds the arc for r = 5 cm and θ = 60° by calculating 5 × 60 = 300 cm. What went wrong?",["The angle must be in radians: a = 5 × π/3 ≈ 5.2 cm","Nothing; arc length is radius times angle in degrees","They should have divided instead: 60 ÷ 5 = 12 cm","They should use the diameter: 10 × 60 = 600 cm"],"a = rθ only works with θ in radians. 60° = π/3."],
 ["U2","An arc of 10π cm lies on a circle of radius 20 cm. What is the central angle in degrees?",["90°","45°","180°","π/2°"],"θ = 10π/20 = π/2 radians, which is 90°."],
 ["U2","An arc of 5.2 m subtends a central angle on a circle of radius 3.5 m. Find the angle in degrees, to the nearest tenth.",{n:85.13,u:"°"},"θ = 5.2/3.5 ≈ 1.486 rad, × 180°/π ≈ 85.1°."],
+["U2","A fan turns at 240 revolutions per minute. What is its turning speed in radians per second?",["8π","4π","480π","1440"],"240 × 2π = 480π radians per minute, and 480π ÷ 60 = 8π."],
+["U2","A car moves at 25 m/s on wheels of radius 0.32 m. Through how many radians does each wheel turn in one second, to the nearest tenth?",{n:78.125,u:"rad"},"θ = a/r = 25 ÷ 0.32 ≈ 78.1."],
+["U2","A belt joins two wheels with radii 4 cm and 10 cm. When the small wheel turns 3 radians, how many radians does the large wheel turn? Answer to the nearest tenth.",{n:1.2,u:"rad"},"The belt moves the same distance on both: 4 × 3 = 12 cm, and 12 ÷ 10 = 1.2."],
 
 /* U3 unit circle */
 ["U3","What is the equation of the unit circle?",["x² + y² = 1","x + y = 1","x² − y² = 1","y = x²"],"Radius 1, centre (0, 0): by Pythagoras, x² + y² = 1²."],
@@ -917,6 +1115,11 @@ const Q = [
 ["U3","A point on the unit circle has y-coordinate 1/2 and a negative x-coordinate. What is the angle, for 0° ≤ θ < 360°?",["150°","30°","210°","330°"],"sin θ = 1/2 gives 30° or 150°; a negative x-coordinate means quadrant II, so 150°."],
 ["U3","In which quadrant are sine and cosine both negative?",["Quadrant III","Quadrant II","Quadrant IV","None"],"Both coordinates are negative only in quadrant III, where tangent is positive (the T in CAST)."],
 ["U3","What is the equation of a circle centred at the origin with radius 4?",["x² + y² = 16","x² + y² = 4","x² + y² = 2","(x − 4)² + y² = 1"],"x² + y² = r² = 16."],
+["U3","If P(θ) = (3/5, 4/5), what is P(θ + π/2)?",["(−4/5, 3/5)","(4/5, −3/5)","(−3/5, −4/5)","(4/5, 3/5)"],"A quarter turn from quadrant I lands in quadrant II. Swap the coordinates and make x negative."],
+["U3","If P(θ) = (−2/3, √5/3), what is P(θ + π)?",["(2/3, −√5/3)","(−2/3, −√5/3)","(2/3, √5/3)","(−√5/3, −2/3)"],"Half a turn goes straight through the centre, so both signs change."],
+["U3","Which point is on the unit circle?",["(−8/17, 15/17)","(1/2, 1/2)","(0.6, 0.6)","(1, 1)"],"(−8/17)² + (15/17)² = 64/289 + 225/289 = 1. The others do not add to 1."],
+["U3","The point (x, 0.28) is on the unit circle in quadrant II. What is x, as a decimal?",{n:-0.96,u:""},"x² = 1 − 0.0784 = 0.9216, and x is negative in quadrant II."],
+["U3","What is the exact value of tan(5π/6)?",["−√3/3","√3/3","−√3","√3"],"(1/2) ÷ (−√3/2) = −1/√3 = −√3/3."],
 
 /* U4 six ratios */
 ["U4","csc θ is equal to…",["1/sin θ","sin⁻¹ θ","1/cos θ","cos θ/sin θ"],"Cosecant is the reciprocal of sine. sin⁻¹ is the inverse sine, which returns an angle."],
@@ -929,6 +1132,11 @@ const Q = [
 ["U4","If tan θ > 0 and sin θ < 0, the terminal arm of θ is in…",["quadrant III","quadrant I","quadrant II","quadrant IV"],"Sine is negative in III and IV; tangent is positive in I and III. Only quadrant III fits both."],
 ["U4","For 0° ≤ θ < 360°, which angles satisfy sec θ = 2?",["60° and 300°","30° and 330°","60° and 120°","120° and 240°"],"cos θ = 1/2, reference angle 60°, cosine positive in quadrants I and IV."],
 ["U4","Evaluate csc 200° to the nearest hundredth.",{n:-2.9238,u:""},"csc 200° = 1/sin 200° ≈ 1/(−0.342) ≈ −2.92. Negative, as sine is in quadrant III."],
+["U4","What is the exact value of csc(4π/3)?",["−2√3/3","2√3/3","−√3/2","−2"],"sin(4π/3) = −√3/2, and its reciprocal is −2/√3 = −2√3/3."],
+["U4","For 0 ≤ θ < 2π, which angles satisfy cot θ = −1?",["3π/4 and 7π/4","π/4 and 5π/4","3π/4 and 5π/4","π/4 and 7π/4"],"tan θ = −1 as well. Reference angle π/4, in quadrants II and IV."],
+["U4","If sec θ = −2.5 and 0° ≤ θ < 180°, what is θ, to the nearest tenth of a degree?",{n:113.578,u:"°"},"cos θ = −0.4, so θ = cos⁻¹(−0.4) ≈ 113.6°."],
+["U4","What is the exact value of sec(π/3) + cot(π/4)?",{n:3,u:""},"2 + 1 = 3."],
+["U4","If sin θ = −1/4 and tan θ > 0, what is cos θ?",["−√15/4","√15/4","−3/4","−√17/4"],"Quadrant III, so x is negative: x = −√(4² − 1²) = −√15."],
 
 /* U5 sine and cosine graphs */
 ["U5","What is the amplitude of y = −3 sin x + 2?",["3","−3","2","5"],"Amplitude is |a| = 3: a distance, never negative. The minus sign reflects the graph."],
@@ -941,6 +1149,12 @@ const Q = [
 ["U5","Which function has a maximum at its y-intercept?",["y = cos x","y = sin x","y = −cos x","y = sin(x) + 1"],"cos 0 = 1, its maximum. y = −cos x starts at a minimum."],
 ["U5","For y = 3 cos[2(x − π/6)] − 1, which statement is true?",["The midline is y = −1 and the period is π","The amplitude is 6","The phase shift is π/3 to the right","The range is −1 ≤ y ≤ 3"],"Midline d = −1, period 2π/2 = π, amplitude 3, shift π/6 right, range −4 ≤ y ≤ 2."],
 ["U5","The graph of y = sin x is translated π/2 to the left. Which function results?",["y = cos x","y = −cos x","y = −sin x","y = sin x + π/2"],"sin(x + π/2) = cos x: the cosine graph is a sine graph shifted π/2 left."],
+["U5","A sinusoidal graph has range −1 ≤ y ≤ 7 and a > 0. What are a and d?",["a = 4 and d = 3","a = 8 and d = 3","a = 4 and d = 4","a = 7 and d = −1"],"Half the height is 8 ÷ 2 = 4, and the middle is (7 − 1) ÷ 2 = 3."],
+["U5","How many x-intercepts does y = 2 sin x + 5 have?",["None","One","Two per period","One per period"],"Its range is 3 ≤ y ≤ 7, so it never reaches 0."],
+["U5","Which function has the same graph as y = 5 cos x?",["y = 5 sin(x + π/2)","y = 5 sin(x − π/2)","y = −5 sin x","y = 5 cos(x + π)"],"Sine moved π/2 left starts at its maximum, just like cosine."],
+["U5","What is the minimum value of y = −2.5 cos[3(x − 1)] + 4, as a decimal?",{n:1.5,u:""},"Midline minus amplitude: 4 − 2.5 = 1.5."],
+["U5","A sinusoidal function with x in radians has a period of 6. What is b?",["π/3","3/π","12π","6"],"b = 2π ÷ 6 = π/3."],
+["U5","A sinusoidal graph crosses its midline at x = 2, and its next maximum is at x = 5. What is its period?",{n:12,u:""},"Midline to maximum is a quarter of a period: 4 × 3 = 12."],
 
 /* U6 sinusoidal models */
 ["U6","A Ferris wheel of diameter 40 m has its centre 22 m above the ground and turns once every 120 s. A rider boards at the bottom at t = 0, so h(t) = −20 cos(πt/60) + 22. Find the height at t = 50 s, to the nearest tenth of a metre.",{n:39.32,u:"m"},"h(50) = −20 cos(5π/6) + 22 ≈ −20(−0.866) + 22 ≈ 39.3 m."],
@@ -952,6 +1166,10 @@ const Q = [
 ["U6","For y = 4 cos[π/4 (x − 2)] + 3, find y when x = 3, to the nearest hundredth.",{n:5.828,u:""},"4 cos(π/4) + 3 = 2√2 + 3 ≈ 5.83."],
 ["U6","A spring bobs between 4 cm and 18 cm above a table, completing 3 full bounces every 2 s. What is b in a model with t in seconds?",["3π","2π/3","π/3","6π"],"Period = 2/3 s, so b = 2π ÷ (2/3) = 3π."],
 ["U6","Which is the best reason more than one equation can describe the same sinusoidal graph?",["The graph repeats, so shifts that differ by a full period, or sine swapped for cosine with a shift, give the same curve","Amplitude can be positive or negative without changing the graph, so every sinusoid has two equations","The midline can be chosen freely, since moving it up or down does not change the shape of the curve","The period depends on the viewing window, so different windows give different equations for one graph"],"Repeating graphs allow many phase shifts, and sine and cosine differ only by a shift of π/2."],
+["U6","For h(t) = −20 cos(πt/60) + 22, for how many seconds of each 120 s turn is the rider above 32 m?",{n:40,u:"s"},"cos(πt/60) = −1/2 at t = 40 and t = 80, and the top is between them."],
+["U6","The depth of water in a harbour is D(t) = 4 cos(πt/6) + 5 metres, t hours after midnight. How many hours after midnight is it first 3 m deep?",{n:4,u:"h"},"cos(πt/6) = −1/2, so πt/6 = 2π/3 and t = 4."],
+["U6","A Ferris wheel starts turning twice as fast. What changes in h(t) = a cos(bt) + d?",["b doubles, so the period is halved","b is halved, so the period doubles","a doubles","d doubles"],"The period is 2π/b. The size and height of the wheel have not changed."],
+["U6","A town has between 7.4 h and 17.0 h of daylight over the year. Which amplitude and midline fit?",["4.8 and 12.2","9.6 and 12.2","4.8 and 7.4","12.2 and 4.8"],"(17.0 − 7.4) ÷ 2 = 4.8 and (17.0 + 7.4) ÷ 2 = 12.2."],
 
 /* U7 tangent */
 ["U7","What is the period of y = tan x?",["π","2π","π/2","There is none"],"The slope of the terminal arm repeats after half a turn."],
@@ -960,7 +1178,11 @@ const Q = [
 ["U7","Which statement about y = tan x is false?",["Its amplitude is 1","It passes through (π/4, 1)","Its zeros are at x = nπ","It increases between consecutive asymptotes"],"Tangent has no amplitude: no maximum or minimum."],
 ["U7","tan θ can be interpreted as…",["the slope of the terminal arm","the length of the arc","the x-coordinate of P(θ)","the reciprocal of sin θ"],"tan θ = y/x: rise over run of the terminal arm."],
 ["U7","Evaluate tan 1.2 to the nearest hundredth (1.2 is in radians).",{n:2.5722,u:""},"tan 1.2 ≈ 2.57, in radian mode."],
-["U7","On which interval is y = tan x negative?",["π/2 < x < π","0 < x < π/2","π < x < 3π/2","−π < x < −π/2"],"Tangent is negative in quadrants II and IV; π/2 < x < π is quadrant II."]
+["U7","On which interval is y = tan x negative?",["π/2 < x < π","0 < x < π/2","π < x < 3π/2","−π < x < −π/2"],"Tangent is negative in quadrants II and IV; π/2 < x < π is quadrant II."],
+["U7","A light 8 m from a wall makes a spot at d = 8 tan θ. What is d when θ = 50°, to the nearest tenth of a metre?",{n:9.53403,u:"m"},"8 tan 50° ≈ 9.5, in degree mode."],
+["U7","How many vertical asymptotes does y = tan x have on 0 ≤ x ≤ 2π?",{n:2,u:""},"At x = π/2 and x = 3π/2."],
+["U7","What is the domain of y = tan x, with x in degrees?",["x ≠ 90° + 180°n, n ∈ I","x ≠ 180°n, n ∈ I","x ≠ 90° + 360°n, n ∈ I","All real numbers"],"Tangent is undefined wherever cos x = 0, which is every 180° starting at 90°."],
+["U7","If tan θ = 2.7, what is tan(θ + π), as a decimal?",{n:2.7,u:""},"Tangent repeats every π: after half a turn, the arm lies on the same line."]
 ];
 
 const FC = [
@@ -988,7 +1210,12 @@ const FC = [
 ["Period of tan x","π"],
 ["Asymptotes of tan x","x = π/2 + nπ, n ∈ I"],
 ["tan θ, geometrically","The slope of the terminal arm."],
-["sin(x + π/2)","cos x"]
+["sin(x + π/2)","cos x"],
+["P(θ + π), if P(θ) = (a, b)","(−a, −b)"],
+["P(θ + π/2), if P(θ) = (a, b)","(−b, a)"],
+["Revolutions per minute to radians per second","Multiply by 2π, then divide by 60."],
+["Midline to the next maximum","A quarter of a period."],
+["x-intercepts of y = a sin x + d","None if |d| is greater than |a|."]
 ];
 
 const GUIDE = "m30t1", DECK = "Unit circle", TOPICS = {"U1": "Angles and radians", "U2": "Arc length", "U3": "The unit circle", "U4": "Six trig ratios", "U5": "Sine and cosine graphs", "U6": "Sinusoidal models", "U7": "The tangent graph"};
@@ -1614,6 +1841,9 @@ paint();
 /* Study hall: exact-value sprint and graph match */
 {
 const { $, $$, esc, icon, shuffle, save, paint } = IP; const S = IP.S;
+/* written response counts as done once every solution has been opened */
+const wrParts = $$('#written .work'), opened = new Set();
+$('#written').addEventListener('click', () => { wrParts.forEach(w => w.classList.contains('done') && opened.add(w)); if (opened.size === wrParts.length && !S.tools.written) { S.tools.written = 1; save(); paint(); } });
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const markOpts = (box, ans, b) => $$('.opt', box).forEach(x => { x.disabled = true; if (x.dataset.k === ans) { x.classList.add('ok'); $('.mk', x).innerHTML = icon('check'); } else if (x === b) { x.classList.add('no'); $('.mk', x).innerHTML = icon('x'); } else x.classList.add('dim'); });
 const optHTML = (opts) => `<div class="opts">${opts.map((o, i) => `<button class="opt" type="button" data-k="${esc(o)}"><span class="k">${i + 1}</span><span class="m">${esc(o)}</span><span class="mk"></span></button>`).join('')}</div>`;
